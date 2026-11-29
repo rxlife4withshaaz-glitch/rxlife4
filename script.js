@@ -372,6 +372,7 @@ var FEATURED_DRUGS=[
     BP304T:{1:'assets/pdf/RxLife4-Pharmaceutical-Engineering-Unit-1.pdf',2:'assets/pdf/RxLife4-Pharmaceutical-Engineering-Unit-2.pdf',3:'assets/pdf/RxLife4-Pharmaceutical-Engineering-Unit-3.pdf',4:'assets/pdf/RxLife4-Pharmaceutical-Engineering-Unit-4.pdf',5:'assets/pdf/RxLife4-Pharmaceutical-Engineering-Unit-5.pdf'},
     BP502T:{1:'assets/pdf/RxLife4-Industrial-Pharmacy-I-Unit-1.pdf',2:'assets/pdf/RxLife4-Industrial-Pharmacy-I-Unit-2.pdf',3:'assets/pdf/RxLife4-Industrial-Pharmacy-I-Unit-3.pdf',4:'assets/pdf/RxLife4-Industrial-Pharmacy-I-Unit-4.pdf',5:'assets/pdf/RxLife4-Industrial-Pharmacy-I-Unit-5.pdf'},
     BP503T:{1:'assets/pdf/RxLife4-Pharmacology-II-Unit-1.pdf',2:'assets/pdf/RxLife4-Pharmacology-II-Unit-2.pdf',3:'assets/pdf/RxLife4-Pharmacology-II-Unit-3.pdf',4:'assets/pdf/RxLife4-Pharmacology-II-Unit-4.pdf',5:'assets/pdf/RxLife4-Pharmacology-II-Unit-5.pdf'},
+    BP504T:{1:'assets/pdf/RxLife4-Pharmacognosy-II-Unit-1.pdf',2:'assets/pdf/RxLife4-Pharmacognosy-II-Unit-2.pdf',3:'assets/pdf/RxLife4-Pharmacognosy-II-Unit-3.pdf',4:'assets/pdf/RxLife4-Pharmacognosy-II-Unit-4.pdf',5:'assets/pdf/RxLife4-Pharmacognosy-II-Unit-5.pdf'},
     BP404T:{2:'assets/pdf/RxLife4-Pharmacology-I-Unit-II.pdf',3:'assets/pdf/RxLife4-Pharmacology-I-Unit-III.pdf'}
   };
   [].slice.call(document.querySelectorAll('.ubtns[data-code]')).forEach(function(row){
