@@ -213,7 +213,7 @@ var FEATURED_DRUGS=[
     if(NOTE_IDS.indexOf(id)>-1){openNote(id);return}
     if(id==='refs'){openNote('ephedrine',{scroll:false});goTo('refs');return}
     var m=/^sem-(I|II|III|IV|V|VI|VII|VIII)$/.exec(id);
-    if(m){select(m[1]);var d=$(id);d.open=true;setActive('syllabus');setTimeout(function(){d.scrollIntoView({behavior:'auto',block:'start'})},0);return}
+    if(m){select(m[1]);var d=$(id);d.open=true;setActive('syllabus');setTimeout(toPanel,0);return}
     if(id==='notes'){goTo('syllabus');setActive('syllabus')}
   }
   window.addEventListener('hashchange',function(){route(false)});
