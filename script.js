@@ -366,6 +366,7 @@ var FEATURED_DRUGS=[
 (function(){
   var UNIT_PDFS={
     BP101T:{1:'assets/pdf/RxLife4-Human-Anatomy-Physiology-I-Unit-1.pdf',2:'assets/pdf/RxLife4-Human-Anatomy-Physiology-I-Unit-2.pdf',3:'assets/pdf/RxLife4-Human-Anatomy-Physiology-I-Unit-3.pdf',4:'assets/pdf/RxLife4-Human-Anatomy-Physiology-I-Unit-4.pdf',5:'assets/pdf/RxLife4-Human-Anatomy-Physiology-I-Unit-5.pdf'},
+    BP104T:{1:'assets/pdf/RxLife4-Pharmaceutical-Inorganic-Chemistry-1st-Sem-Unit-1.pdf',2:'assets/pdf/RxLife4-Pharmaceutical-Inorganic-Chemistry-1st-Sem-Unit-2.pdf',3:'assets/pdf/RxLife4-Pharmaceutical-Inorganic-Chemistry-1st-Sem-Unit-3.pdf',4:'assets/pdf/RxLife4-Pharmaceutical-Inorganic-Chemistry-1st-Sem-Unit-4.pdf',5:'assets/pdf/RxLife4-Pharmaceutical-Inorganic-Chemistry-1st-Sem-Unit-5.pdf'},
     BP501T:{1:'assets/pdf/RxLife4-MedChem-II-Unit-1-Final.pdf',2:'assets/pdf/RxLife4-MedChem-II-Unit-2.pdf',3:'assets/pdf/RxLife4-MedChem-II-Unit-3.pdf',4:'assets/pdf/RxLife4-MedChem-II-Unit-4.pdf',5:'assets/pdf/RxLife4-MedChem-II-Unit-5.pdf'},
     BP301T:{1:'assets/pdf/RxLife4-POC-II-Unit-1.pdf',2:'assets/pdf/RxLife4-POC-II-Unit-2.pdf',3:'assets/pdf/RxLife4-POC-II-Unit-3.pdf',4:'assets/pdf/RxLife4-POC-II-Unit-4.pdf',5:'assets/pdf/RxLife4-POC-II-Unit-5.pdf'},
     BP302T:{1:'assets/pdf/RxLife4-Physical-Pharmaceutics-I-Unit-1.pdf',2:'assets/pdf/RxLife4-Physical-Pharmaceutics-I-Unit-2.pdf',3:'assets/pdf/RxLife4-Physical-Pharmaceutics-I-Unit-3.pdf',4:'assets/pdf/RxLife4-Physical-Pharmaceutics-I-Unit-4.pdf',5:'assets/pdf/RxLife4-Physical-Pharmaceutics-I-Unit-5.pdf'},
