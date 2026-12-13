@@ -60,8 +60,6 @@ header.top{position:sticky;top:0;z-index:30;background:rgba(7,23,46,.96);border-
 #menu a{display:flex;align-items:center;min-height:48px;padding:6px 14px;border-radius:10px;color:var(--text);text-decoration:none;font-weight:600;border-left:4px solid transparent}
 #menu a:hover{background:var(--card)}
 #menu a[aria-current="true"]{background:var(--card);border-left-color:var(--teal);color:#fff;font-weight:800}
-#menu a.chan{gap:10px;position:relative}
-#menu a .brand{width:20px;height:20px;flex:none}
 
 /* hero */
 .hero{padding:36px 0 48px;background:radial-gradient(70% 60% at 85% 0%,rgba(25,199,190,.18),transparent 70%),var(--bg)}
@@ -355,8 +353,6 @@ footer .fcontact{color:#DCE6F1;overflow-wrap:anywhere}
   #menu ul{display:flex;gap:4px;max-width:none;margin:0}
   #menu a{min-height:44px;padding:6px 14px;border-left:0;border-bottom:3px solid transparent;border-radius:8px 8px 0 0;font-size:.95rem}
   #menu a[aria-current="true"]{border-bottom-color:var(--teal);background:transparent}
-  #menu a.chan{padding-inline:8px}
-  #menu a.chan .ct{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .hero{padding:64px 0 72px}
   .hero .wrap{grid-template-columns:1.25fr .75fr;gap:56px}
   .feat{grid-template-columns:minmax(0,480px) 1fr;align-items:start;gap:28px}
