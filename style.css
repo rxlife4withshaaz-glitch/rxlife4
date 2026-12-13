@@ -433,3 +433,5 @@ footer .fcontact{color:#DCE6F1;overflow-wrap:anywhere}
 .ubtn.is-off{border:1px dashed #5C7898;background:transparent;color:#7D93AF;cursor:not-allowed}
 .ubtn.is-off:hover{background:transparent;color:#7D93AF}
 .ubtn small{font-size:.625rem;font-weight:600;letter-spacing:.02em;color:#7D93AF}
+
+.visit-count{color:var(--muted);font-size:.9rem;margin:0}
