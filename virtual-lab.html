@@ -141,29 +141,33 @@ ul.plain li{margin-top:.3rem}
 #rig{display:block;width:100%;max-width:520px;height:auto;margin:4px auto 0}
 #rig text{font-family:var(--font);font-size:15px;fill:var(--muted)}
 #rig text.ink{fill:var(--ink);font-weight:700}
+#rig text.st{fill:var(--ink)}
 #rig .pipe{fill:none;stroke:var(--line);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
 #rig .pipe.recyc{stroke-dasharray:8 6}
 #rig .pipe.on{stroke:var(--acc)}
 #rig .pipe.amb{stroke:var(--amber)}
-#rig .unit{fill:var(--unit);stroke:var(--line);stroke-width:1.5}
-#rig .unit.cold{fill:var(--liq)}
-#rig .unit.on{fill:var(--acc)}
-#rig .unit.stall{fill:var(--bad)}
+#rig .shell{stroke:#1b2629;stroke-width:2}
 #rig .valve{fill:var(--panel);stroke:var(--muted);stroke-width:2}
 #rig .valve.open{fill:var(--ok);stroke:var(--ok)}
-#rig .vessel{fill:var(--panel);stroke:var(--ink);stroke-width:1.5}
 #rig .pool{fill:var(--liq);opacity:.9}
 #rig .pool.sc{fill:var(--sc)}
 #rig .powder{fill:var(--powder);opacity:0}
 #rig .powder.on{opacity:.9}
-#rig .heater{fill:var(--line)}
-#rig .heater.on{fill:var(--hot)}
-#rig .sep{fill:var(--panel);stroke:var(--ink);stroke-width:1.5}
 #rig .sepfill{fill:var(--amber);opacity:.85}
 #rig .mol{fill:var(--acc)}
 #rig[data-ph="gas"] .mol{opacity:.55}
 #rig .fl{fill:var(--acc)}
 #rig .fl.amb{fill:var(--amber)}
+/* Tap frames: dashed when idle, solid and coloured for each state; the frame is the touch target */
+#rig .frame{fill:transparent;stroke:var(--line);stroke-width:1.5;stroke-dasharray:4 4;cursor:pointer}
+#rig .frame.on{stroke:var(--acc);stroke-dasharray:none;stroke-width:2.5}
+#rig .frame.cold{stroke:var(--liq);stroke-dasharray:none;stroke-width:2.5}
+#rig .frame.hot{stroke:var(--hot);stroke-dasharray:none;stroke-width:2.5}
+#rig .frame.amb{stroke:var(--amber);stroke-dasharray:none;stroke-width:2.5}
+#rig .frame.stall{stroke:var(--bad);stroke-dasharray:none;stroke-width:2.5}
+#rig .frame:focus{outline:none;stroke:var(--ink);stroke-dasharray:none;stroke-width:2.5}
+#rigpanel{margin-top:12px}
+#rigpanel .mhead h3{font-size:1rem}
 .gauges{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
 .gauge{min-width:0}
 .gl{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.9rem;color:var(--muted)}
@@ -456,33 +460,41 @@ html:has(#fsbox.fs),html:has(#lab.fs){font-size:clamp(18px,calc(12px + .6vw),26p
 
   <div class="grp">
     <h3>2. The rig</h3>
-    <svg id="rig" data-ph="gas" viewBox="0 0 360 226" role="img" aria-label="Diagram of the rig: CO2 cylinder and valve, pump, chiller, extraction vessel with heaters, separator and recycle line. The particles show the state of the CO2.">
-      <path id="pa" class="pipe" d="M52 100H150"/>
-      <path id="pb" class="pipe" d="M173 190V214H280V170"/>
-      <path id="pr" class="pipe recyc" d="M280 60V14H84V86"/>
-      <rect class="unit" x="10" y="70" width="40" height="100" rx="6"/>
-      <text class="lbl" x="30" y="62" text-anchor="middle">CO₂</text>
-      <circle id="vcyl" class="valve" cx="60" cy="100" r="6"/>
-      <rect id="chiller" class="unit" x="50" y="138" width="68" height="26" rx="4"/>
-      <text x="84" y="156" text-anchor="middle">Chiller</text>
-      <circle id="pump" class="unit" cx="84" cy="100" r="14"/>
-      <text x="84" y="130" text-anchor="middle">Pump</text>
-      <rect class="vessel" x="150" y="40" width="46" height="150" rx="6"/>
-      <text x="173" y="34" text-anchor="middle">Vessel</text>
-      <rect id="pool" class="pool" x="152" y="130" width="42" height="54"/>
-      <rect id="powder" class="powder" x="152" y="158" width="42" height="28"/>
+    <svg id="rig" data-ph="gas" viewBox="0 0 360 326" role="img" aria-label="Diagram of the rig in two rows. Top row: CO2 cylinder, chiller, high-pressure pump, heater. Bottom row: separator, back-pressure valve, extraction vessel. The CO2 recycle line runs from the separator back to the chiller. The particles show the state of the CO2 in the vessel. Tap a machine to see inside it.">
+      <path id="pa" class="pipe" d="M60 100H322V207"/>
+      <path id="pb" class="pipe" d="M304 235H165"/>
+      <path id="pr" class="pipe recyc" d="M150 211V120"/>
+      <g id="rigmachines"></g>
+      <rect id="powder" class="powder" x="305" y="236" width="34" height="22"/>
+      <rect id="pool" class="pool" x="305" y="259" width="34" height="0"/>
       <g id="mols"></g>
-      <rect id="heatL" class="heater" x="142" y="118" width="8" height="24" rx="2"/>
-      <rect id="heatR" class="heater" x="196" y="118" width="8" height="24" rx="2"/>
-      <text x="173" y="110" text-anchor="middle">Heater</text>
-      <rect id="sep" class="sep" x="240" y="60" width="80" height="110" rx="6"/>
-      <rect id="sepfill" class="sepfill" x="244" y="166" width="72" height="0"/>
-      <text class="ink" x="280" y="84" text-anchor="middle">Separator</text>
-      <text id="sepmode" x="280" y="100" text-anchor="middle">no mode</text>
-      <text x="225" y="32" text-anchor="middle">Recycle</text>
-      <circle id="vsep" class="valve" cx="212" cy="214" r="6"/>
+      <rect id="sepfill" class="sepfill" x="138" y="257" width="24" height="0"/>
+      <circle id="vcyl" class="valve" cx="68" cy="100" r="5"/>
+      <circle id="vsep" class="valve" cx="192" cy="235" r="6"/>
       <g id="rigdots"></g>
+      <text x="44" y="40" text-anchor="middle">CO₂</text>
+      <text x="44" y="56" text-anchor="middle">cylinder</text>
+      <text x="150" y="56" text-anchor="middle">Chiller</text>
+      <text x="252" y="40" text-anchor="middle">High-pressure</text>
+      <text x="252" y="56" text-anchor="middle">pump</text>
+      <text x="322" y="56" text-anchor="middle">Heater</text>
+      <text x="240" y="180" text-anchor="middle">Back-pressure</text>
+      <text x="240" y="196" text-anchor="middle">valve</text>
+      <text x="143" y="165" text-anchor="end">CO₂ recycle</text>
+      <text x="322" y="282" text-anchor="middle">Vessel</text>
+      <text class="ink" x="150" y="282" text-anchor="middle">Separator</text>
+      <text id="sepmode" x="150" y="298" text-anchor="middle">Idle</text>
+      <text id="sepstate" class="st" x="150" y="314" text-anchor="middle">Valve closed</text>
+      <rect id="f-cyl" class="frame" data-m="m1" x="14" y="64" width="88" height="62" rx="8" tabindex="0" role="button" aria-label="CO2 cylinder: tap to see inside"/>
+      <rect id="f-chill" class="frame" data-m="m2" x="113" y="74" width="74" height="52" rx="8" tabindex="0" role="button" aria-label="Chiller: tap to see inside"/>
+      <rect id="f-pump" class="frame" data-m="m3" x="198" y="82" width="90" height="36" rx="8" tabindex="0" role="button" aria-label="High-pressure pump: tap to see inside"/>
+      <rect id="f-heat" class="frame" data-m="m4" x="290" y="74" width="66" height="52" rx="8" tabindex="0" role="button" aria-label="Heater: tap to see inside"/>
+      <rect id="f-bpr" class="frame" data-m="m6" x="216" y="204" width="48" height="44" rx="8" tabindex="0" role="button" aria-label="Back-pressure valve: tap to see inside"/>
+      <rect id="f-vessel" class="frame" data-m="m5" x="300" y="204" width="44" height="62" rx="8" tabindex="0" role="button" aria-label="Extraction vessel: tap to see inside"/>
+      <rect id="f-sep" class="frame" data-m="m7" x="130" y="206" width="40" height="58" rx="8" tabindex="0" role="button" aria-label="Separator: tap to see inside"/>
     </svg>
+    <p class="note" id="rigcap">Tap a machine to see inside it.</p>
+    <div id="rigpanel" class="mc open" hidden></div>
     <div class="gauges">
       <div class="gauge">
         <div class="gl"><span>Pressure</span><output id="gpv">1 bar</output></div>
@@ -1178,7 +1190,58 @@ function labTick(dt){
 /* Particles: CO2 in the vessel. Gas spreads out, liquid sits low, supercritical fills it. */
 const COUNT={gas:12,liq:36,sc:26};
 const SPEED={gas:38,liq:5,sc:16};
-const REG={gas:[156,190,46,184],liq:[156,190,134,184],sc:[156,190,46,184]};
+/* Rig machines: each card's outside view, copied small and placed on the flow path. Nothing is redrawn. */
+const RIGM=[
+  {id:'m1',ax:44,ay:100,acx:175,acy:131},
+  {id:'m2',ax:150,ay:100,acx:180,acy:115},
+  {id:'m3',ax:252,ay:100,acx:185,acy:115},
+  {id:'m4',ax:322,ay:100,acx:180,acy:120},
+  {id:'m5',ax:322,ay:235,acx:180,acy:121},
+  {id:'m6',ax:240,ay:235,acx:180,acy:120},
+  {id:'m7',ax:150,ay:235,acx:180,acy:110}
+];
+/* Copy a card's outside view: keep the drawn parts, drop text, leader lines, pipes, the inside view and the background. */
+function rigCopy(fig){
+  const g=document.createElementNS(NS,'g');
+  [...fig.children].forEach(ch=>{if(ch.tagName!=='defs'&&ch.tagName!=='style')g.appendChild(ch.cloneNode(true))});
+  g.querySelectorAll('text,line,.in').forEach(n=>n.remove());
+  g.querySelectorAll('rect').forEach(r=>{if(r.getAttribute('width')==='360'||r.getAttribute('fill')==='#9fb0b6')r.remove()});
+  g.querySelectorAll('path').forEach(p=>{const s=p.getAttribute('stroke');if(s==='#9fb0b6'||s==='#e8f3f3')p.remove()});
+  g.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
+  return g;
+}
+RIGM.forEach(m=>{
+  const fig=$(m.id).querySelector('figure svg');
+  const g=rigCopy(fig);
+  g.setAttribute('transform','translate('+m.ax+' '+m.ay+') scale(0.3) translate('+(-m.acx)+' '+(-m.acy)+')');
+  g.setAttribute('aria-hidden','true');
+  $('rigmachines').appendChild(g);
+});
+/* Tap a frame: its card's inside view opens under the rig. */
+let rigOpen=null;
+function closeRig(){rigOpen=null;const p=$('rigpanel');p.hidden=true;p.replaceChildren()}
+function openRig(id){
+  if(rigOpen===id){closeRig();return}
+  const card=$(id);if(!card)return;
+  rigOpen=id;
+  const p=$('rigpanel');
+  const h=document.createElement('div');h.className='mhead';
+  const t=document.createElement('h3');t.textContent=card.querySelector('h3').textContent;
+  const x=document.createElement('button');x.type='button';x.className='see';x.textContent='Close';x.setAttribute('aria-pressed','true');x.onclick=closeRig;
+  h.append(t,x);
+  const fig=card.querySelector('figure').cloneNode(true);
+  fig.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
+  p.replaceChildren(h,fig,card.querySelector('.plainl').cloneNode(true),card.querySelector('.exam').cloneNode(true));
+  p.hidden=false;
+  p.scrollIntoView({block:'nearest'});
+}
+document.querySelectorAll('#rig .frame').forEach(f=>{
+  const id=f.dataset.m;
+  f.addEventListener('click',()=>openRig(id));
+  f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openRig(id)}});
+});
+/* Particles sit in the vessel (rig coordinates: x 305 to 339, pool at the bottom). */
+const REG={gas:[306,338,212,256],liq:[306,338,224,256],sc:[306,338,214,256]};
 const mols=[];
 const molG=$('mols');
 for(let i=0;i<36;i++){const c=document.createElementNS(NS,'circle');c.setAttribute('r','3');c.setAttribute('class','mol');molG.appendChild(c);mols.push({el:c,x:0,y:0,vx:0,vy:0})}
@@ -1225,11 +1288,12 @@ function labDraw(dt){
   setA($('rig'),'data-ph',ph);
   const pool=$('pool');
   pool.setAttribute('class',ph==='sc'?'pool sc':'pool');
-  const pg=ph==='liq'?[130,54]:ph==='sc'?[46,138]:[184,0];
+  const pg=ph==='liq'?[223,36]:ph==='sc'?[213,46]:[259,0];
   setA(pool,'y',pg[0]);setA(pool,'height',pg[1]);
-  const hh=Math.min(1,L.y/maxY())*50;
-  setA($('sepfill'),'height',hh.toFixed(1));setA($('sepfill'),'y',(166-hh).toFixed(1));
-  setT($('sepmode'),L.mode==='pc'?'expansion':L.mode==='tc'?'heating':'no mode');
+  const hh=Math.min(1,L.y/maxY())*40;
+  setA($('sepfill'),'height',hh.toFixed(1));setA($('sepfill'),'y',(257-hh).toFixed(1));
+  setT($('sepmode'),L.mode==='pc'?'Pressure-controlled':L.mode==='tc'?'Temperature-controlled':'Idle');
+  setT($('sepstate'),!L.sep?'Valve closed':L.collecting?'Extract collecting':'Valve open, no extract yet');
   FLOWS.forEach(f=>{
     const on=f.on();
     if(on&&!f.len)f.len=f.path.getTotalLength()||0;
@@ -1280,9 +1344,14 @@ function labUI(){
   $('lps').disabled=L.finished;$('ltset').disabled=L.finished;$('lflow').disabled=L.finished;
   setT($('lpsv'),L.pset+' bar');setT($('ltsv'),L.tset+' °C');setT($('lflv'),L.flow.toFixed(1)+' g/min');
   /* Rig drawing */
-  setA($('pump'),'class','unit'+(run?' on':L.pump?' stall':''));
-  setA($('chiller'),'class','unit'+(L.chill?' cold':''));
-  const hc='heater'+(L.heat?' on':'');setA($('heatL'),'class',hc);setA($('heatR'),'class',hc);
+  const fr=(id,cls)=>setA($(id),'class','frame'+(cls?' '+cls:''));
+  fr('f-pump',run?'on':L.pump?'stall':'');
+  fr('f-chill',L.chill?'cold':'');
+  fr('f-heat',L.heat?'hot':'');
+  fr('f-cyl',L.cyl?'on':'');
+  fr('f-vessel',ph==='sc'?'on':ph==='liq'?'cold':'');
+  fr('f-bpr',run?'on':'');
+  fr('f-sep',L.collecting?'amb':L.sep?'on':'');
   setA($('vcyl'),'class','valve'+(L.cyl?' open':''));
   setA($('vsep'),'class','valve'+(L.sep?' open':''));
   setA($('pa'),'class','pipe'+(run?' on':''));
