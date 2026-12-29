@@ -224,6 +224,7 @@ ul.plain li{margin-top:.3rem}
 .src{font-size:.8rem;color:var(--muted);overflow-wrap:anywhere}
 #rtitle{font-size:1.25rem;margin-top:10px}
 #ryield{font-weight:700;margin-top:6px}
+#ryieldn,#aendyn{margin-top:4px;margin-bottom:10px}
 .q{padding:14px 0;border-top:1px solid var(--line)}
 .q:first-of-type{border-top:0}
 .q p{font-weight:700;margin-bottom:8px}
@@ -448,6 +449,7 @@ html:has(#fsbox.fs),html:has(#lab.fs){font-size:clamp(18px,calc(12px + .6vw),26p
     <div id="aend" class="rev" hidden>
       <h3 id="aendt"></h3>
       <p id="aendy"></p>
+      <p id="aendyn" class="note"></p>
       <p><b>Key point:</b> the pressure drop in the separator makes the extract separate. CO₂ loses its dissolving power as its density falls (book: heating or pressure reduction lowers density so extract comes out).</p>
     </div>
   </div>
@@ -575,6 +577,7 @@ html:has(#fsbox.fs),html:has(#lab.fs){font-size:clamp(18px,calc(12px + .6vw),26p
   <div id="result" class="rev" hidden>
     <h3 id="rtitle"></h3>
     <p id="ryield"></p>
+    <p id="ryieldn" class="note"></p>
     <p id="rwhy"></p>
     <h3>Lab record</h3>
     <ul id="rlist"></ul>
@@ -1162,6 +1165,14 @@ const fresh=()=>({drug:null,loaded:false,cyl:false,chill:false,pump:false,heat:f
   touched:{p:false,t:false,f:false}});
 let L=fresh();
 const maxY=()=>MAXY[L.drug]||1;
+/* Result wording: the percentage of the expected yield leads; the example ceiling follows. */
+function yieldWords(){
+  const pct=Math.round(L.y/maxY()*100);
+  const shown=(L.y>0&&pct===0)?'under 1':String(pct);
+  const lead='Extract collected: '+shown+'% of the expected yield.';
+  if(!MAXY[L.drug])return{lead,note:'No drug was loaded, so there is no example ceiling to compare with.'};
+  return{lead,note:'Example ceiling in this model for '+DRUG[L.drug]+': '+MAXY[L.drug].toFixed(2)+'% of the drug weight. These are example numbers for learning, not measured lab values; real yield depends on the drug, pressure, temperature, flow and time.'};
+}
 const flowing=()=>L.pump&&L.cyl&&L.chill&&!L.decay;
 function trip(kind){
   L.trip=kind;L.tripped=true;L.decay=true;
@@ -1418,7 +1429,9 @@ function finishRun(){
   L.pump=false;L.heat=false;L.cyl=false;L.sep=false;L.collecting=false;
   L.decay=true;L.finished=true;L.shown=true;
   setT($('rtitle'),title);
-  setT($('ryield'),'Extract yield: '+L.y.toFixed(2)+' % of the drug weight. This is a simple model with example numbers.');
+  const yw=yieldWords();
+  setT($('ryield'),yw.lead);
+  setT($('ryieldn'),yw.note);
   setT($('rwhy'),why);
   const rec=[
     'Drug: '+drug,
@@ -1539,7 +1552,9 @@ function autoTick(dt){
     finishRun();
     const pct=Math.round(L.y/maxY()*100);
     setT($('aendt'),pct>=95?'Run complete: extract collected':'Run complete: part of the extract collected');
-    setT($('aendy'),'Extract yield: '+pct+'% of the expected yield ('+L.y.toFixed(2)+' % of the drug weight). This is a simple model with example numbers.');
+    const yw=yieldWords();
+    setT($('aendy'),yw.lead);
+    setT($('aendyn'),yw.note);
     $('aend').hidden=false;
     autoStatus('Done. The clock showed the whole run in about a minute.');
     labUI();autoRender(1);
