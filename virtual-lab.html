@@ -352,6 +352,10 @@ html:has(#fsbox.fs),html:has(#lab.fs){font-size:clamp(18px,calc(12px + .6vw),26p
 .vl-foot a{color:#25E0C4;font-weight:600;display:inline-flex;align-items:center;min-height:44px}
 .vl-foot p{margin:0}
 .vl-foot-by{color:#D7CFBA}
+.vl-switch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:12px 0 0}
+.vl-sw{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:6px 10px;border:1.5px solid var(--acc);border-radius:10px;background:var(--panel);color:var(--ink);font-size:.9rem;font-weight:700;line-height:1.2;text-decoration:none;min-width:0;overflow-wrap:anywhere}
+.vl-sw:hover{text-decoration:underline;text-underline-offset:3px}
+.vl-sw[aria-current="page"]{background:var(--acc);color:var(--on)}
 </style>
 </head>
 <body data-mode="explain">
@@ -361,6 +365,10 @@ html:has(#fsbox.fs),html:has(#lab.fs){font-size:clamp(18px,calc(12px + .6vw),26p
     <a class="vl-back" href="index.html">&larr; Back to RxLife4</a>
   </div>
 </div>
+<nav class="vl-switch" aria-label="Virtual Lab sections">
+  <a class="vl-sw" href="virtual-lab.html" aria-current="page">Supercritical Fluid Extraction</a>
+  <a class="vl-sw" href="virtual-lab-soxhlet.html">Soxhlet and Large Scale Extractors</a>
+</nav>
 <main>
 <header>
   <p class="eyebrow">B.Pharm · Pharmacognosy · Book section 5.1.7, pp 245–246</p>

@@ -1,0 +1,982 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Soxhlet and Large Scale Extractors | Virtual Lab | RxLife4</title>
+<meta name="description" content="RxLife4 Virtual Lab: Soxhlet and large scale extractors explained in 3D, with a tap-a-machine tour and a rig you run yourself.">
+<link rel="canonical" href="https://rxlife4withshaaz-glitch.github.io/rxlife4/virtual-lab-soxhlet.html">
+<link rel="icon" type="image/webp" href="assets/img/logo.webp">
+<meta name="theme-color" content="#0B1F4B">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RxLife4">
+<meta property="og:url" content="https://rxlife4withshaaz-glitch.github.io/rxlife4/virtual-lab-soxhlet.html">
+<meta property="og:title" content="Soxhlet and Large Scale Extractors | Virtual Lab | RxLife4">
+<meta property="og:description" content="Soxhlet and large scale extractors in 3D: tap each machine, see inside, and run each rig yourself.">
+<meta property="og:image" content="https://rxlife4withshaaz-glitch.github.io/rxlife4/assets/img/logo-full.webp">
+<meta property="og:image:alt" content="RxLife4 logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Soxhlet and Large Scale Extractors | Virtual Lab | RxLife4">
+<meta name="twitter:description" content="Soxhlet and large scale extractors in 3D: tap each machine, see inside, and run each rig yourself.">
+<meta name="twitter:image" content="https://rxlife4withshaaz-glitch.github.io/rxlife4/assets/img/logo-full.webp">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: one reading column with one 3D bench on top. Two machines share the bench: the Soxhlet extractor and the large scale (pilot plant) extractor. Each has steps to read and a lab to run, then the parts, facts, a self-test and a time note. */
+:root{
+  color-scheme:light;
+  --bg:#f2f0e9;--panel:#fbfaf5;--ink:#1c2a2d;--muted:#55666a;--line:#c8cec5;
+  --acc:#1f6f8b;--on:#ffffff;--ok:#2f6b3f;--bad:#a23b2a;--hot:#c4562a;
+  --stage-a:#26403f;--stage-b:#0b1718;--stage-ink:#e6f0ee;--ext:#8a4b1f;
+  --font:'IBM Plex Sans',system-ui,sans-serif;--display:'Sora',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-hyv-theme="light"]){
+    color-scheme:dark;
+    --bg:#101b1d;--panel:#172528;--ink:#e4efec;--muted:#9db3ae;--line:#36504f;
+    --acc:#6cc3dc;--on:#06161c;--ok:#7fd29a;--bad:#ff9a85;--hot:#ff9a5c;
+    --stage-a:#1d3436;--stage-b:#070f10;--stage-ink:#e6f0ee;--ext:#d08a4e;
+  }
+}
+:root[data-hyv-theme="dark"]{
+  color-scheme:dark;
+  --bg:#101b1d;--panel:#172528;--ink:#e4efec;--muted:#9db3ae;--line:#36504f;
+  --acc:#6cc3dc;--on:#06161c;--ok:#7fd29a;--bad:#ff9a85;--hot:#ff9a5c;
+  --stage-a:#1d3436;--stage-b:#070f10;--stage-ink:#e6f0ee;--ext:#d08a4e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{font-size:clamp(16px,calc(15px + .2vw),18px)}
+body{background:var(--bg);color:var(--ink);font:1rem/1.5 var(--font);padding:env(safe-area-inset-top,0) 16px env(safe-area-inset-bottom,0)}
+body[data-view="explain"] .lab-only{display:none}
+body[data-view="lab"] .explain-only{display:none}
+body[data-m="sox"] .m-large{display:none}
+body[data-m="large"] .m-sox{display:none}
+main{max-width:100%;min-width:0}
+section{padding:24px 0;border-top:1px solid var(--line);min-width:0}
+header{padding:20px 0 4px}
+.eyebrow{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+h1{font-family:var(--display);font-size:1.9rem;line-height:1.15;text-wrap:balance;margin:.3rem 0 .6rem;font-weight:700}
+h2{font-family:var(--display);font-size:1.25rem;line-height:1.2;text-wrap:balance;margin-bottom:.5rem;font-weight:600}
+h3{font-family:var(--display);font-size:1.05rem;line-height:1.25;margin-bottom:.35rem;font-weight:600}
+p{text-wrap:pretty}
+.lead{color:var(--muted);max-width:68ch}
+.note{font-size:.9rem;color:var(--muted);margin-top:10px;max-width:68ch}
+ul.plain{padding-left:1.2em;max-width:68ch}
+ul.plain li{margin-top:.3rem}
+
+/* Tabs: machine and view */
+.tabs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:12px}
+.tab{min-height:48px;padding:0 12px;border:1.5px solid var(--acc);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;min-width:0}
+.tab[aria-pressed="true"]{background:var(--acc);color:var(--on)}
+.tabs.view{margin-top:8px}
+
+/* 3D bench */
+#fsbox{position:relative;margin-top:16px}
+#stage{position:relative;height:420px;overflow:hidden;border-radius:12px;touch-action:none;cursor:grab;user-select:none;background:radial-gradient(ellipse at 50% 70%,var(--stage-a),var(--stage-b) 78%)}
+#stage:active{cursor:grabbing}
+#stage canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+#nogl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;color:var(--stage-ink)}
+.hint{position:absolute;left:12px;bottom:10px;font-size:.85rem;color:var(--stage-ink);pointer-events:none}
+#callout{position:absolute;left:0;top:0;display:none;transform:translate(-50%,-100%);width:max-content;max-width:70%;text-align:center;line-height:1.3;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--acc);border-radius:6px;padding:4px 10px;font-size:.85rem;font-weight:600}
+#callout::after{content:"";position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);border:6px solid transparent;border-bottom:0;border-top-color:var(--acc)}
+.fsbtn{position:absolute;top:10px;right:10px;z-index:5;min-height:44px;padding:0 14px;border:1.5px solid var(--acc);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.fsbtn[aria-pressed="true"]{background:var(--acc);color:var(--on)}
+#mpanel{position:absolute;left:8px;right:8px;bottom:8px;z-index:4;display:grid;gap:8px;align-content:start;max-height:50%;overflow:auto;padding:12px;border:1.5px solid var(--acc);border-radius:12px;background:var(--panel);color:var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.mp-head{display:flex;justify-content:space-between;align-items:center;gap:8px;min-width:0}
+.mp-head h3{margin:0;min-width:0}
+.mp-x{flex:none;min-width:44px;min-height:44px;padding:0 12px;border:1.5px solid var(--acc);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+#mpanel p{max-width:60ch;font-size:.95rem}
+#mpanel .exam{color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:thin}
+.chip{flex:none;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);font:inherit;font-size:.9rem;font-weight:500;cursor:pointer;white-space:nowrap}
+.chip[aria-current="step"],.chip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:700}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:14px}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s ease}
+.stepline{font-size:.9rem;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums}
+#text{min-height:7rem;margin-top:12px}
+#text p{margin-top:.25rem;max-width:68ch}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.btn{min-height:44px;min-width:44px;padding:0 16px;border:1.5px solid var(--acc);border-radius:8px;background:none;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.btn.primary{background:var(--acc);color:var(--on)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn:focus-visible,.chip:focus-visible,.choice:focus-visible,.tog:focus-visible,.tab:focus-visible,.mode:focus-visible,.fsbtn:focus-visible,.opt:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
+/* Lab */
+.grp{border-top:1px solid var(--line);padding:18px 0 4px;display:grid;gap:10px;min-width:0}
+.grp h3{margin:0}
+.choices{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.choice{min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit;font-weight:500;text-align:left;cursor:pointer;min-width:0}
+.choice[aria-checked="true"]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);font-weight:700}
+.togs{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))}
+.tog{min-height:56px;padding:6px 12px;border:1.5px solid var(--acc);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;cursor:pointer;text-align:left;min-width:0}
+.tog .tn{font-weight:700;overflow-wrap:anywhere}
+.tog .ts{font-size:.9rem;color:var(--muted)}
+.tog[aria-pressed="true"]{background:var(--acc);color:var(--on)}
+.tog[aria-pressed="true"] .ts{color:var(--on)}
+.hintbox{border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--panel);min-width:0}
+.hintbox b{display:block;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.hintbox p{margin-top:2px}
+.readouts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.ro{min-width:0}
+.rl{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.9rem;color:var(--muted)}
+.rl output{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;font-size:1.1rem}
+.track{position:relative;height:14px;border-radius:7px;background:var(--line);margin-top:6px;overflow:hidden}
+.track i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:7px;background:var(--acc);transition:width .3s linear}
+.track i.ext{background:var(--ext)}
+.result{border:1.5px solid var(--acc);border-radius:12px;padding:12px 16px;background:var(--panel);min-width:0}
+.result h3{margin-bottom:.25rem}
+
+/* Parts, facts, quiz */
+.cards{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);margin-top:12px}
+.card{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:14px 16px;min-width:0}
+.card p{max-width:60ch}
+.card .exam{font-size:.95rem;color:var(--muted);border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+.card .exam b{color:var(--ink)}
+.q{padding:14px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.q p{font-weight:700;margin-bottom:8px}
+.opts{display:grid;gap:8px}
+.opt{min-height:44px;text-align:left;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit;cursor:pointer}
+.opt:disabled{cursor:default}
+.opt.right{border:2px solid var(--ok);color:var(--ok);font-weight:700}
+.opt.wrong{border:2px solid var(--bad);color:var(--bad);font-weight:700}
+.fb{min-height:1.5em;margin-top:6px;font-size:.95rem}
+.fb.ok{color:var(--ok)}
+.fb.bad{color:var(--bad)}
+.src{font-size:.85rem;color:var(--muted);overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding:18px 0 28px;font-size:.9rem;color:var(--muted)}
+
+/* Fullscreen: the bench fills the window; the CSS class covers devices with no Fullscreen API */
+#fsbox.fs{position:fixed;inset:0;z-index:100;width:100%;height:100%;margin:0;background:var(--bg);display:flex;flex-direction:column;overflow:hidden;padding:0}
+#fsbox.fs #stage{flex:1 1 auto;height:auto;min-height:0;border-radius:0}
+#fsbox.fs>.fsbtn{top:14px;right:14px;min-height:52px;padding:0 20px}
+#fsbox.fs #mpanel{left:14px;right:14px;bottom:14px;max-width:1000px;margin-inline:auto}
+@media (min-width:640px){
+  #stage{height:460px}
+  #mpanel{left:auto;right:8px;top:8px;bottom:8px;width:min(340px,46%);max-height:none}
+  #fsbox.fs #mpanel{left:auto;right:14px;top:74px;bottom:14px;width:min(360px,40%)}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .readouts{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width:900px){#stage{height:540px}}
+@media (max-height:480px){#fsbox.fs #stage{min-height:300px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-reduced-motion:no-preference){
+  .fade{animation:rise .6s ease-out both}
+}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* RxLife4 brand: top bar, badge on the model (also in fullscreen), footer. Same navy, teal and cream as the rest of the site. */
+.vl-top{margin:0 -16px;background:#0B1F4B;border-bottom:3px solid #25E0C4;color:#F5EFE0}
+.vl-top-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:8px 16px;min-height:60px}
+.vl-id{display:flex;flex-direction:column;align-items:flex-start;gap:2px;color:#F5EFE0;text-decoration:none;min-width:0}
+.vl-id img{display:block;height:36px;width:auto}
+.vl-id span{font-size:.85rem;font-weight:600;line-height:1.2}
+.vl-back{display:inline-flex;align-items:center;min-height:44px;font-size:.9rem;font-weight:700;color:#25E0C4;text-decoration:none;white-space:nowrap}
+.vl-back:hover,.vl-id:hover span{text-decoration:underline;text-underline-offset:3px}
+.vl-wm{position:absolute;top:10px;left:10px;z-index:4;display:flex;align-items:center;gap:6px;padding:4px 9px 4px 5px;border-radius:8px;background:rgba(11,31,75,.85);border:1px solid #25E0C4;color:#F5EFE0;font-size:.8rem;font-weight:600;line-height:1;pointer-events:none}
+.vl-wm img{display:block;height:20px;width:auto}
+#fsbox.fs .vl-wm{top:14px;left:14px;padding:6px 12px 6px 7px;font-size:.9rem}
+#fsbox.fs .vl-wm img{height:26px}
+@media (max-width:519px){.vl-wm span{display:none}}
+.vl-foot{margin:28px -16px 0;padding:22px 16px 28px;background:#0B1F4B;border-top:3px solid #25E0C4;color:#F5EFE0;font-size:.9rem;line-height:1.5}
+.vl-foot-in{display:grid;gap:12px;max-width:68ch;justify-items:start}
+.vl-foot img{display:block;height:30px;width:auto}
+.vl-foot-name{font-size:1rem;font-weight:700}
+.vl-foot-links{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;padding:0}
+.vl-foot a{color:#25E0C4;font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+.vl-foot p{margin:0}
+.vl-foot-by{color:#D7CFBA}
+.vl-switch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:12px 0 0}
+.vl-sw{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:6px 10px;border:1.5px solid var(--acc);border-radius:10px;background:var(--panel);color:var(--ink);font-size:.9rem;font-weight:700;line-height:1.2;text-decoration:none;min-width:0;overflow-wrap:anywhere}
+.vl-sw:hover{text-decoration:underline;text-underline-offset:3px}
+.vl-sw[aria-current="page"]{background:var(--acc);color:var(--on)}
+.vl-foot-src{margin:0;font-size:.85rem;color:#D7CFBA}
+</style>
+</head>
+<body data-view="explain" data-m="sox">
+<div class="vl-top">
+  <div class="vl-top-in">
+    <a class="vl-id" href="index.html" aria-label="RxLife4, go to home"><img src="assets/img/logo-hd.webp" alt="RxLife4" width="141" height="40"><span>RxLife4</span></a>
+    <a class="vl-back" href="index.html">&larr; Back to RxLife4</a>
+  </div>
+</div>
+<nav class="vl-switch" aria-label="Virtual Lab sections">
+  <a class="vl-sw" href="virtual-lab.html">Supercritical Fluid Extraction</a>
+  <a class="vl-sw" href="virtual-lab-soxhlet.html" aria-current="page">Soxhlet and Large Scale Extractors</a>
+</nav>
+<main>
+<header>
+  <p class="eyebrow">B.Pharm · Pharmacognosy · Book pp 243–244, sections 5.1.5 and 5.1.6</p>
+  <h1>Soxhlet and large scale extractors in 3D</h1>
+  <p class="lead">Two machines for extracting drugs with a solvent. Turn the model, tap a part to see inside it, then run each machine yourself. The steps follow your book.</p>
+  <div class="tabs" role="group" aria-label="Choose a machine">
+    <button class="tab" id="tab-sox" type="button" aria-pressed="true">Soxhlet extractor</button>
+    <button class="tab" id="tab-large" type="button" aria-pressed="false">Large scale (pilot plant)</button>
+  </div>
+  <div class="tabs view" role="group" aria-label="Choose a mode">
+    <button class="tab" id="mx-explain" type="button" aria-pressed="true">Explain</button>
+    <button class="tab" id="mx-lab" type="button" aria-pressed="false">Do the experiment</button>
+  </div>
+</header>
+
+<div id="fsbox">
+  <div id="stage" aria-label="3D model of the selected machine">
+    <div id="nogl" hidden>3D is not available on this device. The steps, lab and parts below still work.</div>
+    <div id="callout" aria-hidden="true"></div>
+    <div class="hint" id="hint">Drag to turn · tap a part</div>
+    <div id="mpanel" role="dialog" aria-labelledby="mp-t" hidden>
+      <div class="mp-head"><h3 id="mp-t"></h3><button class="mp-x" id="mp-x" type="button">Close</button></div>
+      <div id="mp-txt"></div>
+    </div>
+    <div class="vl-wm" aria-hidden="true"><img src="assets/img/logo-hd.webp" alt="" width="141" height="40"></div>
+    <button class="fsbtn" data-for="fsbox" type="button" aria-pressed="false">Fullscreen</button>
+  </div>
+  <div class="chips" id="pchips" role="group" aria-label="Tap a part to see inside"></div>
+</div>
+
+<section id="explain" class="explain-only" aria-label="Steps">
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+  <p class="stepline" id="num"></p>
+  <div class="chips" id="schips" role="group" aria-label="Jump to a step"></div>
+  <div id="text" aria-live="polite"></div>
+  <div class="row">
+    <button class="btn" id="prev" type="button">Back</button>
+    <button class="btn primary" id="play" type="button">Play</button>
+    <button class="btn" id="next" type="button">Next</button>
+  </div>
+  <p class="note">Arrow keys also move between steps.</p>
+</section>
+
+<section id="lab" class="lab-only" aria-labelledby="labh">
+  <h2 id="labh">Run the machine</h2>
+  <p class="lead">Nothing starts until you press Start. The hint says what to do next. Quick run speeds the clock up, so the whole run takes less time to watch. The model shows the order of events, not measured numbers.</p>
+
+  <!-- Soxhlet lab -->
+  <div class="m-sox">
+    <div class="grp">
+      <h3>1. Choose the solvent</h3>
+      <div class="choices" role="radiogroup" aria-label="Solvent">
+        <button class="choice" id="s-solv-low" type="button" role="radio" aria-checked="true">Low boiling solvent</button>
+        <button class="choice" id="s-solv-high" type="button" role="radio" aria-checked="false">High boiling solvent</button>
+      </div>
+      <p class="note">Book: the process is limited to pure boiling solvents or azeotropes. The low boiling solvent vapourises faster in this model.</p>
+    </div>
+    <div class="grp">
+      <h3>2. Set up the apparatus</h3>
+      <div class="togs">
+        <button class="tog" id="s-thim" type="button" aria-pressed="false"><span class="tn">Drug in the thimble</span><span class="ts">Not loaded</span></button>
+        <button class="tog" id="s-heat" type="button" aria-pressed="false"><span class="tn">Heater on the flask</span><span class="ts">Off</span></button>
+      </div>
+      <div class="choices" role="radiogroup" aria-label="Heater power">
+        <button class="choice" id="s-pow-low" type="button" role="radio" aria-checked="false">Heater: low</button>
+        <button class="choice" id="s-pow-high" type="button" role="radio" aria-checked="true">Heater: high</button>
+      </div>
+    </div>
+    <div class="grp">
+      <h3>3. Run the cycles</h3>
+      <div class="row">
+        <button class="btn primary" id="s-start" type="button">Start</button>
+        <button class="btn" id="s-pause" type="button">Pause</button>
+        <button class="btn" id="s-quick" type="button">Quick run</button>
+        <button class="btn" id="s-reset" type="button">Reset</button>
+      </div>
+      <div class="hintbox" role="status" aria-live="polite"><b>Hint</b><p id="s-status"></p></div>
+      <div class="readouts">
+        <div class="ro"><div class="rl"><span>Cycles done</span><output id="s-cyc">0</output></div></div>
+        <div class="ro"><div class="rl"><span>Liquid level in the extractor</span><output id="s-lvlv">0 %</output></div><div class="track"><i id="s-lvl"></i></div></div>
+        <div class="ro"><div class="rl"><span>Extract in the flask (model)</span><output id="s-concv">0 %</output></div><div class="track"><i class="ext" id="s-conc"></i></div></div>
+      </div>
+      <div class="result" id="s-result" hidden>
+        <h3>Run complete</h3>
+        <p id="s-resulttext"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Large scale lab -->
+  <div class="m-large">
+    <div class="grp">
+      <h3>1. Load and set up</h3>
+      <div class="togs">
+        <button class="tog" id="l-load" type="button" aria-pressed="false"><span class="tn">Drug loaded in the upper chamber</span><span class="ts">Not loaded</span></button>
+        <button class="tog" id="l-heat" type="button" aria-pressed="false"><span class="tn">Heating coil on</span><span class="ts">Off</span></button>
+        <button class="tog" id="l-cool" type="button" aria-pressed="false"><span class="tn">Condenser water on</span><span class="ts">Off</span></button>
+        <button class="tog" id="l-drain" type="button" aria-pressed="false"><span class="tn">Extract outlet valve</span><span class="ts">Closed</span></button>
+      </div>
+      <p class="note">Book: the condensed solvent is sprayed on the bed of crude drug by the solvent distribution nozzle. Spraying needs vapour, so the heating coil and the condenser water must both be on.</p>
+    </div>
+    <div class="grp">
+      <h3>2. Run the extraction</h3>
+      <div class="row">
+        <button class="btn primary" id="l-start" type="button">Start</button>
+        <button class="btn" id="l-pause" type="button">Pause</button>
+        <button class="btn" id="l-quick" type="button">Quick run</button>
+        <button class="btn" id="l-reset" type="button">Reset</button>
+      </div>
+      <div class="hintbox" role="status" aria-live="polite"><b>Hint</b><p id="l-status"></p></div>
+      <div class="readouts">
+        <div class="ro"><div class="rl"><span>Bed of drug used up (model)</span><output id="l-progv">0 %</output></div><div class="track"><i id="l-prog"></i></div></div>
+        <div class="ro"><div class="rl"><span>Extract in the lower chamber</span><output id="l-extv">0 %</output></div><div class="track"><i class="ext" id="l-ext"></i></div></div>
+        <div class="ro"><div class="rl"><span>Extract drained out</span><output id="l-colv">0 %</output></div><div class="track"><i class="ext" id="l-col"></i></div></div>
+      </div>
+      <div class="result" id="l-result" hidden>
+        <h3>Run complete</h3>
+        <p id="l-resulttext"></p>
+      </div>
+    </div>
+  </div>
+  <p class="note">This page keeps nothing. A reload starts both machines again.</p>
+</section>
+
+<section id="parts" aria-labelledby="parth">
+  <h2 id="parth">Inside the machines</h2>
+  <p class="lead">Each part of the selected machine, in the words of your book. Tap a part in the model to open the same card.</p>
+  <div id="plist"></div>
+</section>
+
+<section id="facts" aria-labelledby="facth">
+  <h2 id="facth">Key facts to remember</h2>
+  <div class="cards">
+    <div class="card m-sox">
+      <h3>Soxhlet extraction (book, p 243 and p 244)</h3>
+      <ul class="plain">
+        <li>A continuous extraction: the same solvent is circulated through the drug several times.</li>
+        <li>The solvent is evaporated afterwards. Its vapour goes to a condenser, and the condensed liquid returns to the drug.</li>
+        <li>Advantage: less solvent is needed, giving more concentrated products. Extraction can go on until the drug is fully exhausted.</li>
+        <li>Disadvantage: the process is restricted to pure boiling solvents or azeotropes.</li>
+      </ul>
+    </div>
+    <div class="card m-large">
+      <h3>Large scale extraction (book, p 244)</h3>
+      <ul class="plain">
+        <li>For extra-large batches of drug, in a modified Soxhlet assembly.</li>
+        <li>The pilot plant extractor generally has a separate extractor and condenser unit.</li>
+        <li>The upper part holds the drug; the lower part is an electrically heated distillation chamber.</li>
+        <li>Condensed solvent is sprayed on the bed through a solvent distribution nozzle. The extract leaves from the lower side.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="quiz" aria-labelledby="quizh">
+  <h2 id="quizh">Self-test</h2>
+  <p class="lead">Tap an answer. It shows right or wrong at once.</p>
+  <div id="quizbox"></div>
+  <p class="stepline" id="score" aria-live="polite"></p>
+</section>
+
+<section id="time" aria-labelledby="timeh">
+  <h2 id="timeh">How long does it take in real life?</h2>
+  <div class="card">
+    <p>Your book pages do not give a duration for either machine. The time depends on the drug, the solvent, the scale and the heating. We could not open a source with a timing figure in this session, so this page gives no number. Ask your teacher or check your standard textbook for a figure.</p>
+  </div>
+</section>
+</main>
+
+<footer class="vl-foot">
+  <div class="vl-foot-in">
+    <a class="vl-id" href="index.html" aria-label="RxLife4 home"><img src="assets/img/logo-hd.webp" alt="RxLife4" width="141" height="40"></a>
+    <p class="vl-foot-name">RxLife4</p>
+    <ul class="vl-foot-links" aria-label="Footer links">
+      <li><a href="https://rxlife4withshaaz-glitch.github.io/rxlife4/">Website: rxlife4withshaaz-glitch.github.io/rxlife4</a></li>
+      <li><a href="https://www.instagram.com/rxlife4/" target="_blank" rel="noopener">Instagram @rxlife4</a></li>
+    </ul>
+    <p class="vl-foot-by">Prepared by RxLife4. For exam study only.</p>
+    <p class="vl-foot-src">Source for the facts: pages 243 and 244 of your textbook (sections 5.1.5 Continuous extraction and 5.1.6 Large scale extraction; Figures 5.3 and 5.4). The 3D model and the lab are simple drawings and do not show measured data.</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const body=document.body;
+const stage=$('stage');
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const setT=(el,t)=>{if(el.textContent!==t)el.textContent=t};
+const setW=(el,w)=>{const s=w+'%';if(el.style.width!==s)el.style.width=s};
+
+/* ---------- Content ---------- */
+const NAMES={
+  sox:{flask:'Distillation flask',extr:'Extractor with thimble',siph:'Siphon tube',cond:'Condenser',vap:'Vapour tube'},
+  large:{dist:'Distillation chamber',extr:'Extraction chamber',load:'Drug loading and discharge',noz:'Solvent nozzle',cond:'Condenser and vapour pipe',ret:'Solution return pipe',out:'Extract outlet'}
+};
+const CARDS={
+  sox:{
+    flask:{t:'Distillation flask',p:'Holds the solvent. It is heated, so the solvent boils and its vapour goes up the side tube. Porcelain pieces in the flask stop bumping (book, p 243).',e:'The solvent is not changed during the cycles. The same solvent goes round again and again (book, p 243).'},
+    extr:{t:'Extractor with thimble',p:'The crude drug powder is packed in the extractor directly, or in a thimble of filter paper or fine muslin. The thimble is as wide as the inside of the extractor (book, p 243, Fig 5.3).',e:'The condensed liquid drips in and slowly raises the level in the extractor.'},
+    siph:{t:'Siphon tube (solution return tube)',p:'When the liquid reaches the top of the siphon, the whole contents of the extraction chamber are transferred to the flask (book, p 243). Fig 5.3 labels this tube the solution return tube.',e:'The book calls the whole process "nothing but a series of short macerations".'},
+    cond:{t:'Condenser',p:'Solvent vapour is condensed here, and the liquid goes back to the drug. The condenser is fixed to the extractor by standard joints (book, p 243). Water runs through it.',e:'This is why the same solvent can be used for many cycles (book, p 243).'},
+    vap:{t:'Vapour tube (side tube)',p:'Solvent vapour from the flask goes up this side tube to the condenser (book, p 243, Fig 5.3).',e:'The vapour tube and the solution return tube are the two tubes that carry the solvent.'}
+  },
+  large:{
+    dist:{t:'Distillation chamber (lower part)',p:'The lower part of the body is a distillation chamber, electrically heated by a heating coil (book, p 244, Fig 5.4). The solvent boils here and the vapour goes to the condenser.',e:'The extract leaves from the lower side through the outlet (book, p 244).'},
+    extr:{t:'Extraction chamber (upper part)',p:'The upper part holds the crude drug material in a bed. The body is divided into these two parts (book, p 244).',e:'The solvent is sprayed onto this bed, not poured from below.'},
+    load:{t:'Drug loading and discharge',p:'A separate inlet loads the drug and an outlet discharges it (book, p 244). Fig 5.4 labels them Drug loading and Drug discharge.',e:'Pilot plant extractors have their own inlet and outlet for the drug.'},
+    noz:{t:'Solvent distribution nozzle',p:'The condensed solvent is sprayed onto the bed of crude drug through this nozzle (book, p 244, Fig 5.4).',e:'The pipe from the condenser to the nozzle is drawn in this model to show the route.'},
+    cond:{t:'Condenser and vapour pipe',p:'The pilot plant extractor generally has a separate extractor and condenser unit (book, p 244). Vapour from the distillation chamber goes to the condenser through this pipe.',e:'Condensed liquid is what gets sprayed on the bed.'},
+    ret:{t:'Solution return pipe',p:'Fig 5.4 labels this pipe as the solution return pipe. The book text does not describe its route, so this model draws it on the side as a guide only.',e:'Check the figure in your own book for its exact route.'},
+    out:{t:'Outlet for extract',p:'The extract is removed through an outlet on the lower side of the extractor (book, p 244, Fig 5.4: outlet for extract).',e:'In the lab, open the extract outlet valve to drain the extract.'}
+  }
+};
+const STEPS={
+  sox:[
+    ['What it is','Soxhlet extraction is a continuous extraction. The same solvent is circulated through the drug several times, and the solvent is then evaporated (book, p 243).',null],
+    ['Load the drug','Pack the crude drug powder in the apparatus, directly or in a thimble of filter paper or fine muslin. The thimble is as wide as the inside of the extractor (book, p 243, Fig 5.3).','extr'],
+    ['Connect the parts','Fix the condenser to the top of the extractor, and the distillation flask to the bottom, through standard joints (book, p 243).','cond'],
+    ['Start the solvent','Let the solvent siphon once before heating. Add fresh porcelain pieces to the flask to prevent bumping (book, p 243).','flask'],
+    ['Vapour goes up','Heat the flask. Vapour passes through the side tube to the condenser, and the condensed liquid drips onto the drug (book, p 243).','vap'],
+    ['Siphon back','The liquid level in the extractor rises. When it reaches the top of the siphon, the whole chamber empties into the flask. Each emptying is one cycle (book, p 243).','siph'],
+    ['Many cycles','The cycle of evaporation and siphoning can go on as many times as needed, without changing the solvent (book, p 243).',null],
+    ['Advantages and limit','Less solvent is needed, which gives more concentrated products. Extraction can go on until the drug is fully exhausted. The disadvantage: the process is restricted to pure boiling solvents or azeotropes (book, p 244).',null]
+  ],
+  large:[
+    ['What it is','Large scale extraction is for extra-large batches of drug material. It uses a modified Soxhlet body in a pilot plant assembly (book, p 244).',null],
+    ['The drug bed','The upper part holds the drug material. The extractor body is divided into two parts (book, p 244).','extr'],
+    ['The heated base','The lower part is a distillation chamber that is electrically heated by a heating coil (book, p 244, Fig 5.4).','dist'],
+    ['Loading and discharge','A separate inlet loads the drug, and an outlet discharges it when the run is over (book, p 244).','load'],
+    ['Vapour to the condenser','Solvent vapour passes to the condenser. The pilot plant extractor generally has a separate extractor and condenser unit (book, p 244).','cond'],
+    ['Spray on the bed','The condensed liquid is sprayed on the bed of crude drug through a solvent distribution nozzle (book, p 244, Fig 5.4).','noz'],
+    ['Solution return','Fig 5.4 labels a solution return pipe. The book text does not describe its route, so check your figure.','ret'],
+    ['Remove the extract','The extract is removed through an outlet from the lower side of the extractor (book, p 244, Fig 5.4).','out']
+  ]
+};
+
+/* ---------- Three.js machines ---------- */
+const COL={solv:0x8fc7d9,ext:0x8a4b1f,glass:0xcfe9f2,steel:0xa4b1b6,dark:0x3b4649,powder:0x9c7448,powderD:0x3e2612,siph:0xe2ebed,vap:0xf2f8fa,drip:0xbfe6f2,spray:0x7fd3e8,water:0x5fb4d3,heat:0xff5a1f,ret:0xbfe6f2,out:0xf0b43c};
+const MAT=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.45,metalness:.1},o||{}));
+const glassM=()=>MAT(COL.glass,{transparent:true,opacity:.2,roughness:.1,depthWrite:false,side:THREE.DoubleSide});
+const steelM=o=>MAT(COL.steel,Object.assign({metalness:.6,roughness:.35},o||{}));
+
+function newMachine(view){
+  const sc=new THREE.Scene();
+  sc.add(new THREE.HemisphereLight(0xdff3f8,0x123034,.9));
+  const k=new THREE.DirectionalLight(0xffffff,.85);k.position.set(4,8,6);sc.add(k);
+  const r=new THREE.DirectionalLight(0x8fd3e8,.35);r.position.set(-6,4,-5);sc.add(r);
+  const fl=new THREE.Mesh(new THREE.CircleGeometry(6,48),MAT(0x1a3336,{roughness:1}));
+  fl.rotation.x=-Math.PI/2;fl.position.y=-3.3;sc.add(fl);
+  const grid=new THREE.GridHelper(10,20,0x3d6266,0x2a4649);grid.position.y=-3.29;sc.add(grid);
+  return {sc,parts:{},pick:[],flows:[],view:Object.assign({ay:.35,ax:.3,dist:1,tgt:V(0,.6,0),goalT:V(0,.6,0),goalD:1},view||{}),sync:null,state:null,steps:null,step:0,clock:0,playing:false,card:null};
+}
+function put(M,key,mesh){
+  mesh.userData.part=key;
+  if(mesh.material.transparent&&mesh.material.opacity<=.65)mesh.userData.glass=true;
+  M.sc.add(mesh);
+  const p=M.parts[key]||(M.parts[key]={m:[],c:V(0,0,0)});
+  p.m.push(mesh);M.pick.push(mesh);
+  return mesh;
+}
+function setC(M,key,x,y,z){M.parts[key].c=V(x,y,z)}
+function tubeOf(pts,r,seg){
+  const curve=new THREE.CatmullRomCurve3(pts.map(p=>V(p[0],p[1],p[2])));
+  return {curve,geo:new THREE.TubeGeometry(curve,seg||60,r,10,false)};
+}
+function flow(M,curve,n,color,speed){
+  const ps=[];
+  for(let i=0;i<n;i++){
+    const m=new THREE.Mesh(new THREE.SphereGeometry(.045,10,8),MAT(color,{emissive:color,emissiveIntensity:.35}));
+    m.visible=false;M.sc.add(m);ps.push({m,t:i/n});
+  }
+  const f={curve,ps,speed,on:false};M.flows.push(f);return f;
+}
+function updFlows(M,dt){
+  const k=reduce?.25:1;
+  M.flows.forEach(f=>f.ps.forEach(p=>{
+    if(f.on){p.t=(p.t+dt*f.speed*k)%1;p.m.position.copy(f.curve.getPointAt(p.t));p.m.visible=true}
+    else p.m.visible=false;
+  }));
+}
+/* Helpers: a dished steel vessel, and thin edge lines that show the rims of glass and steel */
+function vessel(r,y0,y1,d,seg){
+  const p=[];
+  for(let i=0;i<=seg;i++){const t=i/seg*Math.PI/2;p.push(new THREE.Vector2(r*Math.sin(t),y0-d*Math.cos(t)))}
+  for(let i=0;i<=seg;i++){const t=(1-i/seg)*Math.PI/2;p.push(new THREE.Vector2(r*Math.sin(t),y1+d*Math.cos(t)))}
+  return new THREE.LatheGeometry(p,40);
+}
+function edges(mesh,col){
+  const e=new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry,15),new THREE.LineBasicMaterial({color:col||0xe6f7fb,transparent:true,opacity:.6}));
+  e.userData.noHl=true;mesh.add(e);return mesh;
+}
+function ring(M,x,y,z,r,t,mat){
+  const m=new THREE.Mesh(new THREE.TorusGeometry(r,t,12,48),mat);m.rotation.x=Math.PI/2;m.position.set(x,y,z);m.userData.noHl=true;M.sc.add(m);return m;
+}
+function buildSox(M){
+  const steel=steelM();
+  /* Stand: base, rod and clamp arm, so it reads as a lab set-up */
+  const base=new THREE.Mesh(new THREE.CylinderGeometry(.95,1,.14,40),MAT(0x2b3538,{metalness:.5,roughness:.5}));
+  base.position.set(0,-3.25,0);base.userData.noHl=true;M.sc.add(base);
+  const rod=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,7.4,16),steel);rod.position.set(-1.45,1.1,0);rod.userData.noHl=true;M.sc.add(rod);
+  const arm=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,.9,12),steel);arm.rotation.z=Math.PI/2;arm.position.set(-1.0,1.45,0);arm.userData.noHl=true;M.sc.add(arm);
+
+  /* Heater mantle under the flask (book Fig 5.3: heater below the flask) */
+  const mantleM=MAT(0x2c3538,{metalness:.5,roughness:.5});
+  const mantle=put(M,'flask',new THREE.Mesh(new THREE.CylinderGeometry(1.02,1.12,.6,40),mantleM));
+  mantle.position.set(0,-2.35,0);M.heater=mantleM;
+  /* Round-bottom flask: glass with a neck */
+  const fp=[[0,-1.9],[.55,-1.85],[.85,-1.6],[.92,-1.2],[.75,-.85],[.3,-.6],[.22,-.4],[.22,-.02]].map(p=>new THREE.Vector2(p[0],p[1]));
+  put(M,'flask',edges(new THREE.Mesh(new THREE.LatheGeometry(fp,40),glassM())));
+  const lq=[[0,-1.75],[.78,-1.72],[.8,-1.45],[.7,-1.12],[.3,-1.0],[0,-1.0]].map(p=>new THREE.Vector2(p[0],p[1]));
+  M.flaskLiq=put(M,'flask',new THREE.Mesh(new THREE.LatheGeometry(lq,40),MAT(COL.solv,{transparent:true,opacity:.6})));
+  /* Extractor: glass body with a funnel bottom that sits on the flask neck */
+  const ep=[[.56,2.55],[.56,.12],[.3,0],[.22,-.02]].map(p=>new THREE.Vector2(p[0],p[1]));
+  put(M,'extr',edges(new THREE.Mesh(new THREE.LatheGeometry(ep,40),glassM())));
+  const th=put(M,'extr',new THREE.Mesh(new THREE.CylinderGeometry(.44,.4,1.55,32,1,true),MAT(COL.powder,{roughness:1,transparent:true,opacity:.75,side:THREE.DoubleSide})));
+  th.position.set(0,1.22,0);
+  const lg=new THREE.CylinderGeometry(.5,.5,1,32);lg.translate(0,.5,0);
+  M.exLiq=put(M,'extr',new THREE.Mesh(lg,MAT(COL.solv,{transparent:true,opacity:.5})));
+  M.exLiq.position.set(0,.05,0);M.exLiq.scale.y=.0001;
+  /* Clamp on the extractor (steel) */
+  put(M,'extr',ring(M,0,1.5,0,.6,.045,steel));
+  /* Joints: dark cork rings at both ends of the extractor */
+  const cork=MAT(0x2a2119,{roughness:.9});
+  ring(M,0,2.58,0,.58,.05,cork);ring(M,0,.02,0,.24,.04,cork);
+  /* Siphon (solution return tube), drawn on the left as in Fig 5.3 */
+  const sip=tubeOf([[-.2,.05,0],[-.2,1.95,0],[-.24,2.12,0],[-.45,2.2,0],[-.7,2.02,0],[-.76,1.2,0],[-.74,.1,0],[-.62,-.7,0],[-.34,-1.05,0],[-.12,-1.22,0]],.045,120);
+  put(M,'siph',new THREE.Mesh(sip.geo,MAT(COL.siph,{metalness:.3,roughness:.15,transparent:true,opacity:.92})));
+  /* Vapour (side) tube, on the right as in Fig 5.3, from the flask up to the condenser */
+  const vap=tubeOf([[.45,-.85,0],[.85,-.6,0],[.93,-.2,0],[.93,2.6,0],[.93,3.1,0],[.62,3.25,0]],.05,100);
+  put(M,'vap',new THREE.Mesh(vap.geo,MAT(COL.vap,{metalness:.4,roughness:.2})));
+  /* Condenser: glass jacket with a cork top and water in and out */
+  const cd=new THREE.Mesh(new THREE.CylinderGeometry(.6,.6,1.4,40,1,true),glassM());cd.position.set(0,3.4,0);
+  put(M,'cond',edges(cd));
+  put(M,'cond',new THREE.Mesh(new THREE.CylinderGeometry(.3,.34,.26,24),cork)).position.set(0,4.22,0);
+  put(M,'cond',new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.3,16),glassM())).position.set(0,4.5,0);
+  const wi=tubeOf([[1.2,2.9,0],[.95,2.9,0],[.66,3.0,0]],.05,20);
+  const wo=tubeOf([[.66,3.8,0],[.95,3.9,0],[1.2,3.9,0]],.05,20);
+  put(M,'cond',new THREE.Mesh(wi.geo,MAT(COL.water)));
+  put(M,'cond',new THREE.Mesh(wo.geo,MAT(COL.water)));
+  /* Drips and flows */
+  M.fVap=flow(M,vap.curve,9,COL.vap,.22);
+  M.fDrip=flow(M,new THREE.LineCurve3(V(0,2.7,0),V(0,1.95,0)),4,COL.drip,1.2);
+  M.fSip=flow(M,sip.curve,9,COL.solv,.35);
+  setC(M,'flask',0,-1.3,0);setC(M,'extr',0,1.2,0);setC(M,'siph',-.45,1.0,0);setC(M,'cond',0,3.4,0);setC(M,'vap',.8,1.0,0);
+  M.sync=S=>{
+    M.exLiq.scale.y=Math.max(.0001,S.level*1.95);M.exLiq.visible=S.level>.002;
+    const c=new THREE.Color(COL.solv).lerp(new THREE.Color(COL.ext),S.conc);
+    M.flaskLiq.material.color.copy(c);M.exLiq.material.color.copy(c);
+    M.heater.emissive.setHex(S.heat?COL.heat:0);M.heater.emissiveIntensity=S.heat?.5:0;
+    M.fVap.on=S.run&&S.heat&&S.thimble;
+    M.fDrip.on=S.run&&S.heat&&S.thimble&&S.phase==='fill';
+    M.fSip.on=S.run&&S.phase==='siphon';
+  };
+}
+function buildLarge(M){
+  const steel=steelM();
+  const coilM=MAT(0x7a4a33,{metalness:.5,roughness:.5});
+  const sh=steelM({transparent:true,opacity:.42,side:THREE.DoubleSide});
+  M.coils=[];
+  /* Lower distillation chamber: dished steel vessel with a heating coil */
+  put(M,'dist',edges(new THREE.Mesh(vessel(.95,-2.85,-1.0,.35,14),steel)));
+  const lg=new THREE.CylinderGeometry(.9,.9,1,32);lg.translate(0,.5,0);
+  M.dLiq=put(M,'dist',new THREE.Mesh(lg,MAT(COL.solv,{transparent:true,opacity:.6})));
+  M.dLiq.position.set(0,-2.6,0);M.dLiq.scale.y=.0001;
+  [-2.1,-2.5].forEach(y=>{const t=ring(M,0,y,0,.98,.05,coilM);M.coils.push(t);});
+  ring(M,0,-1.0,0,.97,.06,steel);
+  /* Upper extraction chamber: steel shell with the drug bed inside */
+  put(M,'extr',edges(new THREE.Mesh(new THREE.CylinderGeometry(.95,.95,3.6,48,1,true),sh))).position.set(0,.8,0);
+  M.bed=put(M,'extr',new THREE.Mesh(new THREE.CylinderGeometry(.84,.84,2.2,40),MAT(COL.powder,{roughness:1})));
+  M.bed.position.set(0,1.1,0);
+  ring(M,0,2.6,0,.97,.06,steel);
+  /* Lid and loading inlet */
+  put(M,'load',new THREE.Mesh(new THREE.CylinderGeometry(.99,.99,.14,48),steel)).position.set(0,2.7,0);
+  put(M,'load',new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.6,24),steel)).position.set(-.5,3.0,0);
+  put(M,'load',new THREE.Mesh(new THREE.CylinderGeometry(.26,.26,.08,24),steel)).position.set(-.5,3.36,0);
+  /* Drug discharge door on the side of the bed */
+  const door=put(M,'load',new THREE.Mesh(new THREE.CylinderGeometry(.18,.18,.4,24),steel));
+  door.rotation.z=Math.PI/2;door.position.set(1.12,.25,0);
+  /* Solvent distribution nozzle: a spray cone pointing down onto the bed */
+  const nz=new THREE.Mesh(new THREE.ConeGeometry(.22,.25,16),steel);nz.rotation.x=Math.PI;nz.position.set(0,2.5,0);
+  put(M,'noz',nz);
+  M.nozzle=nz;
+  const cd=tubeOf([[.3,3.4,0],[.3,3.0,0],[.12,2.85,0],[0,2.8,0],[0,2.66,0]],.05,30);
+  put(M,'noz',new THREE.Mesh(cd.geo,steel));
+  /* Separate condenser unit, top */
+  put(M,'cond',edges(new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,1,40,1,true),glassM()))).position.set(0,3.85,0);
+  put(M,'cond',new THREE.Mesh(new THREE.CylinderGeometry(.56,.56,.1,40),steel)).position.set(0,4.4,0);
+  /* Vapour pipe: from the lower chamber up the right side to the condenser */
+  const vp=tubeOf([[.6,-1.8,0],[1.2,-1.8,0],[1.5,-1.5,0],[1.5,3.85,0],[.5,3.85,0]],.06,100);
+  put(M,'cond',new THREE.Mesh(vp.geo,steel));
+  /* Solution return pipe on the left (Fig 5.4 label; route drawn as a guide) */
+  const rt=tubeOf([[-.7,-.6,0],[-1.35,-.6,0],[-1.35,-2.1,0],[-.9,-2.1,0]],.05,50);
+  put(M,'ret',new THREE.Mesh(rt.geo,MAT(COL.ret,{roughness:.4,metalness:.2})));
+  /* Extract outlet on the lower right, with a valve */
+  const ot=tubeOf([[.9,-2.45,0],[1.45,-2.45,0],[1.45,-2.95,0],[1.9,-2.95,0]],.07,40);
+  put(M,'out',new THREE.Mesh(ot.geo,steel));
+  const vl=put(M,'out',new THREE.Mesh(new THREE.CylinderGeometry(.16,.16,.3,20),MAT(COL.out,{metalness:.5})));
+  vl.position.set(1.45,-2.72,0);
+  M.fVap=flow(M,vp.curve,9,COL.vap,.18);
+  M.fCond=flow(M,cd.curve,4,COL.drip,.9);
+  M.fSpray=flow(M,new THREE.LineCurve3(V(0,2.38,0),V(0,1.95,0)),6,COL.spray,1.1);
+  M.fOut=flow(M,ot.curve,4,COL.out,.6);
+  setC(M,'dist',0,-2.0,0);setC(M,'extr',0,1.0,0);setC(M,'load',-.5,3.0,0);setC(M,'noz',0,2.5,0);
+  setC(M,'cond',0,3.85,0);setC(M,'ret',-1.1,-1.4,0);setC(M,'out',1.4,-2.8,0);
+  M.sync=S=>{
+    M.dLiq.scale.y=Math.max(.0001,S.ext*1.2);M.dLiq.visible=S.ext>.002;
+    M.dLiq.material.color.copy(new THREE.Color(COL.solv).lerp(new THREE.Color(COL.ext),S.ext));
+    M.bed.material.color.copy(new THREE.Color(COL.powder).lerp(new THREE.Color(COL.powderD),S.prog));
+    M.coils.forEach(t=>{t.material.emissive.setHex(S.heat?COL.heat:0);t.material.emissiveIntensity=S.heat?.6:0});
+    M.fVap.on=S.run&&S.heat;
+    M.fCond.on=S.run&&S.heat&&S.cool;
+    M.fSpray.on=S.run&&S.heat&&S.cool&&S.loaded;
+    M.fOut.on=S.drain&&S.ext>.01;
+  };
+}
+
+/* Highlight the part a step or card is about; its emissive glow is the only change */
+function hl(M,key){
+  Object.keys(M.parts).forEach(k=>M.parts[k].m.forEach(m=>{
+    if(m.userData.noHl)return;
+    const on=k===key;m.material.emissive.setHex(on?0x1f6f8b:0x000000);m.material.emissiveIntensity=on?.5:0;
+  }));
+}
+
+/* ---------- Lab state ---------- */
+const freshSox=()=>({heat:false,solv:'low',power:'high',thimble:false,run:false,speed:1,phase:'fill',level:0,cycles:0,conc:0,done:false});
+const freshLarge=()=>({heat:false,cool:false,loaded:false,drain:false,run:false,speed:1,prog:0,ext:0,col:0,done:false});
+function tickSox(S,dt){
+  if(!S.run||!S.thimble||!S.heat)return;
+  const k=dt*S.speed;
+  if(S.phase==='fill'){
+    S.level+=k*.14*(S.solv==='low'?1:.6)*(S.power==='high'?1.5:.8);
+    if(S.level>=1){S.level=1;S.phase='siphon'}
+  }else{
+    S.level-=k*1.4;
+    if(S.level<=0){
+      S.level=0;S.phase='fill';S.cycles++;S.conc=Math.min(1,S.cycles/6);
+      if(S.cycles>=6){S.run=false;S.done=true}
+    }
+  }
+}
+function tickLarge(S,dt){
+  const k=dt*S.speed;
+  if(S.run&&S.prog<1&&S.heat&&S.cool&&S.loaded){S.prog=Math.min(1,S.prog+k*.02);S.ext=Math.min(1,S.ext+k*.025)}
+  if(S.drain&&S.ext>0){const d=Math.min(S.ext,k*.08);S.ext-=d;S.col=Math.min(1,S.col+d)}
+  if(S.prog>=1)S.run=false;
+  if(S.prog>=1&&S.ext<=.002&&S.col>0)S.done=true;
+}
+
+/* ---------- Scene, camera, renderer ---------- */
+const cam=new THREE.PerspectiveCamera(40,1,.1,100);
+let ren=null,M=null,MS={};
+try{
+  ren=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  ren.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+  stage.insertBefore(ren.domElement,$('callout'));
+}catch(err){ren=null}
+if(!ren){$('nogl').hidden=false;$('hint').hidden=true}
+MS.sox=newMachine({ay:.35,ax:.3,dist:1,tgt:V(0,.6,0),goalT:V(0,.6,0),goalD:1});buildSox(MS.sox);MS.sox.state=freshSox();
+MS.large=newMachine({ay:.35,ax:.25,dist:1.25,tgt:V(0,.9,0),goalT:V(0,.9,0),goalD:1.25});buildLarge(MS.large);MS.large.state=freshLarge();
+MS.sox.view.tgt0=V(0,.6,0);MS.large.view.tgt0=V(0,.9,0);
+M=MS.sox;
+
+/* ---------- Parts list and cards ---------- */
+const partList=$('plist');
+['sox','large'].forEach(m=>{
+  Object.keys(CARDS[m]).forEach(k=>{
+    const c=CARDS[m][k];
+    const a=document.createElement('article');
+    a.className='card m-'+m+' fade';
+    a.innerHTML='<h3></h3><p></p><p class="exam"><b>Exam:</b> </p>';
+    a.querySelector('h3').textContent=c.t;
+    a.querySelectorAll('p')[0].textContent=c.p;
+    a.querySelector('.exam').lastChild.textContent=c.e;
+    partList.appendChild(a);
+  });
+});
+const pchips=$('pchips');
+const chipEls={};
+function buildPartChips(){
+  pchips.replaceChildren();
+  Object.keys(CARDS[curKey]).forEach(k=>{
+    const b=document.createElement('button');b.type='button';b.className='chip';b.dataset.k=k;
+    b.textContent=NAMES[curKey][k];b.setAttribute('aria-pressed','false');
+    b.onclick=()=>{if(M.card===k)closeCard();else openCard(k)};
+    pchips.appendChild(b);
+  });
+}
+function openCard(k){
+  const c=CARDS[curKey][k];if(!c)return;
+  M.card=k;
+  $('mp-t').textContent=c.t;
+  $('mp-txt').replaceChildren();
+  const p1=document.createElement('p');p1.textContent=c.p;
+  const p2=document.createElement('p');p2.className='exam';p2.innerHTML='<b>Exam:</b> ';p2.lastChild.textContent=' '+c.e;
+  $('mp-txt').append(p1,p2);
+  $('mpanel').hidden=false;
+  $('hint').style.display='none';
+  M.view.goalT=M.parts[k].c.clone();M.view.goalD=.7;
+  hl(M,k);
+  [...pchips.children].forEach(ch=>ch.setAttribute('aria-pressed',ch.dataset.k===k?'true':'false'));
+}
+function closeCard(){
+  M.card=null;$('mpanel').hidden=true;
+  $('hint').style.display='';
+  [...pchips.children].forEach(ch=>ch.setAttribute('aria-pressed','false'));
+  hl(M,null);M.view.goalT=M.view.tgt0.clone();M.view.goalD=curKey==='large'?1.25:1;
+}
+$('mp-x').onclick=closeCard;
+
+/* ---------- Steps ---------- */
+let curKey='sox';
+const schips=$('schips');
+function buildStepChips(){
+  schips.replaceChildren();
+  STEPS[curKey].forEach((s,i)=>{
+    const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=(i+1)+' '+s[0];
+    b.onclick=()=>{setPlay(false);show(i)};schips.appendChild(b);
+  });
+}
+function show(n){
+  const list=STEPS[curKey];
+  M.step=(n+list.length)%list.length;M.clock=0;
+  const s=list[M.step];
+  $('text').innerHTML='<h2></h2><p></p>';
+  $('text').querySelector('h2').textContent=s[0];
+  $('text').querySelector('p').textContent=s[1];
+  $('num').textContent='Step '+(M.step+1)+' of '+list.length;
+  setW($('bar'),(M.step+1)/list.length*100);
+  [...schips.children].forEach((c,i)=>{if(i===M.step)c.setAttribute('aria-current','step');else c.removeAttribute('aria-current')});
+  if(s[2]){
+    M.view.goalT=M.parts[s[2]].c.clone();M.view.goalD=.8;hl(M,s[2]);
+  }else{
+    M.view.goalT=M.view.tgt0.clone();M.view.goalD=1;hl(M,null);
+  }
+}
+function setPlay(v){M.playing=v;$('play').textContent=v?'Pause':'Play'}
+$('next').onclick=()=>{setPlay(false);show(M.step+1)};
+$('prev').onclick=()=>{setPlay(false);show(M.step-1)};
+$('play').onclick=()=>{if(!M.playing&&M.step===STEPS[curKey].length-1)show(0);setPlay(!M.playing)};
+addEventListener('keydown',e=>{
+  if(body.dataset.view!=='explain'||e.target.tagName==='INPUT')return;
+  if(e.key==='ArrowRight')$('next').click();
+  if(e.key==='ArrowLeft')$('prev').click();
+});
+
+/* ---------- Machine and view switches ---------- */
+function setMach(k){
+  if(k===curKey)return;
+  MS[curKey].state.run=false;
+  curKey=k;M=MS[k];
+  body.dataset.m=k;
+  $('tab-sox').setAttribute('aria-pressed',k==='sox'?'true':'false');
+  $('tab-large').setAttribute('aria-pressed',k==='large'?'true':'false');
+  closeCard();setPlay(false);
+  buildPartChips();buildStepChips();
+  show(0);
+  syncLabUI();
+}
+$('tab-sox').onclick=()=>setMach('sox');
+$('tab-large').onclick=()=>setMach('large');
+function setView(v){
+  body.dataset.view=v;
+  $('mx-explain').setAttribute('aria-pressed',v==='explain'?'true':'false');
+  $('mx-lab').setAttribute('aria-pressed',v==='lab'?'true':'false');
+  if(v==='explain')setPlay(M.playing);
+  else setPlay(false);
+}
+$('mx-explain').onclick=()=>setView('explain');
+$('mx-lab').onclick=()=>setView('lab');
+
+/* Fullscreen: the bench (with its chips and card) fills the window. Real API where it exists; the CSS class pins it to the window otherwise. */
+const fsbox=$('fsbox');
+const fsBtn=fsbox.querySelector('.fsbtn');
+let fsOn=false;
+function fsRealOn(){return !!(document.fullscreenElement||document.webkitFullscreenElement)}
+function fsLabel(){fsBtn.textContent=fsOn?'Exit fullscreen':'Fullscreen';fsBtn.setAttribute('aria-pressed',fsOn?'true':'false')}
+function fsExit(keepApi){
+  fsOn=false;fsbox.classList.remove('fs');
+  if(!keepApi&&fsRealOn()){const ex=document.exitFullscreen||document.webkitExitFullscreen;if(ex){try{const p=ex.call(document);if(p&&p.catch)p.catch(()=>{})}catch(err){}}}
+  fsLabel();
+}
+function fsEnter(){
+  fsOn=true;fsbox.classList.add('fs');fsLabel();
+  const req=fsbox.requestFullscreen||fsbox.webkitRequestFullscreen;
+  if(req){try{const p=req.call(fsbox);if(p&&p.catch)p.catch(()=>{})}catch(err){}}
+}
+fsBtn.onclick=()=>{if(fsOn)fsExit();else fsEnter()};
+['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{if(fsOn&&!fsRealOn())fsExit(true)}));
+addEventListener('keydown',e=>{
+  if(e.key!=='Escape')return;
+  if(fsOn){fsExit();return}
+  if(M.card)closeCard();
+});
+
+/* Drag to turn, wheel to zoom; a quick tap on a part opens its card */
+let drag=null;
+stage.addEventListener('pointerdown',e=>{
+  if(e.target.closest&&e.target.closest('#mpanel,button'))return;
+  drag={x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,t:performance.now(),moved:false};
+  stage.setPointerCapture(e.pointerId);
+});
+stage.addEventListener('pointermove',e=>{
+  if(!drag)return;
+  if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>8)drag.moved=true;
+  const dx=e.clientX-drag.lx,dy=e.clientY-drag.ly;
+  M.view.ay-=dx*.008;M.view.ax=Math.max(.1,Math.min(1.3,M.view.ax+dy*.006));
+  drag.lx=e.clientX;drag.ly=e.clientY;
+});
+function endDrag(e){
+  if(drag&&!drag.moved&&performance.now()-drag.t<450&&e.type==='pointerup'){
+    const r=stage.getBoundingClientRect();
+    const ndc=new THREE.Vector2(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);
+    const ray=new THREE.Raycaster();ray.setFromCamera(ndc,cam);
+    const hits=ray.intersectObjects(M.pick,false);
+    /* Solid parts first, so a tube inside the glass can still be tapped; glass is the fallback */
+    const h=hits.find(x=>!x.object.userData.glass)||hits[0];
+    if(h)openCard(h.object.userData.part);
+  }
+  drag=null;
+}
+stage.addEventListener('pointerup',endDrag);
+stage.addEventListener('pointercancel',()=>{drag=null});
+stage.addEventListener('wheel',e=>{e.preventDefault();M.view.dist=Math.max(.5,Math.min(1.8,M.view.dist+e.deltaY*.001))},{passive:false});
+
+/* ---------- Lab controls ---------- */
+function radio(ids,active){ids.forEach(([id,val])=>{$(id).setAttribute('aria-checked',val===active?'true':'false')})}
+function tog(id,on){$(id).setAttribute('aria-pressed',on?'true':'false')}
+$('s-solv-low').onclick=()=>{MS.sox.state.solv='low';syncLabUI()};
+$('s-solv-high').onclick=()=>{MS.sox.state.solv='high';syncLabUI()};
+$('s-pow-low').onclick=()=>{MS.sox.state.power='low';syncLabUI()};
+$('s-pow-high').onclick=()=>{MS.sox.state.power='high';syncLabUI()};
+$('s-thim').onclick=()=>{const S=MS.sox.state;if(S.cycles>0||S.run)return;S.thimble=!S.thimble;syncLabUI()};
+$('s-heat').onclick=()=>{MS.sox.state.heat=!MS.sox.state.heat;syncLabUI()};
+$('s-start').onclick=()=>{const S=MS.sox.state;if(S.done)Object.assign(S,freshSox(),{solv:S.solv,power:S.power});S.speed=1;S.run=true;syncLabUI()};
+$('s-pause').onclick=()=>{MS.sox.state.run=false;syncLabUI()};
+$('s-quick').onclick=()=>{const S=MS.sox.state;if(S.done||S.cycles>=6)Object.assign(S,freshSox(),{solv:S.solv,power:S.power});S.speed=6;S.run=true;syncLabUI()};
+$('s-reset').onclick=()=>{const S=MS.sox.state;Object.assign(S,freshSox(),{solv:S.solv,power:S.power});syncLabUI()};
+$('l-load').onclick=()=>{const S=MS.large.state;if(S.prog>0)return;S.loaded=!S.loaded;syncLabUI()};
+$('l-heat').onclick=()=>{MS.large.state.heat=!MS.large.state.heat;syncLabUI()};
+$('l-cool').onclick=()=>{MS.large.state.cool=!MS.large.state.cool;syncLabUI()};
+$('l-drain').onclick=()=>{MS.large.state.drain=!MS.large.state.drain;syncLabUI()};
+$('l-start').onclick=()=>{const S=MS.large.state;if(S.done)Object.assign(S,freshLarge(),{loaded:S.loaded});S.speed=1;S.run=true;syncLabUI()};
+$('l-pause').onclick=()=>{MS.large.state.run=false;syncLabUI()};
+$('l-quick').onclick=()=>{const S=MS.large.state;if(S.done)Object.assign(S,freshLarge(),{loaded:S.loaded});S.speed=6;S.run=true;syncLabUI()};
+$('l-reset').onclick=()=>{const S=MS.large.state;Object.assign(S,freshLarge());syncLabUI()};
+
+function soxStatus(S){
+  if(S.done)return 'Six cycles are done in this model. Press Reset to run it again.';
+  if(!S.thimble)return 'Load the drug into the thimble first. Nothing starts without it.';
+  if(!S.heat)return 'Switch on the heater. Vapour only rises when the flask is heated.';
+  if(!S.run)return 'Press Start, or Quick run to watch the cycles faster.';
+  if(S.phase==='fill')return 'Solvent is filling the extractor. The level rises as the condensed liquid drips in.';
+  return 'Siphon: the extractor empties back into the flask. That is one cycle.';
+}
+function largeStatus(S){
+  if(S.done)return 'The bed is used up in this model, and the extract has been drained. Press Reset to run again.';
+  if(!S.loaded)return 'Load the drug into the upper chamber first.';
+  if(!S.heat)return 'Switch on the heating coil. The lower chamber must boil to make vapour.';
+  if(!S.cool)return 'Switch on the condenser water. Without it the vapour cannot be condensed for spraying.';
+  if(!S.run&&S.prog>=1)return 'The bed is used up. Open the extract outlet to drain the lower chamber.';
+  if(!S.run)return 'Press Start. Spraying begins once the heater, condenser water and loaded bed are all on.';
+  return 'Solvent is sprayed on the bed. The bed darkens as the drug is used up, and extract collects below.';
+}
+function syncLabUI(){
+  const S=MS.sox.state,L=MS.large.state;
+  radio([['s-solv-low','low'],['s-solv-high','high']],S.solv);
+  radio([['s-pow-low','low'],['s-pow-high','high']],S.power);
+  tog('s-thim',S.thimble);tog('s-heat',S.heat);
+  $('s-thim').querySelector('.ts').textContent=S.thimble?'Loaded':'Not loaded';
+  $('s-heat').querySelector('.ts').textContent=S.heat?'On':'Off';
+  $('s-status').textContent=soxStatus(S);
+  $('s-cyc').textContent=String(S.cycles);
+  const lv=Math.round(S.level*100);setT($('s-lvlv'),lv+' %');setW($('s-lvl'),lv);
+  const cv=Math.round(S.conc*100);setT($('s-concv'),cv+' %');setW($('s-conc'),cv);
+  $('s-result').hidden=!S.done;
+  if(S.done)$('s-resulttext').textContent='After six cycles the same solvent has passed through the drug six times. The flask now holds a more concentrated extract. The book says the cycle can go on until the drug is fully exhausted.';
+  tog('l-load',L.loaded);tog('l-heat',L.heat);tog('l-cool',L.cool);tog('l-drain',L.drain);
+  $('l-load').querySelector('.ts').textContent=L.loaded?'Loaded':'Not loaded';
+  $('l-heat').querySelector('.ts').textContent=L.heat?'On':'Off';
+  $('l-cool').querySelector('.ts').textContent=L.cool?'On':'Off';
+  $('l-drain').querySelector('.ts').textContent=L.drain?'Open':'Closed';
+  $('l-status').textContent=largeStatus(L);
+  const pg=Math.round(L.prog*100);setT($('l-progv'),pg+' %');setW($('l-prog'),pg);
+  const ex=Math.round(L.ext*100);setT($('l-extv'),ex+' %');setW($('l-ext'),ex);
+  const co=Math.round(L.col*100);setT($('l-colv'),co+' %');setW($('l-col'),co);
+  $('l-result').hidden=!L.done;
+  if(L.done)$('l-resulttext').textContent='The bed is used up in this model, and the extract has been drained through the outlet on the lower side (book, p 244).';
+  $('l-pause').disabled=!L.run;$('s-pause').disabled=!S.run;
+}
+
+/* ---------- Quiz ---------- */
+const QS=[
+  ['In a Soxhlet extractor, what happens to the condensed solvent?',['It is thrown away after each cycle','It is returned to the drug','It goes straight to the flask and is never used again'],1,'The book says the condensed liquid returns to the drug (p 243).'],
+  ['How is the condensed solvent applied to the drug in a large scale extractor?',['It is poured on from the top by hand','It is sprayed on the bed through a solvent distribution nozzle','It is injected into the bottom of the bed'],1,'The book says the condensed liquid is sprayed on the bed of crude drug by the nozzle (p 244).'],
+  ['Where is the extract removed from a large scale extractor?',['From the top lid','From an outlet on the lower side of the extractor','From the loading inlet'],1,'The book says the extract is removed through an outlet on the lower side (p 244).'],
+  ['What is the disadvantage the book gives for Soxhlet extraction?',['It needs a lot of solvent','It is restricted to pure boiling solvents or azeotropes','It cannot be run for more than one cycle'],1,'The book gives this limit on p 244.'],
+  ['Which part of the large scale extractor is electrically heated?',['The upper part with the drug','The lower part, the distillation chamber','The outlet valve'],1,'The lower part is the electrically heated distillation chamber (p 244).']
+];
+let score=0,answered=0;
+const qbox=$('quizbox');
+QS.forEach((q,qi)=>{
+  const d=document.createElement('div');d.className='q';
+  const p=document.createElement('p');p.textContent=(qi+1)+'. '+q[0];d.appendChild(p);
+  const os=document.createElement('div');os.className='opts';
+  const fb=document.createElement('p');fb.className='fb';fb.setAttribute('aria-live','polite');
+  q[1].forEach((t,oi)=>{
+    const b=document.createElement('button');b.type='button';b.className='opt';b.textContent=t;
+    b.onclick=()=>{
+      if(d.dataset.done)return;d.dataset.done='1';answered++;
+      [...os.children].forEach((x,xi)=>{x.disabled=true;if(xi===q[2])x.classList.add('right')});
+      if(oi===q[2]){score++;fb.className='fb ok';fb.textContent='Right. '+q[3]}
+      else{b.classList.add('wrong');fb.className='fb bad';fb.textContent='Not quite. '+q[3]}
+      setT($('score'),'Score: '+score+' of '+QS.length+(answered===QS.length?' - done':''));
+    };
+    os.appendChild(b);
+  });
+  d.append(os,fb);qbox.appendChild(d);
+});
+$('score').textContent='Score: 0 of '+QS.length;
+
+/* ---------- Frame loop ---------- */
+const clampV=(a,b,c)=>Math.max(b,Math.min(c,a));
+let lastW=0,lastH=0,last=performance.now();
+function frame(now){
+  requestAnimationFrame(frame);
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  const S=M.state;
+  if(body.dataset.view==='lab'||S.run){
+    if(curKey==='sox')tickSox(S,dt);else tickLarge(S,dt);
+  }
+  if(M.playing){
+    M.clock+=dt;
+    if(M.clock>3.5){M.clock=0;if(M.step<STEPS[curKey].length-1)show(M.step+1);else setPlay(false)}
+  }
+  M.sync(S);
+  updFlows(M,dt);
+  if(body.dataset.view==='lab')syncLabUI();
+  if(!ren)return;
+  const w=stage.clientWidth,h=stage.clientHeight;
+  if(w>0&&h>0&&(w!==lastW||h!==lastH)){lastW=w;lastH=h;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+  const v=M.view;
+  v.tgt.lerp(v.goalT,.12);v.dist+=(v.goalD-v.dist)*.12;
+  const cx=Math.cos(v.ax),d=v.dist*11;
+  cam.position.set(v.tgt.x+Math.sin(v.ay)*cx*d,v.tgt.y+Math.sin(v.ax)*d,v.tgt.z+Math.cos(v.ay)*cx*d);
+  cam.lookAt(v.tgt);
+  if(ren.domElement.parentNode!==stage)stage.insertBefore(ren.domElement,$('callout'));
+  ren.render(M.sc,cam);
+  /* Callout: the name of the part in focus, placed above it on screen */
+  const co=$('callout');
+  const key=M.card||(M.step!=null&&STEPS[curKey][M.step]&&STEPS[curKey][M.step][2]);
+  if(key&&M.parts[key]&&!(M.card==null&&!STEPS[curKey][M.step][2])){
+    const p=M.parts[key].c.clone().project(cam);
+    const x=(p.x+1)/2*w,y=(1-p.y)/2*h;
+    co.style.left=clampV(x,80,w-80)+'px';co.style.top=clampV(y-18,30,h-20)+'px';
+    setT(co,NAMES[curKey][key]);co.style.display='block';
+  }else co.style.display='none';
+}
+/* Hand the shared renderer to the bench before each start */
+function init(){
+  buildPartChips();buildStepChips();show(0);setPlay(false);
+  syncLabUI();setView('explain');
+  requestAnimationFrame(frame);
+}
+init();
+fsLabel();
+})();
+</script>
+</body>
+</html>
