@@ -202,6 +202,22 @@ ul.plain li{margin-top:.3rem}
 .rev b{font-weight:700}
 #result{margin-top:14px;padding-bottom:12px}
 #result h3{margin-top:12px}
+.auto .aclock{margin-top:12px;display:grid;gap:4px}
+.auto .aclock p{margin:0;font-variant-numeric:tabular-nums}
+.auto .aclock b{font-size:1.6rem;font-weight:800;margin:0 4px}
+.stages{list-style:none;margin-top:14px;display:grid;gap:6px}
+.stages li{padding:8px 10px;border-left:4px solid var(--line);color:var(--muted);font-size:.95rem;border-radius:4px}
+.stages li.done{color:var(--ink);border-left-color:var(--ok)}
+.stages li.on{color:var(--ink);font-weight:700;border-left-color:var(--acc);background:var(--panel)}
+.ymeter{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:14px}
+.ymeter label{font-weight:700}
+.ymeter progress{flex:1 1 160px;min-width:0;height:18px;accent-color:var(--acc)}
+.ymeter output{font-weight:700;font-variant-numeric:tabular-nums}
+#aend{margin-top:14px;padding-bottom:12px}
+#aend h3{margin-top:12px}
+.realtime ul{list-style:disc;padding-left:20px;margin-top:8px}
+.realtime li{border-top:0;padding:4px 0}
+.src{font-size:.8rem;color:var(--muted);overflow-wrap:anywhere}
 #rtitle{font-size:1.25rem;margin-top:10px}
 #ryield{font-weight:700;margin-top:6px}
 .q{padding:14px 0;border-top:1px solid var(--line)}
@@ -386,6 +402,44 @@ html:has(#fsbox.fs),html:has(#lab.fs){font-size:clamp(18px,calc(12px + .6vw),26p
   <div class="row"><button class="btn fsbtn" data-for="lab" type="button" aria-pressed="false">Fullscreen</button></div>
   <div id="alert" class="alert" role="alert" hidden><p><b>Safe shutdown.</b> <span id="alerttext"></span> The pump, heater and CO₂ valve are off. Lower the PC set point, then switch the pump on again.</p></div>
 
+  <div class="grp auto" id="auto">
+    <h3>Quick run: the whole extraction in about 1 minute</h3>
+    <p class="note">Press Start. If the rig is not set up, the page sets it for you: chamomile flowers, 200 bar, 40 °C, 2 g/min. The clock runs fast, so one minute here stands for about an hour of real extraction. The real timing is in the card at the bottom.</p>
+    <div class="choices" role="radiogroup" aria-label="Speed of the quick run">
+      <button class="choice" id="aspf" type="button" role="radio" aria-checked="true">Fast (1 min)</button>
+      <button class="choice" id="asps" type="button" role="radio" aria-checked="false">Slower (3 min)</button>
+    </div>
+    <div class="row">
+      <button class="btn primary" id="astart" type="button">Start extraction (fast, 1 min)</button>
+      <button class="btn" id="apause" type="button" disabled>Pause</button>
+      <button class="btn" id="areset" type="button">Reset</button>
+    </div>
+    <p id="astatus" class="stepline" aria-live="polite"></p>
+    <div class="aclock">
+      <p><span>Demo time</span> <b id="aclk">0:00</b> <span>of</span> <span id="aclkmax">1:00</span></p>
+      <p id="areal">Real time: 0 min of about 60 min</p>
+      <p id="aspeed">Speed: 60x (1 minute here = 60 minutes in real life)</p>
+    </div>
+    <ol class="stages" id="astages" aria-label="Stages of the run">
+      <li>1. The pump pushes CO₂ into the vessel.</li>
+      <li>2. The heater makes the CO₂ supercritical.</li>
+      <li>3. CO₂ flows through the plant powder and the extract dissolves (Extract dissolved).</li>
+      <li>4. The back-pressure valve drops the pressure.</li>
+      <li>5. In the separator, CO₂ turns to gas and leaves to be recycled. The extract drops out and collects at the bottom.</li>
+    </ol>
+    <div class="ymeter">
+      <label for="ayield">Extract collected (%)</label>
+      <progress id="ayield" max="100" value="0"></progress>
+      <output id="ayieldv" for="ayield">0 %</output>
+    </div>
+    <p class="note"><b>Separator, in short:</b> the pressure drops there, so CO₂ loses its dissolving power as its density falls. The extract separates out and collects at the bottom.</p>
+    <div id="aend" class="rev" hidden>
+      <h3 id="aendt"></h3>
+      <p id="aendy"></p>
+      <p><b>Key point:</b> the pressure drop in the separator makes the extract separate. CO₂ loses its dissolving power as its density falls (book: heating or pressure reduction lowers density so extract comes out).</p>
+    </div>
+  </div>
+
   <div class="grp">
     <h3>1. Load the drug</h3>
     <p class="note">Pick a drug, then load the powdered crude drug into the extraction vessel.</p>
@@ -506,6 +560,18 @@ html:has(#fsbox.fs),html:has(#lab.fs){font-size:clamp(18px,calc(12px + .6vw),26p
     <ul id="rlist"></ul>
     <h3>Takeaways</h3>
     <ul id="rtake"></ul>
+  </div>
+
+  <div class="rev realtime" id="realtime">
+    <h3>How long does it take in real life?</h3>
+    <p>Real extraction takes from minutes to hours, not one minute. The quick run above shows about 60 minutes at 60x speed.</p>
+    <ul>
+      <li><b>Demo example (used by the clock above):</b> about 60 min for Arbutus unedo, with 15 g/min CO₂ at 150 to 350 bar and 40 to 80 °C. Lab scale.</li>
+      <li><b>Other plant samples:</b> from 20 min (Tilia flowers) to 300 min (tea waste, caffeine) in the 2020 review. The 2017 review lists 15 min to 510 min.</li>
+      <li><b>Coffee decaffeination (a patent example, batch):</b> about 12 hours in three steps of 4 h at 60, 70 and 85 °C. It removed 96.5% of the caffeine at 250 bar.</li>
+    </ul>
+    <p class="note">The time depends on the sample, the flow rate, the pressure and the scale. We could not check a timing figure in your standard textbook, so these numbers come from the published studies below.</p>
+    <p class="src"><b>Source:</b> Molecules 2020, 25(17):3847, https://pmc.ncbi.nlm.nih.gov/articles/PMC7504334 · Molecules 2017, 22(7):1186, https://pmc.ncbi.nlm.nih.gov/articles/PMC6152233 · US patent 4,728,525, https://patents.google.com/patent/US4728525</p>
   </div>
 </section>
 
@@ -1298,12 +1364,110 @@ function finishRun(){
   $('result').hidden=false;
 }
 $('lstop').onclick=()=>{if(!L.finished){finishRun();labUI()}};
-$('lreset').onclick=()=>{
+function resetLab(){
   L=fresh();
   $('lps').value=100;$('ltset').value=40;$('lflow').value=2;
   $('result').hidden=true;
+  AUTO.state='idle';AUTO.el=0;
+  $('aend').hidden=true;
+  autoRender(0);
   labUI();
+}
+$('lreset').onclick=resetLab;
+
+/* Quick run: the whole extraction on a fast clock. One demo minute = 60 real minutes (the 60 min example). */
+const AUTO={state:'idle',el:0,fast:true};
+const curve=q=>(1-Math.exp(-4*q))/(1-Math.exp(-4));
+const mmss=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const autoDur=()=>AUTO.fast?60:180;
+const STAGE_AT=[0,.12,.24,.40,.50];
+function autoStatus(t){setT($('astatus'),t)}
+function autoRender(p){
+  const idx=p<STAGE_AT[1]?0:p<STAGE_AT[2]?1:p<STAGE_AT[3]?2:p<STAGE_AT[4]?3:4;
+  [...$('astages').children].forEach((li,i)=>{
+    const on=AUTO.state!=='idle'&&i===idx, done=AUTO.state!=='idle'&&i<idx;
+    li.className=(on?'on':done?'done':'');
+    li.setAttribute('aria-current',on?'step':'false');
+  });
+  const demo=p*autoDur();
+  setT($('aclk'),mmss(demo));
+  setT($('aclkmax'),mmss(autoDur()));
+  setT($('areal'),'Real time: '+Math.round(p*60)+' min of about 60 min');
+  setT($('aspeed'),'Speed: '+(AUTO.fast?'60x':'20x')+' ('+(AUTO.fast?'1 minute':'3 minutes')+' here = about 60 minutes in real life)');
+  const pct=Math.round(L.y/maxY()*100);
+  setT($('ayieldv'),pct+' %');
+  const pr=$('ayield');if(+pr.value!==pct)pr.value=pct;
+  const playing=AUTO.state==='run'||AUTO.state==='pause';
+  $('astart').disabled=playing;
+  setT($('astart'),AUTO.fast?'Start extraction (fast, 1 min)':'Start extraction (slower, 3 min)');
+  $('apause').disabled=!playing;
+  setT($('apause'),AUTO.state==='pause'?'Resume':'Pause');
+  $('aspf').disabled=playing;$('asps').disabled=playing;
+  $('aspf').setAttribute('aria-checked',AUTO.fast?'true':'false');
+  $('asps').setAttribute('aria-checked',AUTO.fast?'false':'true');
+}
+function setSpeed(fast){
+  if(AUTO.state==='run'||AUTO.state==='pause')return;
+  if(AUTO.state==='done')resetLab();
+  AUTO.fast=fast;autoRender(0);
+}
+$('aspf').onclick=()=>setSpeed(true);
+$('asps').onclick=()=>setSpeed(false);
+
+/* Set the rig up for the run, but keep any setting the member has already moved. */
+function prepRig(){
+  if(!L.drug)L.drug='chamomile';
+  L.loaded=true;
+  L.cyl=true;L.chill=true;L.pump=true;L.trip=null;L.heat=true;
+  if(!L.mode)L.mode='pc';
+  if(!L.touched.p){L.pset=200;$('lps').value=200}
+  if(!L.touched.t){L.tset=40;$('ltset').value=40}
+  if(!L.touched.f){L.flow=2;$('lflow').value=2}
+}
+function startQuick(){
+  if(AUTO.state==='run'||AUTO.state==='pause')return;
+  if(L.finished||L.tripped||AUTO.state!=='idle')resetLab();
+  prepRig();
+  AUTO.el=0;AUTO.state='run';
+  $('aend').hidden=true;
+  autoStatus('Rig ready: '+DRUG[L.drug]+', '+Math.round(L.pset)+' bar, '+L.tset+' °C, '+L.flow.toFixed(1)+' g/min. Watch the stages.');
+  labUI();
+}
+$('astart').onclick=startQuick;
+$('apause').onclick=()=>{
+  if(AUTO.state==='run'){AUTO.state='pause';autoStatus('Paused. The rig keeps its settings.')}
+  else if(AUTO.state==='pause'){AUTO.state='run';autoStatus('Running again.')}
+  autoRender(AUTO.el/autoDur());
 };
+$('areset').onclick=()=>{resetLab();autoStatus('Reset. Press Start to run again.')};
+
+/* Called every frame: moves the demo clock, stops on a trip, and ends the run at 1:00 (or 3:00). */
+function autoTick(dt){
+  if(AUTO.state!=='run')return;
+  if(L.finished){AUTO.state='idle';autoStatus('The run was stopped.');autoRender(0);return}
+  AUTO.el+=dt;
+  const p=Math.min(1,AUTO.el/autoDur());
+  if(L.tripped){
+    AUTO.state='idle';
+    autoStatus('Safe shutdown: '+(L.trip==='pressure'?'pressure went above 350 bar':'temperature went above 80 °C')+'. Press Start to try again.');
+    autoRender(p);return;
+  }
+  /* The separator collects on a curve: fast at first, then slowing. */
+  /* The separator valve opens at stage 5 (half way), then the yield follows the curve. */
+  if(p>=.5&&!L.sep&&!L.decay)L.sep=true;
+  if(p>=.5&&L.collecting)L.y=maxY()*curve((p-.5)/.5);
+  autoRender(p);
+  if(p>=1){
+    AUTO.state='done';
+    finishRun();
+    const pct=Math.round(L.y/maxY()*100);
+    setT($('aendt'),pct>=95?'Run complete: extract collected':'Run complete: part of the extract collected');
+    setT($('aendy'),'Extract yield: '+pct+'% of the expected yield ('+L.y.toFixed(2)+' % of the drug weight). This is a simple model with example numbers.');
+    $('aend').hidden=false;
+    autoStatus('Done. The clock showed the whole run in about a minute.');
+    labUI();autoRender(1);
+  }
+}
 
 /* Self-test */
 const Q=[
@@ -1368,6 +1532,7 @@ function frame(ms){
   if(playing){clock+=dt;if(clock>7){if(step<S.length-1)show(step+1);else setPlay(false)}}
   if(view)view(ms,dt);
   labTick(dt);
+  autoTick(dt);
   if(document.body.dataset.mode==='lab'){labDraw(dt);labUI()}
   requestAnimationFrame(frame);
 }
