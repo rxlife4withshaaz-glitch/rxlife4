@@ -418,6 +418,49 @@ html:has(#fsbox.fs),html:has(#lab.fs){font-size:clamp(18px,calc(12px + .6vw),26p
 #diagram .front{stroke:var(--acc);stroke-width:3;stroke-dasharray:8 5}
 #diagram .lbs{font:600 20px/1 var(--font);fill:var(--muted);text-anchor:start}
 .plotbox text{font-family:var(--font)}
+#dens{max-width:520px;margin:8px auto 0}
+#dens text{font:600 17px/1 var(--font);fill:var(--muted)}
+#dens text.pk{fill:var(--ink)}
+</style>
+<style>
+/* Bench, plate, densitogram, SCF panel and mixture builder (HPTLC lab) */
+#plate{display:block;width:100%;max-width:380px;height:auto;margin:8px auto 0;border-radius:10px;background:var(--panel);border:1px solid var(--line)}
+#plate text{font:600 12px/1 var(--font);fill:var(--ink)}
+#plate .frontln{stroke:var(--acc);stroke-width:2;stroke-dasharray:6 4}
+#plate .scanln{stroke:var(--amber);stroke-width:2.5}
+#plate .solv{fill:#25E0C4;opacity:.3}
+#dens .trace.prev{stroke-dasharray:4 4;opacity:.6}
+#dens .cursor{stroke:var(--amber);stroke-width:2}
+#dens text.lb{fill:var(--ink)}
+.rigbtns{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));margin-top:10px}
+.rigb{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;min-height:56px;padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit;text-align:left;cursor:pointer;min-width:0}
+.rigb svg{width:44px;height:44px;color:var(--ink);display:block}
+.rigb b{display:block;font-size:.95rem;line-height:1.2;overflow-wrap:anywhere}
+.rigb span{display:block;font-size:.8rem;color:var(--muted);line-height:1.3}
+.rigb.now{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.rigb[aria-pressed="true"]{background:var(--acc);color:var(--on)}
+.rigb[aria-pressed="true"] svg{color:var(--on)}
+.rigb[aria-pressed="true"] span{color:var(--on)}
+#rigpanel{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel);display:grid;gap:8px;min-width:0}
+#rigpanel li.now{color:var(--bad);font-weight:700}
+#rigpanel li.now::before{content:"Right now: ";}
+.cutwrap{border:0;padding:0;background:none;display:block}
+.cutwrap svg{cursor:default}
+.fields{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));margin-top:10px}
+.fields label,.fl{display:grid;gap:4px;font-size:.85rem;color:var(--muted);min-width:0}
+.fields input,.fields select,.fl input,.fl select{min-height:44px;width:100%;min-width:0;padding:6px 8px;border:1.5px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit;font-size:1rem}
+input[aria-invalid="true"],select[aria-invalid="true"]{border-color:var(--bad);box-shadow:inset 0 0 0 1px var(--bad)}
+input:disabled,select:disabled{opacity:.5}
+.errt{color:var(--bad);font-size:.85rem;min-height:1.2em;margin-top:6px;line-height:1.35}
+.crow{border:1px solid var(--line);border-radius:12px;padding:10px 12px 12px;display:grid;gap:8px;margin-top:10px;min-width:0}
+.crow legend{font-weight:700;padding:0 4px}
+.crow .fields{margin-top:0}
+.crow .rm{justify-self:start}
+#clock{font-variant-numeric:tabular-nums;font-weight:700}
+#runmsg{border-color:var(--amber);margin-top:10px}
+#runmsg[hidden]{display:none}
+#scfstatus,#scfcalc{font-size:.95rem}
+.pass-ok{color:var(--ok);font-weight:700}
 </style>
 </head>
 <body data-mode="explain">
@@ -458,84 +501,101 @@ html:has(#fsbox.fs),html:has(#lab.fs){font-size:clamp(18px,calc(12px + .6vw),26p
     <button class="btn primary" id="next">Next</button>
   </div>
 </section>
-
 <section id="lab" class="lab-only" aria-label="Run the HPTLC yourself">
   <h2>Run it yourself</h2>
-  <p class="lead">Choose the plate and the method, or press Quick run and watch a good plate go through. Each change you make reaches the densitogram and the results. Changes to the method reset development and system suitability, as on a real bench.</p>
+  <p class="lead">Press Start and the plate runs from activation to result. The bands appear, the solvent front climbs and the spots move with it, and the densitogram is traced while the scanner goes along the plate. Any setting you change redraws the plate, the Rf values and the system suitability at once. A change stops a run that is going, because the plate has to be run again with the new settings.</p>
 
   <div class="grp">
-    <h3>Quick run</h3>
-    <p class="note">The bench sets a sensible method, saturates the chamber, applies the bands, develops, scans, then runs system suitability and reads the unknown. You can pause and reset at any time.</p>
-    <div class="choices" id="aspeed" role="radiogroup" aria-label="Quick run speed">
-      <button class="choice" role="radio" aria-checked="true" data-v="1">Quick, about 15 seconds</button>
-      <button class="choice" role="radio" aria-checked="false" data-v="2">Slower, about 33 seconds</button>
+    <h3>The bench</h3>
+    <p class="note">Tap a part to see what it does and what goes wrong. The part working right now is marked.</p>
+    <div class="rigbtns" id="rigbtns"></div>
+    <div id="rigpanel" hidden>
+      <h3 id="rigttl"></h3>
+      <p id="rigfn"></p>
+      <p class="note"><b>What goes wrong</b></p>
+      <ul class="plain" id="rigwrong"></ul>
+      <div class="mc open cutwrap" id="rigcut"></div>
     </div>
+  </div>
+
+  <div class="grp">
+    <h3>Run</h3>
+    <div class="choices" id="aspeed" role="radiogroup" aria-label="Run speed">
+      <button class="choice" role="radio" aria-checked="true" data-v="q">Quick run, about 40 seconds</button>
+      <button class="choice" role="radio" aria-checked="false" data-v="s">Slower, about 80 seconds</button>
+    </div>
+    <p class="note">The real timings are about 30 minutes to activate the plate, your chosen saturation time, about 10 minutes to develop, about 5 to dry and about 4 to scan. Quick run squeezes all of that into the time above. The bench clock counts bench time.</p>
     <div class="quickbtns">
-      <button class="btn primary" id="astart">Start quick run</button>
+      <button class="btn primary" id="astart">Start</button>
       <button class="btn" id="apause" disabled>Pause</button>
       <button class="btn" id="areset">Reset</button>
     </div>
-    <div class="ahead"><p class="stepline" id="astatus">Not started.</p><div class="aprog"><i id="aprog"></i></div></div>
+    <p class="stepline" id="clock"></p>
+    <div class="aprog"><i id="aprog"></i></div>
+    <p class="stepline" id="astatus"></p>
+    <p class="hintbox" id="runmsg" hidden></p>
     <ol class="stages" id="astages"></ol>
   </div>
 
   <div class="grp">
+    <h3>The plate</h3>
+    <svg id="plate" viewBox="0 0 300 280" role="img" aria-label="The HPTLC plate with its bands, solvent front and spots at the settings chosen"></svg>
+    <p class="stepline" id="pcap"></p>
+  </div>
+
+  <div class="grp">
+    <h3>The densitogram</h3>
+    <svg id="dens" class="plotbox" viewBox="0 0 480 232" role="img" aria-label="Densitogram: signal against Rf, one peak per spot, traced as the scanner goes"></svg>
+    <p class="stepline" id="dcap"></p>
+  </div>
+
+  <div class="grp">
+    <h3>Settings</h3>
+    <p class="note">Each change redraws the plate and the tables straight away.</p>
     <h3>1. Plate</h3>
-    <p class="note">Silica gel 60 F254 on glass or aluminium, 20 × 10 cm. The F254 indicator glows under 254 nm light, so UV-absorbing spots show as dark spots.</p>
     <div class="choices" id="gplate" role="radiogroup" aria-label="Plate backing">
       <button class="choice" role="radio" aria-checked="true" data-v="glass">Glass backed plate</button>
       <button class="choice" role="radio" aria-checked="false" data-v="alu">Aluminium backed plate</button>
     </div>
-  </div>
-
-  <div class="grp">
-    <h3>2. Sample and standard</h3>
-    <p class="note">The standard is paracetamol. The example tablet extract and the impurity mix are example values for teaching, not a real product.</p>
+    <p class="note">The model gives both backings the same Rf values. The backing changes how the plate looks and how it is cut.</p>
+    <h3>2. Sample</h3>
     <div class="choices" id="gsmp" role="radiogroup" aria-label="Sample">
-      <button class="choice" role="radio" aria-checked="false" data-v="std">Standard: paracetamol</button>
-      <button class="choice" role="radio" aria-checked="true" data-v="mix">Example tablet extract: paracetamol and caffeine</button>
-      <button class="choice" role="radio" aria-checked="false" data-v="imp">Paracetamol with 4-aminophenol impurity</button>
+      <button class="choice" role="radio" aria-checked="false" data-v="std">Standard: paracetamol only</button>
+      <button class="choice" role="radio" aria-checked="true" data-v="tab">Example tablet extract: paracetamol with excipients and a trace 4-aminophenol</button>
+      <button class="choice" role="radio" aria-checked="false" data-v="scf">SCF caffeine extract, from the SFE page or typed in</button>
+      <button class="choice" role="radio" aria-checked="false" data-v="custom">Your own mixture, up to five compounds</button>
     </div>
-  </div>
-
-  <div class="grp">
     <h3>3. Mobile phase</h3>
-    <p class="note">The mobile phase moves the spots. Each spot travels a different distance, and that distance gives its Rf.</p>
     <div class="choices" id="gmp" role="radiogroup" aria-label="Mobile phase">
       <button class="choice" role="radio" aria-checked="true" data-v="tea">Toluene : ethyl acetate : formic acid, 5 : 4 : 1</button>
       <button class="choice" role="radio" aria-checked="false" data-v="cm">Chloroform : methanol, 9 : 1</button>
       <button class="choice" role="radio" aria-checked="false" data-v="ema">Ethyl acetate : methanol : water, 10 : 1.5 : 1</button>
     </div>
     <div class="hintbox" id="hmp"><b>Note</b><p id="hmptxt"></p></div>
-  </div>
-
-  <div class="grp">
     <h3>4. Chamber saturation</h3>
-    <p class="note">The chamber is lined with filter paper and left for about 20 minutes so the air is saturated with solvent vapour. Without it, the front moves unevenly.</p>
     <div class="choices" id="gsat" role="radiogroup" aria-label="Chamber saturation">
       <button class="choice" role="radio" aria-checked="false" data-v="0">No saturation</button>
       <button class="choice" role="radio" aria-checked="false" data-v="10">Saturate 10 minutes</button>
       <button class="choice" role="radio" aria-checked="true" data-v="20">Saturate 20 minutes (standard)</button>
     </div>
-  </div>
-
-  <div class="grp">
     <h3>5. Application</h3>
-    <p class="note">A Linomat-type applicator sprays each solution from a 100 µL syringe as a narrow band. Narrow bands give sharper spots.</p>
+    <p class="note">The applicator sprays each solution as a band. Amount per band = concentration × volume, so 100 µg/mL × 4 µL = 400 ng.</p>
     <div class="choices" id="gband" role="radiogroup" aria-label="Band length">
       <button class="choice" role="radio" aria-checked="false" data-v="4">Narrow band, 4 mm</button>
       <button class="choice" role="radio" aria-checked="true" data-v="8">Band, 8 mm (standard)</button>
       <button class="choice" role="radio" aria-checked="false" data-v="12">Wide band, 12 mm</button>
     </div>
-    <div class="choices" id="gload" role="radiogroup" aria-label="Amount of standard per band">
-      <button class="choice" role="radio" aria-checked="false" data-v="200">200 ng per band</button>
-      <button class="choice" role="radio" aria-checked="true" data-v="400">400 ng per band</button>
-      <button class="choice" role="radio" aria-checked="false" data-v="800">800 ng per band (top of the range)</button>
-      <button class="choice" role="radio" aria-checked="false" data-v="1200">1200 ng per band (overloaded)</button>
+    <div class="choices" id="gvol" role="radiogroup" aria-label="Volume applied per band">
+      <button class="choice" role="radio" aria-checked="false" data-v="2">2 µL per band</button>
+      <button class="choice" role="radio" aria-checked="true" data-v="4">4 µL per band</button>
+      <button class="choice" role="radio" aria-checked="false" data-v="8">8 µL per band</button>
     </div>
-  </div>
-
-  <div class="grp">
+    <div class="choices" id="gconc" role="radiogroup" aria-label="Concentration of the target">
+      <button class="choice" role="radio" aria-checked="false" data-v="50">50 µg/mL</button>
+      <button class="choice" role="radio" aria-checked="true" data-v="100">100 µg/mL (standard)</button>
+      <button class="choice" role="radio" aria-checked="false" data-v="200">200 µg/mL</button>
+    </div>
+    <p class="stepline" id="concnote"></p>
     <h3>6. Development and detection</h3>
     <div class="choices" id="gdev" role="radiogroup" aria-label="Development distance">
       <button class="choice" role="radio" aria-checked="false" data-v="50">Front to 50 mm (short)</button>
@@ -544,24 +604,78 @@ html:has(#fsbox.fs),html:has(#lab.fs){font-size:clamp(18px,calc(12px + .6vw),26p
     </div>
     <div class="choices" id="gwl" role="radiogroup" aria-label="Scanning wavelength">
       <button class="choice" role="radio" aria-checked="true" data-v="254">Scan at 254 nm (usual choice)</button>
-      <button class="choice" role="radio" aria-checked="false" data-v="273">Scan at 273 nm (caffeine maximum)</button>
+      <button class="choice" role="radio" aria-checked="false" data-v="273">Scan at 273 nm</button>
     </div>
+  </div>
+
+  <div class="grp">
+    <h3>SCF caffeine extract</h3>
+    <p class="note">On the RxLife4 website the extract from the SFE page comes here by itself, when this browser has it. On a separate link, type the values in below. Nothing is saved on this page.</p>
+    <p class="hintbox" id="scfstatus"></p>
+    <div class="quickbtns"><button class="btn primary" id="scfload">Load SCF extract</button></div>
+    <p class="errt" id="scfmsg" role="status"></p>
+    <div class="wrapx"><table class="sst" id="scfinfo"></table></div>
+    <h3>Dilution and volume</h3>
+    <div class="choices" id="gw" role="radiogroup" aria-label="Test portion of the extract">
+      <button class="choice" role="radio" aria-checked="false" data-v="5">Test portion 5 mg</button>
+      <button class="choice" role="radio" aria-checked="true" data-v="10">Test portion 10 mg (standard)</button>
+      <button class="choice" role="radio" aria-checked="false" data-v="20">Test portion 20 mg</button>
+    </div>
+    <div class="choices" id="gv" role="radiogroup" aria-label="Final volume of the test solution">
+      <button class="choice" role="radio" aria-checked="false" data-v="50">Make up to 50 mL</button>
+      <button class="choice" role="radio" aria-checked="true" data-v="100">Make up to 100 mL (standard)</button>
+      <button class="choice" role="radio" aria-checked="false" data-v="250">Make up to 250 mL</button>
+    </div>
+    <p class="hintbox" id="scfcalc"></p>
+    <h3>Type the values</h3>
+    <div class="fields">
+      <label><span>Extract, mg</span><input id="mxE" type="number" inputmode="decimal" min="1" max="5000" step="any" value="50"></label>
+      <label><span>Caffeine purity, %</span><input id="mxP" type="number" inputmode="decimal" min="0" max="100" step="any" value="60"></label>
+      <label><span>Theobromine, mg (optional)</span><input id="mxT" type="number" inputmode="decimal" min="0" step="any" value="0.3"></label>
+    </div>
+    <div class="quickbtns"><button class="btn" id="mxApply">Use these values</button></div>
+    <p class="errt" id="mxmsg" role="status"></p>
+  </div>
+
+  <div class="grp">
+    <h3>Your own mixture</h3>
+    <p class="note">Up to five compounds. For each one give a name, the UV maximum in nm (leave blank if it does not absorb UV), its polarity as logP, and whether it is neutral, an acid or a base with its pKa. Molar mass is optional. Presets are one tap. The plate uses the last valid mixture.</p>
+    <div class="quickbtns">
+      <button class="btn" id="cadd-pa">Add paracetamol</button>
+      <button class="btn" id="cadd-ca">Add caffeine</button>
+      <button class="btn" id="cadd-ib">Add ibuprofen</button>
+      <button class="btn" id="cadd-blank">Add a blank compound</button>
+    </div>
+    <div id="crows"></div>
+    <div class="fields" style="margin-top:10px">
+      <label><span>Quantify this compound</span><select id="ctarget"></select></label>
+    </div>
+    <p class="errt" id="cmsg" role="status"></p>
+  </div>
+
+  <div class="grp">
+    <h3>Composition of the sample</h3>
+    <p class="note" id="compnote"></p>
+    <div class="wrapx"><table class="sst" id="comp"></table></div>
+  </div>
+
+  <div class="grp">
+    <h3>Rf values</h3>
+    <div class="wrapx"><table class="sst" id="rft"></table></div>
     <p class="stepline" id="rfnote"></p>
   </div>
 
   <div class="grp">
-    <h3>7. Densitogram, system suitability and the unknown</h3>
-    <div class="quickbtns">
-      <button class="btn" id="bdev">Develop and scan the plate</button>
-      <button class="btn" id="bsst">Run system suitability</button>
-      <button class="btn primary" id="bquant">Quantify the unknown</button>
-    </div>
-    <p class="hintbox" id="bnote" style="margin-top:10px"></p>
-    <svg id="dens" class="plotbox" viewBox="0 0 480 232" role="img" aria-label="Densitogram of the current plate: signal against Rf, one peak per spot"></svg>
-    <div class="wrapx"><table class="sst" id="rft" aria-label="Rf values"></table></div>
-    <div class="wrapx"><table class="sst" id="sst" aria-label="System suitability"></table></div>
-    <div class="hintbox" id="sstnote"><b>Limits</b><p>The limits shown are common teaching values: resolution 1.5 or more, Rf and area repeatability 2.0 % RSD or less, and a calibration r² of 0.990 or more. The monograph you follow sets its own limits, and a result is valid only when all of them pass.</p></div>
-    <div class="hintbox" style="margin-top:12px"><b>Result</b><p id="rtxt">Develop and scan the plate, then run system suitability and quantify the unknown.</p></div>
+    <h3>System suitability</h3>
+    <div class="wrapx"><table class="sst" id="sst"></table></div>
+    <p class="stepline" id="sstnote"></p>
+    <div class="hintbox" id="sstlim"><b>Limits</b><p>The limits are common teaching values: resolution 1.5 or more, Rf and area repeatability 2.0 % RSD or less, and a calibration r² of 0.990 or more. The monograph you follow sets its own limits, and a result counts only when every check passes.</p></div>
+  </div>
+
+  <div class="grp">
+    <h3>Result</h3>
+    <div class="hintbox" id="resbox"><b>Result</b><p id="rtxt"></p></div>
+    <p class="note">The model gives the standards and the sample the same plate and settings, so the recovery is close to 100 % here. Real recovery also depends on weighing, dilution and extraction, which this page does not model. Use it as a check of the arithmetic, not of the extract.</p>
   </div>
 
   <div class="grp">
@@ -569,7 +683,6 @@ html:has(#fsbox.fs),html:has(#lab.fs){font-size:clamp(18px,calc(12px + .6vw),26p
     <ol class="proc" id="proc"></ol>
   </div>
 </section>
-
 <section id="machines" aria-labelledby="mh">
   <h2 id="mh">Inside the machines</h2>
   <p class="lead">Tap See inside on any part to switch the drawing from outside to a cutaway. The outside view is what you see on the bench; the cutaway shows what is doing the work.</p>
@@ -622,7 +735,31 @@ html:has(#fsbox.fs),html:has(#lab.fs){font-size:clamp(18px,calc(12px + .6vw),26p
       <p class="plainl">A thin layer of silica gel on a glass or aluminium backing. The F254 indicator glows under 254 nm light, so spots that absorb UV show up as dark spots against the glow.</p>
       <p class="exam"><b>Exam:</b> HPTLC plates have finer particles than ordinary TLC plates, which gives sharper bands. Plates are prewashed and activated before use.</p>
     </article>
+    <article class="mc" id="m-dry">
+      <div class="mhead"><h3>Dryer and derivatiser</h3><span class="vw">Outside view</span></div>
+      <figure>
+        <svg viewBox="0 0 300 170" role="img" aria-label="Dryer and derivatiser: outside view and cutaway with the warm air stream, the plate and the reagent spray">
+          <g class="ext"><rect x="60" y="30" width="180" height="100" rx="10" fill="#4b6764" class="shell"/><rect x="100" y="54" width="100" height="14" rx="4" fill="#8fb1ab"/><text x="150" y="158" text-anchor="middle" style="font-size:14px">Warm air dryer with reagent spray</text></g>
+          <g class="cut"><rect x="60" y="30" width="180" height="100" rx="10" fill="none" class="shell"/><path d="M110 40 L110 96 M150 40 L150 96 M190 40 L190 96" stroke="#f0b43c" stroke-width="3" stroke-dasharray="6 5"/><rect x="120" y="100" width="60" height="5" fill="#25E0C4"/><circle cx="150" cy="86" r="0" fill="none"/><text x="18" y="22" style="font-size:12px">Warm air stream removes solvent</text><text x="18" y="160" style="font-size:12px">Reagent sprayed, then heated</text></g>
+        </svg>
+      </figure>
+      <button class="see" aria-pressed="false">See inside</button>
+      <p class="plainl">The plate is dried in a stream of warm air to remove the solvent before scanning. If a compound does not absorb UV, a derivatising reagent is sprayed on and the plate is heated, so the spots become visible.</p>
+      <p class="exam"><b>Exam:</b> A wet plate smears the densitogram. Heating must be gentle, because it can break down the spot before the scan.</p>
+    </article>
   </div>
+    <article class="mc" id="m-doc">
+      <div class="mhead"><h3>Documentation (UV cabinet)</h3><span class="vw">Outside view</span></div>
+      <figure>
+        <svg viewBox="0 0 300 170" role="img" aria-label="UV cabinet: outside view and cutaway with the lamp, the plate and the camera">
+          <g class="ext"><rect x="50" y="20" width="200" height="130" rx="10" fill="#2a2c26" class="shell"/><rect x="90" y="46" width="120" height="70" rx="4" fill="#17404a"/><text x="150" y="162" text-anchor="middle" style="font-size:14px">Dark box with a UV window</text></g>
+          <g class="cut"><rect x="50" y="20" width="200" height="130" rx="10" fill="none" class="shell"/><rect x="70" y="30" width="160" height="12" fill="#6df28a" opacity=".5"/><rect x="110" y="80" width="80" height="50" fill="#d9d2bd"/><circle cx="150" cy="105" r="4" fill="#25E0C4"/><rect x="132" y="48" width="36" height="14" fill="#8fb1ab"/><text x="18" y="18">UV lamps, 254 and 366 nm</text><text x="150" y="162" text-anchor="middle" style="font-size:14px">Camera above the plate records it</text></g>
+        </svg>
+      </figure>
+      <button class="see" aria-pressed="false">See inside</button>
+      <p class="plainl">A dark box with a UV lamp. The plate is photographed under 254 nm, 366 nm and white light, so the spots and their colours are kept as a record of the run.</p>
+      <p class="exam"><b>Exam:</b> A spot that absorbs 254 nm light shows dark on the glowing F254 plate. Some spots glow under 366 nm, and the record notes which lamp was used.</p>
+    </article>
 </section>
 
 <section aria-labelledby="vh">
@@ -775,256 +912,595 @@ function renderExplain(){
   $('play').textContent=playing?'Pause':'Play';
   $('play').setAttribute('aria-pressed',playing?'true':'false');
 }
-
-/* ---------- Lab model ---------- */
-var AN={
-  pa:{name:'Paracetamol',resp:{254:1.0,273:0.35}},
-  ca:{name:'Caffeine',resp:{254:0.8,273:1.0}},
-  ap:{name:'4-Aminophenol',resp:{254:0.9,273:0.4}}
+/* ---------- Lab: teaching model. Every number here is taught, not measured. ---------- */
+var CMP={
+  pa:{id:'pa',name:'Paracetamol',uv:243,logp:0.46,type:'n',pka:null,mw:151.16,rel:1,role:'active'},
+  ca:{id:'ca',name:'Caffeine',uv:273,logp:-0.07,type:'n',pka:null,mw:194.19,rel:1,role:'active'},
+  ib:{id:'ib',name:'Ibuprofen',uv:222,logp:3.97,type:'a',pka:4.4,mw:206.28,rel:1,role:'active'},
+  ap:{id:'ap',name:'4-Aminophenol',uv:272,logp:-0.04,type:'b',pka:5.5,mw:109.13,rel:0.04,role:'impurity'}
 };
-var SHORT={pa:'PA',ca:'CA',ap:'AP'};
-var MP={
-  tea:{nm:'Toluene : ethyl acetate : formic acid, 5 : 4 : 1',rf:{pa:0.32,ca:0.58,ap:0.12}},
-  cm:{nm:'Chloroform : methanol, 9 : 1',rf:{pa:0.30,ca:0.62,ap:0.10}},
-  ema:{nm:'Ethyl acetate : methanol : water, 10 : 1.5 : 1',rf:{pa:0.45,ca:0.78,ap:0.20}}
+var MPD={
+  tea:{nm:'Toluene : ethyl acetate : formic acid, 5 : 4 : 1',S:0.30,pH:2.5,note:'The formic acid keeps acids un-ionised, so acids run higher and bases run lower.'},
+  cm:{nm:'Chloroform : methanol, 9 : 1',S:0.45,pH:6,note:'A middle-strength system. Neutral compounds sort mainly by how fat-loving (logP) they are.'},
+  ema:{nm:'Ethyl acetate : methanol : water, 10 : 1.5 : 1',S:0.70,pH:5.5,note:'The strongest system here, with water in it. Most spots run higher and bunch up near the front.'}
 };
-var SMPR={std:{pa:1},mix:{pa:1.183,ca:1.25},imp:{pa:1,ap:0.04}};
-var SMPNAME={std:'Standard: paracetamol',mix:'Example tablet extract',imp:'Paracetamol with 4-aminophenol'};
-var PLATE={glass:'Glass plate',alu:'Aluminium plate'};
 var QS=[
-{t:'Prepare the plate and the solutions, activate the plate',d:3},
-{t:'Apply the standard and sample as bands',d:2},
-{t:'Saturate the chamber, then develop to the front',d:4},
-{t:'Dry and scan the plate, read the Rf values',d:3},
-{t:'Run system suitability and quantify the unknown',d:3}
+  {k:'act',t:'Activate the plate',real:30,rig:'plate'},
+  {k:'sat',t:'Saturate the chamber',real:-1,rig:'chamber'},
+  {k:'app',t:'Apply the bands',real:2,rig:'app'},
+  {k:'dev',t:'Develop to the front',real:12,rig:'chamber'},
+  {k:'dry',t:'Dry the plate',real:5,rig:'plate'},
+  {k:'scan',t:'Scan the densitogram',real:4,rig:'scan'},
+  {k:'doc',t:'Document under UV',real:2,rig:'doc'}
 ];
-var QTOTAL=sum(QS.map(function(q){return q.d}));
-var Z=[-1.26,-0.63,0,0.63,1.26];
-var CALE=[0.5,-0.3,0.2,-0.4,0.3];
+var RIGS=[
+  {id:'app',name:'Applicator',short:'Puts the bands on the plate',fn:'A Linomat-type applicator sprays each solution from a 100 µL syringe onto the plate as a narrow band, in a stream of nitrogen, a set distance from the bottom edge and the sides. The amount on the plate is the concentration times the volume.',wrong:['Wide or uneven bands: spots broaden and resolution falls.','Too much volume: the spot overloads and the response stops being linear.','A band too close to the solvent: it washes into the solvent before the run starts.'],ic:'<rect x="6" y="8" width="32" height="28" rx="3"/><line x1="14" y1="36" x2="30" y2="36"/><line x1="22" y1="8" x2="22" y2="2"/>'},
+  {id:'chamber',name:'Twin-trough chamber',short:'Holds the solvent and saturates the air',fn:'The mobile phase sits in a trough and the plate stands in the solvent. Filter paper lining the chamber soaks up solvent, so the air fills with its vapour (saturation). That gives an even front across the plate. The twin trough lets the air be saturated while the plate stays dry.',wrong:['No saturation: the front runs unevenly and the edge spots move differently.','Old or wrong-ratio solvent: the Rf values drift.','Plate dipped too deep: bands wash out.'],ic:'<rect x="6" y="14" width="32" height="22" rx="2"/><line x1="22" y1="14" x2="22" y2="26"/><rect x="8" y="26" width="12" height="8"/>'},
+  {id:'plate',name:'HPTLC plate',short:'Silica gel 60 F254 on glass or aluminium',fn:'The stationary phase is silica gel 60 F254. The F254 indicator glows under 254 nm light, so a UV-absorbing spot shows dark. The plate is activated at about 110 °C for about 30 minutes to remove water, so the Rf values repeat.',wrong:['Not activated: water on the surface changes the Rf values.','Damaged or uneven coating: the front runs crooked.','Wrong plate for the method: the Rf values do not match the monograph.'],ic:'<rect x="14" y="4" width="16" height="36" rx="2"/><line x1="16" y1="30" x2="28" y2="30"/>'},
+  {id:'dry',name:'Dryer and derivatiser',short:'Dries the plate, then shows hidden spots',fn:'After development the plate goes into a stream of warm air to remove the solvent, so the scan reads a dry, stable layer. If a compound does not absorb UV, a derivatising reagent is sprayed on and the plate is heated, which makes the spots visible. Teaching note: exact temperatures and times depend on the reagent and the method.',wrong:['Plate still wet: solvent smears the spots and the densitogram drifts.','Too much heat: the spot can break down before the scan.','Uneven spray: the background and the spot intensity vary across the plate.'],ic:'<rect x="8" y="12" width="28" height="20" rx="3"/><path d="M14 36 L30 36 M16 4 L16 10 M22 4 L22 10 M28 4 L28 10"/>'},
+  {id:'scan',name:'TLC scanner',short:'Reads each spot as a densitogram',fn:'A slit of light moves along each lane and measures how much light each spot absorbs. The plot of signal against Rf is the densitogram, with one peak per spot. The peak area is proportional to the amount in the linear range.',wrong:['Wrong wavelength: the spot absorbs less and the peak is small.','Slit too wide: peaks flatten and overlap.','Plate not dry: the readings drift.'],ic:'<rect x="6" y="6" width="32" height="10" rx="2"/><line x1="22" y1="16" x2="22" y2="38" stroke-dasharray="3 2"/>'},
+  {id:'doc',name:'UV documentation',short:'Photographs the plate under UV',fn:'A UV cabinet photographs the plate under 254 nm, 366 nm and white light. The picture is the visual record, kept with the data and the Rf values.',wrong:['Not recorded: there is no proof of the run.','A spot that does not absorb at 254 nm is hard to see under that lamp.','Lamp not checked: the picture looks different from the run.'],ic:'<rect x="6" y="10" width="32" height="26" rx="3"/><circle cx="22" cy="23" r="5"/>'}
+];
+var ST={plate:'glass',smp:'tab',mp:'tea',sat:20,band:8,vol:4,conc:100,dev:70,wl:254,speed:'q',target:'pa',w:10,fv:100,ver:0};
+var SCF={loaded:null,src:'manual',man:{E:50,P:60,T:0.3}};
+var SCFKEY='rxlife4.scfExtract';
+var CUST=[],CID=0;
+var MODEL=null,DIRTY=true,RES=null,lastT=0;
+var RUN={state:'idle',i:0,t:0,elapsed:0,k:1,list:[],dur:[],total:0,msg:''};
+var TX=[66,96,126,156,186,216,246];
 var CALX=[100,200,400,600,800];
-var st={smp:'mix',plate:'glass',mp:'tea',sat:20,band:8,load:400,dev:70,wl:254,ver:0};
-var devVer=-1, sstRun=null, sampleRes=null;
-var AUTO={state:'idle',el:0,stage:-1,speed:1};
+var PX=2.32,PXW=2.2,Y0=228.8,PTOP=20;
 
-function model(){
-  var sat=st.sat, satShift=sat>=20?0:(sat===10?0.02:0.04);
-  var widthF=sat>=20?1:(sat===10?1.3:1.7);
-  var errS=sat>=20?0:-0.06;
-  var out={peaks:{},ovl:Math.max(0,st.load*(SMPR[st.smp].pa||1)-800)};
-  var devF=st.dev>80?1+0.02*(st.dev-80):1;
-  var ids=['pa','ca','ap'];
-  ids.forEach(function(id){
-    var rf=MP[st.mp].rf[id]+satShift;
-    var mm=(st.band*0.6+2)*widthF*devF*(1+out.ovl/800*0.6);
-    out.peaks[id]={id:id,name:AN[id].name,rf:rf,mm:mm,sig:mm/4/st.dev};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function isNum(v){return typeof v==='number'&&isFinite(v)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function fmt(x){return Math.abs(x)>=10?String(Math.round(x)):String(Math.round(x*10)/10)}
+function eff(ng){return ng<=800?ng:800+0.35*(ng-800)}
+function resp(uv,wl){return uv==null?0:Math.max(0.05,Math.exp(-Math.pow(wl-uv,2)/3200))}
+function cc(o,role,rel){var r={};for(var k in o)r[k]=o[k];if(role)r.role=role;if(rel!=null)r.rel=rel;return r}
+function ex(name,rel){return {id:'x-'+name,name:name,uv:null,logp:0,type:'n',pka:null,mw:null,rel:rel,role:'excipient'}}
+function linFit(pts){
+  var n=pts.length,sx=0,sy=0,sxx=0,sxy=0,syy=0;
+  pts.forEach(function(p){sx+=p.ng;sy+=p.area;sxx+=p.ng*p.ng;sxy+=p.ng*p.area;syy+=p.area*p.area});
+  var m=(n*sxy-sx*sy)/(n*sxx-sx*sx),b=(sy-m*sx)/n;
+  var r=(n*sxy-sx*sy)/Math.sqrt((n*sxx-sx*sx)*(n*syy-sy*sy));
+  return {m:m,b:b,r2:r*r};
+}
+/* Rf: logP (fat-loving) and ionisation push one way, mobile-phase strength the other. Teaching model only. */
+function rfOf(c,mp){
+  var P=MPD[mp],ion=0,pen=0;
+  if(c.type==='a'){ion=1/(1+Math.pow(10,c.pka-P.pH));pen=2.5}
+  else if(c.type==='b'){ion=1/(1+Math.pow(10,P.pH-c.pka));pen=2.0}
+  var le=c.logp-pen*ion;
+  var x=1.2*le+3*(P.S-0.45)-0.4;
+  return clamp(Math.round((1/(1+Math.exp(-x)))*100)/100,0.02,0.98);
+}
+function scfActive(){
+  if(SCF.src==='site'&&SCF.loaded) return SCF.loaded;
+  return {E:SCF.man.E,P:SCF.man.P,T:SCF.man.T,src:'manual'};
+}
+function scfConc(){var a=scfActive();return ST.w*(a.P/100)*1000/ST.fv}
+function runList(){
+  var L=[];
+  QS.forEach(function(s){var real=s.k==='sat'?ST.sat:s.real;if(real>0)L.push({k:s.k,t:s.t,real:real,rig:s.rig})});
+  return L;
+}
+function realTotal(L){return L.reduce(function(a,s){return a+s.real},0)}
+
+/* ---------- Compounds in the current sample ---------- */
+function compsNow(){
+  if(ST.smp==='std') return [cc(CMP.pa,'active',1)];
+  if(ST.smp==='tab') return [cc(CMP.pa,'active',1),cc(CMP.ap,'impurity',0.04),ex('Microcrystalline cellulose',0.5),ex('Starch',0.2),ex('Povidone',0.05),ex('Magnesium stearate',0.01)];
+  if(ST.smp==='scf'){
+    var a=scfActive(),caf=a.E*a.P/100;
+    return [{id:'ca',name:'Caffeine',uv:273,logp:-0.07,type:'n',pka:null,mw:194.19,rel:1,role:'active'},
+            {id:'th',name:'Theobromine',uv:273,logp:-0.78,type:'n',pka:null,mw:180.16,rel:caf>0?a.T/caf:0,role:'co-extractive'}];
+  }
+  return CUST.filter(function(r){return r.ok}).map(function(r){return cc(r.d)});
+}
+function targetOf(L){
+  var want=ST.smp==='scf'?'ca':(ST.smp==='custom'?ST.target:'pa');
+  var t=L.find(function(c){return c.id===want&&c.role!=='excipient'});
+  if(!t&&ST.smp==='custom') t=L.find(function(c){return c.role!=='excipient'&&c.uv!=null})||null;
+  return t||null;
+}
+
+/* ---------- The model: every number on the page comes from here ---------- */
+function compute(){
+  var L=compsNow(),t=targetOf(L);
+  var D=ST.dev,vol=ST.vol,band=ST.band,w=0.5*band+0.25*vol+0.02*D+1;
+  var concT=ST.smp==='scf'?scfConc():ST.conc;
+  var rt=t&&t.rel>0?t.rel:1;
+  L.forEach(function(c){
+    c.kind=c.role==='excipient'?'exc':'cmp';
+    c.resp=resp(c.uv,ST.wl);
+    c.ng=concT*vol*(c.rel/rt);
+    c.rf=c.kind==='cmp'?rfOf(c,ST.mp):null;
   });
-  out.errS=errS;
-  out.widthF=widthF;
-  out.devF=devF;
+  var vis=L.filter(function(c){return c.kind==='cmp'&&c.uv!=null&&c.ng>0}).sort(function(a,b){return a.rf-b.rf});
+  vis.forEach(function(c,i){c.spot=i+1});
+  var M={L:L,t:t,D:D,vol:vol,band:band,w:w,concT:concT,wl:ST.wl,plate:ST.plate,mp:ST.mp,sat:ST.sat,fv:ST.fv,W:ST.w,smp:ST.smp,
+         peaks:[],ymax:1,cal:null,rs:null,rsPair:'',reasons:[],realTotal:realTotal(runList())};
+  M.peaks=L.filter(function(c){return c.kind==='cmp'&&c.uv!=null&&c.ng>0}).map(function(c){
+    var A=10*c.resp*eff(c.ng),sig=Math.max(0.02,0.4*w/D);
+    return {id:c.id,name:c.name,rf:c.rf,sig:sig,A:A,h:A/(sig*2.5066)/100};
+  });
+  var ym=0;
+  for(var i=0;i<=200;i++){
+    var r=i/200,v=0;
+    M.peaks.forEach(function(p){v+=p.h*Math.exp(-((r-p.rf)*(r-p.rf))/(2*p.sig*p.sig))});
+    if(v>ym)ym=v;
+  }
+  M.ymax=Math.max(1,ym*1.15);
+  if(t&&t.uv!=null){
+    var pts=CALX.map(function(ng,k){return {ng:ng,area:10*t.resp*eff(ng)*(1+0.008*Math.sin(3.1*k+0.7))}});
+    var f=linFit(pts);
+    M.cal={pts:pts,m:f.m,b:f.b,r2:f.r2};
+  }
+  for(var j=0;j+1<vis.length;j++){
+    var rs=(vis[j+1].rf-vis[j].rf)*D/w;
+    if(M.rs==null||rs<M.rs){M.rs=rs;M.rsPair=vis[j].name+' / '+vis[j+1].name}
+  }
+  M.rfRsd=Math.round(0.4*(ST.sat===0?6:ST.sat===10?1.4:1)*(vol===8?1.2:1)*10)/10;
+  M.areaRsd=Math.round(1.0*(vol===2?1.3:1)*(band===12?1.2:1)*10)/10;
+  var over=!!(t&&t.ng>800);
+  var ok1=M.rs==null||M.rs>=1.5,ok2=M.rfRsd<=2,ok3=M.areaRsd<=2,ok4=!!(M.cal&&M.cal.r2>=0.99)&&!over;
+  if(!ok1)M.reasons.push('resolution is '+M.rs.toFixed(2)+', below 1.5');
+  if(!ok2)M.reasons.push('Rf repeatability is above 2 %'+(ST.sat===0?', most likely because the chamber is not saturated':''));
+  if(!ok3)M.reasons.push('area repeatability is above 2 %');
+  if(over)M.reasons.push('the target is about '+Math.round(t.ng)+' ng, above the top calibration standard of 800 ng, so the band is overloaded and the reading is not reliable');
+  else if(!ok4)M.reasons.push('there is no usable calibration at this wavelength');
+  M.ok=[ok1,ok2,ok3,ok4];
+  M.sstOk=ok1&&ok2&&ok3&&ok4;
+  return M;
+}
+function trackSpots(M,t){
+  if(!M.t||M.t.uv==null) return [];
+  if(t<5) return [{id:'cal',rf:M.t.rf,ng:CALX[t],resp:M.t.resp,label:''}];
+  if(t===5) return [{id:'std',rf:M.t.rf,ng:100*M.vol,resp:M.t.resp,label:''}];
+  return M.L.filter(function(c){return c.kind==='cmp'&&c.uv!=null&&c.ng>0}).map(function(c){return {id:c.id,rf:c.rf,ng:c.ng,resp:c.resp,label:String(c.spot)}});
+}
+function resultFor(M){
+  var t=M.t;
+  if(!t||t.uv==null||!M.cal) return null;
+  var As=10*t.resp*eff(t.ng);
+  var found=(As-M.cal.b)/M.cal.m;
+  var foundConc=found/M.vol;
+  var out={found:found,foundConc:foundConc,ok:M.sstOk,reasons:M.reasons};
+  if(M.smp==='scf'){
+    var a=scfActive(),caf=a.E*a.P/100;
+    out.totalMg=foundConc*M.fv/1000*(a.E/M.W);
+    out.caf=caf;out.src=a.src==='site'?'SFE page':'your purity';
+    out.rec=out.totalMg/caf*100;
+  } else out.rec=foundConc/M.concT*100;
   return out;
 }
-function applied(id){
-  var base=SMPR[st.smp][id];
-  return base?base*st.load:0;
+
+/* ---------- Drawing ---------- */
+function viewNow(){
+  if(RUN.state==='idle') return {app:1,dev:1,scan:1,showScan:false,ghost:false};
+  if(RUN.state==='done') return {app:1,dev:1,scan:1,showScan:false,ghost:false};
+  var key=RUN.list[RUN.i].k,p=clamp(RUN.t/RUN.dur[RUN.i],0,1);
+  if(key==='act'||key==='sat') return {app:0,dev:0,scan:-1,showScan:false,ghost:true,prep:key,p:p,real:RUN.list[RUN.i].real};
+  if(key==='app') return {app:p,dev:0,scan:-1,showScan:false,ghost:true};
+  if(key==='dev') return {app:1,dev:p,scan:-1,showScan:false,ghost:true};
+  if(key==='dry') return {app:1,dev:1,scan:-1,showScan:false,ghost:true};
+  if(key==='scan') return {app:1,dev:1,scan:p,showScan:true,ghost:false};
+  return {app:1,dev:1,scan:1,showScan:false,ghost:false};
 }
-function areas(m,smp){
-  var out={};
-  Object.keys(SMPR[smp]).forEach(function(id){
-    out[id]=AN[id].resp[st.wl]*SMPR[smp][id]*st.load*(1+m.errS);
+function drawPlate(M,V){
+  var out=[];
+  var fill=M.plate==='alu'?'#c9d2d5':'var(--panel)';
+  out.push('<rect x="40" y="'+PTOP+'" width="220" height="232" rx="4" fill="'+fill+'" stroke="var(--line)" stroke-width="1.5"/>');
+  if(M.plate==='alu') out.push('<rect x="40" y="'+PTOP+'" width="220" height="6" fill="#8e9ca0"/>');
+  var front=M.D*Math.sqrt(clamp(V.dev,0,1));
+  // An unsaturated chamber lets the solvent climb faster on one side: the front tilts across the plate
+  var tilt=(M.sat===0?2.5:(M.sat===10?1:0))*clamp(V.dev,0,1);
+  function frontAt(t){return front+tilt*(3-t)/3}
+  var fy=Y0-front*PX;
+  if(V.dev>0){
+    out.push('<path d="M40 '+(Y0-frontAt(0)*PX).toFixed(1)+' L260 '+(Y0-frontAt(6)*PX).toFixed(1)+' L260 '+Y0+' L40 '+Y0+' Z" fill="#25E0C4" opacity=".16"/>');
+    out.push('<line class="frontln" x1="40" x2="260" y1="'+(Y0-frontAt(0)*PX).toFixed(1)+'" y2="'+(Y0-frontAt(6)*PX).toFixed(1)+'"/>');
+    out.push('<text x="44" y="'+(Y0-frontAt(0)*PX-4).toFixed(1)+'">Front '+M.D+' mm'+(M.sat===0?' (tilted, unsaturated)':'')+'</text>');
+  }
+  out.push('<line x1="40" x2="260" y1="'+Y0+'" y2="'+Y0+'" stroke="var(--muted)" stroke-dasharray="4 3"/>');
+  if(V.showScan){var sy=Y0-V.scan*front*PX;out.push('<line class="scanln" x1="40" x2="260" y1="'+sy.toFixed(1)+'" y2="'+sy.toFixed(1)+'"/>')}
+  var bl=M.band*PXW;
+  if(V.prep){
+    // Live heat or vapour over the blank plate while activation and saturation run
+    var mins=V.real>0?Math.min(V.real,Math.ceil((1-V.p)*V.real)):0;
+    var wob=0.5+0.5*Math.sin(RUN.elapsed*2.4);
+    out.push('<rect x="40" y="'+PTOP+'" width="220" height="232" rx="4" fill="'+(V.prep==='act'?'#f4c9a0':'#b9d8e6')+'" opacity="'+(0.12+0.10*wob).toFixed(3)+'"/>');
+    for(var q=0;q<4;q++){var qx=70+q*46,qy=Y0-24-((RUN.elapsed*18+q*37)%160);out.push('<path d="M'+qx+' '+qy.toFixed(1)+' q6 -8 0 -16 t0 -16" fill="none" stroke="'+(V.prep==='act'?'#c4703a':'#5a8fa6')+'" stroke-width="2" stroke-linecap="round" opacity=".6"/>')}
+    var ptxt=V.prep==='act'?'Activating the plate at about 110 °C'+(mins?', about '+mins+' min left':''):'Filling the chamber with solvent vapour'+(mins?', about '+mins+' min left':'');
+    out.push('<text x="150" y="128" text-anchor="middle" style="font-size:12px">'+ptxt+'</text>');
+    out.push('<text x="150" y="146" text-anchor="middle" style="font-size:11px">No bands yet. They go on after this step.</text>');
+  } else if(V.app<=0) out.push('<text x="150" y="150" text-anchor="middle" style="font-size:12px">No sample applied yet</text>');
+  for(var t=0;t<7;t++){
+    out.push('<text x="'+TX[t]+'" y="268" text-anchor="middle" style="font-size:10px">'+(t<5?'C'+(t+1):(t===5?'STD':'SMP'))+'</text>');
+    var al=clamp(V.app*7-t,0,1);
+    if(al<=0) continue;
+    var cx=TX[t];
+    out.push('<rect x="'+(cx-bl/2).toFixed(1)+'" y="'+(Y0-1.5)+'" width="'+bl.toFixed(1)+'" height="3" fill="var(--ink)" opacity="'+(0.7*al).toFixed(2)+'"/>');
+    trackSpots(M,t).forEach(function(s){
+      var yy=Y0-s.rf*frontAt(t)*PX;
+      var r=Math.max(2,0.28*M.w*PXW);
+      var op=(0.25+0.75*clamp(eff(s.ng)/800,0,1))*(0.35+0.65*s.resp)*al;
+      out.push('<circle class="spot" cx="'+cx+'" cy="'+yy.toFixed(1)+'" r="'+r.toFixed(1)+'" fill="var(--ink)" opacity="'+op.toFixed(2)+'" data-comp="'+esc(s.id)+'" data-rf="'+s.rf+'" data-track="'+t+'" data-ng="'+s.ng.toFixed(1)+'"/>');
+      if(t===6&&s.label) out.push('<text x="'+(cx+r+2).toFixed(1)+'" y="'+(yy+3).toFixed(1)+'">'+s.label+'</text>');
+    });
+  }
+  $('plate').innerHTML=out.join('');
+}
+function drawDens(M,V){
+  var x0=46,x1=466,y0=196,y1=18;
+  function X(r){return x0+(x1-x0)*r}
+  function Y(v){return y0-(y0-y1)*clamp(v/M.ymax,0,1)}
+  var out=[];
+  out.push('<line x1="'+x0+'" y1="'+y0+'" x2="'+x1+'" y2="'+y0+'" stroke="var(--line)"/>');
+  out.push('<line x1="'+x0+'" y1="'+y1+'" x2="'+x0+'" y2="'+y0+'" stroke="var(--line)"/>');
+  for(var k=0;k<=5;k++){var r=k/5;out.push('<text x="'+X(r).toFixed(1)+'" y="'+(y0+16)+'" text-anchor="middle">'+r.toFixed(1)+'</text>')}
+  out.push('<text x="'+x1+'" y="'+(y0+30)+'" text-anchor="end">Rf</text>');
+  out.push('<text x="'+x0+'" y="16">Signal (arbitrary units)</text>');
+  var ghost=V.ghost,upto=ghost?1:clamp(V.scan,0,1);
+  function curve(end){
+    var d=[];
+    for(var i=0;i<=240;i++){
+      var r=i/240;if(r>end+1e-9)break;
+      var v=0;M.peaks.forEach(function(p){v+=p.h*Math.exp(-((r-p.rf)*(r-p.rf))/(2*p.sig*p.sig))});
+      d.push((i===0?'M':'L')+X(r).toFixed(1)+' '+Y(v).toFixed(1));
+    }
+    return d.join(' ');
+  }
+  if(ghost) out.push('<path d="'+curve(1)+'" fill="none" stroke="var(--muted)" stroke-dasharray="4 4" opacity=".7"/>');
+  else if(upto>0) out.push('<path d="'+curve(upto)+'" fill="none" stroke="var(--acc)" stroke-width="2.2"/>');
+  if(V.showScan) out.push('<line x1="'+X(upto).toFixed(1)+'" x2="'+X(upto).toFixed(1)+'" y1="'+y1+'" y2="'+y0+'" stroke="var(--amber)" stroke-width="2"/>');
+  if(!ghost) M.peaks.forEach(function(p){
+    if(p.rf<=upto+1e-9) out.push('<text class="pk" x="'+clamp(X(p.rf),x0+50,x1-50).toFixed(1)+'" y="'+Math.max(y1+14,Y(p.h)-6).toFixed(1)+'" text-anchor="middle">'+esc(p.name)+'</text>');
   });
-  return out;
+  $('dens').innerHTML=out.join('');
 }
-function calib(m){
-  var S0=AN.pa.resp[st.wl], ys=CALX.map(function(x,i){return S0*x*(1+m.errS)*(1+0.004*CALE[i])});
-  var mx=sum(CALX)/5, my=sum(ys)/5, sxy=0, sxx=0, syy=0;
-  for(var i=0;i<5;i++){sxy+=(CALX[i]-mx)*(ys[i]-my);sxx+=(CALX[i]-mx)*(CALX[i]-mx);syy+=(ys[i]-my)*(ys[i]-my)}
-  var b_=my-(sxy/sxx)*mx, ssr=0;
-  for(var j=0;j<5;j++){var r=ys[j]-((sxy/sxx)*CALX[j]+b_);ssr+=r*r}
-  return {m:sxy/sxx,b:b_,r2:1-ssr/syy};
+function table(id,head,rows){
+  $(id).innerHTML='<thead><tr>'+head.map(function(h){return '<th>'+esc(h)+'</th>'}).join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody>';
 }
-function sstCalc(){
-  var m=model();
-  var pa=m.peaks.pa, ap=m.peaks.ap;
-  var dAB=Math.abs(pa.rf-ap.rf)*st.dev;
-  var Rs=2*dAB/(pa.mm+ap.mm);
-  var rsdRf=0.6+(st.sat>=20?0:1.0)+(st.dev>80?0.4:0);
-  var rsdA=0.8+(st.sat>=20?0:0.9)+(st.load*1.2>800?1.5:0);
-  var rfs=Z.map(function(z){return pa.rf*(1+rsdRf/100*z)});
-  var rfm=sum(rfs)/5, rfsd=Math.sqrt(sum(rfs.map(function(x){return (x-rfm)*(x-rfm)}))/4);
-  var A=AN.pa.resp[st.wl]*st.load*1.0*(1+m.errS);
-  var as=Z.map(function(z){return A*(1+rsdA/100*z)});
-  var am=sum(as)/5, asd=Math.sqrt(sum(as.map(function(x){return (x-am)*(x-am)}))/4);
-  var cal=calib(m);
-  var checks=[
-    {n:'Resolution, paracetamol and 4-aminophenol',v:Rs.toFixed(1),lim:'1.5 or more',ok:Rs>=1.5},
-    {n:'Rf repeatability, 5 lanes',v:(rfsd/rfm*100).toFixed(2)+' %',lim:'2.0 % or less',ok:rfsd/rfm*100<=2},
-    {n:'Area repeatability, 5 bands',v:(asd/am*100).toFixed(2)+' %',lim:'2.0 % or less',ok:asd/am*100<=2},
-    {n:'Calibration, r²',v:cal.r2.toFixed(4),lim:'0.990 or more',ok:cal.r2>=0.99}
+function roleLabel(r){return r==='co-extractive'?'Co-extractive':r.charAt(0).toUpperCase()+r.slice(1)}
+
+function renderTables(){
+  var M=MODEL;
+  table('comp',['Compound','Role','Amount in one band','UV max','Spot','Rf'],M.L.map(function(c){
+    var amt=c.kind==='exc'?'ratio '+c.rel+' to target (simulated, not modelled)':(c.ng>0?fmt(c.ng)+' ng':'none');
+    var uvT=c.uv==null?'none, no UV spot':c.uv+' nm';
+    var spot=c.spot?c.spot:'—';
+    var rf=c.kind==='cmp'&&c.rf!=null&&c.uv!=null?c.rf.toFixed(2):'—';
+    return '<tr><td>'+esc(c.name)+(M.t&&c===M.t?' <b>(target)</b>':'')+'</td><td>'+esc(roleLabel(c.role))+'</td><td>'+amt+'</td><td>'+uvT+'</td><td>'+spot+'</td><td>'+rf+'</td></tr>';
+  }));
+  var notes={
+    std:'Standard only: paracetamol, with no excipients.',
+    tab:'Simulated example tablet: paracetamol with typical excipients (filler, binder, lubricant). Excipients do not absorb UV, so they make no spot. The 4-aminophenol ratio is a teaching trace, not a measured impurity level. The Ph. Eur. limit for that impurity (impurity K) is 50 ppm.',
+    scf:'Caffeine from the extract, with theobromine as a trace co-extractive. This is a simulated typical composition of a supercritical CO2 extract of a caffeine source, not a measured analysis.',
+    custom:'Your own compounds. Each one uses the role you gave it. Only valid rows are used.'
+  };
+  $('compnote').textContent=notes[M.smp];
+  var rfs=M.L.filter(function(c){return c.kind==='cmp'&&c.uv!=null&&c.ng>0}).sort(function(a,b){return a.rf-b.rf});
+  table('rft',['Compound','Spot distance, mm','Front, mm','Rf','hRf'],rfs.map(function(c){
+    return '<tr><td>'+esc(c.name)+'</td><td>'+(c.rf*M.D).toFixed(1)+'</td><td>'+M.D+'</td><td>'+c.rf.toFixed(2)+'</td><td>'+Math.round(100*c.rf)+'</td></tr>';
+  }));
+  $('rfnote').textContent='Rf = spot distance ÷ front distance, from the teaching model at '+MPD[M.mp].nm+'. Measured Rf comes from running the standard on your own plate.';
+  var sr=[
+    ['Resolution (closest pair)',M.rs==null?'n/a, one compound':M.rs.toFixed(2)+' ('+M.rsPair+')','1.5 or more',M.rs==null?null:M.ok[0]],
+    ['Rf repeatability, RSD %',M.rfRsd,'2.0 or less',M.ok[1]],
+    ['Area repeatability, RSD %',M.areaRsd,'2.0 or less',M.ok[2]],
+    ['Calibration r²',M.cal?M.cal.r2.toFixed(4):'no calibration','0.990 or more',M.ok[3]]
   ];
-  return {checks:checks,pass:checks.every(function(c){return c.ok}),ver:st.ver,Rs:Rs};
+  table('sst',['Check','Value','Limit','Result'],sr.map(function(r){
+    var res=r[3]==null?'n/a':(r[3]?'<span class="pass-ok">Pass</span>':'<span class="bad">Fail</span>');
+    return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+res+'</td></tr>';
+  }));
+  $('sstnote').textContent=M.sstOk?'System suitability passes at these settings.':'System suitability fails: '+M.reasons.join('; ')+'.';
+  var rt=$('rtxt');
+  if(!M.t){rt.textContent='Add a valid compound to see a result.';}
+  else if(M.t.uv==null){rt.textContent=esc(M.t.name)+' has no UV maximum, so the plate cannot scan it by UV.';}
+  else if(RUN.state==='done'&&RES){
+    var s='';
+    if(M.smp==='scf') s='Caffeine found: '+RES.totalMg.toFixed(2)+' mg in the extract, against '+RES.caf.toFixed(2)+' mg from '+RES.src+'. Recovery '+RES.rec.toFixed(1)+' %.';
+    else s=M.t.name+' found: '+RES.foundConc.toFixed(1)+' µg/mL, against '+M.concT.toFixed(1)+' µg/mL set. Recovery '+RES.rec.toFixed(1)+' %.';
+    s+=' Calibration: area = '+M.cal.m.toFixed(2)+' × ng '+(M.cal.b>=0?'+ ':'− ')+Math.abs(M.cal.b).toFixed(1)+', r² '+M.cal.r2.toFixed(4)+'.';
+    s+=RES.ok?' Valid: system suitability passed.':' Not valid yet: '+RES.reasons.join('; ')+'.';
+    rt.textContent=s;
+  } else rt.textContent='Press Start to run the plate at these settings. The result appears here when the run finishes.';
+  renderChecklist();
 }
-function sampleResult(){
-  var m=model();
-  if(devVer!==st.ver) return {ok:false,ver:st.ver,txt:'Develop and scan the plate first, at these settings.'};
-  if(!sstRun||sstRun.ver!==st.ver) return {ok:false,ver:st.ver,txt:'Run system suitability first, at these settings. A result counts only after it passes.'};
-  if(!sstRun.pass) return {ok:false,ver:st.ver,txt:'Not reported. System suitability failed on: '+sstRun.checks.filter(function(c){return !c.ok}).map(function(c){return c.n.toLowerCase()}).join('; ')+'. Change the method and run it again.'};
-  var cal=calib(m), ar=areas(m,st.smp), lines=[];
-  var pa=(ar.pa-cal.b)/cal.m;
-  if(st.smp==='std'){
-    lines.push('Paracetamol found: '+pa.toFixed(0)+' ng per band, '+(pa/(st.load)*100).toFixed(1)+' % of the applied '+st.load+' ng.');
-  } else if(st.smp==='mix'){
-    var exp=st.load*1.2;
-    lines.push('Paracetamol found: '+pa.toFixed(0)+' ng per band, '+(pa/exp*100).toFixed(1)+' % of the example label amount of '+exp.toFixed(0)+' ng per band. The label amount is made up for teaching; use the one on your own reference.');
-  } else {
-    lines.push('4-aminophenol: '+(ar.ap/ar.pa*100).toFixed(1)+' % by area against paracetamol. This is area % with no response factor, so it is not a validated impurity content.');
-  }
-  if(pa>800) lines.push('This is above the calibration range (100 to 800 ng). Dilute the sample and apply it again.');
-  lines.push('Calibration from 5 standards (100 to 800 ng per band): r² '+cal.r2.toFixed(4)+'.');
-  var lim=[];
-  if(st.sat<20) lim.push('the chamber was not saturated, so the front and the spots are uneven');
-  if(st.load>800) lim.push('the load is above about 800 ng per band, so spots broaden and the response is no longer linear');
-  if(st.band>=10) lim.push('wide bands give broader spots and less resolution');
-  if(st.wl===273&&st.smp!=='std') lim.push('at 273 nm this model gives paracetamol a much weaker response than at 254 nm');
-  lines.push('What limits this result: '+(lim.length?lim.join('; ')+'.':'nothing obvious in these settings.'));
-  return {ok:true,ver:st.ver,txt:lines.join(' ')};
-}
-
-/* ---------- Densitogram ---------- */
-function drawDens(m){
-  var svg=$('dens');
-  var pre=devVer!==st.ver;
-  var ar=areas(m,st.smp), ids=Object.keys(SMPR[st.smp]);
-  var pk=ids.map(function(id){var p=m.peaks[id];p.h=ar[id]/(p.sig*2.5066);return p});
-  var ymax=Math.max(40,Math.max.apply(null,pk.map(function(p){return p.h}))*1.25);
-  var X=function(rf){return 40+rf*420}, Y=function(v){return 180-v/ymax*150};
-  var pts=[], N=400;
-  for(var i=0;i<=N;i++){
-    var rf=i/N, v=0.6*Math.sin(rf*180)+0.4*Math.sin(rf*430);
-    pk.forEach(function(p){v+=p.h*Math.exp(-(rf-p.rf)*(rf-p.rf)/(2*p.sig*p.sig))});
-    pts.push(X(rf).toFixed(1)+','+Y(v).toFixed(1));
-  }
-  var g='<line class="axl" x1="40" y1="180" x2="460" y2="180"/><line class="axl" x1="40" y1="24" x2="40" y2="180"/>';
-  g+='<polyline class="trace" points="'+pts.join(' ')+'"/>';
-  pk.forEach(function(p){g+='<text class="lb" x="'+X(p.rf).toFixed(1)+'" y="'+(Y(p.h)-6).toFixed(1)+'" text-anchor="middle">'+SHORT[p.id]+'</text>'});
-  g+='<text x="40" y="200">0</text><text x="460" y="200" text-anchor="end">Rf 1</text><text x="250" y="216" text-anchor="middle">Rf (distance along the plate)</text>';
-  g+='<text x="44" y="18">'+(pre?'Preview: not developed yet with these settings':'Densitogram at '+st.wl+' nm')+'</text>';
-  svg.innerHTML=g;
-}
-
-/* ---------- Lab rendering ---------- */
-function setGroup(id,val){
-  document.querySelectorAll('#'+id+' .choice').forEach(function(b){b.setAttribute('aria-checked',b.getAttribute('data-v')===val?'true':'false')});
-}
-function renderLab(){
-  var m=model();
-  setGroup('gsmp',st.smp); setGroup('gplate',st.plate); setGroup('gmp',st.mp);
-  setGroup('gsat',String(st.sat)); setGroup('gband',String(st.band)); setGroup('gload',String(st.load));
-  setGroup('gdev',String(st.dev)); setGroup('gwl',String(st.wl));
-  $('hmptxt').textContent=MP[st.mp].nm+'. Rf of paracetamol '+MP[st.mp].rf.pa.toFixed(2)+' in this mix (illustrative, not measured). Saturation: '+(st.sat>0?st.sat+' min':'none')+'.';
-  var rows='<tr><th scope="col">Compound</th><th scope="col">Spot distance</th><th scope="col">Rf</th><th scope="col">hRf</th></tr>';
-  ['pa','ca','ap'].forEach(function(id){
-    var p=m.peaks[id];
-    rows+='<tr><td>'+p.name+'</td><td class="calc">'+(p.rf*st.dev).toFixed(1)+' mm</td><td class="calc">'+p.rf.toFixed(2)+'</td><td class="calc">'+(p.rf*100).toFixed(0)+'</td></tr>';
+function renderChecklist(){
+  var keys=[
+    {k:'act',t:'Activate the plate at about 110 °C (about 30 min real time)'},
+    {k:'sat',t:'Saturate the chamber, '+ST.sat+' min with filter paper'},
+    {k:'app',t:'Apply '+ST.band+' mm bands, '+ST.vol+' µL each'},
+    {k:'dev',t:'Develop to a '+ST.dev+' mm front'},
+    {k:'dry',t:'Dry the plate'},
+    {k:'scan',t:'Scan at '+ST.wl+' nm'},
+    {k:'doc',t:'Document under 254 and 366 nm'}
+  ];
+  var ol=$('proc');ol.innerHTML='';
+  keys.forEach(function(s){
+    var idx=RUN.list.findIndex(function(x){return x.k===s.k});
+    var done=RUN.state==='done'||(idx<0&&RUN.state!=='idle')||(RUN.state!=='idle'&&idx>=0&&idx<RUN.i);
+    if(idx<0&&RUN.state==='idle') done=false;
+    var li=document.createElement('li');li.textContent=s.t;if(done)li.className='done';ol.appendChild(li);
   });
-  $('rft').innerHTML=rows;
-  $('rfnote').textContent='Rf = spot distance ÷ solvent front distance ('+st.dev+' mm). hRf = 100 × Rf. Values use the model for this mobile phase.';
-  drawDens(m);
-  var s=sstCalc(), html='<tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Limit</th><th scope="col">Pass?</th></tr>';
-  s.checks.forEach(function(c){html+='<tr><td>'+c.n+'</td><td class="calc">'+c.v+'</td><td>'+c.lim+'</td><td class="pf '+(c.ok?'ok':'bad')+'">'+(c.ok?'Pass':'Fail')+'</td></tr>'});
-  $('sst').innerHTML=html;
-  $('sstnote').querySelector('p').textContent=sstRun&&sstRun.ver===st.ver?(sstRun.pass?'System suitability was run at these settings and passed.':'System suitability was run at these settings and failed.'):'System suitability has not been run at these settings yet. The table shows what it would give now.';
-  $('rtxt').textContent=sampleRes?(sampleRes.ver===st.ver?sampleRes.txt:'Settings changed since the last sample. Run the plate again.'):'Develop and scan the plate, then run system suitability and quantify the unknown.';
-  var done=[true,st.sat>0,true,devVer===st.ver,!!(sstRun&&sstRun.ver===st.ver&&sstRun.pass),!!(sampleRes&&sampleRes.ver===st.ver&&sampleRes.ok)];
-  var labels=['Plate chosen and activated','Chamber saturated (not zero minutes)','Bands applied in the right place','Developed to the front and scanned at these settings','System suitability passed at these settings','Unknown quantified from the calibration'];
-  var first=done.indexOf(false), ol=$('proc'); ol.innerHTML='';
-  labels.forEach(function(text,i){
+  var li2=document.createElement('li');li2.textContent='Check system suitability';ol.appendChild(li2);
+  var li3=document.createElement('li');li3.textContent='Read the result against the monograph limits';ol.appendChild(li3);
+}
+function renderStages(){
+  var L=runList(),total=realTotal(L),k=(ST.speed==='q'?40:80)/total;
+  var box=$('astages');box.innerHTML='';
+  L.forEach(function(s,i){
     var li=document.createElement('li');
-    li.className=done[i]?'done':(i===first?'now':'');
-    var tk=document.createElement('span'); tk.className='tk'; tk.textContent=String(i+1);
-    var tx=document.createElement('span'); tx.textContent=text;
-    li.appendChild(tk); li.appendChild(tx); ol.appendChild(li);
+    li.textContent=(i+1)+'. '+s.t+' ('+fmt(s.real)+' min real, about '+fmt(Math.max(1.2,s.real*k))+' s here)';
+    box.appendChild(li);
   });
-  var running=AUTO.state==='run'||AUTO.state==='pause';
-  $('astart').disabled=running;
-  $('apause').disabled=!running;
-  $('apause').textContent=AUTO.state==='pause'?'Resume':'Pause';
-  var st2='';
-  if(AUTO.state==='idle') st2='Not started. Press Start to run the whole plate, from preparation to result.';
-  else if(AUTO.state==='run') st2='Step '+(Math.max(0,AUTO.stage)+1)+' of '+QS.length+': '+QS[Math.max(0,AUTO.stage)].t;
-  else if(AUTO.state==='pause') st2='Paused. Press Resume to carry on.';
-  else st2='Done. The result is in the Result box below.';
-  $('astatus').textContent=st2;
-  $('aprog').style.width=(Math.min(1,AUTO.el/QTOTAL)*100).toFixed(1)+'%';
-  document.querySelectorAll('#astages li').forEach(function(li,i){
-    li.className=(AUTO.state==='done'||i<AUTO.stage)?'done':(i===AUTO.stage&&running?'on':'');
-  });
-  LOCK.forEach(function(el){el.disabled=running});
-  $('bdev').disabled=running;
-  $('bsst').disabled=running;
-  $('bquant').disabled=running;
 }
-var LOCK=[];
+function renderLabels(){
+  var M=MODEL;
+  var a=scfActive();
+  var c=M.smp==='scf'?('From the extract: '+ST.w+' mg × '+a.P.toFixed(1)+' % ÷ '+ST.fv+' mL = '+M.concT.toFixed(1)+' µg/mL. Per band ('+ST.vol+' µL): '+fmt(M.concT*ST.vol)+' ng of caffeine.'):
+         (M.concT+' µg/mL × '+ST.vol+' µL = '+fmt(M.concT*ST.vol)+' ng per band.');
+  $('concnote').textContent=c;
+  document.querySelectorAll('#gconc .choice').forEach(function(b){b.setAttribute('aria-disabled',ST.smp==='scf'?'true':'false');b.style.opacity=ST.smp==='scf'?'.5':''});
+  $('hmptxt').textContent=MPD[ST.mp].note+' Solvent: '+MPD[ST.mp].nm+'.';
+  $('pcap').textContent=(M.plate==='alu'?'Aluminium':'Glass')+' plate, 20 × 10 cm, F254. '+M.band+' mm bands, '+M.vol+' µL. Front to '+M.D+' mm. Saturation '+M.sat+' min. Scan at '+M.wl+' nm.';
+  $('scfstatus').textContent=(SCF.src==='site'&&SCF.loaded)?('From the SFE page: '+(SCF.loaded.plant||'extract')+', '+fmt(a.E)+' mg extract, caffeine '+fmt(SCF.loaded.caf)+' mg ('+a.P.toFixed(1)+' % of the extract).'):('Using your typed values: '+fmt(a.E)+' mg extract, caffeine purity '+a.P.toFixed(1)+' %.');
+  var caf=a.E*a.P/100;
+  $('scfcalc').textContent='Test portion '+ST.w+' mg made up to '+ST.fv+' mL gives '+M.concT.toFixed(1)+' µg/mL caffeine. The extract holds '+fmt(caf)+' mg caffeine in total ('+a.E+' mg × '+a.P.toFixed(1)+' %). Recovery is checked against that total.';
+  var info=[['Source',SCF.src==='site'&&SCF.loaded?'SFE page (this browser)':'Typed in'],['Extract, mg',fmt(a.E)],['Caffeine, mg',fmt(caf)],['Caffeine, % of extract',a.P.toFixed(1)],['Theobromine, mg (trace)',fmt(a.T)]];
+  if(SCF.loaded&&SCF.loaded.yieldPct!=null) info.push(['Yield vs expected, %',fmt(SCF.loaded.yieldPct)]);
+  table('scfinfo',['Item','Value'],info.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>'}));
+  $('dcap').textContent=M.peaks.length?M.peaks.map(function(p){return p.name+': Rf '+p.rf.toFixed(2)+', peak area '+Math.round(p.A)+' AU·Rf'}).join('. ')+'.':'No compound here absorbs at this wavelength, so there is no peak.';
+}
 
-/* ---------- Actions ---------- */
-function changed(){
-  st.ver++; sstRun=null; sampleRes=null; devVer=-1; dirty=true;
+/* ---------- Run: real stages, compressed to the chosen speed ---------- */
+function showRunMsg(t){var m=$('runmsg');m.hidden=!t;m.textContent=t||''}
+function startRun(){
+  if(RUN.state==='run') return;
+  if(RUN.state==='pause'){RUN.state='run';return}
+  var L=runList(),total=realTotal(L),k=(ST.speed==='q'?40:80)/total;
+  RUN.list=L;RUN.dur=L.map(function(s){return Math.max(1.2,s.real*k)});
+  RUN.k=k;RUN.total=total;RUN.i=0;RUN.t=0;RUN.elapsed=0;RUN.state='run';RES=null;
+  showRunMsg('');
+  DIRTY=true;
 }
-function applyDefaults(){
-  st.smp='mix';st.plate='glass';st.mp='tea';st.sat=20;st.band=8;st.load=400;st.dev=70;st.wl=254;
-  st.ver++; devVer=-1; sstRun=null; sampleRes=null; dirty=true;
-}
-function enterStage(i){
-  if(i===0) applyDefaults();
-  if(i===2) devVer=st.ver;
-  if(i===4){sstRun=sstCalc();sampleRes=sampleResult()}
-}
-function advanceQuick(){
-  var t=AUTO.el, acc=0, idx=QS.length;
-  for(var i=0;i<QS.length;i++){if(t<acc+QS[i].d){idx=i;break}acc+=QS[i].d}
-  var target=idx===QS.length?QS.length-1:idx;
-  while(AUTO.stage<target){AUTO.stage++;enterStage(AUTO.stage)}
-  if(idx===QS.length){AUTO.state='done'}
-}
-function startQuick(){
-  if(AUTO.state==='run'||AUTO.state==='pause') return;
-  AUTO.state='run';AUTO.el=0;AUTO.stage=-1;sstRun=null;sampleRes=null;devVer=-1;dirty=true;
+function advanceRun(dt){
+  if(RUN.state!=='run')return;
+  RUN.t+=dt;RUN.elapsed+=dt;
+  while(RUN.state==='run'&&RUN.t>=RUN.dur[RUN.i]){
+    RUN.t-=RUN.dur[RUN.i];RUN.i++;
+    if(RUN.i>=RUN.list.length){
+      RUN.i=RUN.list.length-1;RUN.state='done';RUN.t=0;
+      RES=resultFor(MODEL);
+      renderTables();
+    }
+  }
 }
 function resetRun(){
-  AUTO.state='idle';AUTO.el=0;AUTO.stage=-1;
-  sstRun=null;sampleRes=null;devVer=-1;st.ver++;dirty=true;
+  RUN.state='idle';RUN.i=0;RUN.t=0;RUN.elapsed=0;RES=null;showRunMsg('');
+  renderTables();DIRTY=true;
 }
+function updateRunUI(){
+  var st=RUN.state,running=st==='run'||st==='pause';
+  var realNow=st==='idle'?0:(st==='done'?RUN.total:RUN.elapsed/RUN.k);
+  $('clock').textContent='Bench clock: '+Math.round(Math.min(RUN.total||MODEL.realTotal,realNow))+' of about '+(RUN.total||MODEL.realTotal)+' min real time';
+  var tot=RUN.dur.reduce(function(a,b){return a+b},0)||1;
+  var doneS=RUN.dur.slice(0,RUN.i).reduce(function(a,b){return a+b},0)+(running?RUN.t:0);
+  $('aprog').style.width=(st==='done'?100:(st==='idle'?0:clamp(doneS/tot*100,0,100)))+'%';
+  $('astatus').textContent=st==='idle'?'Ready. Press Start.':(st==='done'?'Done. The densitogram and the result are below.':(RUN.list[RUN.i].t+(st==='pause'?' (paused)':'…')));
+  var lis=$('astages').children;
+  for(var i=0;i<lis.length;i++){
+    lis[i].className=(st==='done'||(st!=='idle'&&i<RUN.i))?'done':((running&&i===RUN.i)?'now':'');
+  }
+  $('apause').disabled=!running;
+  $('apause').textContent=st==='pause'?'Resume':'Pause';
+  var rig=running?RUN.list[RUN.i].rig:(st==='done'?'doc':null);
+  document.querySelectorAll('#rigbtns .rigb').forEach(function(b){b.classList.toggle('now',b.getAttribute('data-id')===rig)});
+  renderChecklistLive();
+}
+function renderChecklistLive(){
+  if(RUN.state==='run'||RUN.state==='pause'||RUN.state==='done') renderChecklist();
+}
+function drawAll(){
+  var V=viewNow();
+  drawPlate(MODEL,V);
+  drawDens(MODEL,V);
+  updateRunUI();
+}
+function changed(){
+  guard('change',function(){
+    ST.ver++;
+    if(RUN.state!=='idle'){
+      var wasRun=RUN.state==='run'||RUN.state==='pause';
+      RUN.state='idle';RUN.i=0;RUN.t=0;RUN.elapsed=0;
+      showRunMsg(wasRun?'Settings changed, so the run stopped. Press Start to run the plate again with the new settings.':'');
+    }
+    RES=null;
+    MODEL=compute();
+    renderStages();renderTables();renderLabels();
+    DIRTY=true;drawAll();
+  });
+}
+function setGroup(gid,v){
+  var map={gplate:['plate',String],gsmp:['smp',String],gmp:['mp',String],gsat:['sat',Number],gband:['band',Number],gvol:['vol',Number],gconc:['conc',Number],gdev:['dev',Number],gwl:['wl',Number],gw:['w',Number],gv:['fv',Number]};
+  if(gid==='gconc'&&ST.smp==='scf') return;
+  var def=map[gid];if(!def)return;
+  ST[def[0]]=def[1](v);
+  document.querySelectorAll('#'+gid+' .choice').forEach(function(x){x.setAttribute('aria-checked',x.getAttribute('data-v')===String(v)?'true':'false')});
+  changed();
+}
+
+/* ---------- SCF extract: load from this browser, or type the values ---------- */
+function loadScf(silent){
+  var msg=silent?null:$('scfmsg');
+  var raw=null;
+  try{raw=window.localStorage.getItem(SCFKEY)}catch(e){
+    SCF.loaded=null;
+    if(msg) msg.textContent='This browser will not let the page read a saved extract. Type the values below instead.';
+    return false;
+  }
+  if(raw==null){
+    SCF.loaded=null;
+    if(msg) msg.textContent='No extract is saved in this browser. Type the values below, or make one on the SFE page first.';
+    return false;
+  }
+  var d=null;try{d=JSON.parse(raw)}catch(e){d=null}
+  var good=d&&typeof d==='object'&&d.v===1&&isNum(d.extractMg)&&d.extractMg>0&&isNum(d.caffeineMg)&&d.caffeineMg>=0&&d.caffeineMg<=d.extractMg;
+  if(!good){
+    SCF.loaded=null;
+    if(msg) msg.textContent='The saved extract is in a form this page does not read. Type the values below instead.';
+    return false;
+  }
+  var theo=0;
+  (Array.isArray(d.components)?d.components:[]).forEach(function(c){if(c&&typeof c.name==='string'&&/theobromine/i.test(c.name)&&isNum(c.mg))theo=c.mg});
+  SCF.loaded={E:d.extractMg,P:d.caffeineMg/d.extractMg*100,T:theo,caf:d.caffeineMg,plant:typeof d.plant==='string'?d.plant:'',yieldPct:isNum(d.yieldPctOfExpected)?d.yieldPctOfExpected:null};
+  SCF.src='site';
+  if(msg) msg.textContent='Loaded from the SFE page.';
+  return true;
+}
+function readManual(){
+  var E=Number($('mxE').value),P=Number($('mxP').value),tRaw=$('mxT').value.trim(),T=tRaw===''?0:Number(tRaw);
+  var bad=[],text='';
+  function fail(id,t){bad.push(id);if(!text)text=t}
+  if(!(E>0&&E<=5000)) fail('mxE','Extract weight should be above 0 and up to 5000 mg.');
+  if(!(P>0&&P<=100)) fail('mxP','Caffeine purity should be above 0 and up to 100 %.');
+  if(!(T>=0&&(E>0?T<=E:true))) fail('mxT','Theobromine should be 0 or more, and no more than the extract weight.');
+  ['mxE','mxP','mxT'].forEach(function(id){$(id).setAttribute('aria-invalid',bad.indexOf(id)>=0?'true':'false')});
+  return {ok:!bad.length,E:E,P:P,T:T,msg:text};
+}
+
+/* ---------- Custom mixture rows ---------- */
+function checkRow(r){
+  var name=String(r.name||'').trim(),bad=[],msg='';
+  function fail(f,t){bad.push(f);if(!msg)msg=t}
+  if(!name||name.length>40) fail('name','Give the compound a name, up to 40 letters.');
+  var uvRaw=String(r.uv).trim(),uv=uvRaw===''?null:Number(uvRaw);
+  if(uv!==null&&!(uv>=190&&uv<=800)) fail('uv','UV maximum should be between 190 and 800 nm. Leave it blank if the compound does not absorb UV.');
+  var lpRaw=String(r.logp).trim(),logp=Number(lpRaw);
+  if(lpRaw===''||!(logp>=-5&&logp<=8)) fail('logp','logP is usually between -5 and 8. Use a negative number for a polar compound.');
+  var pka=null;
+  if(r.type!=='n'){var pkRaw=String(r.pka).trim();pka=Number(pkRaw);if(pkRaw===''||!(pka>=0&&pka<=14)) fail('pka','Give the pKa, from 0 to 14, for an acid or a base.')}
+  var mwRaw=String(r.mw).trim(),mw=null;
+  if(mwRaw!==''){mw=Number(mwRaw);if(!(mw>=30&&mw<=2000)) fail('mw','Molar mass should be between 30 and 2000 g/mol, or left blank.')}
+  var relRaw=String(r.rel).trim(),rel=Number(relRaw);
+  if(relRaw===''||!(rel>0&&rel<=10)) fail('rel','Amount vs target should be above 0 and up to 10. Use 1 for the same amount as the target.');
+  return {ok:bad.length===0,bad:bad,msg:msg,d:{id:r.id,name:name,uv:uv,logp:logp,type:r.type,pka:pka,mw:mw,rel:rel,role:r.role}};
+}
+function buildRow(r){
+  var fs=document.createElement('fieldset');fs.className='crow';fs.id='row-'+r.id;
+  var lg=document.createElement('legend');lg.textContent='Compound';fs.appendChild(lg);
+  var wrap=document.createElement('div');wrap.className='fields';fs.appendChild(wrap);
+  var ctl={};
+  function field(key,label,kind){
+    var l=document.createElement('label');var s=document.createElement('span');s.textContent=label;l.appendChild(s);
+    var el;
+    if(kind==='select'){
+      el=document.createElement('select');
+      var opts=key==='type'?[['n','Neutral'],['a','Acid'],['b','Base']]:[['active','Active'],['co-extractive','Co-extractive'],['excipient','Excipient'],['impurity','Impurity']];
+      opts.forEach(function(o){var op=document.createElement('option');op.value=o[0];op.textContent=o[1];el.appendChild(op)});
+    } else {
+      el=document.createElement('input');
+      el.type=kind==='number'?'number':'text';
+      if(kind==='number'){el.inputMode='decimal';el.step='any'}
+    }
+    el.id=key+'-'+r.id;
+    el.value=r[key]==null?'':String(r[key]);
+    el.addEventListener('input',function(){onRow(r)});
+    el.addEventListener('change',function(){onRow(r)});
+    l.appendChild(el);wrap.appendChild(l);ctl[key]=el;
+  }
+  field('name','Name','text');
+  field('uv','UV max, nm (blank if none)','number');
+  field('logp','logP (polarity)','number');
+  field('type','Neutral, acid or base','select');
+  field('pka','pKa (acid or base)','number');
+  field('mw','Molar mass, g/mol (optional)','number');
+  field('rel','Amount vs target (1 = same)','number');
+  field('role','Role','select');
+  ctl.type.value=r.type;ctl.role.value=r.role;
+  r.ctl=ctl;
+  var err=document.createElement('p');err.className='errt';err.id='e-'+r.id;err.setAttribute('role','status');fs.appendChild(err);
+  var rm=document.createElement('button');rm.type='button';rm.className='btn rm';rm.textContent='Remove this compound';
+  rm.addEventListener('click',function(){
+    CUST=CUST.filter(function(x){return x!==r});
+    fs.remove();updateTargetList();changed();
+  });
+  fs.appendChild(rm);
+  $('crows').appendChild(fs);
+}
+function onRow(r){
+  var c=r.ctl;
+  ['name','uv','logp','type','pka','mw','rel','role'].forEach(function(k){r[k]=c[k].value});
+  c.pka.disabled=r.type==='n';
+  var res=checkRow(r);
+  r.ok=res.ok;r.d=res.d;
+  ['name','uv','logp','type','pka','mw','rel','role'].forEach(function(k){
+    c[k].setAttribute('aria-invalid',res.bad.indexOf(k)>=0?'true':'false');
+  });
+  $('e-'+r.id).textContent=res.msg;
+  var invalid=CUST.filter(function(x){return !x.ok}).length;
+  $('cmsg').textContent=invalid?(invalid+(invalid===1?' row needs':' rows need')+' fixing. Only valid compounds are used on the plate.'):'';
+  updateTargetList();
+  changed();
+}
+function addRow(p){
+  if(CUST.length>=5){$('cmsg').textContent='Five compounds is the most this page takes. Remove one first.';return}
+  var r={id:'c'+(++CID),name:p?p.name:'',uv:p&&p.uv!=null?p.uv:'',logp:p?p.logp:'',type:p?p.type:'n',pka:p&&p.pka!=null?p.pka:'',mw:p&&p.mw!=null?p.mw:'',rel:p?p.rel:1,role:p?p.role:'active',ok:false,d:null};
+  CUST.push(r);
+  buildRow(r);
+  onRow(r);
+}
+function updateTargetList(){
+  var sel=$('ctarget');sel.innerHTML='';
+  var valid=CUST.filter(function(r){return r.ok});
+  valid.forEach(function(r){var o=document.createElement('option');o.value=r.id;o.textContent=r.d.name;sel.appendChild(o)});
+  if(!valid.some(function(r){return r.id===ST.target})) ST.target=valid.length?valid[0].id:'';
+  sel.value=ST.target;
+}
+
+/* ---------- Rig: tappable parts ---------- */
+function buildRigs(){
+  var box=$('rigbtns');box.innerHTML='';
+  RIGS.forEach(function(p){
+    var b=document.createElement('button');b.type='button';b.className='rigb';b.setAttribute('data-id',p.id);b.setAttribute('aria-pressed','false');
+    b.innerHTML='<svg viewBox="0 0 44 44" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">'+p.ic+'</svg><span><b>'+esc(p.name)+'</b><span>'+esc(p.short)+'</span></span>';
+    b.addEventListener('click',function(){showRig(p.id)});
+    box.appendChild(b);
+  });
+}
+function showRig(id){
+  var p=RIGS.filter(function(x){return x.id===id})[0];if(!p)return;
+  document.querySelectorAll('#rigbtns .rigb').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-id')===id?'true':'false')});
+  $('rigttl').textContent=p.name;
+  $('rigfn').textContent=p.fn;
+  var ul=$('rigwrong');ul.innerHTML='';
+  p.wrong.forEach(function(w){var li=document.createElement('li');li.textContent=w;ul.appendChild(li)});
+  var cut=$('rigcut');cut.innerHTML='';
+  var src=document.getElementById('m-'+id);
+  if(src){
+    var c=src.cloneNode(true);c.removeAttribute('id');c.classList.add('open');
+    var see=c.querySelector('.see');if(see)see.parentNode.removeChild(see);
+    var vw=c.querySelector('.vw');if(vw)vw.textContent='Inside view';
+    cut.appendChild(c);
+  }
+  $('rigpanel').hidden=false;
+}
+
+/* ---------- Explain and mode switch ---------- */
 function setMode(m){
   document.body.setAttribute('data-mode',m);
   $('mx-explain').setAttribute('aria-pressed',m==='explain'?'true':'false');
   $('mx-lab').setAttribute('aria-pressed',m==='lab'?'true':'false');
-  dirty=true;dirtyE=true;
+  dirtyE=true;DIRTY=true;
 }
 
-/* ---------- Frame loop: real elapsed time, capped; each part guarded ---------- */
-var last=0;
-function frame(ms){
-  requestAnimationFrame(frame);
-  var dt=last?Math.min(0.25,Math.max(0,(ms-last)/1000)):0;
-  last=ms;
-  guard('clock',function(){
-    if(AUTO.state==='run'){AUTO.el+=dt*AUTO.speed;advanceQuick();dirty=true}
-  });
-  guard('explain',function(){
-    if(playing){playAcc+=dt;if(playAcc>=4){playAcc=0;showStep(cur+1)}}
-  });
-  guard('draw',function(){
-    if(dirtyE){renderExplain();dirtyE=false}
-    if(dirty&&document.body.getAttribute('data-mode')==='lab'){dirty=false;renderLab()}
-  });
-}
-
-/* ---------- Build and bind ---------- */
-function buildPage(){
+function buildMain(){
   var chips=$('chips');
-  S.forEach(function(s,i){
-    var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=(i+1)+'. '+s.c;
-    b.onclick=function(){showStep(i)};chips.appendChild(b);
-  });
+  S.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=(i+1)+'. '+s.c;b.onclick=function(){showStep(i)};chips.appendChild(b)});
   $('diagram').innerHTML=DIAG;
   $('diagram').querySelectorAll('.part').forEach(function(g){
     g.style.cursor='pointer';
@@ -1036,49 +1512,68 @@ function buildPage(){
   $('mx-explain').onclick=function(){setMode('explain')};
   $('mx-lab').onclick=function(){setMode('lab')};
 
-  var stages=$('astages');
-  QS.forEach(function(q,i){var li=document.createElement('li');li.textContent=(i+1)+'. '+q.t;stages.appendChild(li)});
-
-  var setters={
-    gsmp:function(v){st.smp=v;changed()},
-    gplate:function(v){st.plate=v;changed()},
-    gmp:function(v){st.mp=v;changed()},
-    gsat:function(v){st.sat=Number(v);changed()},
-    gband:function(v){st.band=Number(v);changed()},
-    gload:function(v){st.load=Number(v);changed()},
-    gdev:function(v){st.dev=Number(v);changed()},
-    gwl:function(v){st.wl=Number(v);changed()}
-  };
-  Object.keys(setters).forEach(function(gid){
-    document.querySelectorAll('#'+gid+' .choice').forEach(function(b){
-      b.onclick=function(){setters[gid](b.getAttribute('data-v'))};
-      LOCK.push(b);
+  document.querySelectorAll('[role=radiogroup] .choice').forEach(function(b){
+    b.addEventListener('click',function(){
+      var gid=b.parentNode.id;
+      if(gid==='aspeed'){
+        ST.speed=b.getAttribute('data-v');
+        document.querySelectorAll('#aspeed .choice').forEach(function(x){x.setAttribute('aria-checked',x===b?'true':'false')});
+        renderStages();
+        return;
+      }
+      setGroup(gid,b.getAttribute('data-v'));
     });
   });
-  document.querySelectorAll('#aspeed .choice').forEach(function(b){
-    LOCK.push(b);
-    b.onclick=function(){
-      AUTO.speed=b.getAttribute('data-v')==='1'?1:0.45;
-      document.querySelectorAll('#aspeed .choice').forEach(function(x){x.setAttribute('aria-checked',x===b?'true':'false')});
-      dirty=true;
-    };
-  });
-  $('astart').onclick=function(){startQuick();dirty=true};
+  $('astart').onclick=function(){startRun();DIRTY=true};
   $('apause').onclick=function(){
-    if(AUTO.state==='run'){AUTO.state='pause'}
-    else if(AUTO.state==='pause'){AUTO.state='run'}
-    dirty=true;
+    if(RUN.state==='run')RUN.state='pause';
+    else if(RUN.state==='pause')RUN.state='run';
+    DIRTY=true;
   };
   $('areset').onclick=function(){resetRun()};
-
-  $('bdev').onclick=function(){
-    if(st.sat===0){$('bnote').textContent='Saturate the chamber first. Without it the front and the spots are uneven.';dirty=true;return}
-    devVer=st.ver;sstRun=null;sampleRes=null;$('bnote').textContent='';dirty=true;
+  $('scfload').onclick=function(){if(loadScf(false)){setGroup('gsmp','scf')}else{renderLabels()}};
+  $('mxApply').onclick=function(){
+    var r=readManual();
+    $('mxmsg').textContent=r.msg;
+    if(!r.ok) return;
+    SCF.man={E:r.E,P:r.P,T:r.T};SCF.src='manual';
+    $('mxmsg').textContent='Using your typed values. Nothing is saved on this page.';
+    setGroup('gsmp','scf');
   };
-  $('bsst').onclick=function(){sstRun=sstCalc();dirty=true};
-  $('bquant').onclick=function(){sampleRes=sampleResult();dirty=true};
-  LOCK.push($('bdev'),$('bsst'),$('bquant'));
+  ['mxE','mxP','mxT'].forEach(function(id){$(id).addEventListener('input',function(){var r=readManual();$('mxmsg').textContent=r.msg})});
+  $('cadd-pa').onclick=function(){addRow(CMP.pa)};
+  $('cadd-ca').onclick=function(){addRow(CMP.ca)};
+  $('cadd-ib').onclick=function(){addRow(CMP.ib)};
+  $('cadd-blank').onclick=function(){addRow(null)};
+  $('ctarget').addEventListener('change',function(){ST.target=$('ctarget').value;changed()});
 
+  var stages=$('astages');stages.innerHTML='';
+  buildRigs();
+  showRig('plate');
+  buildQuiz();
+}
+
+/* ---------- Frame loop: request the next frame first; each part guarded ---------- */
+function frame(ms){
+  requestAnimationFrame(frame);
+  var dt=lastT?Math.min(1,Math.max(0,(ms-lastT)/1000)):0;
+  lastT=ms;
+  guard('play',function(){
+    if(playing){playAcc+=dt;if(playAcc>=4){playAcc=0;showStep(cur+1)}}
+  });
+  guard('explain',function(){if(dirtyE){renderExplain();dirtyE=false}});
+  guard('run',function(){if(RUN.state==='run'){advanceRun(dt);DIRTY=true}});
+  guard('draw',function(){if(DIRTY){DIRTY=false;drawAll()}});
+}
+
+/* ---------- Start ---------- */
+guard('build',buildMain);
+guard('explain-first',function(){showStep(0)});
+guard('rows',function(){addRow(CMP.pa);addRow(CMP.ca)});
+guard('model',function(){MODEL=compute();renderStages();renderTables();renderLabels();DIRTY=true});
+guard('scf',function(){if(loadScf(true))setGroup('gsmp','scf')});
+requestAnimationFrame(frame);
+function buildQuiz(){
   /* Quiz: same pattern as the SFE self-test */
   var Q=[
   {q:'The stationary phase in HPTLC is commonly:',o:['Reversed-phase C18 silica','Silica gel 60 F254 on glass or aluminium','Cellulose paper only'],a:1,
@@ -1140,8 +1635,9 @@ function buildPage(){
   }
 
   /* Machines: outside view or cutaway, from the button or a tap on the picture */
-  document.querySelectorAll('article.mc').forEach(function(card){
+  document.querySelectorAll('#machines article.mc').forEach(function(card){
     var btn=card.querySelector('.see'), svg=card.querySelector('svg'), vw=card.querySelector('.vw');
+    if(!btn||!svg||!vw)return;
     function flip(){
       var on=!card.classList.contains('open');
       card.classList.toggle('open',on);
@@ -1153,9 +1649,5 @@ function buildPage(){
     svg.addEventListener('click',flip);
   });
 }
-
-guard('build',buildPage);
-guard('explain-first',function(){showStep(0)});
-requestAnimationFrame(frame);
 })();
 </script></body></html>
