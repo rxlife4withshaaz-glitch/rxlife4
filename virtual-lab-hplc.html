@@ -7,7 +7,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>HPLC Virtual Lab | RxLife4</title>
-<meta name="description" content="RxLife4 HPLC Virtual Lab: the parts of an HPLC in flow order, a run you set up yourself (mobile phase, column, flow, wavelength, injection), system suitability and an assay.">
+<meta name="description" content="RxLife4 HPLC Virtual Lab: the parts of an HPLC in flow order, then a run you set up yourself with live chromatogram, system suitability, your own compounds and an SCF extract assay.">
 <link rel="canonical" href="https://rxlife4withshaaz-glitch.github.io/rxlife4/virtual-lab-hplc.html">
 <link rel="icon" type="image/webp" href="assets/img/logo.webp">
 <meta name="theme-color" content="#0B1F4B">
@@ -15,402 +15,173 @@
 <meta property="og:site_name" content="RxLife4">
 <meta property="og:url" content="https://rxlife4withshaaz-glitch.github.io/rxlife4/virtual-lab-hplc.html">
 <meta property="og:title" content="HPLC Virtual Lab | RxLife4">
-<meta property="og:description" content="HPLC in flow order, then set up a run yourself: mobile phase, column, flow, wavelength, system suitability and an assay.">
+<meta property="og:description" content="HPLC in flow order, then a live run you set up yourself: mobile phase, column, flow, wavelength, system suitability and an assay.">
 <meta property="og:image" content="https://rxlife4withshaaz-glitch.github.io/rxlife4/assets/img/logo-full.webp">
 <meta property="og:image:alt" content="RxLife4 logo">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="HPLC Virtual Lab | RxLife4">
-<meta name="twitter:description" content="HPLC in flow order, then set up a run yourself: mobile phase, column, flow, wavelength, system suitability and an assay.">
+<meta name="twitter:description" content="HPLC in flow order, then a live run you set up yourself: mobile phase, column, flow, wavelength, system suitability and an assay.">
 <meta name="twitter:image" content="https://rxlife4withshaaz-glitch.github.io/rxlife4/assets/img/logo-full.webp">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&display=swap" rel="stylesheet">
 <style>
-:root{
-  color-scheme:light;
-  --bg:#dce9e7;--panel:#f6fbfa;--ink:#10302e;--muted:#4f6e6a;--line:#a9c7c2;
-  --acc:#0b7a70;--on:#ffffff;--ok:#17703a;--bad:#a8402a;
-  --solid:#d6e3e8;--liq:#cfe6ee;--gas:#efeadc;--sc:#f5d5c0;
-  --stage-a:#1d4f4b;--stage-b:#061a1b;--stage-ink:#d9f2ee;
-  --unit:#c4d5d2;--hot:#d9622b;--amber:#c98a12;--powder:#8a5a2b;
-  --font:'Bricolage Grotesque',system-ui,sans-serif;
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-hyv-theme="light"]){
-    color-scheme:dark;
-    --bg:#0d2524;--panel:#143331;--ink:#e2f3f0;--muted:#9bbdb8;--line:#35615d;
-    --acc:#4fd1c0;--on:#06201e;--ok:#6fd98f;--bad:#ff9a7a;
-    --solid:#1f3c42;--liq:#17404a;--gas:#2a2c26;--sc:#4a2e25;
-    --unit:#2a4b48;--hot:#ff9a5c;--amber:#f0b43c;--powder:#a06f3a;
-  }
-}
-:root[data-hyv-theme="dark"]{
-  color-scheme:dark;
-  --bg:#0d2524;--panel:#143331;--ink:#e2f3f0;--muted:#9bbdb8;--line:#35615d;
-  --acc:#4fd1c0;--on:#06201e;--ok:#6fd98f;--bad:#ff9a7a;
-  --solid:#1f3c42;--liq:#17404a;--gas:#2a2c26;--sc:#4a2e25;
-  --unit:#2a4b48;--hot:#ff9a5c;--amber:#f0b43c;--powder:#a06f3a;
-}
-*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#0B1F4B;--teal:#25E0C4;--cream:#F5EFE0;--line:#D7CFBA;--bg:#FBF8F0;--card:#FFFFFF;--ink:#0B1F4B;--mut:#4A5673;--grid:#E5DDC9;--chart:#0B1F4B;--warn:#8A4B00;--bad:#A3261C;--ok:#136B50;--soft:#EFE8D6;--accent:#0E7C6B}
+@media (prefers-color-scheme:dark){:root{--bg:#0D1830;--card:#14224A;--ink:#F5EFE0;--mut:#B9C2D9;--line:#2B3D6B;--grid:#2B3D6B;--chart:#F5EFE0;--warn:#FFB36B;--bad:#FF8A80;--ok:#6EE7B7;--soft:#1B2B57;--accent:#25E0C4}}
+:root[data-hyv-theme="dark"]{--bg:#0D1830;--card:#14224A;--ink:#F5EFE0;--mut:#B9C2D9;--line:#2B3D6B;--grid:#2B3D6B;--chart:#F5EFE0;--warn:#FFB36B;--bad:#FF8A80;--ok:#6EE7B7;--soft:#1B2B57;--accent:#25E0C4}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;-webkit-text-size-adjust:100%;overflow-x:hidden}
+img{max-width:100%;height:auto}
+main{max-width:1080px;margin:0 auto;padding:14px 14px 40px}
+h1{font-size:clamp(1.55rem,4.2vw,2.3rem);line-height:1.12;margin:.2em 0 .3em;color:var(--ink)}
+h2{font-size:clamp(1.2rem,3vw,1.5rem);margin:1.2em 0 .4em}
+h3{font-size:1.05rem;margin:.2em 0 .5em}
+p{margin:.45em 0}
+.eyebrow{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:.4em 0 0}
+.lead{font-size:1.02rem;color:var(--ink)}
+.note{font-size:.9rem;color:var(--mut)}
+.plain li{margin:.35em 0}
 [hidden]{display:none!important}
-html{font-size:clamp(16px,calc(15px + .2vw),18px)}
-body{background:var(--bg);color:var(--ink);font:1rem/1.5 var(--font);padding:env(safe-area-inset-top,0) 16px env(safe-area-inset-bottom,0)}
-body[data-mode="lab"] .explain-only{display:none}
-body[data-mode="explain"] .lab-only{display:none}
-main{max-width:100%;min-width:0}
-section{padding:24px 0;border-top:1px solid var(--line);min-width:0}
-header{padding:20px 0 4px}
-.eyebrow{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
-h1{font-size:1.9rem;line-height:1.1;text-wrap:balance;margin:.3rem 0 .6rem}
-h2{font-size:1.25rem;line-height:1.2;text-wrap:balance;margin-bottom:.5rem}
-h3{font-size:1.05rem;line-height:1.25;margin-bottom:.35rem}
-p{text-wrap:pretty}
-.lead{color:var(--muted);max-width:68ch}
-ul.plain{padding-left:1.2em;max-width:68ch}
-ul.plain li{margin-top:.3rem}
-.note{font-size:.85rem;color:var(--muted);margin-top:10px;max-width:68ch}
-
-/* Mode switch */
-.modes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:14px}
-.mode{min-height:48px;padding:0 12px;border:1.5px solid var(--acc);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;min-width:0}
-.mode[aria-pressed="true"]{background:var(--acc);color:var(--on)}
-
-/* 3D bench */
-#stage{position:relative;height:500px;overflow:hidden;border-radius:12px;touch-action:none;cursor:grab;user-select:none;background:radial-gradient(ellipse at 50% 70%,var(--stage-a),var(--stage-b) 78%)}
-#stage:active{cursor:grabbing}
-#stage canvas{position:absolute;inset:0;display:block}
-.hint{position:absolute;left:12px;bottom:10px;font-size:.8rem;color:var(--stage-ink);pointer-events:none}
-#nogl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;color:var(--stage-ink)}
-#callout{position:absolute;left:0;top:0;display:none;transform:translate(-50%,-100%);width:max-content;max-width:70%;text-align:center;line-height:1.3;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--acc);border-radius:6px;padding:4px 10px;font-size:.85rem;font-weight:700}
-#callout::after{content:"";position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);border:6px solid transparent;border-bottom:0;border-top-color:var(--acc)}
-
-.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:14px}
-.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s ease}
-.stepline{font-size:.85rem;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:thin}
-.chip{flex:none;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);font:inherit;font-size:.85rem;font-weight:500;cursor:pointer;white-space:nowrap}
-.chip[aria-current="step"]{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:700}
-.chip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:700}
-#text{min-height:7.5rem;margin-top:12px}
-#text p{margin-top:.25rem;max-width:68ch}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
-.btn{min-height:44px;min-width:44px;padding:0 16px;border:1.5px solid var(--acc);border-radius:8px;background:none;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
-.btn.primary{background:var(--acc);color:var(--on)}
-.btn:disabled{opacity:.5;cursor:default}
-.btn:focus-visible,.chip:focus-visible,.opt:focus-visible,.mode:focus-visible,.choice:focus-visible,.tog:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-
-/* Phase diagram and sliders */
-.tiles{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));margin:12px 0 4px}
-.tile{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:10px 12px;min-width:0}
-.tile b{display:block;font-size:1.25rem;line-height:1.2;font-variant-numeric:tabular-nums}
-.tile span{font-size:.85rem;color:var(--muted)}
-.phase{display:block;width:100%;max-width:560px;height:auto;margin-top:10px}
-.lphase{max-width:420px}
-.phase text{font-family:var(--font);font-size:14px;fill:var(--muted)}
-.phase .ink{fill:var(--ink)}
-.phase .region{font-weight:700;fill:var(--ink)}
-.misprint{border:2px solid var(--acc);border-radius:8px;padding:10px 12px;margin:10px 0;font-size:.95rem;line-height:1.45}
-.phase .pt{font-size:13.5px;font-weight:700;fill:var(--ink)}
-.r-solid{fill:var(--solid)}
-.r-liq{fill:var(--liq)}
-.r-gas{fill:var(--gas)}
-.r-sc{fill:var(--sc)}
-.pill{fill:var(--panel);stroke:var(--ink);stroke-width:1}
-.axis{stroke:var(--muted);stroke-width:1}
-.guide{stroke:var(--muted);stroke-width:1;stroke-dasharray:4 4}
-.curve{fill:none;stroke:var(--ink);stroke-width:2.2}
-.dot{fill:var(--acc);stroke:var(--panel);stroke-width:2.5}
-.slider{display:grid;grid-template-columns:7rem minmax(0,1fr) 6.5rem;gap:10px;align-items:center;margin-top:10px}
-.slider input{width:100%;min-height:44px;accent-color:var(--acc);min-width:0}
-.slider output{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
-#state{margin-top:12px;font-weight:700}
-
-/* Lab mode */
-.alert{border:2px solid var(--bad);border-radius:12px;padding:12px 14px;background:var(--panel);margin-top:12px}
-.alert b{color:var(--bad)}
-.grp{border-top:1px solid var(--line);padding:18px 0 4px;display:grid;gap:10px;min-width:0}
-.grp h3{margin:0}
-.choices{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
-.choice{min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit;font-weight:500;text-align:left;cursor:pointer;min-width:0}
-.choice[aria-checked="true"]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);font-weight:700}
-.choice:disabled,.tog:disabled{opacity:.55;cursor:default}
-.togs{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
-.tog{min-height:56px;padding:6px 12px;border:1.5px solid var(--acc);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;cursor:pointer;text-align:left;min-width:0}
-.tog .tn{font-weight:700;overflow-wrap:anywhere}
-.tog .ts{font-size:.85rem;color:var(--muted)}
-.tog[aria-pressed="true"]{background:var(--acc);color:var(--on)}
-.tog[aria-pressed="true"] .ts{color:var(--on)}
-#rig{display:block;width:100%;max-width:520px;height:auto;margin:4px auto 0}
-#rig text{font-family:var(--font);font-size:15px;fill:var(--muted)}
-#rig text.ink{fill:var(--ink);font-weight:700}
-#rig text.st{fill:var(--ink)}
-#rig .pipe{fill:none;stroke:var(--line);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
-#rig .pipe.recyc{stroke-dasharray:8 6}
-#rig .pipe.on{stroke:var(--acc)}
-#rig .pipe.amb{stroke:var(--amber)}
-#rig .shell{stroke:#1b2629;stroke-width:2}
-#rig .valve{fill:var(--panel);stroke:var(--muted);stroke-width:2}
-#rig .valve.open{fill:var(--ok);stroke:var(--ok)}
-#rig .pool{fill:var(--liq);opacity:.9}
-#rig .pool.sc{fill:var(--sc)}
-#rig .powder{fill:var(--powder);opacity:0}
-#rig .powder.on{opacity:.9}
-#rig .sepfill{fill:var(--amber);opacity:.85}
-#rig .mol{fill:var(--acc)}
-#rig[data-ph="gas"] .mol{opacity:.55}
-#rig .fl{fill:var(--acc)}
-#rig .fl.amb{fill:var(--amber)}
-/* Tap frames: dashed when idle, solid and coloured for each state; the frame is the touch target */
-#rig .frame{fill:transparent;stroke:var(--line);stroke-width:1.5;stroke-dasharray:4 4;cursor:pointer}
-#rig .frame.on{stroke:var(--acc);stroke-dasharray:none;stroke-width:2.5}
-#rig .frame.cold{stroke:var(--liq);stroke-dasharray:none;stroke-width:2.5}
-#rig .frame.hot{stroke:var(--hot);stroke-dasharray:none;stroke-width:2.5}
-#rig .frame.amb{stroke:var(--amber);stroke-dasharray:none;stroke-width:2.5}
-#rig .frame.stall{stroke:var(--bad);stroke-dasharray:none;stroke-width:2.5}
-#rig .frame:focus{outline:none;stroke:var(--ink);stroke-dasharray:none;stroke-width:2.5}
-#rigpanel{margin-top:12px}
-#rigpanel .mhead h3{font-size:1rem}
-.gauges{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
-.gauge{min-width:0}
-.gl{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.9rem;color:var(--muted)}
-.gl output{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;font-size:1.1rem}
-.track{position:relative;height:14px;border-radius:7px;background:var(--line);margin-top:6px}
-.track i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:7px;background:var(--acc)}
-.track em{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);transform:translateX(-1px)}
-.track em.trip{background:var(--bad)}
-.badge-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.badge{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;font-weight:700;border:1.5px solid var(--line);background:var(--gas);color:var(--ink)}
-.badge.liq{background:var(--liq)}
-.badge.sc{background:var(--acc);border-color:var(--acc);color:var(--on)}
-.hintbox{border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--panel);min-width:0}
-.hintbox.warn{border-color:var(--bad)}
-.hintbox b{display:block;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
-.hintbox p{margin-top:2px}
-.hintbox.warn b{color:var(--bad)}
-.proc{list-style:none;display:grid;gap:4px;padding:0}
-.proc li{display:grid;grid-template-columns:1.9rem minmax(0,1fr);gap:10px;align-items:start;padding:6px 0;color:var(--muted)}
-.proc li.done{color:var(--ink)}
-.proc li.now{color:var(--ink);font-weight:700}
-.proc .tk{width:1.9rem;height:1.9rem;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:.85rem;font-weight:700;font-variant-numeric:tabular-nums}
-.proc li.done .tk{background:var(--ok);border-color:var(--ok);color:var(--on)}
-.proc li.now .tk{border-color:var(--acc);color:var(--acc)}
-
-/* Operating modes and facts */
-.cards{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);margin-top:12px}
-.card{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:14px 16px;min-width:0}
-.card p{max-width:60ch}
-
-/* Revision and self-test */
-.rev{border:1.5px solid var(--acc);border-radius:12px;padding:6px 18px;background:var(--panel);min-width:0}
-.rev ul{list-style:none}
-.rev li{padding:10px 0;border-top:1px solid var(--line)}
-.rev li:first-child{border-top:0}
-.rev b{font-weight:700}
-#result{margin-top:14px;padding-bottom:12px}
-#result h3{margin-top:12px}
-.auto .aclock{margin-top:12px;display:grid;gap:4px}
-.auto .aclock p{margin:0;font-variant-numeric:tabular-nums}
-.auto .aclock b{font-size:1.6rem;font-weight:800;margin:0 4px}
-.stages{list-style:none;margin-top:14px;display:grid;gap:6px}
-.stages li{padding:8px 10px;border-left:4px solid var(--line);color:var(--muted);font-size:.95rem;border-radius:4px}
-.stages li.done{color:var(--ink);border-left-color:var(--ok)}
-.stages li.on{color:var(--ink);font-weight:700;border-left-color:var(--acc);background:var(--panel)}
-.ymeter{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:14px}
-.ymeter label{font-weight:700}
-.ymeter progress{flex:1 1 160px;min-width:0;height:18px;accent-color:var(--acc)}
-.ymeter output{font-weight:700;font-variant-numeric:tabular-nums}
-#aend{margin-top:14px;padding-bottom:12px}
-#aend h3{margin-top:12px}
-.realtime ul{list-style:disc;padding-left:20px;margin-top:8px}
-.realtime li{border-top:0;padding:4px 0}
-.src{font-size:.8rem;color:var(--muted);overflow-wrap:anywhere}
-#rtitle{font-size:1.25rem;margin-top:10px}
-#ryield{font-weight:700;margin-top:6px}
-#ryieldn,#aendyn{margin-top:4px;margin-bottom:10px}
-.q{padding:14px 0;border-top:1px solid var(--line)}
-.q:first-of-type{border-top:0}
-.q p{font-weight:700;margin-bottom:8px}
-.opts{display:grid;gap:8px}
-.opt{min-height:44px;text-align:left;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit;cursor:pointer}
-.opt:disabled{cursor:default}
-.opt.right{border:2px solid var(--ok);color:var(--ok);font-weight:700}
-.opt.wrong{border:2px solid var(--bad);color:var(--bad);font-weight:700}
-.fb{min-height:1.5em;margin-top:6px;font-size:.9rem}
-.fb.ok{color:var(--ok)}
-.fb.bad{color:var(--bad)}
-#score{font-weight:700;margin-top:6px}
-footer{border-top:1px solid var(--line);padding:18px 0 28px;font-size:.85rem;color:var(--muted)}
-
-/* Machines: each one outside, and a cutaway with See inside */
-.mcs{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);margin-top:14px}
-.mc{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:12px;min-width:0;display:grid;gap:8px;align-content:start}
-.mhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
-.mhead h3{margin:0}
-.vw{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.mc.open .vw{color:var(--acc)}
-.tag{font-size:.85rem;color:var(--muted)}
-.mc figure{margin:0;min-width:0}
-.mc svg{display:block;width:100%;height:auto;border-radius:8px;cursor:pointer}
-.mc svg text{font:600 17px/1 var(--font);fill:#e8f3f3;paint-order:stroke;stroke:#0b1417;stroke-width:3px;stroke-linejoin:round}
-.mc svg text.lbk{fill:#0f2226;stroke:none;paint-order:normal}
-.mc .shell{stroke:#1b2629;stroke-width:2}
-.mc .in{display:none}
-.mc.open .in{display:inline}
-.mc.open .ext{display:none}
-.mc.open .shell{fill-opacity:.22;stroke-opacity:.9}
-.see{min-height:44px;padding:0 14px;border:1.5px solid var(--acc);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;justify-self:start}
-.see[aria-pressed="true"]{background:var(--acc);color:var(--on)}
-.mc .plainl{font-weight:500;max-width:60ch}
-.mc .exam{font-size:.9rem;color:var(--muted);border-top:1px solid var(--line);padding-top:8px;max-width:60ch}
-.mc .exam b{color:var(--ink)}
-/* Inside view in the model area: the same cutaway, classes and animations as the card */
-#stage{touch-action:none}
-.mpanel{position:absolute;left:8px;right:8px;bottom:8px;z-index:3;display:grid;gap:8px;align-content:start;max-height:calc(100% - 16px);overflow:hidden;padding:10px;box-shadow:0 8px 24px rgba(0,0,0,.28)}
-.mp-head{display:flex;justify-content:space-between;align-items:center;gap:8px;min-width:0}
-.mp-head h3{margin:0;font-size:1rem;min-width:0}
-.mp-x{flex:none;min-width:44px;min-height:44px;padding:0 12px;border:1.5px solid var(--acc);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
-.mp-fig{min-width:0}
-.mpanel figure{display:flex;justify-content:center}
-.mpanel svg{height:170px;width:auto;max-width:100%}
-.mpanel .exam{padding-top:6px}
-.mp-txt{min-width:0}
-@media (min-width:640px){
-  #stage{height:420px}
-  .mpanel{grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:start}
-  .mp-head{grid-column:1/-1}
-}
-@media (prefers-reduced-motion:no-preference){
-  .pist{animation:pistonX 3s ease-in-out infinite}
-  .flw{stroke-dasharray:4 8;animation:flowDash .9s linear infinite}
-  .fall{animation:fall 2.6s linear infinite}
-  .rise{animation:rise 2.4s linear infinite}
-  .drift{animation:drift 3.4s ease-in-out infinite}
-  .diss{animation:dissolve 2.4s ease-in infinite;transform-box:fill-box;transform-origin:center}
-  .coilh{animation:heatCo 1.6s ease-in-out infinite alternate}
-  .toSC{animation:toSC 5s ease-in-out infinite alternate}
-  .showA{animation:fadeOut 5s ease-in-out infinite alternate}
-  .showB{animation:fadeIn 5s ease-in-out infinite alternate}
-  .pile{animation:pileGrow 6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
-  .ball{animation:ballUp 1.2s ease-in-out infinite alternate}
-  .plug{animation:plugMove 2.4s ease-in-out infinite alternate}
-}
-@keyframes pistonX{0%,100%{transform:translateX(0)}50%{transform:translateX(-52px)}}
-@keyframes flowDash{to{stroke-dashoffset:-24}}
-@keyframes fall{0%{transform:translateY(-30px);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(70px);opacity:0}}
-@keyframes rise{0%{transform:translateY(0);opacity:0}25%{opacity:.9}100%{transform:translateY(-40px);opacity:0}}
-@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(6px,-5px)}}
-@keyframes dissolve{0%{opacity:.95;transform:scale(1)}100%{opacity:0;transform:scale(2.4)}}
-@keyframes heatCo{from{stroke:#ff6a32}to{stroke:#ffc27a}}
-@keyframes toSC{from{fill:#5fb4d3}to{fill:#f5b07a}}
-@keyframes fadeOut{from{opacity:1}to{opacity:0}}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-@keyframes pileGrow{from{transform:scaleY(.15)}to{transform:scaleY(1)}}
-@keyframes ballUp{from{transform:translateY(0)}to{transform:translateY(-5px)}}
-@keyframes plugMove{from{transform:translateX(0)}to{transform:translateX(7px)}}
-@media (min-width:640px){
-  .mcs{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media (min-width:1200px){
-  .mcs{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
-@media (min-width:640px){
-  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-/* Wide screens: a taller model. */
-@media (min-width:900px){#stage{height:560px}}
-/* Fullscreen: the model with its machine chips and inside view, or the lab. The Fullscreen API where the device has it; elsewhere the same element is pinned to the window (iPhone Safari). Sizes come from the element itself, never vh. */
-#fsbox{position:relative}
-.fsbtn{min-height:44px;padding:0 14px;border:1.5px solid var(--acc);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit;font-size:.9rem;font-weight:700;cursor:pointer}
-.fsbtn[aria-pressed="true"]{background:var(--acc);color:var(--on)}
-#fsbox>.fsbtn{position:absolute;top:10px;right:10px;z-index:5;box-shadow:0 2px 10px rgba(0,0,0,.25)}
-#fsbox.fs,#lab.fs{position:fixed;inset:0;z-index:100;width:100%;height:100%;margin:0;border:0;border-radius:0;background:var(--bg);overflow:auto}
-#fsbox.fs{display:flex;flex-direction:column;overflow:hidden;background:#061a1b}
-#fsbox.fs #stage{flex:1 1 auto;height:auto;min-height:0;border-radius:0}
-#fsbox.fs>.fsbtn{top:14px;right:14px;min-height:52px;padding:0 20px}
-#fsbox.fs #mchips{position:absolute;top:74px;left:14px;right:14px;z-index:4;padding:0}
-#fsbox.fs .mpanel{left:14px;right:14px;bottom:14px;max-width:1100px;margin-inline:auto;overflow:auto}
-#fsbox.fs .mpanel svg{height:clamp(170px,18vw,300px)}
-@media (max-height:480px){#fsbox.fs .mpanel svg{height:120px}}
-#lab.fs{padding:24px clamp(16px,4vw,72px);border-top:0}
-html:has(#fsbox.fs),html:has(#lab.fs){font-size:clamp(18px,calc(12px + .6vw),26px)}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-/* RxLife4 brand: top bar, badge on the model (also in fullscreen), footer. Same navy, teal and cream as the rest of the site. */
-.vl-top{margin:0 -16px;background:#0B1F4B;border-bottom:3px solid #25E0C4;color:#F5EFE0}
-.vl-top-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:8px 16px;min-height:60px}
-.vl-id{display:flex;flex-direction:column;align-items:flex-start;gap:2px;color:#F5EFE0;text-decoration:none;min-width:0}
-.vl-id img{display:block;height:36px;width:auto}
-.vl-id span{font-size:.85rem;font-weight:600;line-height:1.2}
-.vl-back{display:inline-flex;align-items:center;min-height:44px;font-size:.9rem;font-weight:700;color:#25E0C4;text-decoration:none;white-space:nowrap}
-.vl-back:hover,.vl-id:hover span{text-decoration:underline;text-underline-offset:3px}
-.vl-wm{position:absolute;top:10px;left:10px;z-index:4;display:flex;align-items:center;gap:6px;padding:4px 9px 4px 5px;border-radius:8px;background:rgba(11,31,75,.85);border:1px solid #25E0C4;color:#F5EFE0;font-size:.8rem;font-weight:600;line-height:1;pointer-events:none}
-.vl-wm img{display:block;height:20px;width:auto}
-#fsbox.fs .vl-wm{top:14px;left:14px;padding:6px 12px 6px 7px;font-size:.9rem}
-#fsbox.fs .vl-wm img{height:26px}
-@media (max-width:519px){.vl-wm span{display:none}}
-.vl-foot{margin:28px -16px 0;padding:22px 16px 28px;background:#0B1F4B;border-top:3px solid #25E0C4;color:#F5EFE0;font-size:.9rem;line-height:1.5}
-.vl-foot-in{display:grid;gap:12px;max-width:68ch;justify-items:start}
-.vl-foot img{display:block;height:30px;width:auto}
-.vl-foot-name{font-size:1rem;font-weight:700}
-.vl-foot-links{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;padding:0}
-.vl-foot a{color:#25E0C4;font-weight:600;display:inline-flex;align-items:center;min-height:44px}
-.vl-foot p{margin:0}
-.vl-foot-by{color:#D7CFBA}
-.vl-switch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:12px 0 0}
-.vl-sw{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:6px 10px;border:1.5px solid var(--acc);border-radius:10px;background:var(--panel);color:var(--ink);font-size:.9rem;font-weight:700;line-height:1.2;text-decoration:none;min-width:0;overflow-wrap:anywhere}
-.vl-sw:hover{text-decoration:underline;text-underline-offset:3px}
-.vl-sw[aria-current="page"]{background:var(--acc);color:var(--on)}
-/* Lab views for chromatograms, tables and quick run (shared by the HPLC and HPTLC labs) */
-.wrapx{overflow-x:auto;min-width:0}
-.sst{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:10px}
-.sst th,.sst td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-.sst th{font-size:.82rem;color:var(--muted);font-weight:700}
-.pf{font-weight:700;white-space:nowrap}
-.pf.ok{color:var(--ok)}
-.pf.bad{color:var(--bad)}
-.pf.na{color:var(--muted)}
-.plotbox{display:block;width:100%;height:auto;margin-top:10px;border-radius:10px;background:var(--panel);border:1px solid var(--line)}
-.plotbox text{font-family:var(--font);font-size:20px;fill:var(--muted)}
-.plotbox text.lb{fill:var(--ink);font-weight:700}
-.trace{fill:none;stroke:var(--acc);stroke-width:2.2;stroke-linejoin:round}
-.axl{stroke:var(--muted);stroke-width:1.2}
-.grid{stroke:var(--line);stroke-width:1;stroke-dasharray:3 4}
-.hintbox.ok{border-color:var(--ok)}
-.hintbox.ok b{color:var(--ok)}
-.bigres{font-size:1.2rem;font-weight:700;margin-top:6px}
-.calc{font-variant-numeric:tabular-nums}
-.pgauge{position:relative;height:16px;border-radius:8px;background:var(--line);margin-top:8px;overflow:hidden}
-.pgauge i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--acc);border-radius:8px;transition:width .3s ease}
-.pgauge i.warn{background:var(--amber)}
-.pgauge i.trip{background:var(--bad)}
-.pgauge em{position:absolute;top:0;bottom:0;width:2px;background:var(--ink)}
-.dl{display:grid;gap:6px;grid-template-columns:minmax(0,1fr)}
-.stat{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline}
-.stat span{color:var(--muted);font-size:.9rem}
-.stat b{font-variant-numeric:tabular-nums}
-.quickbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-.ahead{display:grid;gap:6px;margin-top:10px}
-.aprog{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
-.aprog i{display:block;height:100%;width:0;background:var(--acc);transition:width .25s linear}
-.sel-row{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
-.v-ok{color:var(--ok)}
-.v-bad{color:var(--bad)}
-.exam-two{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
-@media (min-width:640px){.exam-two{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.vtable{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:10px}
-.vtable th,.vtable td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-.vtable th{color:var(--muted);font-size:.82rem}
-.mc .cut{display:none}
-.mc.open .cut{display:inline}
-.mc.open .ext{display:none}
-#diagram{width:100%;height:auto;display:block;color:var(--muted);max-width:520px;margin:0 auto}
-#diagram .part rect{fill:var(--panel);stroke:var(--line);stroke-width:2}
-#diagram .part.on rect{stroke:var(--acc);stroke-width:4}
-#diagram .part.oven rect{fill:none;stroke-dasharray:6 5}
-#diagram .part text{font:600 18px/1 var(--font);fill:var(--ink);text-anchor:middle}
-#diagram .part text[style]{text-anchor:start}
-#diagram .waste{font:600 18px/1 var(--font);fill:var(--muted);text-anchor:middle}
-#diagram .flow{fill:none;stroke:var(--muted);stroke-width:2.5}
-.choice:disabled,.tog:disabled,.btn:disabled,input:disabled{opacity:.55;cursor:default}
+/* brand bars */
+.vl-top{background:var(--navy);color:var(--cream)}
+.vl-top-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px}
+.vl-id{display:flex;align-items:center;gap:8px;color:var(--cream);text-decoration:none;font-weight:700}
+.vl-id img{height:32px;width:auto}
+.vl-back{color:var(--teal);text-decoration:none;font-size:.9rem;white-space:nowrap}
+.vl-switch{background:var(--soft);border-bottom:1px solid var(--line)}
+.vl-switch{display:flex;flex-wrap:wrap;gap:4px 6px;justify-content:center;padding:6px 10px}
+.vl-sw{font-size:.84rem;padding:4px 10px;border-radius:999px;color:var(--ink);text-decoration:none;border:1px solid var(--line)}
+.vl-sw[aria-current="page"]{background:var(--navy);color:var(--cream);border-color:var(--navy)}
+.vl-foot{border-top:1px solid var(--line);margin-top:28px;background:var(--card)}
+.vl-foot-in{max-width:1080px;margin:0 auto;padding:16px 14px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.vl-foot-name{font-weight:700}
+.vl-foot-links a{color:var(--accent);margin-left:10px}
+.vl-foot-by{font-size:.85rem;color:var(--mut);margin:0}
+/* modes */
+.modes{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.mode{font:inherit;font-weight:700;padding:9px 16px;border-radius:999px;border:2px solid var(--navy);background:transparent;color:var(--ink);cursor:pointer}
+.mode[aria-pressed="true"]{background:var(--navy);color:var(--cream);border-color:var(--navy)}
+:root[data-hyv-theme="dark"] .mode[aria-pressed="true"]{background:var(--teal);color:var(--navy);border-color:var(--teal)}
+/* explain */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{font:inherit;font-size:.82rem;padding:5px 9px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-current="step"]{background:var(--teal);color:var(--navy);border-color:var(--teal);font-weight:700}
+#diagram{width:100%;max-width:480px;display:block;margin:0 auto;color:var(--ink)}
+#diagram .part rect{fill:var(--card);stroke:var(--navy);stroke-width:1.6}
+#diagram .part text{fill:var(--ink);font-size:13px;text-anchor:middle;font-family:inherit}
+#diagram .part{cursor:pointer}
+#diagram .part.on rect{fill:var(--teal);stroke:var(--navy)}
+#diagram .part.on text{fill:var(--navy);font-weight:700}
+#diagram .oven rect{fill:transparent;stroke-dasharray:5 4}
+#diagram .flow{fill:none;stroke:var(--mut);stroke-width:1.6}
+#diagram .waste{fill:var(--mut);font-size:12px;text-anchor:middle}
+.bar{height:6px;background:var(--soft);border-radius:4px;overflow:hidden;margin:10px 0 4px}
+.bar i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+.stepline{font-size:.85rem;color:var(--mut);margin:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.btn{font:inherit;font-weight:700;font-size:.95rem;padding:9px 15px;border-radius:10px;border:2px solid var(--navy);background:var(--card);color:var(--ink);cursor:pointer;min-height:44px}
+.btn.primary{background:var(--navy);color:var(--cream)}
+:root[data-hyv-theme="dark"] .btn.primary{background:var(--teal);color:var(--navy);border-color:var(--teal)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,.frame:focus-visible,.chip:focus-visible,.seg button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+/* lab */
+.lab-grid{display:grid;gap:14px;grid-template-columns:1fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+.card.wide{grid-column:1/-1}
+@media(min-width:900px){.lab-grid{grid-template-columns:1fr 1fr}.card.wide{grid-column:1/-1}}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.seg button{font:inherit;font-size:.88rem;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:40px}
+.seg button[aria-pressed="true"]{background:var(--navy);color:var(--cream);border-color:var(--navy)}
+:root[data-hyv-theme="dark"] .seg button[aria-pressed="true"]{background:var(--teal);color:var(--navy);border-color:var(--teal)}
+.fld{display:grid;gap:4px;margin:10px 0}
+.fld label,.fld .lbl{font-size:.92rem;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.fld output{font-weight:700;color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--teal);margin:4px 0}
+input[type=number],input[type=text],select{font:inherit;font-size:.95rem;padding:8px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:42px;width:100%;max-width:100%}
+.inline{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fgrid{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.fgrid .full{grid-column:1/-1}
+@media(max-width:380px){.fgrid{grid-template-columns:1fr}}
+.fgrid label{font-size:.85rem;display:grid;gap:3px;color:var(--mut)}
+.msg{font-size:.9rem;margin:8px 0;min-height:1.3em}
+.msg.warn{color:var(--warn)}
+.msg.bad{color:var(--bad);font-weight:700}
+.msg.ok{color:var(--ok)}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.tbl{border-collapse:collapse;width:100%;font-size:.88rem;min-width:420px}
+.tbl th,.tbl td{text-align:left;padding:6px 7px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-size:.8rem;color:var(--mut);font-weight:700}
+.tbl td.num{font-variant-numeric:tabular-nums}
+.sst{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
+.sst li{font-size:.9rem;padding:7px 10px;border-radius:9px;background:var(--soft)}
+.sst li b{font-weight:700}
+.sst li.pass{border-left:4px solid var(--ok)}
+.sst li.fail{border-left:4px solid var(--bad)}
+.chartlab{font-weight:700;font-size:.9rem;color:var(--accent);margin:0 0 4px}
+#chart{width:100%;height:260px;display:block;background:var(--bg);border-radius:10px;border:1px solid var(--line);touch-action:manipulation}
+.readouts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+@media(min-width:700px){.readouts{grid-template-columns:repeat(4,1fr)}}
+.readouts div{background:var(--soft);border-radius:10px;padding:8px 10px}
+.readouts b{display:block;font-size:1.05rem;font-variant-numeric:tabular-nums}
+.readouts span{font-size:.78rem;color:var(--mut)}
+.clist{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+.clist li{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:.9rem;padding:7px 9px;border:1px solid var(--line);border-radius:9px;flex-wrap:wrap}
+.clist button{font:inherit;font-size:.8rem;padding:5px 9px;border-radius:8px;border:1px solid var(--bad);background:transparent;color:var(--bad);cursor:pointer;min-height:34px}
+.tag{font-size:.74rem;padding:1px 7px;border-radius:999px;background:var(--soft);color:var(--mut)}
+.quant{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:.93rem}
+.scfbox{font-size:.9rem;background:var(--soft);border-radius:10px;padding:8px 10px;margin:8px 0}
+/* rig */
+#rig{width:100%;max-width:560px;display:block;margin:6px auto;color:var(--ink)}
+#rig .frame{cursor:pointer}
+#rig .frame rect{fill:var(--bg);stroke:var(--navy);stroke-width:1.6;transition:fill .2s}
+#rig .frame:hover rect,#rig .frame:focus rect{fill:var(--soft)}
+#rig .frame.on rect{fill:var(--teal)}
+#rig .frame.trip rect{stroke:var(--bad);stroke-width:2.6}
+#rig .frame text{fill:var(--ink);font-size:11px;text-anchor:middle;pointer-events:none;font-family:inherit}
+#rig .frame .sub{font-size:9.5px;fill:var(--mut)}
+#rig .frame.on text{fill:var(--navy)}
+#rig .frame.on .sub{fill:var(--navy)}
+#rig .oven rect{fill:transparent;stroke:var(--mut);stroke-dasharray:5 4}
+#rig .oven text{fill:var(--mut)}
+#rig .pipe{fill:none;stroke:var(--mut);stroke-width:2.2}
+#rig .pipe.wet{stroke:var(--accent)}
+#rig.flowing .pipe.wet{stroke-dasharray:7 6;animation:flowd .7s linear infinite}
+@keyframes flowd{to{stroke-dashoffset:-13}}
+#rig #rigP{font-size:15px;font-weight:700;fill:var(--ink);text-anchor:middle}
+#rig #rigP.trip{fill:var(--bad)}
+#rig #rigS{font-size:10.5px;fill:var(--mut);text-anchor:middle}
+#rig .legend{font-size:10px;fill:var(--mut);text-anchor:middle}
+.rigpanel{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);margin:8px 0}
+.rigfig{max-width:240px;margin:4px 0 8px}
+.rigfig svg{width:100%;height:auto;display:block;color:var(--ink)}
+.rigfig .frame rect{fill:var(--teal);stroke:var(--navy)}
+.rigfig text{fill:var(--navy);font-size:11px;text-anchor:middle}
+.rigfig .sub{font-size:9.5px}
+.rigfig .oven rect{fill:transparent;stroke:var(--mut);stroke-dasharray:5 4}
+.rigfig .pipe{fill:none;stroke:var(--mut);stroke-width:2.2}
+.steps{padding-left:0;list-style:none;display:grid;gap:6px;margin:10px 0;counter-reset:st}
+.steps li{font-size:.92rem;padding:7px 10px 7px 38px;border-radius:9px;background:var(--soft);position:relative}
+.steps li::before{content:"";position:absolute;left:11px;top:10px;width:16px;height:16px;border-radius:50%;border:2px solid var(--mut);box-sizing:border-box}
+.steps li.done::before{background:var(--ok);border-color:var(--ok)}
+.steps li.doing::before{background:var(--teal);border-color:var(--teal)}
+.steps li.doing{font-weight:700}
+/* prose */
+.cards{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:760px){.cards{grid-template-columns:1fr 1fr}}
+.vtable{width:100%;border-collapse:collapse;font-size:.9rem}
+.vtable th,.vtable td{text-align:left;padding:6px 7px;border-bottom:1px solid var(--line);vertical-align:top}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.exam-two{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:760px){.exam-two{grid-template-columns:1fr 1fr}}
+#quiz .q{margin:12px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+#quiz .q p{font-weight:700;margin:0 0 6px}
+#quiz .opt{display:block;width:100%;text-align:left;font:inherit;font-size:.92rem;padding:8px 10px;margin:4px 0;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:40px}
+#quiz .opt.right{border-color:var(--ok);background:var(--soft)}
+#quiz .opt.wrong{border-color:var(--bad)}
+#quiz .why{font-size:.88rem;color:var(--mut);margin:4px 0 0}
+#score{font-weight:700}
+.vl-foot{}
+@media (prefers-reduced-motion:reduce){#rig.flowing .pipe.wet{animation:none}.bar i{transition:none}}
 </style>
 </head>
 <body data-mode="explain">
@@ -430,7 +201,7 @@ html:has(#fsbox.fs),html:has(#lab.fs){font-size:clamp(18px,calc(12px + .6vw),26p
 <header>
   <p class="eyebrow">B.Pharm · Pharmaceutical Analysis · Instrumental methods</p>
   <h1>High Performance Liquid Chromatography</h1>
-  <p class="lead">First, the parts of an HPLC in the order the solvent flows through them. Then set up a run yourself: mobile phase, column, flow, wavelength and injection. The chromatogram and the system suitability results change the way a real run does.</p>
+  <p class="lead">First, the parts of an HPLC in the order the solvent flows through them. Then run it yourself: pick a sample, change the mobile phase, column, flow, wavelength and injection, and watch the chromatogram redraw at once. Press Start to see the run come in live.</p>
   <div class="modes" role="group" aria-label="Choose a mode">
     <button class="mode" id="mx-explain" aria-pressed="true">Explain the parts</button>
     <button class="mode" id="mx-lab" aria-pressed="false">Run it yourself</button>
@@ -451,163 +222,146 @@ html:has(#fsbox.fs),html:has(#lab.fs){font-size:clamp(18px,calc(12px + .6vw),26p
     <button class="btn primary" id="next">Next</button>
   </div>
 </section>
+<section id="lab" class="lab-only" aria-labelledby="labh">
+  <h2 id="labh">Run it yourself</h2>
+  <p class="note">The chromatogram redraws on every change, so you can see peaks move, widen and merge. Press Start for a live run. This is a teaching model built from standard relations, not measured data for a named product.</p>
 
-<section id="lab" class="lab-only" aria-label="Run the HPLC yourself">
-  <h2>Run it yourself</h2>
-  <p class="lead">Set each part in order, or press Quick run and watch a good run go through. Each change you make reaches the chromatogram and the results. Choices that need equilibration reset it, as in a real lab.</p>
-  <div id="alert" class="alert" hidden><b>Pump stopped.</b> <span id="alerttxt"></span></div>
+  <div class="lab-grid">
+    <div class="card" id="samplecard">
+      <h3>1. Pick a sample</h3>
+      <div class="seg" role="group" aria-label="Sample presets">
+        <button type="button" data-sample="std" aria-pressed="true">Paracetamol standard</button>
+        <button type="button" data-sample="mix" aria-pressed="false">Three-drug mix (gradient)</button>
+        <button type="button" data-sample="imp" aria-pressed="false">Impurity spike</button>
+        <button type="button" data-sample="own" aria-pressed="false">Your own compounds</button>
+        <button type="button" data-sample="scf" aria-pressed="false">SCF extract (caffeine)</button>
+      </div>
+      <div class="tblwrap" id="comp" aria-live="polite"></div>
+    </div>
 
-  <div class="grp">
-    <h3>Quick run</h3>
-    <p class="note">The lab sets a sensible method, degasses, equilibrates, runs system suitability and then the sample, and reads the result. You can pause and reset at any time.</p>
-    <div class="choices" id="aspeed" role="radiogroup" aria-label="Quick run speed">
-      <button class="choice" role="radio" aria-checked="true" data-v="1">Quick, about 20 seconds</button>
-      <button class="choice" role="radio" aria-checked="false" data-v="2">Slower, about 40 seconds</button>
+    <div class="card" id="setcard">
+      <h3>2. Settings</h3>
+      <div class="fld"><label for="phi">Organic in the mobile phase <output id="phiO" for="phi">30</output><span>%</span></label><input type="range" id="phi" min="10" max="90" step="1" value="30"></div>
+      <div class="fld"><label for="org">Organic solvent</label><select id="org"><option value="acn">Acetonitrile (ACN)</option><option value="meoh">Methanol (MeOH)</option></select></div>
+      <div class="fld"><label for="ph">Buffer pH <output id="phO" for="ph">3.0</output></label><input type="range" id="ph" min="2" max="8" step="0.1" value="3"></div>
+      <div class="fld"><label for="col">Column</label><select id="col"><option value="c250">C18, 250 mm x 4.6 mm, 5 µm</option><option value="c150">C18, 150 mm x 4.6 mm, 3.5 µm</option></select></div>
+      <div class="fld"><label for="flow">Flow rate <output id="flowO" for="flow">1.0</output><span>mL/min</span></label><input type="range" id="flow" min="0.5" max="2" step="0.1" value="1"></div>
+      <div class="fld"><label for="wl">Wavelength <output id="wlO" for="wl">243</output><span>nm</span></label><input type="range" id="wl" min="200" max="400" step="1" value="243"></div>
+      <div class="fld"><label for="temp">Column temperature <output id="tempO" for="temp">30</output><span>°C</span></label><input type="range" id="temp" min="20" max="50" step="1" value="30"></div>
+      <div class="fld"><label for="inj">Injection volume <output id="injO" for="inj">10</output><span>µL</span></label><input type="range" id="inj" min="1" max="50" step="1" value="10"></div>
+      <fieldset class="fld" style="border:0;padding:0;margin:10px 0">
+        <legend style="font-size:.92rem;padding:0;margin-bottom:4px">Elution</legend>
+        <label style="display:flex;gap:8px;align-items:center;margin:4px 0"><input type="radio" name="mode" value="iso" checked> Isocratic: one fixed mix</label>
+        <label style="display:flex;gap:8px;align-items:center;margin:4px 0"><input type="radio" name="mode" value="grad"> Gradient: organic rises over 20 min</label>
+      </fieldset>
+      <div class="fld"><label for="gend">Gradient end organic <output id="gendO" for="gend">60</output><span>%</span></label><input type="range" id="gend" min="30" max="90" step="1" value="60"></div>
+      <label class="inline" style="margin:6px 0"><input type="checkbox" id="degOn" checked> Degasser on (removes dissolved air from the solvent)</label>
+      <p class="note" id="setnote"></p>
     </div>
-    <div class="quickbtns">
-      <button class="btn primary" id="astart">Start quick run</button>
-      <button class="btn" id="apause" disabled>Pause</button>
-      <button class="btn" id="areset">Reset</button>
-    </div>
-    <div class="ahead"><p class="stepline" id="astatus">Not started.</p><div class="aprog"><i id="aprog"></i></div></div>
-    <ol class="stages" id="astages"></ol>
-  </div>
 
-  <div class="grp">
-    <h3>1. Sample and standard</h3>
-    <p class="note">The standard is pure paracetamol. The other two are a combined tablet extract and paracetamol with a known impurity.</p>
-    <div class="choices" id="gsmp" role="radiogroup" aria-label="Sample">
-      <button class="choice" role="radio" aria-checked="false" data-v="std">Standard: paracetamol 20 µg/mL</button>
-      <button class="choice" role="radio" aria-checked="true" data-v="mix">Example tablet extract: paracetamol, caffeine, ibuprofen</button>
-      <button class="choice" role="radio" aria-checked="false" data-v="imp">Paracetamol with 4-aminophenol impurity</button>
+    <div class="card" id="customcard">
+      <h3>3. Your own compounds</h3>
+      <p class="note">Up to 5 compounds in one mixture. Only the typed values are used. Leave logP empty to use 1.0 (mid polarity).</p>
+      <div class="fgrid">
+        <label class="full">Name<input type="text" id="cName" maxlength="30" placeholder="e.g. my drug"></label>
+        <label>UV max (nm)<input type="number" id="cUv" min="190" max="400" step="1" placeholder="190 to 400"></label>
+        <label>Concentration (µg/mL)<input type="number" id="cConc" min="1" max="200" step="1" value="20"></label>
+        <label>logP (polarity)<input type="number" id="cLogp" min="-3" max="6" step="0.1" placeholder="-3 to 6"></label>
+        <label>Ionisation<select id="cCls"><option value="neutral">Neutral</option><option value="acid">Acid</option><option value="base">Base</option></select></label>
+        <label>pKa (acid or base)<input type="number" id="cPka" min="2" max="12" step="0.1" placeholder="2 to 12" disabled></label>
+        <label>Molar mass g/mol (optional)<input type="number" id="cMw" min="1" max="2000" step="0.1" placeholder="optional"></label>
+      </div>
+      <div class="row"><button class="btn primary" id="cAdd" type="button">Add compound</button><button class="btn" id="cClear" type="button">Clear list</button></div>
+      <p class="msg" id="cmsg" aria-live="polite"></p>
+      <ul class="clist" id="clist"></ul>
     </div>
-  </div>
 
-  <div class="grp">
-    <h3>2. Mobile phase</h3>
-    <p class="note">Reversed phase: a nonpolar C18 column and a polar mobile phase. More organic solvent means shorter retention.</p>
-    <div class="choices" id="gorg" role="radiogroup" aria-label="Organic solvent">
-      <button class="choice" role="radio" aria-checked="true" data-v="ACN">Acetonitrile</button>
-      <button class="choice" role="radio" aria-checked="false" data-v="MeOH">Methanol</button>
+    <div class="card" id="scfcard">
+      <h3>4. SCF extract (caffeine)</h3>
+      <p class="note">On the RxLife4 website, the SFE page saves the extract and this lab reads it automatically. On any other link, type the values in the form below.</p>
+      <div class="row"><button class="btn primary" id="scfload" type="button">Load SCF extract</button></div>
+      <div id="scfinfo" class="scfbox" hidden></div>
+      <fieldset style="border:0;padding:0;margin:8px 0">
+        <legend style="font-size:.92rem;padding:0;margin-bottom:4px">Or type the values</legend>
+        <div class="fgrid">
+          <label>Extract (mg)<input type="number" id="scfmg" min="1" max="5000" step="0.1" placeholder="e.g. 200"></label>
+          <label>Caffeine (% w/w)<input type="number" id="scfpct" min="0.1" max="20" step="0.1" placeholder="e.g. 2.5"></label>
+        </div>
+        <div class="row"><button class="btn" id="scfuse" type="button">Use these values</button></div>
+      </fieldset>
+      <div class="fld"><label for="dil">Dilution of the extract solution</label><select id="dil"><option value="2">1 in 2</option><option value="5">1 in 5</option><option value="10" selected>1 in 10</option><option value="20">1 in 20</option><option value="25">1 in 25</option><option value="50">1 in 50</option><option value="100">1 in 100</option></select></div>
+      <p class="msg" id="scfmsg" aria-live="polite"></p>
     </div>
-    <div class="slider"><label for="pct">% organic</label><input id="pct" type="range" min="20" max="70" step="5" value="35"><output id="pctv" for="pct">35 %</output></div>
-    <div class="slider"><label for="ph">Buffer pH</label><input id="ph" type="range" min="2.5" max="7" step="0.5" value="3"><output id="phv" for="ph">3.0</output></div>
-    <div class="togs" role="group" aria-label="Mobile phase options">
-      <button class="tog" id="tbuf" aria-pressed="true"><span class="tn">Phosphate buffer</span><span class="ts">On: pH is controlled</span></button>
-      <button class="tog" id="tdeg" aria-pressed="true"><span class="tn">Degassed</span><span class="ts">Off: air bubbles, spikes</span></button>
-      <button class="tog" id="tiso" aria-pressed="true"><span class="tn">Isocratic</span><span class="ts">One fixed mix</span></button>
-      <button class="tog" id="tgrad" aria-pressed="false"><span class="tn">Gradient</span><span class="ts">Mix changes in the run</span></button>
-    </div>
-    <div class="hintbox" id="hmp"><b>Note</b><p id="hmptxt"></p></div>
-  </div>
 
-  <div class="grp">
-    <h3>3. Column and oven</h3>
-    <div class="choices" id="gcol" role="radiogroup" aria-label="Column">
-      <button class="choice" role="radio" aria-checked="true" data-v="c250">C18, 250 × 4.6 mm, 5 µm (standard)</button>
-      <button class="choice" role="radio" aria-checked="false" data-v="c150">C18, 150 × 4.6 mm, 3.5 µm (faster, higher pressure)</button>
+    <div class="card wide" id="chartcard">
+      <h3>Chromatogram</h3>
+      <p class="chartlab" id="chartlab">Preview, these settings</p>
+      <canvas id="chart" role="img" aria-label="Chromatogram of the sample at the current settings"></canvas>
+      <div class="row">
+        <button class="btn primary" id="start" type="button">Start</button>
+        <button class="btn" id="pause" type="button" disabled>Pause</button>
+        <button class="btn" id="reset" type="button">Reset</button>
+        <label class="inline" style="font-size:.9rem">Speed <select id="speed" style="width:auto;min-height:40px"><option value="quick">Quick (about 20 s)</option><option value="real">Real time</option></select></label>
+      </div>
+      <p class="msg" id="runmsg" aria-live="polite"></p>
+      <div class="readouts">
+        <div><b id="rdT">0.00 min</b><span>run time</span></div>
+        <div><b id="rdP">0 bar</b><span>column pressure</span></div>
+        <div><b id="rdRs">-</b><span>Rs, closest pair</span></div>
+        <div><b id="rdN">-</b><span>plates, first peak</span></div>
+      </div>
     </div>
-    <div class="choices" id="goven" role="radiogroup" aria-label="Column oven temperature">
-      <button class="choice" role="radio" aria-checked="false" data-v="25">Oven 25 °C</button>
-      <button class="choice" role="radio" aria-checked="true" data-v="30">Oven 30 °C</button>
-      <button class="choice" role="radio" aria-checked="false" data-v="40">Oven 40 °C</button>
-    </div>
-  </div>
 
-  <div class="grp">
-    <h3>4. Flow, wavelength and injection</h3>
-    <div class="slider"><label for="flow">Flow, mL/min</label><input id="flow" type="range" min="0.5" max="2" step="0.1" value="1"><output id="flowv" for="flow">1.0</output></div>
-    <div class="choices" id="gwl" role="radiogroup" aria-label="Detection wavelength">
-      <button class="choice" role="radio" aria-checked="true" data-v="243">UV 243 nm (paracetamol maximum)</button>
-      <button class="choice" role="radio" aria-checked="false" data-v="273">UV 273 nm (caffeine maximum)</button>
+    <div class="card" id="resultcard">
+      <h3>Peak table and system suitability</h3>
+      <div class="tblwrap"><table class="tbl"><thead><tr><th>Peak</th><th>Compound</th><th>tR (min)</th><th>k</th><th>Width (min)</th><th>Plates N</th><th>Tailing T</th></tr></thead><tbody id="ptab"></tbody></table></div>
+      <ul class="sst" id="sst"></ul>
+      <div id="quant" hidden></div>
     </div>
-    <div class="choices" id="gvol" role="radiogroup" aria-label="Injection volume">
-      <button class="choice" role="radio" aria-checked="false" data-v="5">Inject 5 µL</button>
-      <button class="choice" role="radio" aria-checked="true" data-v="10">Inject 10 µL</button>
-      <button class="choice" role="radio" aria-checked="false" data-v="20">Inject 20 µL</button>
-      <button class="choice" role="radio" aria-checked="false" data-v="40">Inject 40 µL</button>
+
+    <div class="card" id="rigcard">
+      <h3>5. Inside the machine</h3>
+      <p class="note">Tap a part to see what it does and what goes wrong with it. The solvent path is the solid line; it moves when a run is on.</p>
+      <svg id="rig" viewBox="0 0 400 300" role="group" aria-label="Flow path of the HPLC. Tap a part.">
+        <line class="pipe wet" x1="70" y1="65" x2="88" y2="65"/>
+        <line class="pipe" x1="150" y1="65" x2="168" y2="65"/>
+        <line class="pipe" x1="230" y1="65" x2="248" y2="65"/>
+        <line class="pipe" x1="310" y1="65" x2="328" y2="65"/>
+        <line class="pipe" x1="359" y1="100" x2="359" y2="190"/>
+        <line class="pipe" x1="328" y1="225" x2="310" y2="225"/>
+        <line class="pipe" x1="248" y1="225" x2="230" y2="225"/>
+        <line class="pipe" x1="168" y1="225" x2="150" y2="225"/>
+        <line class="pipe" x1="88" y1="225" x2="70" y2="225"/>
+        <g class="frame" id="p-res" data-m="res" tabindex="0" role="button" aria-label="Solvent reservoir"><rect x="8" y="30" width="62" height="70" rx="8"/><text x="39" y="60">Solvent</text><text class="sub" x="39" y="76">reservoir</text></g>
+        <g class="frame" id="p-deg" data-m="deg" tabindex="0" role="button" aria-label="Degasser"><rect x="88" y="30" width="62" height="70" rx="8"/><text x="119" y="60">Degasser</text><text class="sub" x="119" y="76">vacuum</text></g>
+        <g class="frame" id="p-pump" data-m="pump" tabindex="0" role="button" aria-label="Pump"><rect x="168" y="30" width="62" height="70" rx="8"/><text x="199" y="60">Pump</text><text class="sub" x="199" y="76">+ damper</text></g>
+        <g class="frame" id="p-mix" data-m="mix" tabindex="0" role="button" aria-label="Mixer"><rect x="248" y="30" width="62" height="70" rx="8"/><text x="279" y="60">Mixer</text><text class="sub" x="279" y="76">gradient</text></g>
+        <g class="frame" id="p-inj" data-m="inj" tabindex="0" role="button" aria-label="Injector with sample loop"><rect x="328" y="30" width="62" height="70" rx="8"/><text x="359" y="60">Injector</text><text class="sub" id="rigInjT" x="359" y="76">LOAD</text></g>
+        <g class="frame oven" id="p-oven" data-m="oven" tabindex="0" role="button" aria-label="Column oven"><rect x="236" y="176" width="86" height="98" rx="8"/><text class="sub" x="279" y="270">oven</text></g>
+        <g class="frame" id="p-guard" data-m="guard" tabindex="0" role="button" aria-label="Guard column"><rect x="328" y="190" width="62" height="70" rx="8"/><text x="359" y="220">Guard</text><text class="sub" x="359" y="236">column</text></g>
+        <g class="frame" id="p-col" data-m="col" tabindex="0" role="button" aria-label="Analytical column"><rect x="248" y="190" width="62" height="70" rx="8"/><text x="279" y="220">Column</text><text class="sub" x="279" y="236">C18</text></g>
+        <g class="frame" id="p-det" data-m="det" tabindex="0" role="button" aria-label="UV detector flow cell"><rect x="168" y="190" width="62" height="70" rx="8"/><text x="199" y="220">UV cell</text><text class="sub" x="199" y="236">detector</text></g>
+        <g class="frame" id="p-data" data-m="data" tabindex="0" role="button" aria-label="Data system"><rect x="88" y="190" width="62" height="70" rx="8"/><text x="119" y="220">Data</text><text class="sub" x="119" y="236">system</text></g>
+        <g class="frame" id="p-waste" data-m="waste" tabindex="0" role="button" aria-label="Waste"><rect x="8" y="190" width="62" height="70" rx="8"/><text x="39" y="220">Waste</text><text class="sub" x="39" y="236">bottle</text></g>
+        <text id="rigP" x="199" y="132">0 bar</text>
+        <text id="rigS" x="199" y="150">Standby</text>
+        <text class="legend" x="199" y="290">Solvent path. Tap a part.</text>
+      </svg>
+      <div class="rigpanel" id="rigpanel" hidden>
+        <h3 id="rpT"></h3>
+        <div class="rigfig"><svg id="rigfig" viewBox="0 0 100 100" aria-hidden="true"><use id="rigUse" href="#p-res"/></svg></div>
+        <p id="rpW"></p>
+        <p><b>What goes wrong:</b> <span id="rpG"></span></p>
+        <button class="btn" id="rpX" type="button">Close</button>
+      </div>
+      <ol class="steps" id="steps">
+        <li data-st="0">Pump on and column equilibrated (about 10 column volumes; the chart assumes this is already done)</li>
+        <li data-st="1">Injector in LOAD: sample fills the loop</li>
+        <li data-st="2">Injector turned to INJECT: sample pushed onto the column</li>
+        <li data-st="3">Elution and detection at the chosen wavelength</li>
+        <li data-st="4">Data system: chromatogram, peak table and suitability</li>
+      </ol>
     </div>
-  </div>
-
-  <div class="grp">
-    <h3>5. Equilibrate, check, then run</h3>
-    <p class="note">Equilibration means passing about 10 column volumes of mobile phase so the column is at equilibrium. The void volume here is about 2.7 mL for the standard column.</p>
-    <div class="quickbtns">
-      <button class="btn" id="eq">Equilibrate column</button>
-      <button class="btn" id="injs">Inject 5 replicates (system suitability)</button>
-      <button class="btn primary" id="runs">Inject sample</button>
-    </div>
-    <p class="stepline" id="eqtxt">Column not equilibrated.</p>
-    <div class="aprog"><i id="eqbar"></i></div>
-    <div class="hintbox" id="lhint"><b>What to watch</b><p id="lhinttxt"></p></div>
-    <div class="stat" style="margin-top:12px"><span>Back pressure</span><b id="pout">0 bar</b></div>
-    <div class="pgauge" aria-hidden="true"><i id="pbar"></i><em style="left:87.5%" title="Warning 350 bar"></em><em style="left:100%" title="Limit 400 bar"></em></div>
-    <p class="stepline">Warning from 350 bar. Pump stops at 400 bar. This is a teaching limit for a standard 4.6 mm column with 5 µm packing. Smaller particles need higher pressure, and the column and system have their own limits, so check the labels.</p>
-    <p class="stepline">Peaks: PA paracetamol, AP 4-aminophenol, CA caffeine, IB ibuprofen. Axes: minutes and milli-absorbance units (mAU). The peak labels show where each compound comes out.</p>
-    <svg id="chrom" class="plotbox" viewBox="0 0 480 220" role="img" aria-label="Chromatogram of the current run"></svg>
-    <div class="wrapx"><table class="sst" id="sst" aria-label="System suitability"></table></div>
-    <div class="hintbox" id="sstnote"><b>Limits</b><p>The limits shown are common teaching values: resolution 2 or more, tailing 2 or less, plates 2000 or more, RSD 2.0 % or less. The monograph you follow sets its own limits, and a run is valid only when all of them pass.</p></div>
-    <div id="result" class="hintbox" style="margin-top:12px"><b>Result</b><p id="rtxt">Run the sample to see a result.</p></div>
-  </div>
-
-  <div class="grp">
-    <h3>Checklist</h3>
-    <ol class="proc" id="proc"></ol>
-  </div>
-</section>
-
-<section id="machines" aria-labelledby="mh">
-  <h2 id="mh">Inside the machines</h2>
-  <p class="lead">Tap See inside on any part to switch the drawing from outside to a cutaway. The outside view is what you see on the bench; the cutaway shows what is doing the work.</p>
-  <div class="mcs">
-    <article class="mc" id="m-pump">
-      <div class="mhead"><h3>Pump</h3><span class="vw">Outside view</span></div>
-      <figure>
-        <svg viewBox="0 0 300 170" role="img" aria-label="Pump: outside view and cutaway with two pistons, check valves and a pulse damper">
-          <g class="ext"><rect x="40" y="40" width="220" height="90" rx="10" fill="#4b6764" class="shell"/><rect x="70" y="58" width="60" height="54" rx="6" fill="#8fb1ab"/><rect x="170" y="58" width="60" height="54" rx="6" fill="#8fb1ab"/><text x="78" y="134" class="lbk">Pump head</text></g>
-          <g class="cut"><rect x="40" y="40" width="220" height="90" rx="10" fill="none" class="shell"/><rect x="82" y="46" width="28" height="78" fill="#1f3c42"/><rect x="186" y="46" width="28" height="78" fill="#1f3c42"/><rect x="92" y="60" width="8" height="50" fill="#25E0C4"/><rect x="196" y="60" width="8" height="50" fill="#25E0C4"/><circle cx="50" cy="85" r="7" fill="#f0b43c"/><circle cx="250" cy="85" r="7" fill="#f0b43c"/><rect x="118" y="80" width="64" height="12" rx="4" fill="#2a4b48"/><text x="60" y="150">Pistons and check valves</text><text x="150" y="30">Pulse damper</text></g>
-        </svg>
-      </figure>
-      <button class="see" aria-pressed="false">See inside</button>
-      <p class="plainl">A reciprocating pump. Two pistons work out of step, and check valves set the direction of flow. A pulse damper evens out the pressure pulses, so the baseline stays steady.</p>
-      <p class="exam"><b>Exam:</b> Back pressure rises with flow, mobile phase viscosity and column length, and falls with larger particle size.</p>
-    </article>
-    <article class="mc" id="m-inj">
-      <div class="mhead"><h3>Injector (six-port valve)</h3><span class="vw">Outside view</span></div>
-      <figure>
-        <svg viewBox="0 0 300 170" role="img" aria-label="Six-port injector: outside view and cutaway showing the sample loop in load and inject positions">
-          <g class="ext"><circle cx="150" cy="85" r="58" fill="#8fb1ab" class="shell"/><circle cx="150" cy="85" r="18" fill="#4b6764"/><rect x="202" y="78" width="60" height="14" rx="4" fill="#4b6764"/><text x="60" y="158">Six-port valve</text></g>
-          <g class="cut"><circle cx="150" cy="85" r="58" fill="none" class="shell"/><path d="M150 85 L150 27" stroke="#25E0C4" stroke-width="5"/><path d="M150 27 A58 58 0 0 1 208 85" fill="none" stroke="#f0b43c" stroke-width="5"/><path d="M92 85 A58 58 0 0 1 150 27" fill="none" stroke="#6fd98f" stroke-width="3" stroke-dasharray="4 4"/><text x="18" y="22">LOAD: loop fills from the syringe</text><text x="18" y="160">INJECT: the mobile phase pushes the loop to the column</text></g>
-        </svg>
-      </figure>
-      <button class="see" aria-pressed="false">See inside</button>
-      <p class="plainl">A six-port valve with a fixed sample loop. In LOAD the loop fills; when the valve turns to INJECT, the mobile phase flushes exactly the loop volume onto the column.</p>
-      <p class="exam"><b>Exam:</b> A partly filled loop gives poor precision. The loop volume sets the largest injection you can make.</p>
-    </article>
-    <article class="mc" id="m-col">
-      <div class="mhead"><h3>Column</h3><span class="vw">Outside view</span></div>
-      <figure>
-        <svg viewBox="0 0 300 170" role="img" aria-label="Column: outside steel tube and a cutaway with frits, packed C18 particles and the guard column">
-          <g class="ext"><rect x="110" y="18" width="80" height="128" rx="10" fill="#8fb1ab" class="shell"/><rect x="100" y="18" width="100" height="10" rx="3" fill="#4b6764"/><rect x="100" y="136" width="100" height="10" rx="3" fill="#4b6764"/><text x="62" y="162">250 × 4.6 mm, 5 µm</text></g>
-          <g class="cut"><rect x="110" y="18" width="80" height="128" rx="10" fill="none" class="shell"/><rect x="118" y="30" width="64" height="104" fill="#1f3c42"/><circle cx="130" cy="50" r="4" fill="#25E0C4"/><circle cx="150" cy="70" r="4" fill="#25E0C4"/><circle cx="168" cy="92" r="4" fill="#25E0C4"/><circle cx="138" cy="110" r="4" fill="#25E0C4"/><circle cx="160" cy="124" r="4" fill="#25E0C4"/><rect x="118" y="30" width="64" height="4" fill="#f0b43c"/><rect x="118" y="130" width="64" height="4" fill="#f0b43c"/><text x="12" y="60">Frit</text><text x="12" y="100">C18 particles</text></g>
-        </svg>
-      </figure>
-      <button class="see" aria-pressed="false">See inside</button>
-      <p class="plainl">A steel tube packed with silica particles bonded with C18 chains. Frits at each end hold the packing in place. A guard column in front catches dirt and strongly held sample.</p>
-      <p class="exam"><b>Exam:</b> Efficiency (plates) grows with column length and with smaller particle size. Peaks that broaden suddenly often mean a worn or blocked column.</p>
-    </article>
-    <article class="mc" id="m-det">
-      <div class="mhead"><h3>UV-Vis or PDA detector</h3><span class="vw">Outside view</span></div>
-      <figure>
-        <svg viewBox="0 0 300 170" role="img" aria-label="UV detector: outside view and cutaway with lamp, flow cell and grating">
-          <g class="ext"><rect x="50" y="40" width="200" height="90" rx="10" fill="#4b6764" class="shell"/><rect x="200" y="62" width="34" height="12" rx="3" fill="#8fb1ab"/><text x="60" y="152">Deuterium lamp, flow cell, detector</text></g>
-          <g class="cut"><rect x="50" y="40" width="200" height="90" rx="10" fill="none" class="shell"/><ellipse cx="88" cy="85" r="18" fill="#f0b43c"/><path d="M106 85 L220 85" stroke="#25E0C4" stroke-width="3"/><rect x="150" y="72" width="30" height="26" fill="#2a4b48" stroke="#25E0C4" stroke-width="2"/><path d="M220 85 L250 60 M220 85 L250 110" stroke="#8fb1ab" stroke-width="2"/><text x="60" y="30">Lamp light passes the flow cell</text><text x="60" y="152">Grating (PDA) splits the light</text></g>
-        </svg>
-      </figure>
-      <button class="see" aria-pressed="false">See inside</button>
-      <p class="plainl">A deuterium lamp gives UV light. The light passes through a flow cell with the eluent; the absorbance at the chosen wavelength is read. A PDA reads a whole spectrum at once.</p>
-      <p class="exam"><b>Exam:</b> Absorbance follows Beer-Lambert law, so it is proportional to concentration at a fixed path length. Choose the wavelength of maximum absorbance for the drug.</p>
-    </article>
   </div>
 </section>
 
@@ -714,13 +468,6 @@ html:has(#fsbox.fs),html:has(#lab.fs){font-size:clamp(18px,calc(12px + .6vw),26p
 
 <script>
 (function(){
-'use strict';
-/* Teaching model: the numbers follow the standard relations (t0, k, N, Rs, T, pressure) with illustrative constants. They are not measured data. */
-var $=function(id){return document.getElementById(id)};
-var warned={};
-function guard(name,fn){try{fn()}catch(e){if(!warned[name]){warned[name]=true;if(window.console)console.warn('Lab part failed: '+name,e)}}}
-function sum(a){return a.reduce(function(x,y){return x+y},0)}
-
 /* ---------- Explain mode ---------- */
 var S=[
 {k:'res',c:'Bottles',t:'Solvent reservoirs and inlet filters',x:'The mobile phase sits in glass bottles. Each inlet line ends in a frit, a small filter, that keeps dust out of the pump. Solvents are filtered before use, usually through a 0.45 µm membrane.'},
@@ -755,430 +502,637 @@ var DIAG='<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidt
 '<g class="part" data-k="det"><rect x="250" y="300" width="90" height="54" rx="8"/><text x="295" y="333">Detector</text></g>'+
 '<g class="part" data-k="data"><rect x="370" y="300" width="90" height="54" rx="8"/><text x="415" y="326">Data</text><text x="415" y="348">system</text></g>'+
 '<text class="waste" x="295" y="380">Waste</text>';
+/* ---------- Helpers ---------- */
+var $=function(id){return document.getElementById(id)};
+var warned={};
+function guard(n,fn){try{fn()}catch(e){if(!warned[n]){warned[n]=1;console.warn('part '+n+' skipped: '+(e&&e.message))}}}
+function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
+function f(x,d){return Number(x).toFixed(d)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function isNum(v){return typeof v==='number'&&isFinite(v)}
+function toNum(v){var n=typeof v==='string'?parseFloat(v):v;return isNum(n)?n:NaN}
+function seeded(n){var x=Math.sin(n*12.9898+78.233)*43758.5453;return x-Math.floor(x)}
+function setMsg(id,text,cls){var el=$(id);el.textContent=text;el.className='msg '+(cls||'')}
+function niceStep(x){var p=Math.pow(10,Math.floor(Math.log10(Math.max(x,1e-9))));var m=x/p;return (m<1.5?1:m<3.5?2:m<7.5?5:10)*p}
 
-var cur=0, playing=false, playAcc=0, dirtyE=true, dirty=true;
+/* ---------- Explain mode (same parts as before) ---------- */
+var cur=0,playing=false,playAcc=0,dirtyE=true;
 function showStep(i){cur=(i+S.length)%S.length;dirtyE=true}
+function buildExplain(){
+  $('diagram').innerHTML=DIAG;
+  $('chips').innerHTML=S.map(function(s,i){return '<button type="button" class="chip" data-i="'+i+'">'+(i+1)+'. '+esc(s.c)+'</button>'}).join('');
+  $('chips').addEventListener('click',function(e){var b=e.target.closest('.chip');if(b){showStep(+b.getAttribute('data-i'));playing=false}});
+  $('diagram').addEventListener('click',function(e){var g=e.target.closest('.part');if(!g)return;var k=g.getAttribute('data-k');for(var i=0;i<S.length;i++){if(S[i].k===k){showStep(i);playing=false}}});
+  $('prev').onclick=function(){showStep(cur-1);playing=false};
+  $('next').onclick=function(){showStep(cur+1);playing=false};
+  $('play').onclick=function(){playing=!playing;playAcc=0;dirtyE=true};
+}
 function renderExplain(){
+  if(!dirtyE)return;dirtyE=false;
   var s=S[cur];
   document.querySelectorAll('#diagram .part').forEach(function(g){g.classList.toggle('on',g.getAttribute('data-k')===s.k)});
   document.querySelectorAll('#chips .chip').forEach(function(b,i){if(i===cur)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
   $('bar').style.width=((cur+1)/S.length*100)+'%';
   $('num').textContent='Step '+(cur+1)+' of '+S.length;
-  $('ttl').textContent=s.t; $('txt').textContent=s.x;
+  $('ttl').textContent=s.t;$('txt').textContent=s.x;
   $('play').textContent=playing?'Pause':'Play';
   $('play').setAttribute('aria-pressed',playing?'true':'false');
 }
 
-/* ---------- Lab model ---------- */
-var AN={
-  pa:{name:'Paracetamol',k30:1.5,resp:{243:1.0,273:0.3}},
-  ca:{name:'Caffeine',k30:2.4,resp:{243:0.7,273:1.0}},
-  ib:{name:'Ibuprofen',k30:5.5,acid:4.4,resp:{243:0.8,273:0.5}},
-  ap:{name:'4-Aminophenol',k30:1.6,base:5.5,resp:{243:1.0,273:0.4}}
+/* ---------- Teaching model ----------
+   Retention: log k = log k30 - S (phi_eff - 0.30); phi_eff = organic fraction (MeOH x0.8).
+   Ionisation: acids and bases keep only the neutral share fn; k_eff = k (fn + 0.15 (1 - fn)).
+   Temperature: k x (1 - 0.01 (T - 30)). Plates: N = Nbase (0.87/Hrel) (1 + 0.005 (T - 30)).
+   Hrel = 0.4/u + 0.35 + 0.12 u (u = flow / 1.0 mL/min). Pressure: P = 150 F eta (L/250)(5/dp)^2 (1 - 0.012 (T - 25)).
+   These are teaching values, not measured data. */
+var CMP={
+  pa:{name:'Paracetamol',k30:1.5,S:3.0,uv:243,cls:'neutral'},
+  ca:{name:'Caffeine',k30:2.4,S:3.0,uv:273,cls:'neutral'},
+  ib:{name:'Ibuprofen',k30:20,S:3.5,uv:222,cls:'acid',pKa:4.4},
+  ap:{name:'4-Aminophenol',k30:1.6,S:3.0,uv:272,cls:'base',pKa:5.5},
+  tb:{name:'Theobromine',k30:1.0,S:3.0,uv:272,cls:'neutral'},
+  th:{name:'Theophylline',k30:1.8,S:3.0,uv:272,cls:'neutral'},
+  ch:{name:'Chlorogenic acid',k30:3.0,S:3.0,uv:325,cls:'acid',pKa:3.5}
 };
-var SHORT={pa:'PA',ca:'CA',ib:'IB',ap:'AP'};
-var COL={c250:{L:250,dp:5,nm:'C18, 250 × 4.6 mm, 5 µm'},c150:{L:150,dp:3.5,nm:'C18, 150 × 4.6 mm, 3.5 µm'}};
-var SMP={std:{pa:20},mix:{pa:19.72,ca:20,ib:20},imp:{pa:20,ap:0.4}};
-var SMPNAME={std:'Standard: paracetamol 20 µg/mL',mix:'Example tablet extract',imp:'Paracetamol with 4-aminophenol'};
-var SSTC={pa:20,ap:0.4};
-var Z=[-1.26,-0.63,0,0.63,1.26];
-var CALE=[0.6,-0.4,0.2,-0.5,0.3];
-var QS=[
-{t:'Prepare the mobile phase and degas it',d:3},
-{t:'Install the column, set the oven and the flow',d:2},
-{t:'Equilibrate: about 10 column volumes',d:5},
-{t:'Inject 5 replicates for system suitability',d:4},
-{t:'Inject the sample and read the result',d:3}
-];
-var QTOTAL=sum(QS.map(function(q){return q.d}));
-var st={smp:'mix',org:'ACN',pct:35,ph:3,buf:true,deg:true,iso:true,grad:false,col:'c250',oven:30,flow:1,wl:243,vol:10,eqP:0,ver:0};
-var eqRun=false, sstRun=null, sampleRes=null;
-var AUTO={state:'idle',el:0,stage:-1,speed:1};
+Object.keys(CMP).forEach(function(k){CMP[k].key=k});
+var SAMPLE={
+  std:{set:{phi:30,org:'acn',ph:3,col:'c250',flow:1,wl:243,temp:30,inj:10,mode:'iso',gend:60},
+       comps:[{k:'pa',conc:20,role:'Analyte (reference standard)'}]},
+  mix:{set:{phi:20,org:'acn',ph:3,col:'c250',flow:1,wl:243,temp:30,inj:10,mode:'grad',gend:60},
+       comps:[{k:'pa',conc:19.72,role:'Analyte'},{k:'ca',conc:20,role:'Analyte'},{k:'ib',conc:20,role:'Analyte'}]},
+  imp:{set:{phi:20,org:'acn',ph:3,col:'c250',flow:1,wl:254,temp:30,inj:10,mode:'iso',gend:60},
+       comps:[{k:'pa',conc:20,role:'Main compound'},{k:'ap',conc:0.4,role:'Impurity at 2% of the main level'}]},
+  own:{set:{phi:40,org:'acn',ph:3,col:'c250',flow:1,wl:254,temp:30,inj:10,mode:'iso',gend:60}},
+  scf:{set:{phi:30,org:'acn',ph:3,col:'c250',flow:1,wl:273,temp:30,inj:10,mode:'iso',gend:60}}
+};
+var SAMPLE_NOTE={
+  std:'Paracetamol reference solution, 20 µg/mL. Isocratic, 30% acetonitrile, pH 3, 243 nm.',
+  mix:'Teaching mix of three drugs at typical assay levels. Gradient from 20% to 60% acetonitrile over 20 min. Not a pharmacopoeial mixture.',
+  imp:'Main compound with a 2% impurity spike (4-aminophenol). Teaching example at 254 nm.',
+  own:'Only the compounds you type in section 3 are used here.',
+  scf:'Caffeine from the SFE extract, with typical co-extractives. Amounts of the co-extractives are simulated.'
+};
+var DEF_CO=[{name:'Theobromine',mg:1.5,uvMax:272,role:'Co-extractive (simulated)'},{name:'Theophylline',mg:0.4,uvMax:272,role:'Co-extractive (simulated)'},{name:'Chlorogenic acid',mg:4,uvMax:325,role:'Co-extractive (simulated)'}];
+var COL={c250:{L:250,dp:5,Vm:2.7,label:'C18, 250 mm, 5 µm'},c150:{L:150,dp:3.5,Vm:1.6,label:'C18, 150 mm, 3.5 µm'}};
+Object.keys(COL).forEach(function(k){COL[k].Nb=9000*(COL[k].L/250)*(5/COL[k].dp)});
+var GT=20;
+var sample='std', scf=null, customs=[], dirtyChart=true;
+var run={on:false,paused:false,t:0,snap:null,done:false,trip:false};
+var preview=null;
 
-function sig(x){return 1/(1+Math.exp(-x))}
-function model(){
-  var c=COL[st.col], Vm=0.65*Math.PI*2.3*2.3*c.L/1000, flow=st.flow, t0=Vm/flow;
-  var notEq=1-st.eqP;
-  var N=14000*(c.L/250)*(5/c.dp)*(1-0.15*Math.abs(Math.log(flow)));
-  var volF=1+Math.max(0,st.vol-10)/30;
-  var eta=(1.25-0.5*st.pct/100)*(st.org==='MeOH'?1.6:1);
-  var P=200*flow*eta*(c.L/250)*Math.pow(5/c.dp,2)*(1-0.02*(st.oven-30));
-  var phE=st.buf?st.ph:5.5;
-  var pe=st.pct*(st.org==='MeOH'?0.75:1);
-  var peaks={};
-  Object.keys(AN).forEach(function(id){
-    var a=AN[id], k=a.k30*Math.exp(-0.08*(pe-30));
-    if(a.base){var fb=1/(1+Math.pow(10,phE-a.base)); k*=(1-fb)+0.3*fb;}
-    if(a.acid){var fa=1/(1+Math.pow(10,a.acid-phE)); k*=(1-fa)+0.12*fa;}
-    var tR=t0*(1+k);
-    if(st.grad) tR=t0+(tR-t0)*0.6;
-    tR*=1+0.03*notEq;
-    var W=4*tR/Math.sqrt(N)*(st.grad?0.8:1)*volF;
-    var T=a.base?1.1+1.2*sig((phE-4.5)/0.4)+(st.buf?0:0.2):1.1;
-    T+=0.1*notEq;
-    peaks[id]={id:id,name:a.name,k:k,tR:tR,W:W,T:T,N:N,resp:a.resp[st.wl]};
-  });
-  return {c:c,Vm:Vm,t0:t0,flow:flow,notEq:notEq,N:N,P:P,trip:P>400,warn:P>=350,phE:phE,peaks:peaks};
+function readSet(){
+  var m=document.querySelector('input[name="mode"]:checked');
+  return {phi:+$('phi').value,org:$('org').value,ph:+$('ph').value,col:$('col').value,flow:+$('flow').value,
+    wl:+$('wl').value,temp:+$('temp').value,inj:+$('inj').value,mode:m?m.value:'iso',gend:+$('gend').value,deg:$('degOn').checked};
 }
-function areasFor(smp){
-  var m=model(), err=(st.deg?0:0.02)-0.015*m.notEq, out={};
-  Object.keys(SMP[smp]).forEach(function(id){
-    out[id]=0.877*SMP[smp][id]*AN[id].resp[st.wl]*(st.vol/10)*(1+err);
+function dilNow(){return parseInt($('dil').value,10)||10}
+function keyNow(){
+  return JSON.stringify([readSet(),sample,customs,dilNow(),scf?[scf.caffeineMg,scf.comps||null]:null]);
+}
+function fnOf(c,pH){
+  if(c.cls==='acid')return 1/(1+Math.pow(10,pH-c.pKa));
+  if(c.cls==='base')return 1/(1+Math.pow(10,c.pKa-pH));
+  return 1;
+}
+function kAt(c,phi,set){
+  var pe=(set.org==='meoh'?0.8:1)*phi/100;
+  var k=Math.pow(10,Math.log10(c.k30)-c.S*(pe-0.30));
+  var fn=fnOf(c,set.ph);
+  k*=fn+0.15*(1-fn);
+  k*=clamp(1-0.01*(set.temp-30),0.5,1.5);
+  return k;
+}
+function phiAt(set,t){return set.mode==='grad'?set.phi+(set.gend-set.phi)*clamp(t/GT,0,1):set.phi}
+function pressure(set,col,phi){
+  var p=phi/100;var eta=0.6+0.8*4*p*(1-p);
+  if(set.org==='meoh')eta*=1.3;
+  return 150*set.flow*eta*(col.L/250)*Math.pow(5/col.dp,2)*(1-0.012*(set.temp-25));
+}
+function tRof(c,set,col,t0){
+  if(set.mode!=='grad'||set.gend<=set.phi+1){return t0*(1+kAt(c,set.phi,set))}
+  var pe=null;
+  for(var p=set.phi;p<=set.gend+0.01;p+=0.25){if(kAt(c,p,set)<=2){pe=p;break}}
+  if(pe===null)return GT+t0*(1+kAt(c,set.gend,set));
+  if(pe<=set.phi+0.01)return t0*(1+kAt(c,set.phi,set));
+  return t0+GT*(pe-set.phi)/(set.gend-set.phi);
+}
+function build(set,comps,dil,key){
+  var col=COL[set.col];var t0=col.Vm/set.flow;
+  var H=0.4/set.flow+0.35+0.12*set.flow;
+  var N=Math.max(300,col.Nb*(0.87/H)*(1+0.005*(set.temp-30)));
+  var warn=[];var peaks=[];
+  var sigInj=set.inj>20?1+(set.inj-20)/40:1;
+  if(set.inj>20)warn.push('Injection above 20 µL: the band widens, so the peaks get broader.');
+  var noDeg=set.deg===false;
+  if(noDeg)warn.push('Degasser off: air bubbles give spikes on the baseline and pressure swings. Switch it on before a real run.');
+  comps.forEach(function(o){
+    var c=o.c;var tR=tRof(c,set,col,t0);if(!(tR>0))tR=t0;
+    var k=tR/t0-1;var sig=tR/Math.sqrt(N)*sigInj;var fn=fnOf(c,set.ph);
+    var T=c.cls==='neutral'?1.0:1.05+0.7*(1-fn);
+    var sL=sig,sR=sig*T;var w=2*(sL+sR);
+    var resp=Math.max(0.03,Math.exp(-Math.pow((set.wl-c.uv)/28,2)));
+    var area=1.335*o.conc*resp*(set.inj/10);
+    var h=2*area/(Math.sqrt(2*Math.PI)*(sL+sR));
+    peaks.push({key:c.key||'',name:c.name,role:o.role,src:o.src,conc:o.conc,uv:c.uv,resp:resp,
+      tR:tR,k:k,sL:sL,sR:sR,w:w,N:16*Math.pow(tR/w,2),T:T,h:h,area:area,fn:fn});
+  });
+  peaks.sort(function(a,b){return a.tR-b.tR});
+  peaks.forEach(function(p,i){p.i=i+1});
+  var pairs=[];
+  for(var j=0;j+1<peaks.length;j++){
+    var a=peaks[j],b=peaks[j+1];
+    pairs.push({a:a.i,b:b.i,an:a.name,bn:b.name,Rs:2*(b.tR-a.tR)/(a.w+b.w),alpha:a.k>0?b.k/a.k:NaN});
+  }
+  var maxTR=peaks.length?peaks[peaks.length-1].tR:0;
+  var tmax=clamp(Math.max(10,1.2*maxTR),10,40);
+  if(set.mode==='grad')tmax=clamp(Math.max(tmax,GT+t0+4),10,40);
+  if(maxTR>40)warn.push('Some peaks come out after 40 min and are not shown on the chart.');
+  var hmax=0;peaks.forEach(function(p){hmax=Math.max(hmax,p.h)});
+  var yMax=Math.max(40,1.15*hmax);
+  var P0=pressure(set,col,set.phi);
+  var Pmax=pressure(set,col,set.mode==='grad'?set.gend:set.phi);
+  var trip=Pmax>=400;
+  if(trip)warn.push('At this flow and mix the pressure reaches about '+Math.round(Pmax)+' bar, above the 400 bar limit. The pump would trip.');
+  else if(Pmax>=350)warn.push('About '+Math.round(Pmax)+' bar: close to the 350 bar teaching limit.');
+  return {ok:true,set:set,col:col,t0:t0,N:N,peaks:peaks,pairs:pairs,tmax:tmax,yMax:yMax,P0:P0,Pmax:Pmax,trip:trip,warn:warn,dil:dil,key:key,noDeg:noDeg};
+}
+function pressureNow(snap,t){return pressure(snap.set,snap.col,phiAt(snap.set,t))}
+function bubble(t){return 4*Math.pow(Math.abs(Math.sin(13*t)),40)}
+function traceAt(peaks,t){
+  var y=0;
+  for(var i=0;i<peaks.length;i++){
+    var p=peaks[i];var d=t-p.tR;var s=d<0?p.sL:p.sR;
+    if(Math.abs(d)<6*s)y+=p.h*Math.exp(-d*d/(2*s*s));
+  }
+  return y+0.25*Math.sin(37*t)+0.15*Math.sin(91*t+1);
+}
+
+/* ---------- Sample compounds ---------- */
+function dilValue(){return dilNow()}
+function pickDil(mg){
+  var best=null,bd=Infinity;
+  [2,5,10,20,25,50,100].forEach(function(d){var c=10*mg/d;var e=Math.abs(Math.log(c/20));if(c>=5&&c<=40&&e<bd){bd=e;best=d}});
+  if(best===null)best=mg>0?(mg*10>200?100:50):10;
+  $('dil').value=String(best);
+}
+function scfComps(){
+  var d=dilValue();var caff=scf?scf.caffeineMg:20;
+  var out=[{c:CMP.ca,conc:10*caff/d,role:scf?'Caffeine (active, from the extract)':'Caffeine (example, 20 mg until you load an extract)',src:'scf'}];
+  var list=scf&&scf.comps?scf.comps:DEF_CO;
+  list.slice(0,6).forEach(function(x){
+    if(!x||typeof x.name!=='string'||/caffeine/i.test(x.name))return;
+    var mg=toNum(x.mg);if(!(mg>0))return;
+    var key=/theobromine/i.test(x.name)?'tb':/theophylline/i.test(x.name)?'th':/chlorogenic/i.test(x.name)?'ch':'';
+    var c=key?CMP[key]:{name:x.name.slice(0,30),k30:1.5,S:3.0,uv:isNum(toNum(x.uvMax))?toNum(x.uvMax):270,cls:'neutral'};
+    out.push({c:c,conc:10*mg/d,role:typeof x.role==='string'?x.role.slice(0,60):'Co-extractive (simulated)',src:'scf'});
   });
   return out;
 }
-function calib(){
-  var S0=0.877*AN.pa.resp[st.wl]*(st.vol/10), xs=[5,10,20,30,40];
-  var ys=xs.map(function(x,i){return S0*x*(1+0.005*CALE[i])});
-  var mx=sum(xs)/5, my=sum(ys)/5, sxy=0, sxx=0, syy=0;
-  for(var i=0;i<5;i++){sxy+=(xs[i]-mx)*(ys[i]-my);sxx+=(xs[i]-mx)*(xs[i]-mx);syy+=(ys[i]-my)*(ys[i]-my)}
-  var m=sxy/sxx, b=my-m*mx, ssr=0;
-  for(var j=0;j<5;j++){var r=ys[j]-(m*xs[j]+b);ssr+=r*r}
-  return {m:m,b:b,r2:1-ssr/syy};
-}
-function sstCalc(){
-  var m=model(), pa=m.peaks.pa, ap=m.peaks.ap;
-  var a=pa.tR<ap.tR?pa:ap, b=a===pa?ap:pa;
-  var Rs=2*(b.tR-a.tR)/(a.W+b.W);
-  var Tw=Math.max(pa.T,ap.T);
-  var err=(st.deg?0:0.02)-0.015*m.notEq;
-  var rsdT=0.3+(st.deg?0:0.9)+1.0*m.notEq+(st.vol>=20?0.4:0);
-  var A=0.877*SSTC.pa*pa.resp*(st.vol/10)*(1+err);
-  var areas=Z.map(function(z){return A*(1+rsdT/100*z)});
-  var mean=sum(areas)/5, sd=Math.sqrt(sum(areas.map(function(x){return (x-mean)*(x-mean)}))/4);
-  var rsd=sd/mean*100;
-  var checks=[
-    {n:'Resolution, paracetamol and 4-aminophenol',v:Rs.toFixed(1),lim:'2.0 or more',ok:Rs>=2},
-    {n:'Tailing factor, worse peak',v:Tw.toFixed(2),lim:'2.0 or less',ok:Tw<=2},
-    {n:'Plate count, paracetamol',v:String(Math.round(pa.N)),lim:'2000 or more',ok:pa.N>=2000},
-    {n:'%RSD of 5 replicate areas',v:rsd.toFixed(2)+' %',lim:'2.0 % or less',ok:rsd<=2}
-  ];
-  return {checks:checks,pass:checks.every(function(c){return c.ok}),ver:st.ver,rsd:rsd,Rs:Rs};
-}
-function sampleResult(){
-  var m=model();
-  if(m.trip) return {ok:false,ver:st.ver,txt:'The pump is stopped, so nothing was injected.'};
-  if(!sstRun||sstRun.ver!==st.ver) return {ok:false,ver:st.ver,txt:'Run system suitability first, at these settings. A result counts only after it passes.'};
-  if(!sstRun.pass) return {ok:false,ver:st.ver,txt:'Not reported. System suitability failed on: '+sstRun.checks.filter(function(c){return !c.ok}).map(function(c){return c.n.toLowerCase()}).join('; ')+'. Change the method and run it again.'};
-  var cal=calib(), ar=areasFor(st.smp), lines=[];
-  if(st.smp==='std'){
-    lines.push('Paracetamol in the standard: '+((ar.pa-cal.b)/cal.m/20*100).toFixed(1)+' % of expected.');
-  } else if(st.smp==='mix'){
-    lines.push('Paracetamol: '+((ar.pa-cal.b)/cal.m/20*100).toFixed(1)+' % of label claim. This example extract is set to 98.6 %, so a result near that means the method is working. Caffeine and ibuprofen are only identified by retention time here.');
-  } else {
-    lines.push('4-aminophenol: '+(ar.ap/ar.pa*100).toFixed(1)+' % by area against paracetamol. This is area % with no response factor, so it is not a validated impurity content.');
+function sampleComps(){
+  if(sample==='own'){
+    return customs.map(function(x){
+      return {c:{name:x.name,k30:Math.pow(10,0.35*(x.logP==null?1:x.logP)+0.15),S:3.0,uv:x.uv,cls:x.cls,pKa:x.pKa,key:''},
+        conc:x.conc,role:'Your compound (typed)',src:'typed'};
+    });
   }
-  lines.push('Calibration from 5 standards (5 to 40 µg/mL): r² '+cal.r2.toFixed(4)+'.');
-  var lim=[];
-  if(!st.deg) lim.push('no degassing adds spikes to the peaks');
-  if(m.notEq>0) lim.push('the column is not fully equilibrated');
-  if(st.vol>=40) lim.push('a 40 µL injection can overload the column');
-  if(st.wl===273&&st.smp!=='std') lim.push('at 273 nm the paracetamol response is about a third of that at 243 nm');
-  lines.push('What limits this result: '+(lim.length?lim.join('; ')+'.':'nothing obvious in these settings.'));
-  return {ok:true,ver:st.ver,txt:lines.join(' ')};
+  if(sample==='scf')return scfComps();
+  return SAMPLE[sample].comps.map(function(o){return {c:CMP[o.k],conc:o.conc,role:o.role,src:'preset'}});
 }
+function showingRun(){
+  if(!run.snap)return false;
+  if(run.on||run.paused)return true;
+  return (run.done||run.trip)&&run.snap.key===keyNow();
+}
+function shownSnap(){return showingRun()?run.snap:preview}
 
-/* ---------- Chromatogram ---------- */
-function drawChrom(m){
-  var svg=$('chrom');
-  if(m.trip){svg.innerHTML='<text class="lb" x="240" y="110" text-anchor="middle">Pump stopped: no flow, no trace</text>';return}
-  var ar=areasFor(st.smp), ids=Object.keys(SMP[st.smp]);
-  var pk=ids.map(function(id){var p=m.peaks[id];p.h=ar[id]/((p.W/4)*2.5066);return p});
-  var tmax=Math.max(8,Math.max.apply(null,pk.map(function(p){return p.tR}))*1.15);
-  var ymax=Math.max(120,Math.max.apply(null,pk.map(function(p){return p.h}))*1.2);
-  var X=function(t){return 40+t/tmax*420}, Y=function(v){return 180-v/ymax*150};
-  var pts=[], N=800;
-  for(var i=0;i<=N;i++){
-    var t=i/N*tmax, v=3*m.notEq*Math.exp(-t/4)+0.8*Math.sin(t*37)+0.5*Math.sin(t*91);
-    pk.forEach(function(p){var s=p.W/4;v+=p.h*Math.exp(-(t-p.tR)*(t-p.tR)/(2*s*s))});
-    if(!st.deg){[1.3,3.7,8.2].forEach(function(ts){v+=25*Math.exp(-(t-ts)*(t-ts)/(2*0.03*0.03))})}
-    pts.push(X(t).toFixed(1)+','+Y(v).toFixed(1));
+/* ---------- Drawing ---------- */
+function drawChart(snap,tEnd,live,ghost){
+  var cv=$('chart');var w=cv.clientWidth;if(w<40)return;
+  var H=260,dpr=Math.min(2,window.devicePixelRatio||1);
+  if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(H*dpr)}
+  var ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);
+  var cs=getComputedStyle(document.body);
+  var cInk=cs.getPropertyValue('--chart').trim()||'#0B1F4B',cGrid=cs.getPropertyValue('--grid').trim()||'#ddd',
+      cMut=cs.getPropertyValue('--mut').trim()||'#555',cAcc=cs.getPropertyValue('--accent').trim()||'#0E7C6B',
+      cBg=cs.getPropertyValue('--bg').trim()||'#fff';
+  var L=46,R=10,T=14,B=34,PW=w-L-R,PH=H-T-B;
+  var tm=snap.tmax,ym=snap.yMax;
+  function X(t){return L+t/tm*PW}
+  function Y(y){return T+PH*(1-clamp(y,0,ym*1.05)/ym)}
+  ctx.fillStyle=cBg;ctx.fillRect(0,0,w,H);
+  ctx.font='12px system-ui,sans-serif';ctx.textBaseline='middle';
+  ctx.strokeStyle=cGrid;ctx.lineWidth=1;ctx.fillStyle=cMut;
+  var ys=niceStep(ym/4);
+  ctx.textAlign='right';ctx.textBaseline='middle';
+  for(var y=0;y<=ym+1e-9;y+=ys){ctx.beginPath();ctx.moveTo(L,Y(y));ctx.lineTo(L+PW,Y(y));ctx.stroke();ctx.fillText(String(Math.round(y)),L-6,Y(y))}
+  var xs=niceStep(tm/6);ctx.textBaseline='top';ctx.textAlign='center';
+  for(var t=0;t<=tm+1e-9;t+=xs){ctx.beginPath();ctx.moveTo(X(t),T);ctx.lineTo(X(t),T+PH);ctx.stroke();ctx.fillText(String(+t.toFixed(1)),X(t),T+PH+4)}
+  ctx.textAlign='right';ctx.textBaseline='top';ctx.fillText('min',L+PW,T+PH+18);ctx.textAlign='right';ctx.textBaseline='top';ctx.fillText('mAU',L-6,0);ctx.textAlign='left';ctx.textBaseline='middle';
+  ctx.textBaseline='middle';
+  // void time
+  if(snap.t0<tm){ctx.save();ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(X(snap.t0),T);ctx.lineTo(X(snap.t0),T+PH);ctx.stroke();ctx.restore();ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText('t0',X(snap.t0)+3,T+2);ctx.textBaseline='middle'}
+  function trace(list,end,color,dash,nd){
+    ctx.save();ctx.strokeStyle=color;ctx.lineWidth=dash?1.2:1.9;if(dash)ctx.setLineDash([5,4]);
+    ctx.beginPath();var N=Math.max(80,Math.min(900,Math.round(PW)));
+    for(var i=0;i<=N;i++){var tt=end*i/N;var yy=traceAt(list,tt)+(nd?bubble(tt):0);if(i===0)ctx.moveTo(X(tt),Y(yy));else ctx.lineTo(X(tt),Y(yy))}
+    ctx.stroke();ctx.restore();
   }
-  var g='<line class="axl" x1="40" y1="180" x2="460" y2="180"/><line class="axl" x1="40" y1="24" x2="40" y2="180"/>';
-  g+='<line class="grid" x1="40" y1="'+Y(ymax/2).toFixed(1)+'" x2="460" y2="'+Y(ymax/2).toFixed(1)+'"/>';
-  g+='<polyline class="trace" points="'+pts.join(' ')+'"/>';
-  pk.forEach(function(p){g+='<text class="lb" x="'+X(p.tR).toFixed(1)+'" y="'+(Y(p.h)-6).toFixed(1)+'" text-anchor="middle">'+SHORT[p.id]+'</text>'});
-  g+='<text x="44" y="18">Preview, these settings</text>';
-  g+='<text x="40" y="200">0</text><text x="460" y="200" text-anchor="end">'+tmax.toFixed(0)+' min</text><text x="250" y="216" text-anchor="middle">Time</text>';
-  svg.innerHTML=g;
+  if(ghost&&ghost!==snap)trace(ghost.peaks,ghost.tmax,cAcc,true,ghost.noDeg);
+  trace(snap.peaks,tEnd,cInk,false,snap.noDeg);
+  ctx.font='bold 12px system-ui,sans-serif';ctx.fillStyle=cInk;ctx.textAlign='center';ctx.textBaseline='bottom';
+  snap.peaks.forEach(function(p){if(p.tR<=tEnd&&p.tR<=tm){ctx.fillText(String(p.i),X(p.tR),Y(p.h+0.4)-2)}});
+  if(live){ctx.save();ctx.strokeStyle=cAcc;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(X(tEnd),T);ctx.lineTo(X(tEnd),T+PH);ctx.stroke();ctx.restore()}
+  if(!snap.peaks.length){ctx.font='14px system-ui,sans-serif';ctx.fillStyle=cMut;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('Add a compound to see a peak.',L+PW/2,T+PH/2)}
 }
 
-/* ---------- Lab rendering ---------- */
-function setGroup(id,val){
-  document.querySelectorAll('#'+id+' .choice').forEach(function(b){b.setAttribute('aria-checked',b.getAttribute('data-v')===val?'true':'false')});
+/* ---------- Readouts, tables, checks ---------- */
+function sstFor(snap){
+  var items=[];
+  if(!snap||!snap.peaks.length)return items;
+  if(snap.pairs.length){
+    var crit=snap.pairs.reduce(function(a,b){return b.Rs<a.Rs?b:a});
+    items.push({ok:crit.Rs>=1.5,t:'Closest pair, peaks '+crit.a+' and '+crit.b+': Rs '+f(crit.Rs,2)+' (teaching limit 1.5). '+(crit.Rs>=1.5?'Separated.':crit.Rs>=1?'Partly merged.':'Merged, not separated.')});
+  } else items.push({ok:true,t:'Only one peak, so there is no pair to resolve.'});
+  var worstT=Math.max.apply(null,snap.peaks.map(function(p){return p.T}));
+  items.push({ok:worstT<=2,t:'Tailing, worst peak: T '+f(worstT,2)+' (limit 2.0).'});
+  var minN=Math.min.apply(null,snap.peaks.map(function(p){return p.N}));
+  items.push({ok:minN>=2000,t:'Plates, lowest peak: N '+Math.round(minN)+' (limit 2000).'});
+  items.push({ok:snap.peaks[0].k>=1,t:'First peak k '+f(snap.peaks[0].k,2)+' (teaching rule: k of at least 1, clear of the void).'});
+  items.push({ok:!snap.noDeg,t:snap.noDeg?'Degasser is off: bubbles can cause spikes. Check the degasser before the run.':'Degasser on: no bubble spikes expected.'});
+  items.push({ok:!snap.trip,t:'Pump pressure at the top of the run: about '+Math.round(snap.Pmax)+' bar (trip above 400 bar).'});
+  return items;
 }
-function setTog(id,on){$(id).setAttribute('aria-pressed',on?'true':'false')}
-function renderLab(){
-  var m=model();
-  setGroup('gsmp',st.smp); setGroup('gorg',st.org); setGroup('gcol',st.col);
-  setGroup('goven',String(st.oven)); setGroup('gwl',String(st.wl)); setGroup('gvol',String(st.vol));
-  setTog('tbuf',st.buf); setTog('tdeg',st.deg); setTog('tiso',st.iso); setTog('tgrad',st.grad);
-  $('pct').value=st.pct; $('pctv').textContent=st.pct+' %';
-  $('ph').value=st.ph; $('phv').textContent=st.ph.toFixed(1);
-  $('flow').value=st.flow; $('flowv').textContent=st.flow.toFixed(1);
-  $('hmptxt').textContent=(st.org==='ACN'?'Acetonitrile':'Methanol')+' '+st.pct+' %, '+(st.buf?'phosphate buffer at pH '+st.ph.toFixed(1):'no buffer, so the pH sits near 5.5')+'. Paracetamol k = '+m.peaks.pa.k.toFixed(2)+'. Dead time t0 = '+m.t0.toFixed(1)+' min at '+st.flow.toFixed(1)+' mL/min.';
-  var al=$('alert'); al.hidden=!m.trip;
-  if(m.trip) $('alerttxt').textContent='Back pressure would be about '+Math.round(m.P)+' bar, above the 400 bar stop. Lower the flow, or use the 5 µm column.';
-  $('pout').textContent=Math.round(m.P)+' bar';
-  var pb=$('pbar'); pb.style.width=Math.min(100,m.P/400*100).toFixed(1)+'%';
-  pb.className=m.trip?'trip':(m.warn?'warn':'');
-  $('eqtxt').textContent=st.eqP>=1?'Column equilibrated.':'Column not equilibrated yet: '+Math.round(st.eqP*100)+' % done.';
-  $('eqbar').style.width=(st.eqP*100).toFixed(1)+'%';
-  var msg=[];
-  if(!st.deg) msg.push('Not degassed: expect spikes on the baseline and a higher RSD.');
-  if(!st.buf) msg.push('No buffer: the pH drifts, and 4-aminophenol tails.');
-  if(m.notEq>0) msg.push('Not equilibrated: the baseline drifts and retention times shift.');
-  if(st.pct>=70&&st.buf) msg.push('At this much organic solvent, buffer salts can come out of solution.');
-  if(m.warn&&!m.trip) msg.push('Pressure is near the warning level.');
-  if(m.peaks.ap.T>2) msg.push('4-aminophenol tails above 2 at this pH.');
-  if(!msg.length) msg.push('These settings look sensible for this sample. Check the system suitability table before you read a result.');
-  $('lhinttxt').textContent=msg.join(' ');
-  drawChrom(m);
-  var s=sstCalc(), html='<tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Limit</th><th scope="col">Pass?</th></tr>';
-  s.checks.forEach(function(c){html+='<tr><td>'+c.n+'</td><td class="calc">'+c.v+'</td><td>'+c.lim+'</td><td class="pf '+(c.ok?'ok':'bad')+'">'+(c.ok?'Pass':'Fail')+'</td></tr>'});
-  $('sst').innerHTML=html;
-  $('sstnote').querySelector('p').textContent=sstRun&&sstRun.ver===st.ver?(sstRun.pass?'System suitability was run at these settings and passed.':'System suitability was run at these settings and failed.'):'System suitability has not been run at these settings yet. The table shows what it would give now.';
-  $('rtxt').textContent=sampleRes?(sampleRes.ver===st.ver?sampleRes.txt:'Settings changed since the last sample. Run the sample again.'):'Run the sample to see a result.';
-  var done=[true,st.deg,true,!m.trip,st.eqP>=1,!!(sstRun&&sstRun.ver===st.ver&&sstRun.pass),!!(sampleRes&&sampleRes.ver===st.ver&&sampleRes.ok)];
-  var labels=['Choose the sample and the method','Mobile phase made and degassed','Column in place, oven at the method temperature','Pressure below the stop limit','Column equilibrated, about 10 column volumes','System suitability passed at these settings','Sample injected and result read'];
-  var first=done.indexOf(false), ol=$('proc'); ol.innerHTML='';
-  labels.forEach(function(text,i){
-    var li=document.createElement('li');
-    li.className=done[i]?'done':(i===first?'now':'');
-    var tk=document.createElement('span'); tk.className='tk'; tk.textContent=String(i+1);
-    var tx=document.createElement('span'); tx.textContent=text;
-    li.appendChild(tk); li.appendChild(tx); ol.appendChild(li);
-  });
-  var running=AUTO.state==='run'||AUTO.state==='pause';
-  $('astart').disabled=running;
-  $('apause').disabled=!running;
-  $('apause').textContent=AUTO.state==='pause'?'Resume':'Pause';
-  var st2='';
-  if(AUTO.state==='idle') st2='Not started. Press Start to run the whole method, from preparation to result.';
-  else if(AUTO.state==='run') st2='Step '+(AUTO.stage+1)+' of '+QS.length+': '+QS[Math.max(0,AUTO.stage)].t;
-  else if(AUTO.state==='pause') st2='Paused. Press Resume to carry on.';
-  else st2='Done. The result is in the Result box below.';
-  $('astatus').textContent=st2;
-  $('aprog').style.width=(Math.min(1,AUTO.el/QTOTAL)*100).toFixed(1)+'%';
-  document.querySelectorAll('#astages li').forEach(function(li,i){
-    li.className=(AUTO.state==='done'||i<AUTO.stage)?'done':(i===AUTO.stage&&running?'on':'');
-  });
-  LOCK.forEach(function(el){el.disabled=running});
-  $('eq').disabled=running||m.trip;
-  $('injs').disabled=running||m.trip;
-  $('runs').disabled=running||m.trip;
+function renderSST(snap){
+  var items=sstFor(snap);
+  $('sst').innerHTML=items.length?items.map(function(it){return '<li class="'+(it.ok?'pass':'fail')+'"><b>'+(it.ok?'Pass':'Check')+'.</b> '+esc(it.t)+'</li>'}).join(''):'<li class="note">No peaks yet, so no checks.</li>';
 }
-var LOCK=[];
+function renderPeakTable(snap){
+  var tb=$('ptab');
+  if(!snap||!snap.peaks.length){tb.innerHTML='<tr><td colspan="7" class="note">No peaks at these settings.</td></tr>';return}
+  tb.innerHTML=snap.peaks.map(function(p){
+    return '<tr><td class="num">'+p.i+'</td><td>'+esc(p.name)+'</td><td class="num">'+f(p.tR,2)+'</td><td class="num">'+f(p.k,2)+'</td><td class="num">'+f(p.w,3)+'</td><td class="num">'+Math.round(p.N)+'</td><td class="num">'+f(p.T,2)+'</td></tr>';
+  }).join('');
+}
+function renderComp(){
+  var snap=preview;var el=$('comp');
+  var rows=snap.peaks.map(function(p){
+    var amt=p.conc<10?f(p.conc,2):f(p.conc,1);
+    return '<tr><td>'+esc(p.name)+(p.src==='typed'&&/example/i.test(p.name)?' <span class="tag">example</span>':'')+'</td><td>'+esc(p.role)+'</td><td class="num">'+amt+'</td><td class="num">'+Math.round(p.uv)+'</td><td class="num">'+p.i+'</td><td class="num">'+f(p.tR,2)+'</td></tr>';
+  }).join('');
+  var head='<table class="tbl"><thead><tr><th>Compound</th><th>Role</th><th>Amount in the vial (µg/mL)</th><th>UV max (nm)</th><th>Peak</th><th>tR (min)</th></tr></thead><tbody>'+(rows||'<tr><td colspan="6" class="note">No compounds yet. Add one in section 3.</td></tr>')+'</tbody></table>';
+  el.innerHTML=head+'<p class="note">'+esc(sample==='own'?SAMPLE_NOTE.own:SAMPLE_NOTE[sample])+(sample==='scf'?' No excipients: a supercritical CO2 extract of the plant has no tablet binders.':'')+'</p>';
+}
+function quantify(snap){
+  var cp=snap.peaks.filter(function(p){return p.key==='ca'})[0];
+  if(!cp)return {err:'Caffeine is not in this sample.'};
+  var c=cp.conc;
+  if(c<5||c>40)return {err:'The caffeine solution is '+f(c,1)+' µg/mL, outside the calibration range of 5 to 40 µg/mL. Choose another dilution in the list in section 4.'};
+  var m=cp.area/cp.conc,seed=scf?scf.caffeineMg*1000+snap.dil:snap.dil;
+  var levels=[5,10,20,30,40],xs=[],ys=[];
+  levels.forEach(function(lv,i){var e=(seeded(seed+i+1)-0.5)*0.008;xs.push(lv);ys.push(m*lv*(1+e))});
+  var n=xs.length,sx=0,sy=0,sxx=0,sxy=0,syy=0;
+  for(var i=0;i<n;i++){sx+=xs[i];sy+=ys[i];sxx+=xs[i]*xs[i];sxy+=xs[i]*ys[i];syy+=ys[i]*ys[i]}
+  var slope=(n*sxy-sx*sy)/(n*sxx-sx*sx),icpt=(sy-slope*sx)/n;
+  var r2=Math.pow((n*sxy-sx*sy)/Math.sqrt((n*sxx-sx*sx)*(n*syy-sy*sy)),2);
+  var As=cp.area*(1+(seeded(seed+9)-0.5)*0.03);
+  var cf=(As-icpt)/slope;
+  var mg=cf*snap.dil*100/1000;
+  var sfeMg=scf?scf.caffeineMg:null;
+  return {mg:mg,r2:r2,sfeMg:sfeMg,rec:sfeMg?mg/sfeMg*100:null,conc:cf};
+}
+function renderQuant(){
+  var q=$('quant');
+  if(sample!=='scf'){q.hidden=true;return}
+  q.hidden=false;
+  if(!scf){q.innerHTML='<div class="quant">Load the SCF extract (section 4) or type its values. Then press Start to quantify the caffeine.</div>';return}
+  if(!(run.done&&run.snap&&run.snap.key===keyNow())){q.innerHTML='<div class="quant">Press Start to run the chromatogram. The caffeine result appears here when the run ends.</div>';return}
+  var r=quantify(run.snap);
+  if(r.err){q.innerHTML='<div class="quant"><b>Caffeine not quantified.</b> '+esc(r.err)+'</div>';return}
+  q.innerHTML='<div class="quant"><b>Caffeine found:</b> '+f(r.mg,2)+' mg in the 100 mL extract solution'+
+    (r.rec!=null?' ('+f(r.rec,1)+'% of the SFE figure of '+f(r.sfeMg,2)+' mg)':'')+'.<br><span class="note">Calibration of 5, 10, 20, 30 and 40 µg/mL caffeine: r² '+f(r.r2,4)+'. A small simulated lab error (about 1.5%) is added to the reading, so recovery is close to 100% but not exact.</span></div>';
+}
+function renderShownParts(){
+  var snap=shownSnap();
+  renderPeakTable(snap);
+  renderSST(snap);
+  renderQuant();
+  var pr=snap?snap.pairs:[];
+  var crit=pr.length?pr.reduce(function(a,b){return b.Rs<a.Rs?b:a}):null;
+  $('rdRs').textContent=crit?f(crit.Rs,2):'-';
+  $('rdN').textContent=snap&&snap.peaks.length?String(Math.round(snap.peaks[0].N)):'-';
+}
+function renderOutputs(){
+  $('phiO').textContent=$('phi').value;$('phO').textContent=f(+$('ph').value,1);
+  $('flowO').textContent=f(+$('flow').value,1);$('wlO').textContent=$('wl').value;
+  $('tempO').textContent=$('temp').value;$('injO').textContent=$('inj').value;$('gendO').textContent=$('gend').value;
+  $('cPka').disabled=$('cCls').value==='neutral';
+  var mode=document.querySelector('input[name="mode"]:checked');
+  var g=mode&&mode.value==='grad';
+  $('gend').disabled=!g;
+  $('setnote').textContent=g?'Gradient: organic rises from '+$('phi').value+'% to '+$('gend').value+'% over 20 min. Column volumes and flow set the timing.':'Isocratic: one fixed mix for the whole run. Retention follows the organic fraction, pH and temperature.';
+}
+function renderCustoms(){
+  $('clist').innerHTML=customs.length?customs.map(function(x,i){
+    return '<li><span><b>'+esc(x.name)+'</b> <span class="tag">typed</span><br><span class="note">UV max '+x.uv+' nm · '+(x.logP==null?'logP not given (1.0 used)':'logP '+x.logP)+' · '+(x.cls==='neutral'?'neutral':x.cls+', pKa '+x.pKa)+(x.mw?' · M '+x.mw+' g/mol':'')+' · '+x.conc+' µg/mL</span></span><button type="button" data-i="'+i+'">Remove</button></li>';
+  }).join(''):'<li class="note">No compounds yet. Add up to five.</li>';
+}
+function renderRunText(){
+  var snap=shownSnap();
+  var txt='Preview, these settings';
+  if(run.on&&run.snap&&run.snap.key!==keyNow())txt='Live run (earlier settings). The faint dashed line shows the new settings. Press Start to run them.';
+  else if(run.on||run.paused)txt='Live run';
+  else if(run.done&&showingRun())txt='Finished run';
+  else if(run.trip&&showingRun())txt='Run stopped by the pressure trip';
+  $('chartlab').textContent=txt;
+}
+function renderAll(){
+  guard('settings',function(){
+    renderOutputs();
+    preview=build(readSet(),sampleComps(),dilValue(),keyNow());
+    var k=keyNow();
+    if(!run.on&&run.snap&&run.snap.key!==k&&run.done)run.done=false;
+    renderComp();
+    renderCustoms();
+    renderShownParts();
+    renderRunText();
+    if(!run.on&&!run.paused){
+      var w=preview.warn.slice(0,2);
+      setMsg('runmsg',w.length?'Preview: '+w.join(' '):(preview.peaks.length?'':'Add a compound to see a chromatogram.'),preview.trip?'bad':(w.length?'warn':''));
+    }
+    dirtyChart=true;
+  });
+}
 
-/* ---------- Actions ---------- */
-function changed(eqAffects){
-  st.ver++; sstRun=null; sampleRes=null;
-  if(eqAffects){st.eqP=0;eqRun=false}
-  dirty=true;
+/* ---------- Live run ---------- */
+function startRun(){
+  guard('start',function(){
+    var set=readSet();
+    if(set.mode==='grad'&&set.gend<set.phi+1){setMsg('runmsg','The gradient end must be at least 1% above the start.','warn');return}
+    var snap=build(set,sampleComps(),dilValue(),keyNow());
+    if(!snap.peaks.length){setMsg('runmsg','Add at least one compound first. For your own compounds, use section 3.','warn');return}
+    if(snap.trip){
+      run={on:false,paused:false,t:0,snap:snap,done:false,trip:true};
+      setMsg('runmsg','Pump trip before the run: about '+Math.round(snap.Pmax)+' bar is above the 400 bar limit. Lower the flow or the organic, or use the 250 mm 5 µm column.','bad');
+      $('pause').disabled=true;dirtyChart=true;return;
+    }
+    run={on:true,paused:false,t:0,snap:snap,done:false,trip:false};
+    $('pause').disabled=false;$('pause').textContent='Pause';
+    setMsg('runmsg','Injected at 0.00 min. The chromatogram is running.','ok');
+    dirtyChart=true;
+  });
 }
-function applyDefaults(){
-  st.smp='mix';st.org='ACN';st.pct=35;st.ph=3;st.buf=true;st.deg=true;st.iso=true;st.grad=false;
-  st.col='c250';st.oven=30;st.flow=1;st.wl=243;st.vol=10;st.eqP=0;st.ver++;
-  sstRun=null;sampleRes=null;eqRun=false;dirty=true;
-}
-function enterStage(i){
-  if(i===0) applyDefaults();
-  if(i===2) st.eqP=0;
-  if(i===3) sstRun=sstCalc();
-  if(i===4) sampleRes=sampleResult();
-}
-function advanceQuick(){
-  var t=AUTO.el, acc=0, idx=QS.length;
-  for(var i=0;i<QS.length;i++){if(t<acc+QS[i].d){idx=i;break}acc+=QS[i].d}
-  var target=idx===QS.length?QS.length-1:idx;
-  while(AUTO.stage<target){AUTO.stage++;enterStage(AUTO.stage)}
-  if(idx===2) st.eqP=Math.min(1,(t-acc)/QS[2].d);
-  if(idx>2) st.eqP=1;
-  if(idx===QS.length){AUTO.state='done';st.eqP=1}
-}
-function startQuick(){
-  if(AUTO.state==='run'||AUTO.state==='pause') return;
-  AUTO.state='run';AUTO.el=0;AUTO.stage=-1;sstRun=null;sampleRes=null;dirty=true;
+function advanceRun(dt){
+  var s=run.snap;if(!s)return;
+  var quick=$('speed').value==='quick';
+  var rate=quick?s.tmax/20:1/60;
+  run.t+=dt/1000*rate;
+  var P=pressureNow(s,run.t);
+  if(P>=400){
+    run.t=Math.max(0,run.t);run.on=false;run.trip=true;
+    setMsg('runmsg','Pump tripped at '+f(run.t,2)+' min: column pressure about '+Math.round(P)+' bar, above the 400 bar limit. The pump stopped to protect the column. Try a lower flow or organic, or the 250 mm column.','bad');
+    $('pause').disabled=true;
+  } else if(run.t>=s.tmax){
+    run.t=s.tmax;run.on=false;run.done=true;
+    setMsg('runmsg','Run finished. The peak table and checks are below.','ok');
+    $('pause').disabled=true;
+    renderShownParts();
+  }
+  dirtyChart=true;
 }
 function resetRun(){
-  AUTO.state='idle';AUTO.el=0;AUTO.stage=-1;
-  st.eqP=0;eqRun=false;sstRun=null;sampleRes=null;st.ver++;dirty=true;
+  run={on:false,paused:false,t:0,snap:null,done:false,trip:false};
+  $('pause').disabled=true;$('pause').textContent='Pause';
+  setMsg('runmsg','');
+  renderAll();
+}
+function rigUpdate(){
+  var active=run.on&&!run.paused;
+  $('rig').classList.toggle('flowing',!!active);
+  var P=run.snap?pressureNow(run.snap,run.t):0;
+  $('rigP').textContent=Math.round(P)+' bar';
+  $('rigP').classList.toggle('trip',!!run.trip);
+  $('p-pump').classList.toggle('trip',!!run.trip);
+  var shn=shownSnap();$('p-deg').classList.toggle('trip',!!(shn&&shn.noDeg));
+  $('rigS').textContent=run.trip?'Pump tripped, stopped':run.on?'Eluting, '+f(run.t,2)+' min':run.paused?'Paused at '+f(run.t,2)+' min':run.done?'Run finished':'Standby, pump off';
+  $('rigInjT').textContent=(run.on||run.done)&&run.t<0.1?'INJECT':'LOAD';
+  var st=document.querySelectorAll('#steps li');
+  var started=!!run.snap;
+  var c=[started?'done':'',started?'done':'',started?(run.t>=0.1||run.done?'done':'doing'):'',run.done?'done':(active||run.paused?'doing':''),run.done?'done':''];
+  st.forEach(function(li,i){li.className=c[i]||''});
+  var rt=shownSnap();
+  $('rdT').textContent=(run.snap?f(run.t,2):'0.00')+' min';
+  $('rdP').textContent=Math.round(rt&&run.snap===rt?pressureNow(rt,run.t):(rt?rt.P0:0))+' bar';
+}
+function readoutsRig(){}
+
+/* ---------- Rig explanations ---------- */
+var RIG={
+  res:{t:'Solvent reservoir',w:'Holds the mobile phase: water with buffer, and the organic solvent, acetonitrile or methanol. Each inlet line ends in a filter, so dust does not reach the pump.',g:'A blocked filter starves the pump: the pressure falls and the flow becomes uneven. Old or dirty solvent gives ghost peaks.'},
+  deg:{t:'Degasser',w:'Removes dissolved air from the solvent. Bubbles in the pump or the detector cell cause spikes and pressure swings.',g:'With air in the line the baseline gets noisy and the pressure jumps up and down with every bubble.'},
+  pump:{t:'Pump, check valves and pulse damper',w:'Pushes the solvent at the set flow against the back pressure of the column. Check valves keep the flow one way, and the damper evens out the small pulses. The pressure builds because the column packing is tight.',g:'A leaking seal or a wrong flow lowers the pressure and moves the retention times. Above the 400 bar limit used in this lab, the pump trips to protect the column and the seals.'},
+  mix:{t:'Mixer',w:'For a gradient, it mixes the solvents in the set ratio before they reach the column. For an isocratic run it does little: one fixed mix passes straight through.',g:'A poor mix gives a wavy baseline. A wrong ratio moves the peaks, so the same method gives different times on two machines.'},
+  inj:{t:'Injector with a sample loop',w:'In LOAD the loop fills with sample from the syringe. Turning the valve to INJECT puts the loop into the flow, so the whole loop goes onto the column at once. Typical loops hold 5 to 20 µL.',g:'An overfilled loop broadens the peaks; this lab widens them above 20 µL. Air in the loop or a worn rotor seal gives missing or distorted peaks.'},
+  oven:{t:'Column oven',w:'Holds the column at a set temperature, often 25 to 40 °C. A warmer column gives a lower pressure, slightly shorter retention and sharper peaks.',g:'A temperature that drifts from day to day moves the retention times. Too hot can damage the silica packing.'},
+  guard:{t:'Guard column',w:'A short cartridge packed with the same material. It catches particles and strongly held sample before the analytical column.',g:'When it blocks or wears out, the pressure climbs and peaks tail or split. The guard is replaced far more often than the column.'},
+  col:{t:'Analytical column',w:'The separation happens here. C18 chains hold nonpolar compounds longer. Smaller particles give more plates, but also more pressure.',g:'A worn column, a void at the inlet or the wrong mobile phase gives broad peaks, tailing and lost resolution.'},
+  det:{t:'UV detector flow cell',w:'Light passes through the flow at the chosen wavelength. Absorbance rises with concentration (Beer-Lambert). Each compound gives its best signal near its own UV max.',g:'A wavelength far from the UV max gives a small peak. An old lamp or a bubble gives drift and spikes.'},
+  data:{t:'Data system',w:'Draws the chromatogram, measures the retention times and peak areas, and works out plates, tailing and resolution.',g:'Wrong integration settings can merge or split peaks, so the area is wrong even when the separation is fine.'},
+  waste:{t:'Waste',w:'The eluent leaves here after detection. Solvent waste goes to the proper container, never down a drain.',g:'A blocked waste line raises the back pressure after the detector and can damage the flow cell.'}
+};
+function openRig(k){
+  var r=RIG[k];if(!r)return;
+  document.querySelectorAll('#rig .frame').forEach(function(g){g.classList.toggle('on',g.getAttribute('data-m')===k)});
+  $('rpT').textContent=r.t;$('rpW').textContent=r.w;$('rpG').textContent=r.g;
+  var g=document.getElementById('p-'+k);
+  try{var b=g.getBBox();$('rigfig').setAttribute('viewBox',[b.x-4,b.y-4,b.width+8,b.height+8].join(' '))}catch(e){}
+  $('rigUse').setAttribute('href','#p-'+k);
+  $('rigpanel').hidden=false;
+  $('rpT').setAttribute('tabindex','-1');$('rpT').focus({preventScroll:true});
+}
+function closeRig(){document.querySelectorAll('#rig .frame').forEach(function(g){g.classList.remove('on')});$('rigpanel').hidden=true}
+
+/* ---------- SCF extract ---------- */
+function showSCFInfo(html,cls){var el=$('scfinfo');el.hidden=false;el.innerHTML=html;el.className='scfbox '+(cls||'')}
+function parseSCF(data){
+  if(!data||typeof data!=='object')return null;
+  var caff=toNum(data.caffeineMg);
+  if(!(caff>0))return null;
+  var comps=Array.isArray(data.components)?data.components.filter(function(x){return x&&typeof x==='object'&&typeof x.name==='string'}).slice(0,8):null;
+  return {caffeineMg:caff,extractMg:toNum(data.extractMg),yieldPct:toNum(data.yieldPctOfExpected),plant:typeof data.plant==='string'?data.plant.slice(0,60):'',
+    source:typeof data.source==='string'?data.source.slice(0,60):'SFE page',savedAt:data.savedAt,note:typeof data.note==='string'?data.note.slice(0,200):'',comps:comps,from:'site'};
+}
+function scfInfoHTML(s){
+  var when='';try{if(s.savedAt){var d=new Date(s.savedAt);if(!isNaN(d))when=d.toLocaleString()}}catch(e){}
+  var h='<b>Saved extract'+(s.from==='site'?' from the SFE page':' (typed in)')+'</b><br>'+
+    (s.plant?'Plant: '+esc(s.plant)+'<br>':'')+
+    (isNum(s.extractMg)?'Extract: '+f(s.extractMg,1)+' mg<br>':'')+
+    (isNum(s.yieldPct)?'Yield against expected: '+f(s.yieldPct,1)+'%<br>':'')+
+    'Caffeine in the extract (SFE figure): <b>'+f(s.caffeineMg,2)+' mg</b><br>'+
+    (when?'Saved: '+esc(when)+'<br>':'')+
+    (s.note?'Note: '+esc(s.note)+'<br>':'');
+  if(s.comps&&s.comps.length)h+='Co-extractives: '+s.comps.map(function(c){return esc(c.name)+(isNum(toNum(c.mg))?' ('+f(toNum(c.mg),2)+' mg)':'')}).join(', ')+'<br>';
+  return h;
+}
+function loadSCF(){
+  var raw=null,data=null,bad=false;
+  try{raw=localStorage.getItem('rxlife4.scfExtract')}catch(e){raw=null;bad=true}
+  if(raw){try{data=JSON.parse(raw)}catch(e){data=null;bad=true}}
+  var s=parseSCF(data);
+  if(s){
+    scf=s;pickDil(s.caffeineMg);sample='scf';applySampleSettings('scf');renderAll();
+    showSCFInfo(scfInfoHTML(s),'');
+    setMsg('scfmsg','Loaded from the SFE page. The chromatogram is running.','ok');
+    startRun();return;
+  }
+  scf=null;
+  showSCFInfo('Automatic loading needs the RxLife4 SFE page on this browser. Type the values below, or open the SFE page first.','');
+  setMsg('scfmsg',bad||raw?'The saved SFE data could not be read. Please type the values below.':'No SFE extract was found on this browser. Type the values below.','warn');
+}
+function useTyped(){
+  var mg=toNum($('scfmg').value),pct=toNum($('scfpct').value);
+  if(!(mg>0)||mg>5000){setMsg('scfmsg','Type the extract mass in mg, between 1 and 5000.','warn');return}
+  if(!(pct>0)||pct>20){setMsg('scfmsg','Caffeine is usually 0.1 to 20% w/w. Check the figure and type it again.','warn');return}
+  scf={caffeineMg:mg*pct/100,extractMg:mg,yieldPct:NaN,plant:'',source:'typed',savedAt:null,note:'Values typed in by you.',comps:null,from:'typed'};
+  pickDil(scf.caffeineMg);sample='scf';applySampleSettings('scf');renderAll();
+  showSCFInfo(scfInfoHTML(scf),'');
+  setMsg('scfmsg','Using your values. The chromatogram is running.','ok');
+  startRun();
+}
+
+/* ---------- Sample and settings ---------- */
+function applySampleSettings(name){
+  var st=SAMPLE[name].set;
+  $('phi').value=st.phi;$('org').value=st.org;$('ph').value=st.ph;$('col').value=st.col;$('flow').value=st.flow;
+  $('wl').value=st.wl;$('temp').value=st.temp;$('inj').value=st.inj;$('gend').value=st.gend;
+  document.querySelector('input[name="mode"][value="'+st.mode+'"]').checked=true;
+  document.querySelectorAll('[data-sample]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-sample')===name?'true':'false')});
+  $('degOn').checked=true;
+  sample=name;
+}
+function pickSample(name){
+  applySampleSettings(name);
+  run={on:false,paused:false,t:0,snap:null,done:false,trip:false};$('pause').disabled=true;$('pause').textContent='Pause';
+  setMsg('runmsg','');
+  renderAll();
+}
+function addCustom(){
+  var name=$('cName').value.trim();
+  var uv=toNum($('cUv').value),conc=toNum($('cConc').value),lp=$('cLogp').value.trim()===''?null:toNum($('cLogp').value);
+  var cls=$('cCls').value,pka=$('cPka').value.trim()===''?NaN:toNum($('cPka').value),mw=$('cMw').value.trim()===''?null:toNum($('cMw').value);
+  if(!name){setMsg('cmsg','Please type a name for the compound.','warn');return}
+  if(customs.length>=5){setMsg('cmsg','A mixture can hold up to five compounds. Remove one to add another.','warn');return}
+  if(!isNum(uv)||uv<190||uv>400){setMsg('cmsg','UV max is the wavelength of the strongest absorbance, usually 190 to 400 nm.','warn');return}
+  if(!isNum(conc)||conc<1||conc>200){setMsg('cmsg','Concentration should be between 1 and 200 µg/mL.','warn');return}
+  if(lp!==null&&(!isNum(lp)||lp<-3||lp>6)){setMsg('cmsg','logP is usually between -3 and 6. Leave it empty to use 1.0.','warn');return}
+  if(cls!=='neutral'&&(!isNum(pka)||pka<2||pka>12)){setMsg('cmsg','An acid or base needs its pKa, between 2 and 12.','warn');return}
+  if(mw!==null&&(!isNum(mw)||mw<=0||mw>2000)){setMsg('cmsg','Molar mass should be between 1 and 2000 g/mol, or left empty.','warn');return}
+  customs.push({name:name.slice(0,30),uv:uv,conc:conc,logP:lp,cls:cls,pKa:cls==='neutral'?NaN:pka,mw:mw});
+  $('cName').value='';
+  if(sample!=='own'){sample='own';document.querySelectorAll('[data-sample]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-sample')==='own'?'true':'false')})}
+  setMsg('cmsg','Added. The chromatogram now shows it.','ok');
+  run={on:false,paused:false,t:0,snap:null,done:false,trip:false};
+  renderAll();
+}
+
+/* ---------- Quiz ---------- */
+var QUIZ=[
+  {q:'Two peaks have tR 6.0 and 7.2 min, with base widths of 0.6 and 0.7 min. What is Rs, roughly?',o:['0.5','1.85','3.5','7.2'],a:1,w:'Rs = 2(7.2 − 6.0) ÷ (0.6 + 0.7) = 2.4 ÷ 1.3 ≈ 1.85. Above about 1.5 the peaks are usually called separated.'},
+  {q:'On C18 with a fixed pH, you raise the acetonitrile from 30% to 40%. What happens to retention?',o:['Retention goes up','Retention goes down','Nothing changes','Only the pressure changes'],a:1,w:'More organic solvent makes the mobile phase stronger, so each compound spends less time on the nonpolar C18 chains.'},
+  {q:'Which compound is retained longer on C18 in the same mobile phase?',o:['Caffeine (logP about -0.1)','Ibuprofen (logP about 4.0)','They are retained the same','It depends only on the wavelength'],a:1,w:'C18 is nonpolar, so the more lipophilic compound (higher logP) is held longer.'},
+  {q:'A base such as 4-aminophenol at pH 3, well below its pKa, is mostly ionised. What do you expect on C18?',o:['It is held longer than a neutral compound','It elutes earlier and often tails more','It does not move from the origin','Its peak is always sharper'],a:1,w:'The charged form prefers the water-rich mobile phase, so it elutes earlier. Ionised forms also tail more in this model.'},
+  {q:'In this lab, what happens if the column pressure goes above 400 bar?',o:['Nothing; the pressure is only a reading','The pump trips to protect the column and seals','The flow doubles','The detector switches to a new wavelength'],a:1,w:'A trip stops the pump. Real systems have a pressure limit for the same reason: a column or seal can be damaged above it.'}
+];
+var quizAns=0,quizRight=0;
+function buildQuiz(){
+  var el=$('quiz');if(!el)return;
+  el.innerHTML=QUIZ.map(function(q,i){
+    return '<div class="q" data-q="'+i+'"><p>'+(i+1)+'. '+esc(q.q)+'</p>'+q.o.map(function(o,j){return '<button type="button" class="opt" data-q="'+i+'" data-o="'+j+'">'+esc(o)+'</button>'}).join('')+'<p class="why" hidden></p></div>';
+  }).join('');
+  el.addEventListener('click',function(e){
+    var b=e.target.closest('.opt');if(!b)return;
+    var qi=+b.getAttribute('data-q'),oi=+b.getAttribute('data-o');
+    var box=b.closest('.q');if(box.getAttribute('data-done'))return;
+    box.setAttribute('data-done','1');
+    var right=QUIZ[qi].a===oi;
+    if(right)quizRight++;
+    quizAns++;
+    box.querySelectorAll('.opt').forEach(function(x,j){if(j===QUIZ[qi].a)x.classList.add('right');else if(j===oi)x.classList.add('wrong')});
+    var why=box.querySelector('.why');why.hidden=false;why.textContent=(right?'Right. ':'Not quite. ')+QUIZ[qi].w;
+    $('score').textContent='Score: '+quizRight+' of '+QUIZ.length+' answered so far'+(quizAns===QUIZ.length?'. Well done, read the answers above to check the rest.':'.');
+  });
+  $('score').textContent='Score: 0 of '+QUIZ.length+' answered so far.';
+}
+
+/* ---------- Clock and frame loop ---------- */
+var lastNow=0;
+function frame(now){
+  requestAnimationFrame(frame);
+  var dt=lastNow?Math.min(1000,Math.max(0,now-lastNow)):0;
+  lastNow=now;
+  guard('clock',function(){if(run.on&&!run.paused&&run.snap)advanceRun(dt)});
+  guard('explain',function(){
+    if(playing){playAcc+=dt;if(playAcc>3500){playAcc=0;showStep(cur+1)}}
+    renderExplain();
+  });
+  guard('rig',rigUpdate);
+  guard('chart',function(){
+    var running=run.on&&!run.paused;
+    if(!dirtyChart&&!running)return;
+    dirtyChart=false;
+    if(document.body.getAttribute('data-mode')!=='lab')return;
+    var snap=shownSnap()||preview;
+    if(!snap)return;
+    var live=showingRun()&&(run.on||run.paused);
+    var tEnd=showingRun()&&(run.on||run.paused||run.done)?run.t:snap.tmax;
+    var ghost=showingRun()&&run.on&&run.snap.key!==keyNow()?preview:null;
+    drawChart(snap,tEnd,live,ghost);
+  });
+  guard('ui',function(){renderRunText()});
 }
 function setMode(m){
   document.body.setAttribute('data-mode',m);
   $('mx-explain').setAttribute('aria-pressed',m==='explain'?'true':'false');
   $('mx-lab').setAttribute('aria-pressed',m==='lab'?'true':'false');
-  dirty=true;dirtyE=true;
+  dirtyChart=true;
 }
 
-/* ---------- Frame loop: real elapsed time, capped; each part guarded ---------- */
-var last=0;
-function frame(ms){
-  requestAnimationFrame(frame);
-  var dt=last?Math.min(0.25,Math.max(0,(ms-last)/1000)):0;
-  last=ms;
-  guard('clock',function(){
-    if(AUTO.state==='run'){AUTO.el+=dt*AUTO.speed;advanceQuick();dirty=true}
-  });
-  guard('equilibrate',function(){
-    if(eqRun&&st.eqP<1){st.eqP=Math.min(1,st.eqP+dt/4);dirty=true;if(st.eqP>=1)eqRun=false}
-  });
-  guard('explain',function(){
-    if(playing){playAcc+=dt;if(playAcc>=4){playAcc=0;showStep(cur+1)}}
-  });
-  guard('draw',function(){
-    if(dirtyE){renderExplain();dirtyE=false}
-    if(dirty&&document.body.getAttribute('data-mode')==='lab'){dirty=false;renderLab()}
-  });
-}
-
-/* ---------- Build and bind ---------- */
-function buildPage(){
-  var chips=$('chips');
-  S.forEach(function(s,i){
-    var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=(i+1)+'. '+s.c;
-    b.onclick=function(){showStep(i)};chips.appendChild(b);
-  });
-  $('diagram').innerHTML=DIAG;
-  $('diagram').querySelectorAll('.part').forEach(function(g){
-    g.style.cursor='pointer';
-    g.addEventListener('click',function(){showStep(S.findIndex(function(s){return s.k===g.getAttribute('data-k')}))});
-  });
-  $('prev').onclick=function(){showStep(cur-1);playing=false};
-  $('next').onclick=function(){showStep(cur+1);playing=false};
-  $('play').onclick=function(){playing=!playing;playAcc=0;dirtyE=true};
+/* ---------- Wire up ---------- */
+function wire(){
   $('mx-explain').onclick=function(){setMode('explain')};
   $('mx-lab').onclick=function(){setMode('lab')};
-
-  var stages=$('astages');
-  QS.forEach(function(q,i){var li=document.createElement('li');li.textContent=(i+1)+'. '+q.t;stages.appendChild(li)});
-
-  var setters={gsmp:function(v){st.smp=v;changed(false)},gorg:function(v){st.org=v;changed(true)},gcol:function(v){st.col=v;changed(true)},goven:function(v){st.oven=Number(v);changed(true)},gwl:function(v){st.wl=Number(v);changed(false)},gvol:function(v){st.vol=Number(v);changed(false)}};
-  Object.keys(setters).forEach(function(gid){
-    document.querySelectorAll('#'+gid+' .choice').forEach(function(b){
-      b.onclick=function(){setters[gid](b.getAttribute('data-v'))};
-      LOCK.push(b);
-    });
+  document.querySelectorAll('[data-sample]').forEach(function(b){b.addEventListener('click',function(){pickSample(b.getAttribute('data-sample'))})});
+  ['phi','org','ph','col','flow','wl','temp','inj','gend','dil'].forEach(function(id){
+    $(id).addEventListener('input',renderAll);$(id).addEventListener('change',renderAll);
   });
-  $('tbuf').onclick=function(){st.buf=!st.buf;changed(true)};
-  $('tdeg').onclick=function(){st.deg=!st.deg;changed(false)};
-  $('tiso').onclick=function(){st.iso=true;st.grad=false;changed(true)};
-  $('tgrad').onclick=function(){st.iso=false;st.grad=true;changed(true)};
-  ['tbuf','tdeg','tiso','tgrad'].forEach(function(id){LOCK.push($(id))});
-
-  $('pct').oninput=function(){st.pct=Number(this.value);changed(true)};
-  $('ph').oninput=function(){st.ph=Number(this.value);changed(true)};
-  $('flow').oninput=function(){st.flow=Number(this.value);changed(true)};
-  LOCK.push($('pct'),$('ph'),$('flow'));
-
-  document.querySelectorAll('#aspeed .choice').forEach(function(b){
-    b.onclick=function(){
-      AUTO.speed=b.getAttribute('data-v')==='1'?1:0.45;
-      document.querySelectorAll('#aspeed .choice').forEach(function(x){x.setAttribute('aria-checked',x===b?'true':'false')});
-      dirty=true;
-    };
+  $('degOn').addEventListener('change',renderAll);
+  document.querySelectorAll('input[name="mode"]').forEach(function(r){r.addEventListener('change',renderAll)});
+  $('cCls').addEventListener('change',renderOutputs);
+  $('cAdd').onclick=addCustom;
+  $('cClear').onclick=function(){customs=[];setMsg('cmsg','List cleared.','');renderAll()};
+  $('clist').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;customs.splice(+b.getAttribute('data-i'),1);renderAll()});
+  $('scfload').onclick=loadSCF;
+  $('scfuse').onclick=useTyped;
+  $('start').onclick=startRun;
+  $('pause').onclick=function(){if(!run.on&&!run.paused)return;run.paused=!run.paused;$('pause').textContent=run.paused?'Resume':'Pause';renderRunText();dirtyChart=true};
+  $('reset').onclick=resetRun;
+  $('speed').addEventListener('change',function(){});
+  document.querySelectorAll('#rig .frame').forEach(function(g){
+    g.addEventListener('click',function(){openRig(g.getAttribute('data-m'))});
+    g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openRig(g.getAttribute('data-m'))}});
   });
-  $('astart').onclick=function(){startQuick();dirty=true};
-  $('apause').onclick=function(){
-    if(AUTO.state==='run'){AUTO.state='pause'}
-    else if(AUTO.state==='pause'){AUTO.state='run'}
-    dirty=true;
-  };
-  $('areset').onclick=function(){resetRun()};
-
-  $('eq').onclick=function(){
-    if(model().trip){dirty=true;return}
-    if(st.eqP<1) eqRun=true;
-    dirty=true;
-  };
-  $('injs').onclick=function(){
-    if(model().trip){dirty=true;return}
-    sstRun=sstCalc();dirty=true;
-  };
-  $('runs').onclick=function(){
-    if(model().trip){dirty=true;return}
-    sampleRes=sampleResult();dirty=true;
-  };
-  LOCK.push($('eq'),$('injs'),$('runs'));
-
-  /* Quiz: same pattern as the SFE self-test */
-  var Q=[
-  {q:'In reversed-phase HPLC, the column and the mobile phase are:',o:['Polar column and nonpolar mobile phase','Nonpolar C18 column and polar mobile phase','Both nonpolar'],a:1,
-   e:'Right. The C18 stationary phase is nonpolar and the mobile phase is a polar water and organic mix.',
-   w:'Not quite. In reversed phase the column is nonpolar (C18) and the mobile phase is polar.'},
-  {q:'Adding more acetonitrile to the mobile phase usually:',o:['Increases the retention time','Decreases the retention time','Has no effect on retention'],a:1,
-   e:'Right. More organic solvent makes the mobile phase stronger, so compounds come off sooner.',
-   w:'Not quite. In reversed phase, more acetonitrile makes the mobile phase stronger, so retention falls.'},
-  {q:'A resolution of about 1.5 or more between two peaks is usually called:',o:['Complete overlap','Baseline separation','Symmetrical peaks'],a:1,
-   e:'Right. Rs of about 1.5 or more is usually taken as baseline separation.',
-   w:'Not quite. Rs of 1.5 or more is baseline separation. Resolution measures separation, not peak shape.'},
-  {q:'A tailing factor of 1 means the peak is:',o:['Strongly tailing','Symmetrical','Split in two'],a:1,
-   e:'Right. T = 1 is a symmetrical peak; larger values mean tailing.',
-   w:'Not quite. T = 1 means a symmetrical peak.'},
-  {q:'Why is the mobile phase degassed?',o:['To remove dissolved air that causes bubbles and spikes','To make it more acidic','To raise the back pressure'],a:0,
-   e:'Right. Dissolved air forms bubbles in the pump and the detector, which causes spikes and pressure swings.',
-   w:'Not quite. Degassing removes dissolved air, which otherwise forms bubbles and spikes.'},
-  {q:'The dead time t0 is:',o:['The retention time of the drug','The time an unretained compound takes to pass through the column','The time the detector takes to warm up'],a:1,
-   e:'Right. t0 is the time an unretained compound takes to pass through, equal to void volume divided by flow.',
-   w:'Not quite. t0 is the time an unretained compound takes to pass through the column.'},
-  {q:'Smaller particles in the column make the back pressure:',o:['Fall','Rise','Stay the same'],a:1,
-   e:'Right. Smaller particles pack more tightly, so the pressure rises.',
-   w:'Not quite. Smaller particles give more resistance to flow, so the pressure rises.'},
-  {q:'Injecting before the column is equilibrated usually causes:',o:['Drift and shifting retention times','Better resolution','No change in the chromatogram'],a:0,
-   e:'Right. An unequilibrated column drifts, and retention times shift until the mobile phase has settled.',
-   w:'Not quite. Injecting too soon gives drift and shifting retention times.'},
-  {q:'A common column for assay work is:',o:['50 × 2.1 mm with 1 µm particles','250 × 4.6 mm with 5 µm particles','1000 × 10 mm with 50 µm particles'],a:1,
-   e:'Right. A 250 × 4.6 mm column with 5 µm particles is a common assay column, as used in this lab.',
-   w:'Not quite. The lab uses a 250 × 4.6 mm column with 5 µm particles.'},
-  {q:'A guard column is used to:',o:['Add theoretical plates to the analytical column','Protect the analytical column from dirt and strongly held sample','Replace the detector'],a:1,
-   e:'Right. The guard catches particles and strongly held sample, so the analytical column lasts longer.',
-   w:'Not quite. The guard column protects the analytical column from dirt and strongly held sample.'},
-  {q:'If the tailing factor of a basic drug rises at high pH, the likely reason is:',o:['Silanol groups on the silica holding the basic drug','The detector lamp is old','The injection volume is too small'],a:0,
-   e:'Right. At higher pH, silanol groups on the silica start to ionise and hold basic compounds, which makes them tail.',
-   w:'Not quite. Basic drugs tail when silanol groups on the silica hold them, and that gets worse at higher pH.'}
-  ];
-  var answered=Q.map(function(){return null}), btns=[];
-  Q.forEach(function(item,qi){
-    var wrap=document.createElement('div');wrap.className='q';
-    var qp=document.createElement('p');qp.textContent=(qi+1)+'. '+item.q;wrap.appendChild(qp);
-    var opts=document.createElement('div');opts.className='opts';
-    var fb=document.createElement('p');fb.className='fb';fb.setAttribute('aria-live','polite');
-    btns[qi]=item.o.map(function(txt,oi){
-      var b=document.createElement('button');b.type='button';b.className='opt';b.textContent=txt;
-      b.onclick=function(){pick(qi,oi,fb)};opts.appendChild(b);return b;
-    });
-    wrap.appendChild(opts);wrap.appendChild(fb);$('quiz').appendChild(wrap);
-  });
-  function pick(qi,oi,fb){
-    if(answered[qi]!==null) return;
-    var item=Q[qi];answered[qi]=oi;
-    btns[qi].forEach(function(b,k){b.disabled=true;if(k===item.a)b.classList.add('right');else if(k===oi)b.classList.add('wrong')});
-    var right=oi===item.a;
-    fb.textContent=right?item.e:item.w;fb.className='fb '+(right?'ok':'bad');
-    if(answered.every(function(v){return v!==null})){
-      var score=answered.filter(function(v,i){return v===Q[i].a}).length;
-      $('score').textContent='Score: '+score+' of '+Q.length+'.';
-    }
-  }
-
-  /* Machines: outside view or cutaway, from the button or a tap on the picture */
-  document.querySelectorAll('article.mc').forEach(function(card){
-    var btn=card.querySelector('.see'), svg=card.querySelector('svg'), vw=card.querySelector('.vw');
-    function flip(){
-      var on=!card.classList.contains('open');
-      card.classList.toggle('open',on);
-      btn.setAttribute('aria-pressed',on?'true':'false');
-      btn.textContent=on?'Show outside':'See inside';
-      vw.textContent=on?'Inside view':'Outside view';
-    }
-    btn.addEventListener('click',flip);
-    svg.addEventListener('click',flip);
-  });
+  $('rpX').onclick=closeRig;
+  window.addEventListener('resize',function(){dirtyChart=true});
 }
-
-guard('build',buildPage);
-guard('explain-first',function(){showStep(0)});
-requestAnimationFrame(frame);
+function init(){
+  guard('init-explain',buildExplain);
+  guard('init-wire',wire);
+  guard('init-quiz',buildQuiz);
+  guard('init-render',function(){renderAll()});
+  guard('init-explain-render',renderExplain);
+  setMode('explain');
+  requestAnimationFrame(frame);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
 </body>
