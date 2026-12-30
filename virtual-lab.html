@@ -222,6 +222,9 @@ ul.plain li{margin-top:.3rem}
 .realtime ul{list-style:disc;padding-left:20px;margin-top:8px}
 .realtime li{border-top:0;padding:4px 0}
 .src{font-size:.8rem;color:var(--muted);overflow-wrap:anywhere}
+.scfbox{margin-top:14px;padding-top:4px;border-top:1px solid var(--line)}
+.scfbtns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.scfbtns .btn{display:inline-flex;align-items:center;text-decoration:none}
 #rtitle{font-size:1.25rem;margin-top:10px}
 #ryield{font-weight:700;margin-top:6px}
 #ryieldn,#aendyn{margin-top:4px;margin-bottom:10px}
@@ -583,6 +586,16 @@ html:has(#fsbox.fs),html:has(#lab.fs){font-size:clamp(18px,calc(12px + .6vw),26p
     <ul id="rlist"></ul>
     <h3>Takeaways</h3>
     <ul id="rtake"></ul>
+    <div id="scfbox" class="scfbox" hidden>
+      <h3>Analyse this extract</h3>
+      <div class="scfbtns">
+        <a class="btn primary" href="virtual-lab-hplc.html">Analyse in HPLC</a>
+        <a class="btn" href="virtual-lab-hptlc.html">Analyse in HPTLC</a>
+      </div>
+      <p class="note">On the RxLife4 website the extract carries over automatically. On a standalone link, type the values in the HPLC or HPTLC page.</p>
+      <p id="scfmsg" class="note"></p>
+      <p class="note">Simulated numbers: a 10 g example charge of coffee beans.</p>
+    </div>
   </div>
 
   <div class="rev realtime" id="realtime">
@@ -1147,6 +1160,25 @@ const AMB=22;
 /* Example numbers for a simple model, in percent of the drug weight. Not measured data. */
 const MAXY={coffee:3.0,chamomile:1.2,valerian:0.8};
 const DRUG={coffee:'Coffee beans (caffeine)',chamomile:'Chamomile flowers',valerian:'Valerian root'};
+/* SCF extract contract, read by the HPLC and HPTLC pages. The page has no sample weight, so the figures use a simulated 10 g charge and simulated shares. Not measured data. */
+const SCF_KEY='rxlife4.scfExtract';
+const SCF_SAMPLE_MG=10000;
+const SCF_CAF_SHARE=0.25;
+const SCF_THEO_SHARE=0.1;
+/* Only a coffee run that finished normally (not tripped, mode chosen, reached supercritical, separator used) is saved. */
+function scfEligible(){return !L.tripped&&L.loaded&&L.drug==='coffee'&&L.reachedSC&&L.sepUsed&&!!L.mode}
+function scfContract(){
+  const pct=Math.round(L.y/maxY()*100);
+  const extractMg=Math.round(L.y/100*SCF_SAMPLE_MG*10)/10;
+  const caffeineMg=Math.round(extractMg*SCF_CAF_SHARE*10)/10;
+  const theoMg=Math.round(caffeineMg*SCF_THEO_SHARE*10)/10;
+  return{v:1,savedAt:Date.now(),source:'SFE',plant:DRUG[L.drug],extractMg,yieldPctOfExpected:pct,caffeineMg,
+    components:[{name:'Caffeine',mg:caffeineMg,uvMax:273,role:'target'},{name:'Theobromine',mg:theoMg,uvMax:273,role:'co-extractive, trace'}],
+    note:'Simulated typical composition of a supercritical CO2 extract of a caffeine source',sampleMg:SCF_SAMPLE_MG};
+}
+function saveScfExtract(){
+  try{localStorage.setItem(SCF_KEY,JSON.stringify(scfContract()));return true}catch(e){return false}
+}
 const TIPS=[
   'Choose a drug, then press Load into vessel.',
   'Open the CO₂ cylinder valve. The pump has nothing to move until it is open.',
@@ -1452,6 +1484,15 @@ function finishRun(){
   $('rlist').innerHTML='';rec.forEach(t=>{const li=document.createElement('li');li.textContent=t;$('rlist').appendChild(li)});
   $('rtake').innerHTML='';take.forEach(t=>{const li=document.createElement('li');li.textContent=t;$('rtake').appendChild(li)});
   $('result').hidden=false;
+  /* Analyse block and the saved extract, only after a normal finish. A failure here cannot change the result above. */
+  try{
+    const scf=scfEligible();
+    $('scfbox').hidden=!scf;
+    if(scf){
+      const saved=saveScfExtract();
+      setT($('scfmsg'),saved?'':'This browser would not keep the extract, so type the values in the HPLC or HPTLC page.');
+    }
+  }catch(e){if(!finishRun.warned){finishRun.warned=true;console.error(e)}}
 }
 $('lstop').onclick=()=>{if(!L.finished){finishRun();labUI()}};
 function resetLab(){
