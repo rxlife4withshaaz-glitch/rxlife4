@@ -528,6 +528,7 @@ input:disabled,select:disabled{opacity:.5}
     <div class="quickbtns">
       <button class="btn primary" id="astart">Start</button>
       <button class="btn" id="apause" disabled>Pause</button>
+      <button class="btn" id="anext" type="button">Next stage</button>
       <button class="btn" id="areset">Reset</button>
     </div>
     <p class="stepline" id="clock"></p>
@@ -1023,7 +1024,7 @@ function compute(){
          peaks:[],ymax:1,cal:null,rs:null,rsPair:'',reasons:[],realTotal:realTotal(runList())};
   M.peaks=L.filter(function(c){return c.kind==='cmp'&&c.uv!=null&&c.ng>0}).map(function(c){
     var A=10*c.resp*eff(c.ng),sig=Math.max(0.02,0.4*w/D);
-    return {id:c.id,name:c.name,rf:c.rf,sig:sig,A:A,h:A/(sig*2.5066)/100};
+    return {id:c.id,name:c.name,rf:c.rf,sig:sig,A:A,h:A/(sig*2.5066)};
   });
   var ym=0;
   for(var i=0;i<=200;i++){
@@ -1078,15 +1079,25 @@ function resultFor(M){
 
 /* ---------- Drawing ---------- */
 function viewNow(){
-  if(RUN.state==='idle') return {app:1,dev:1,scan:1,showScan:false,ghost:false};
-  if(RUN.state==='done') return {app:1,dev:1,scan:1,showScan:false,ghost:false};
-  var key=RUN.list[RUN.i].k,p=clamp(RUN.t/RUN.dur[RUN.i],0,1);
-  if(key==='act'||key==='sat') return {app:0,dev:0,scan:-1,showScan:false,ghost:true,prep:key,p:p,real:RUN.list[RUN.i].real};
-  if(key==='app') return {app:p,dev:0,scan:-1,showScan:false,ghost:true};
-  if(key==='dev') return {app:1,dev:p,scan:-1,showScan:false,ghost:true};
-  if(key==='dry') return {app:1,dev:1,scan:-1,showScan:false,ghost:true};
-  if(key==='scan') return {app:1,dev:1,scan:p,showScan:true,ghost:false};
-  return {app:1,dev:1,scan:1,showScan:false,ghost:false};
+  if(RUN.state==='idle') return {app:1,dev:1,scan:1,showScan:false,preview:true};
+  if(RUN.state==='done') return {app:1,dev:1,scan:1,showScan:false,fin:true,stage:'done'};
+  var L=RUN.list[RUN.i],key=L.k,p=clamp(RUN.t/RUN.dur[RUN.i],0,1);
+  if(key==='act'||key==='sat') return {app:0,dev:0,scan:-1,showScan:false,stage:key,prep:key,p:p,real:L.real};
+  if(key==='app') return {app:p,dev:0,scan:-1,showScan:false,stage:key,p:p};
+  if(key==='dev') return {app:1,dev:p,scan:-1,showScan:false,stage:key,p:p};
+  if(key==='dry') return {app:1,dev:1,scan:-1,showScan:false,stage:key,p:p};
+  if(key==='scan') return {app:1,dev:1,scan:p,showScan:true,stage:key,p:p};
+  return {app:1,dev:1,scan:1,showScan:false,fin:true,stage:key};
+}
+// The peaks the densitogram shows at this moment, built from the same run clock as the plate.
+// Origin spots grow with applied volume; during development each peak moves to Rf times the
+// front fraction sqrt(dev) and widens a little, keeping its area (h*sig is constant).
+function livePeaks(M,V){
+  var d=clamp(V.dev||0,0,1),f=Math.sqrt(d),p=clamp(V.p||0,0,1);
+  if(V.prep) return [];
+  if(V.stage==='app') return M.peaks.map(function(q){return {rf:0,sig:0.8*q.sig,h:1.25*q.h*p,q:q}});
+  if(V.stage==='dev') return M.peaks.map(function(q){var sg=q.sig*(0.8+0.2*d);return {rf:q.rf*f,sig:sg,h:q.h*q.sig/sg,q:q}});
+  return M.peaks.map(function(q){return {rf:q.rf,sig:q.sig,h:q.h,q:q}});
 }
 function drawPlate(M,V){
   var out=[];
@@ -1096,7 +1107,7 @@ function drawPlate(M,V){
   var front=M.D*Math.sqrt(clamp(V.dev,0,1));
   // An unsaturated chamber lets the solvent climb faster on one side: the front tilts across the plate
   var tilt=(M.sat===0?2.5:(M.sat===10?1:0))*clamp(V.dev,0,1);
-  function frontAt(t){return front+tilt*(3-t)/3}
+  function frontAt(t){return front+tilt*(6-t)/6}
   var fy=Y0-front*PX;
   if(V.dev>0){
     out.push('<path d="M40 '+(Y0-frontAt(0)*PX).toFixed(1)+' L260 '+(Y0-frontAt(6)*PX).toFixed(1)+' L260 '+Y0+' L40 '+Y0+' Z" fill="#25E0C4" opacity=".16"/>');
@@ -1133,31 +1144,45 @@ function drawPlate(M,V){
   $('plate').innerHTML=out.join('');
 }
 function drawDens(M,V){
-  var x0=46,x1=466,y0=196,y1=18;
+  var x0=46,x1=466,y0=196,y1=18,YD=M.ymax*1.35;
   function X(r){return x0+(x1-x0)*r}
-  function Y(v){return y0-(y0-y1)*clamp(v/M.ymax,0,1)}
+  function Y(v){return y0-(y0-y1)*clamp(v/YD,0,1)}
   var out=[];
   out.push('<line x1="'+x0+'" y1="'+y0+'" x2="'+x1+'" y2="'+y0+'" stroke="var(--line)"/>');
   out.push('<line x1="'+x0+'" y1="'+y1+'" x2="'+x0+'" y2="'+y0+'" stroke="var(--line)"/>');
   for(var k=0;k<=5;k++){var r=k/5;out.push('<text x="'+X(r).toFixed(1)+'" y="'+(y0+16)+'" text-anchor="middle">'+r.toFixed(1)+'</text>')}
-  out.push('<text x="'+x1+'" y="'+(y0+30)+'" text-anchor="end">Rf</text>');
+  out.push('<text x="'+x1+'" y="'+(y0+30)+'" text-anchor="end">Rf (distance from origin ÷ final front)</text>');
   out.push('<text x="'+x0+'" y="16">Signal (arbitrary units)</text>');
-  var ghost=V.ghost,upto=ghost?1:clamp(V.scan,0,1);
-  function curve(end){
+  function curve(list,end){
     var d=[];
     for(var i=0;i<=240;i++){
       var r=i/240;if(r>end+1e-9)break;
-      var v=0;M.peaks.forEach(function(p){v+=p.h*Math.exp(-((r-p.rf)*(r-p.rf))/(2*p.sig*p.sig))});
+      var v=0;list.forEach(function(q){v+=q.h*Math.exp(-((r-q.rf)*(r-q.rf))/(2*q.sig*q.sig))});
       d.push((i===0?'M':'L')+X(r).toFixed(1)+' '+Y(v).toFixed(1));
     }
     return d.join(' ');
   }
-  if(ghost) out.push('<path d="'+curve(1)+'" fill="none" stroke="var(--muted)" stroke-dasharray="4 4" opacity=".7"/>');
-  else if(upto>0) out.push('<path d="'+curve(upto)+'" fill="none" stroke="var(--acc)" stroke-width="2.2"/>');
-  if(V.showScan) out.push('<line x1="'+X(upto).toFixed(1)+'" x2="'+X(upto).toFixed(1)+'" y1="'+y1+'" y2="'+y0+'" stroke="var(--amber)" stroke-width="2"/>');
-  if(!ghost) M.peaks.forEach(function(p){
-    if(p.rf<=upto+1e-9) out.push('<text class="pk" x="'+clamp(X(p.rf),x0+50,x1-50).toFixed(1)+'" y="'+Math.max(y1+14,Y(p.h)-6).toFixed(1)+'" text-anchor="middle">'+esc(p.name)+'</text>');
-  });
+  var stage=V.stage||'',label,upto=1,pk=livePeaks(M,V);
+  if(V.preview){
+    out.push('<path d="'+curve(M.peaks,1)+'" fill="none" stroke="var(--muted)" stroke-dasharray="4 4" opacity=".45"/>');
+    label='Preview with these settings (dashed, not a run)';
+  } else {
+    if(stage==='act') label='Activating the plate: flat baseline, no signal yet';
+    else if(stage==='sat') label='Saturating the chamber: flat baseline, no signal yet';
+    else if(stage==='app') label='Applying the bands: origin spots grow with the volume';
+    else if(stage==='dev') label='Developing: front at '+Math.round(Math.sqrt(clamp(V.dev,0,1))*M.D)+' of '+M.D+' mm, peaks move up with it';
+    else if(stage==='dry') label='Drying: the final profile stays fixed';
+    else if(stage==='scan'){upto=clamp(V.scan,0,1);label='Scanning left to right: cursor at Rf '+upto.toFixed(2)}
+    else label='Final densitogram: peak positions and areas match the table';
+    if(pk.length&&upto>0) out.push('<path d="'+curve(pk,upto)+'" fill="none" stroke="var(--acc)" stroke-width="2.2"/>');
+    if(V.showScan) out.push('<line x1="'+X(upto).toFixed(1)+'" x2="'+X(upto).toFixed(1)+'" y1="'+y1+'" y2="'+y0+'" stroke="var(--amber)" stroke-width="2"/>');
+    if(stage==='scan'||V.fin) pk.forEach(function(q){
+      if(q.rf>upto+1e-9) return;
+      var cx=clamp(X(q.rf),x0+70,x1-70).toFixed(1),yy=Math.max(y1+26,Y(q.h)-6);
+      out.push('<text class="pk" x="'+cx+'" y="'+yy.toFixed(1)+'" text-anchor="middle">'+esc(q.q.name)+', area '+Math.round(q.q.A)+'</text>');
+    });
+  }
+  out.push('<text x="'+(x0+6)+'" y="34" style="font-size:10.5px;font-weight:600">'+esc(label)+'</text>');
   $('dens').innerHTML=out.join('');
 }
 function table(id,head,rows){
@@ -1280,6 +1305,15 @@ function advanceRun(dt){
     }
   }
 }
+// Next stage: jump the run to the start of the next stage and pause there, so the plate,
+// densitogram and rig show that stage's state. Works from idle too.
+function stepStage(){
+  if(RUN.state==='idle'||RUN.state==='done'){startRun();RUN.state='pause';DIRTY=true;return}
+  if(RUN.state==='pause') RUN.state='run';
+  RUN.t=RUN.dur[RUN.i];advanceRun(0);
+  if(RUN.state==='run') RUN.state='pause';
+  DIRTY=true;
+}
 function resetRun(){
   RUN.state='idle';RUN.i=0;RUN.t=0;RUN.elapsed=0;RES=null;showRunMsg('');
   renderTables();DIRTY=true;
@@ -1297,6 +1331,7 @@ function updateRunUI(){
     lis[i].className=(st==='done'||(st!=='idle'&&i<RUN.i))?'done':((running&&i===RUN.i)?'now':'');
   }
   $('apause').disabled=!running;
+  $('anext').disabled=st==='done';
   $('apause').textContent=st==='pause'?'Resume':'Pause';
   var rig=running?RUN.list[RUN.i].rig:(st==='done'?'doc':null);
   document.querySelectorAll('#rigbtns .rigb').forEach(function(b){b.classList.toggle('now',b.getAttribute('data-id')===rig)});
@@ -1530,6 +1565,7 @@ function buildMain(){
     else if(RUN.state==='pause')RUN.state='run';
     DIRTY=true;
   };
+  $('anext').onclick=function(){stepStage();DIRTY=true};
   $('areset').onclick=function(){resetRun()};
   $('scfload').onclick=function(){if(loadScf(false)){setGroup('gsmp','scf')}else{renderLabels()}};
   $('mxApply').onclick=function(){

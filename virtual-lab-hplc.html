@@ -306,10 +306,12 @@ input[type=number],input[type=text],select{font:inherit;font-size:.95rem;padding
       </div>
       <p class="msg" id="runmsg" aria-live="polite"></p>
       <div class="readouts">
-        <div><b id="rdT">0.00 min</b><span>run time</span></div>
+        <div><b id="rdT">0.00 min</b><span>run time, 0 = injection</span></div>
         <div><b id="rdP">0 bar</b><span>column pressure</span></div>
         <div><b id="rdRs">-</b><span>Rs, closest pair</span></div>
         <div><b id="rdN">-</b><span>plates, first peak</span></div>
+        <div><b id="rdF">-</b><span>flow</span></div>
+        <div><b id="rdB">-</b><span>organic (%B) now</span></div>
       </div>
     </div>
 
@@ -699,6 +701,10 @@ function sampleComps(){
   if(sample==='scf')return scfComps();
   return SAMPLE[sample].comps.map(function(o){return {c:CMP[o.k],conc:o.conc,role:o.role,src:'preset'}});
 }
+// Column equilibration shown before the injection (minutes on the rig clock; 0 = injection).
+var EQ=1;
+// Pressure ramps up from zero during equilibration, then follows the method.
+function pNow(snap,t){return t<0?pressureNow(snap,0)*clamp((t+EQ)/EQ,0,1):pressureNow(snap,t)}
 function showingRun(){
   if(!run.snap)return false;
   if(run.on||run.paused)return true;
@@ -717,8 +723,8 @@ function drawChart(snap,tEnd,live,ghost){
       cMut=cs.getPropertyValue('--mut').trim()||'#555',cAcc=cs.getPropertyValue('--accent').trim()||'#0E7C6B',
       cBg=cs.getPropertyValue('--bg').trim()||'#fff';
   var L=46,R=10,T=14,B=34,PW=w-L-R,PH=H-T-B;
-  var tm=snap.tmax,ym=snap.yMax;
-  function X(t){return L+t/tm*PW}
+  var tm=snap.tmax,ym=snap.yMax,inRun=run.snap===snap,tS=inRun?-EQ:0;
+  function X(t){return L+(t-tS)/(tm-tS)*PW}
   function Y(y){return T+PH*(1-clamp(y,0,ym*1.05)/ym)}
   ctx.fillStyle=cBg;ctx.fillRect(0,0,w,H);
   ctx.font='12px system-ui,sans-serif';ctx.textBaseline='middle';
@@ -732,14 +738,17 @@ function drawChart(snap,tEnd,live,ghost){
   ctx.textBaseline='middle';
   // void time
   if(snap.t0<tm){ctx.save();ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(X(snap.t0),T);ctx.lineTo(X(snap.t0),T+PH);ctx.stroke();ctx.restore();ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText('t0',X(snap.t0)+3,T+2);ctx.textBaseline='middle'}
-  function trace(list,end,color,dash,nd){
+  function trace(list,start,end,color,dash,nd){
     ctx.save();ctx.strokeStyle=color;ctx.lineWidth=dash?1.2:1.9;if(dash)ctx.setLineDash([5,4]);
     ctx.beginPath();var N=Math.max(80,Math.min(900,Math.round(PW)));
-    for(var i=0;i<=N;i++){var tt=end*i/N;var yy=traceAt(list,tt)+(nd?bubble(tt):0);if(i===0)ctx.moveTo(X(tt),Y(yy));else ctx.lineTo(X(tt),Y(yy))}
+    for(var i=0;i<=N;i++){var tt=start+(end-start)*i/N;var yy=traceAt(list,tt)+(nd?bubble(tt):0);if(i===0)ctx.moveTo(X(tt),Y(yy));else ctx.lineTo(X(tt),Y(yy))}
     ctx.stroke();ctx.restore();
   }
-  if(ghost&&ghost!==snap)trace(ghost.peaks,ghost.tmax,cAcc,true,ghost.noDeg);
-  trace(snap.peaks,tEnd,cInk,false,snap.noDeg);
+  if(inRun&&tS<0){ctx.save();ctx.fillStyle=cMut;ctx.globalAlpha=0.08;ctx.fillRect(X(tS),T,X(0)-X(tS),PH);ctx.restore();ctx.fillStyle=cMut;ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText(w<480?'equil.':'equilibration',X(tS)+4,T+4)}
+  if(inRun){ctx.save();ctx.strokeStyle=cMut;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(X(0),T);ctx.lineTo(X(0),T+PH);ctx.stroke();ctx.restore();ctx.fillStyle=cMut;ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText('inject',X(0)+3,T+PH-16)}
+  if(ghost&&ghost!==snap)trace(ghost.peaks,0,ghost.tmax,cAcc,true,ghost.noDeg);
+  if(inRun)trace(snap.peaks,tS,tEnd,cInk,false,snap.noDeg);
+  else{ctx.save();ctx.globalAlpha=0.5;trace(snap.peaks,0,tEnd,cMut,true,snap.noDeg);ctx.restore()}
   ctx.font='bold 12px system-ui,sans-serif';ctx.fillStyle=cInk;ctx.textAlign='center';ctx.textBaseline='bottom';
   snap.peaks.forEach(function(p){if(p.tR<=tEnd&&p.tR<=tm){ctx.fillText(String(p.i),X(p.tR),Y(p.h+0.4)-2)}});
   if(live){ctx.save();ctx.strokeStyle=cAcc;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(X(tEnd),T);ctx.lineTo(X(tEnd),T+PH);ctx.stroke();ctx.restore()}
@@ -839,7 +848,7 @@ function renderCustoms(){
 }
 function renderRunText(){
   var snap=shownSnap();
-  var txt='Preview, these settings';
+  var txt='Preview with these settings (faint, not a run)';
   if(run.on&&run.snap&&run.snap.key!==keyNow())txt='Live run (earlier settings). The faint dashed line shows the new settings. Press Start to run them.';
   else if(run.on||run.paused)txt='Live run';
   else if(run.done&&showingRun())txt='Finished run';
@@ -876,9 +885,9 @@ function startRun(){
       setMsg('runmsg','Pump trip before the run: about '+Math.round(snap.Pmax)+' bar is above the 400 bar limit. Lower the flow or the organic, or use the 250 mm 5 µm column.','bad');
       $('pause').disabled=true;dirtyChart=true;return;
     }
-    run={on:true,paused:false,t:0,snap:snap,done:false,trip:false};
+    run={on:true,paused:false,t:-EQ,snap:snap,done:false,trip:false};
     $('pause').disabled=false;$('pause').textContent='Pause';
-    setMsg('runmsg','Injected at 0.00 min. The chromatogram is running.','ok');
+    setMsg('runmsg','Equilibrating the column. The sample goes in at 0.00 min, and the trace is live from now.','ok');
     dirtyChart=true;
   });
 }
@@ -887,7 +896,7 @@ function advanceRun(dt){
   var quick=$('speed').value==='quick';
   var rate=quick?s.tmax/20:1/60;
   run.t+=dt/1000*rate;
-  var P=pressureNow(s,run.t);
+  var P=pNow(s,run.t);
   if(P>=400){
     run.t=Math.max(0,run.t);run.on=false;run.trip=true;
     setMsg('runmsg','Pump tripped at '+f(run.t,2)+' min: column pressure about '+Math.round(P)+' bar, above the 400 bar limit. The pump stopped to protect the column. Try a lower flow or organic, or the 250 mm column.','bad');
@@ -909,20 +918,22 @@ function resetRun(){
 function rigUpdate(){
   var active=run.on&&!run.paused;
   $('rig').classList.toggle('flowing',!!active);
-  var P=run.snap?pressureNow(run.snap,run.t):0;
+  var P=run.snap?pNow(run.snap,run.t):0;
   $('rigP').textContent=Math.round(P)+' bar';
   $('rigP').classList.toggle('trip',!!run.trip);
   $('p-pump').classList.toggle('trip',!!run.trip);
   var shn=shownSnap();$('p-deg').classList.toggle('trip',!!(shn&&shn.noDeg));
-  $('rigS').textContent=run.trip?'Pump tripped, stopped':run.on?'Eluting, '+f(run.t,2)+' min':run.paused?'Paused at '+f(run.t,2)+' min':run.done?'Run finished':'Standby, pump off';
-  $('rigInjT').textContent=(run.on||run.done)&&run.t<0.1?'INJECT':'LOAD';
+  $('rigS').textContent=run.trip?'Pump tripped, stopped':run.on?(run.t<0?'Equilibrating, injection in '+f(-run.t,2)+' min':'Eluting, '+f(run.t,2)+' min'):run.paused?'Paused at '+f(run.t,2)+' min':run.done?'Run finished':'Standby, pump off';
+  $('rigInjT').textContent=(run.on||run.done)&&run.t>=0&&run.t<0.1?'INJECT':'LOAD';
   var st=document.querySelectorAll('#steps li');
   var started=!!run.snap;
   var c=[started?'done':'',started?'done':'',started?(run.t>=0.1||run.done?'done':'doing'):'',run.done?'done':(active||run.paused?'doing':''),run.done?'done':''];
   st.forEach(function(li,i){li.className=c[i]||''});
   var rt=shownSnap();
-  $('rdT').textContent=(run.snap?f(run.t,2):'0.00')+' min';
-  $('rdP').textContent=Math.round(rt&&run.snap===rt?pressureNow(rt,run.t):(rt?rt.P0:0))+' bar';
+  var tt=run.snap?run.t:0;
+  $('rdT').textContent=(tt<0?'-'+f(-tt,2):f(tt,2))+' min';
+  $('rdP').textContent=Math.round(rt&&run.snap===rt?pNow(rt,run.t):(rt?rt.P0:0))+' bar';
+  if(rt){$('rdF').textContent=f(rt.set.flow,2)+' mL/min';$('rdB').textContent=f(phiAt(rt.set,Math.max(0,tt)),0)+' % B'}
 }
 function readoutsRig(){}
 
