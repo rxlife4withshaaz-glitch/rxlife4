@@ -1,0 +1,1844 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Virtual Lab: Supercritical Fluid Extraction | RxLife4</title>
+<meta name="description" content="RxLife4 Virtual Lab: supercritical CO2 extraction explained in 3D, with a tap-a-machine tour, a phase diagram and a rig you run yourself.">
+<link rel="canonical" href="https://rxlife4withshaaz-glitch.github.io/rxlife4/virtual-lab-sfe.html">
+<link rel="icon" type="image/webp" href="assets/img/logo.webp">
+<meta name="theme-color" content="#0B1F4B">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RxLife4">
+<meta property="og:url" content="https://rxlife4withshaaz-glitch.github.io/rxlife4/virtual-lab-sfe.html">
+<meta property="og:title" content="Virtual Lab: Supercritical Fluid Extraction | RxLife4">
+<meta property="og:description" content="Supercritical CO2 extraction in 3D: tap each machine, see inside, and run the rig yourself.">
+<meta property="og:image" content="https://rxlife4withshaaz-glitch.github.io/rxlife4/assets/img/logo-full.webp">
+<meta property="og:image:alt" content="RxLife4 logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Virtual Lab: Supercritical Fluid Extraction | RxLife4">
+<meta name="twitter:description" content="Supercritical CO2 extraction in 3D: tap each machine, see inside, and run the rig yourself.">
+<meta name="twitter:image" content="https://rxlife4withshaaz-glitch.github.io/rxlife4/assets/img/logo-full.webp">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&display=swap" rel="stylesheet">
+<style>
+/* Layout: one reading column. Two modes on one page: explain the unit in 3D with its steps and phase diagram, or run the rig yourself in book order, with the same facts, two operating modes, applications, revision and self-test shared below. */
+:root{
+  color-scheme:light;
+  --bg:#dce9e7;--panel:#f6fbfa;--ink:#10302e;--muted:#4f6e6a;--line:#a9c7c2;
+  --acc:#0b7a70;--on:#ffffff;--ok:#17703a;--bad:#a8402a;
+  --solid:#d6e3e8;--liq:#cfe6ee;--gas:#efeadc;--sc:#f5d5c0;
+  --stage-a:#1d4f4b;--stage-b:#061a1b;--stage-ink:#d9f2ee;
+  --unit:#c4d5d2;--hot:#d9622b;--amber:#c98a12;--powder:#8a5a2b;
+  --font:'Bricolage Grotesque',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-hyv-theme="light"]){
+    color-scheme:dark;
+    --bg:#0d2524;--panel:#143331;--ink:#e2f3f0;--muted:#9bbdb8;--line:#35615d;
+    --acc:#4fd1c0;--on:#06201e;--ok:#6fd98f;--bad:#ff9a7a;
+    --solid:#1f3c42;--liq:#17404a;--gas:#2a2c26;--sc:#4a2e25;
+    --unit:#2a4b48;--hot:#ff9a5c;--amber:#f0b43c;--powder:#a06f3a;
+  }
+}
+:root[data-hyv-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0d2524;--panel:#143331;--ink:#e2f3f0;--muted:#9bbdb8;--line:#35615d;
+  --acc:#4fd1c0;--on:#06201e;--ok:#6fd98f;--bad:#ff9a7a;
+  --solid:#1f3c42;--liq:#17404a;--gas:#2a2c26;--sc:#4a2e25;
+  --unit:#2a4b48;--hot:#ff9a5c;--amber:#f0b43c;--powder:#a06f3a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{font-size:clamp(16px,calc(15px + .2vw),18px)}
+body{background:var(--bg);color:var(--ink);font:1rem/1.5 var(--font);padding:env(safe-area-inset-top,0) 16px env(safe-area-inset-bottom,0)}
+body[data-mode="lab"] .explain-only{display:none}
+body[data-mode="explain"] .lab-only{display:none}
+main{max-width:100%;min-width:0}
+section{padding:24px 0;border-top:1px solid var(--line);min-width:0}
+header{padding:20px 0 4px}
+.eyebrow{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+h1{font-size:1.9rem;line-height:1.1;text-wrap:balance;margin:.3rem 0 .6rem}
+h2{font-size:1.25rem;line-height:1.2;text-wrap:balance;margin-bottom:.5rem}
+h3{font-size:1.05rem;line-height:1.25;margin-bottom:.35rem}
+p{text-wrap:pretty}
+.lead{color:var(--muted);max-width:68ch}
+ul.plain{padding-left:1.2em;max-width:68ch}
+ul.plain li{margin-top:.3rem}
+.note{font-size:.85rem;color:var(--muted);margin-top:10px;max-width:68ch}
+
+/* Mode switch */
+.modes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:14px}
+.mode{min-height:48px;padding:0 12px;border:1.5px solid var(--acc);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;min-width:0}
+.mode[aria-pressed="true"]{background:var(--acc);color:var(--on)}
+
+/* 3D bench */
+#stage{position:relative;height:500px;overflow:hidden;border-radius:12px;touch-action:none;cursor:grab;user-select:none;background:radial-gradient(ellipse at 50% 70%,var(--stage-a),var(--stage-b) 78%)}
+#stage:active{cursor:grabbing}
+#stage canvas{position:absolute;inset:0;display:block}
+.hint{position:absolute;left:12px;bottom:10px;font-size:.8rem;color:var(--stage-ink);pointer-events:none}
+#nogl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;color:var(--stage-ink)}
+#callout{position:absolute;left:0;top:0;display:none;transform:translate(-50%,-100%);width:max-content;max-width:70%;text-align:center;line-height:1.3;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--acc);border-radius:6px;padding:4px 10px;font-size:.85rem;font-weight:700}
+#callout::after{content:"";position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);border:6px solid transparent;border-bottom:0;border-top-color:var(--acc)}
+
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:14px}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s ease}
+.stepline{font-size:.85rem;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:thin}
+.chip{flex:none;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);font:inherit;font-size:.85rem;font-weight:500;cursor:pointer;white-space:nowrap}
+.chip[aria-current="step"]{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:700}
+.chip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:700}
+#text{min-height:7.5rem;margin-top:12px}
+#text p{margin-top:.25rem;max-width:68ch}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.btn{min-height:44px;min-width:44px;padding:0 16px;border:1.5px solid var(--acc);border-radius:8px;background:none;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.btn.primary{background:var(--acc);color:var(--on)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn:focus-visible,.chip:focus-visible,.opt:focus-visible,.mode:focus-visible,.choice:focus-visible,.tog:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
+/* Phase diagram and sliders */
+.tiles{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));margin:12px 0 4px}
+.tile{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:10px 12px;min-width:0}
+.tile b{display:block;font-size:1.25rem;line-height:1.2;font-variant-numeric:tabular-nums}
+.tile span{font-size:.85rem;color:var(--muted)}
+.phase{display:block;width:100%;max-width:560px;height:auto;margin-top:10px}
+.lphase{max-width:420px}
+.phase text{font-family:var(--font);font-size:14px;fill:var(--muted)}
+.phase .ink{fill:var(--ink)}
+.phase .region{font-weight:700;fill:var(--ink)}
+.misprint{border:2px solid var(--acc);border-radius:8px;padding:10px 12px;margin:10px 0;font-size:.95rem;line-height:1.45}
+.phase .pt{font-size:13.5px;font-weight:700;fill:var(--ink)}
+.r-solid{fill:var(--solid)}
+.r-liq{fill:var(--liq)}
+.r-gas{fill:var(--gas)}
+.r-sc{fill:var(--sc)}
+.pill{fill:var(--panel);stroke:var(--ink);stroke-width:1}
+.axis{stroke:var(--muted);stroke-width:1}
+.guide{stroke:var(--muted);stroke-width:1;stroke-dasharray:4 4}
+.curve{fill:none;stroke:var(--ink);stroke-width:2.2}
+.dot{fill:var(--acc);stroke:var(--panel);stroke-width:2.5}
+.slider{display:grid;grid-template-columns:7rem minmax(0,1fr) 6.5rem;gap:10px;align-items:center;margin-top:10px}
+.slider input{width:100%;min-height:44px;accent-color:var(--acc);min-width:0}
+.slider output{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+#state{margin-top:12px;font-weight:700}
+
+/* Lab mode */
+.alert{border:2px solid var(--bad);border-radius:12px;padding:12px 14px;background:var(--panel);margin-top:12px}
+.alert b{color:var(--bad)}
+.grp{border-top:1px solid var(--line);padding:18px 0 4px;display:grid;gap:10px;min-width:0}
+.grp h3{margin:0}
+.choices{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.choice{min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit;font-weight:500;text-align:left;cursor:pointer;min-width:0}
+.choice[aria-checked="true"]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);font-weight:700}
+.choice:disabled,.tog:disabled{opacity:.55;cursor:default}
+.togs{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.tog{min-height:56px;padding:6px 12px;border:1.5px solid var(--acc);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;cursor:pointer;text-align:left;min-width:0}
+.tog .tn{font-weight:700;overflow-wrap:anywhere}
+.tog .ts{font-size:.85rem;color:var(--muted)}
+.tog[aria-pressed="true"]{background:var(--acc);color:var(--on)}
+.tog[aria-pressed="true"] .ts{color:var(--on)}
+#rig{display:block;width:100%;max-width:520px;height:auto;margin:4px auto 0}
+#rig text{font-family:var(--font);font-size:15px;fill:var(--muted)}
+#rig text.ink{fill:var(--ink);font-weight:700}
+#rig text.st{fill:var(--ink)}
+#rig .pipe{fill:none;stroke:var(--line);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+#rig .pipe.recyc{stroke-dasharray:8 6}
+#rig .pipe.on{stroke:var(--acc)}
+#rig .pipe.amb{stroke:var(--amber)}
+#rig .shell{stroke:#1b2629;stroke-width:2}
+#rig .valve{fill:var(--panel);stroke:var(--muted);stroke-width:2}
+#rig .valve.open{fill:var(--ok);stroke:var(--ok)}
+#rig .pool{fill:var(--liq);opacity:.9}
+#rig .pool.sc{fill:var(--sc)}
+#rig .powder{fill:var(--powder);opacity:0}
+#rig .powder.on{opacity:.9}
+#rig .sepfill{fill:var(--amber);opacity:.85}
+#rig .mol{fill:var(--acc)}
+#rig[data-ph="gas"] .mol{opacity:.55}
+#rig .fl{fill:var(--acc)}
+#rig .fl.amb{fill:var(--amber)}
+/* Tap frames: dashed when idle, solid and coloured for each state; the frame is the touch target */
+#rig .frame{fill:transparent;stroke:var(--line);stroke-width:1.5;stroke-dasharray:4 4;cursor:pointer}
+#rig .frame.on{stroke:var(--acc);stroke-dasharray:none;stroke-width:2.5}
+#rig .frame.cold{stroke:var(--liq);stroke-dasharray:none;stroke-width:2.5}
+#rig .frame.hot{stroke:var(--hot);stroke-dasharray:none;stroke-width:2.5}
+#rig .frame.amb{stroke:var(--amber);stroke-dasharray:none;stroke-width:2.5}
+#rig .frame.stall{stroke:var(--bad);stroke-dasharray:none;stroke-width:2.5}
+#rig .frame:focus{outline:none;stroke:var(--ink);stroke-dasharray:none;stroke-width:2.5}
+#rigpanel{margin-top:12px}
+#rigpanel .mhead h3{font-size:1rem}
+.gauges{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.gauge{min-width:0}
+.gl{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.9rem;color:var(--muted)}
+.gl output{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;font-size:1.1rem}
+.track{position:relative;height:14px;border-radius:7px;background:var(--line);margin-top:6px}
+.track i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:7px;background:var(--acc)}
+.track em{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);transform:translateX(-1px)}
+.track em.trip{background:var(--bad)}
+.badge-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.badge{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;font-weight:700;border:1.5px solid var(--line);background:var(--gas);color:var(--ink)}
+.badge.liq{background:var(--liq)}
+.badge.sc{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.hintbox{border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--panel);min-width:0}
+.hintbox.warn{border-color:var(--bad)}
+.hintbox b{display:block;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.hintbox p{margin-top:2px}
+.hintbox.warn b{color:var(--bad)}
+.proc{list-style:none;display:grid;gap:4px;padding:0}
+.proc li{display:grid;grid-template-columns:1.9rem minmax(0,1fr);gap:10px;align-items:start;padding:6px 0;color:var(--muted)}
+.proc li.done{color:var(--ink)}
+.proc li.now{color:var(--ink);font-weight:700}
+.proc .tk{width:1.9rem;height:1.9rem;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:.85rem;font-weight:700;font-variant-numeric:tabular-nums}
+.proc li.done .tk{background:var(--ok);border-color:var(--ok);color:var(--on)}
+.proc li.now .tk{border-color:var(--acc);color:var(--acc)}
+
+/* Operating modes and facts */
+.cards{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);margin-top:12px}
+.card{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:14px 16px;min-width:0}
+.card p{max-width:60ch}
+
+/* Revision and self-test */
+.rev{border:1.5px solid var(--acc);border-radius:12px;padding:6px 18px;background:var(--panel);min-width:0}
+.rev ul{list-style:none}
+.rev li{padding:10px 0;border-top:1px solid var(--line)}
+.rev li:first-child{border-top:0}
+.rev b{font-weight:700}
+#result{margin-top:14px;padding-bottom:12px}
+#result h3{margin-top:12px}
+.auto .aclock{margin-top:12px;display:grid;gap:4px}
+.auto .aclock p{margin:0;font-variant-numeric:tabular-nums}
+.auto .aclock b{font-size:1.6rem;font-weight:800;margin:0 4px}
+.stages{list-style:none;margin-top:14px;display:grid;gap:6px}
+.stages li{padding:8px 10px;border-left:4px solid var(--line);color:var(--muted);font-size:.95rem;border-radius:4px}
+.stages li.done{color:var(--ink);border-left-color:var(--ok)}
+.stages li.on{color:var(--ink);font-weight:700;border-left-color:var(--acc);background:var(--panel)}
+.ymeter{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:14px}
+.ymeter label{font-weight:700}
+.ymeter progress{flex:1 1 160px;min-width:0;height:18px;accent-color:var(--acc)}
+.ymeter output{font-weight:700;font-variant-numeric:tabular-nums}
+#aend{margin-top:14px;padding-bottom:12px}
+#aend h3{margin-top:12px}
+.realtime ul{list-style:disc;padding-left:20px;margin-top:8px}
+.realtime li{border-top:0;padding:4px 0}
+.src{font-size:.8rem;color:var(--muted);overflow-wrap:anywhere}
+.scfbox{margin-top:14px;padding-top:4px;border-top:1px solid var(--line)}
+.scfbtns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.scfbtns .btn{display:inline-flex;align-items:center;text-decoration:none}
+#rtitle{font-size:1.25rem;margin-top:10px}
+#ryield{font-weight:700;margin-top:6px}
+#ryieldn,#aendyn{margin-top:4px;margin-bottom:10px}
+.q{padding:14px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.q p{font-weight:700;margin-bottom:8px}
+.opts{display:grid;gap:8px}
+.opt{min-height:44px;text-align:left;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit;cursor:pointer}
+.opt:disabled{cursor:default}
+.opt.right{border:2px solid var(--ok);color:var(--ok);font-weight:700}
+.opt.wrong{border:2px solid var(--bad);color:var(--bad);font-weight:700}
+.fb{min-height:1.5em;margin-top:6px;font-size:.9rem}
+.fb.ok{color:var(--ok)}
+.fb.bad{color:var(--bad)}
+#score{font-weight:700;margin-top:6px}
+footer{border-top:1px solid var(--line);padding:18px 0 28px;font-size:.85rem;color:var(--muted)}
+
+/* Machines: each one outside, and a cutaway with See inside */
+.mcs{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);margin-top:14px}
+.mc{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:12px;min-width:0;display:grid;gap:8px;align-content:start}
+.mhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.mhead h3{margin:0}
+.vw{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.mc.open .vw{color:var(--acc)}
+.tag{font-size:.85rem;color:var(--muted)}
+.mc figure{margin:0;min-width:0}
+.mc svg{display:block;width:100%;height:auto;border-radius:8px;cursor:pointer}
+.mc svg text{font:600 17px/1 var(--font);fill:#e8f3f3;paint-order:stroke;stroke:#0b1417;stroke-width:3px;stroke-linejoin:round}
+.mc svg text.lbk{fill:#0f2226;stroke:none;paint-order:normal}
+.mc .shell{stroke:#1b2629;stroke-width:2}
+.mc .in{display:none}
+.mc.open .in{display:inline}
+.mc.open .ext{display:none}
+.mc.open .shell{fill-opacity:.22;stroke-opacity:.9}
+.see{min-height:44px;padding:0 14px;border:1.5px solid var(--acc);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;justify-self:start}
+.see[aria-pressed="true"]{background:var(--acc);color:var(--on)}
+.mc .plainl{font-weight:500;max-width:60ch}
+.mc .exam{font-size:.9rem;color:var(--muted);border-top:1px solid var(--line);padding-top:8px;max-width:60ch}
+.mc .exam b{color:var(--ink)}
+/* Inside view in the model area: the same cutaway, classes and animations as the card */
+#stage{touch-action:none}
+.mpanel{position:absolute;left:8px;right:8px;bottom:8px;z-index:3;display:grid;gap:8px;align-content:start;max-height:calc(100% - 16px);overflow:hidden;padding:10px;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.mp-head{display:flex;justify-content:space-between;align-items:center;gap:8px;min-width:0}
+.mp-head h3{margin:0;font-size:1rem;min-width:0}
+.mp-x{flex:none;min-width:44px;min-height:44px;padding:0 12px;border:1.5px solid var(--acc);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.mp-fig{min-width:0}
+.mpanel figure{display:flex;justify-content:center}
+.mpanel svg{height:170px;width:auto;max-width:100%}
+.mpanel .exam{padding-top:6px}
+.mp-txt{min-width:0}
+@media (min-width:640px){
+  #stage{height:420px}
+  .mpanel{grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:start}
+  .mp-head{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:no-preference){
+  .pist{animation:pistonX 3s ease-in-out infinite}
+  .flw{stroke-dasharray:4 8;animation:flowDash .9s linear infinite}
+  .fall{animation:fall 2.6s linear infinite}
+  .rise{animation:rise 2.4s linear infinite}
+  .drift{animation:drift 3.4s ease-in-out infinite}
+  .diss{animation:dissolve 2.4s ease-in infinite;transform-box:fill-box;transform-origin:center}
+  .coilh{animation:heatCo 1.6s ease-in-out infinite alternate}
+  .toSC{animation:toSC 5s ease-in-out infinite alternate}
+  .showA{animation:fadeOut 5s ease-in-out infinite alternate}
+  .showB{animation:fadeIn 5s ease-in-out infinite alternate}
+  .pile{animation:pileGrow 6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+  .ball{animation:ballUp 1.2s ease-in-out infinite alternate}
+  .plug{animation:plugMove 2.4s ease-in-out infinite alternate}
+}
+@keyframes pistonX{0%,100%{transform:translateX(0)}50%{transform:translateX(-52px)}}
+@keyframes flowDash{to{stroke-dashoffset:-24}}
+@keyframes fall{0%{transform:translateY(-30px);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(70px);opacity:0}}
+@keyframes rise{0%{transform:translateY(0);opacity:0}25%{opacity:.9}100%{transform:translateY(-40px);opacity:0}}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(6px,-5px)}}
+@keyframes dissolve{0%{opacity:.95;transform:scale(1)}100%{opacity:0;transform:scale(2.4)}}
+@keyframes heatCo{from{stroke:#ff6a32}to{stroke:#ffc27a}}
+@keyframes toSC{from{fill:#5fb4d3}to{fill:#f5b07a}}
+@keyframes fadeOut{from{opacity:1}to{opacity:0}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pileGrow{from{transform:scaleY(.15)}to{transform:scaleY(1)}}
+@keyframes ballUp{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+@keyframes plugMove{from{transform:translateX(0)}to{transform:translateX(7px)}}
+@media (min-width:640px){
+  .mcs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:1200px){
+  .mcs{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width:640px){
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* Wide screens: a taller model. */
+@media (min-width:900px){#stage{height:560px}}
+/* Fullscreen: the model with its machine chips and inside view, or the lab. The Fullscreen API where the device has it; elsewhere the same element is pinned to the window (iPhone Safari). Sizes come from the element itself, never vh. */
+#fsbox{position:relative}
+.fsbtn{min-height:44px;padding:0 14px;border:1.5px solid var(--acc);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit;font-size:.9rem;font-weight:700;cursor:pointer}
+.fsbtn[aria-pressed="true"]{background:var(--acc);color:var(--on)}
+#fsbox>.fsbtn{position:absolute;top:10px;right:10px;z-index:5;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+#fsbox.fs,#lab.fs{position:fixed;inset:0;z-index:100;width:100%;height:100%;margin:0;border:0;border-radius:0;background:var(--bg);overflow:auto}
+#fsbox.fs{display:flex;flex-direction:column;overflow:hidden;background:#061a1b}
+#fsbox.fs #stage{flex:1 1 auto;height:auto;min-height:0;border-radius:0}
+#fsbox.fs>.fsbtn{top:14px;right:14px;min-height:52px;padding:0 20px}
+#fsbox.fs #mchips{position:absolute;top:74px;left:14px;right:14px;z-index:4;padding:0}
+#fsbox.fs .mpanel{left:14px;right:14px;bottom:14px;max-width:1100px;margin-inline:auto;overflow:auto}
+#fsbox.fs .mpanel svg{height:clamp(170px,18vw,300px)}
+@media (max-height:480px){#fsbox.fs .mpanel svg{height:120px}}
+#lab.fs{padding:24px clamp(16px,4vw,72px);border-top:0}
+html:has(#fsbox.fs),html:has(#lab.fs){font-size:clamp(18px,calc(12px + .6vw),26px)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* RxLife4 brand: top bar, badge on the model (also in fullscreen), footer. Same navy, teal and cream as the rest of the site. */
+.vl-top{margin:0 -16px;background:#0B1F4B;border-bottom:3px solid #25E0C4;color:#F5EFE0}
+.vl-top-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:8px 16px;min-height:60px}
+.vl-id{display:flex;flex-direction:column;align-items:flex-start;gap:2px;color:#F5EFE0;text-decoration:none;min-width:0}
+.vl-id img{display:block;height:36px;width:auto}
+.vl-id span{font-size:.85rem;font-weight:600;line-height:1.2}
+.vl-back{display:inline-flex;align-items:center;min-height:44px;font-size:.9rem;font-weight:700;color:#25E0C4;text-decoration:none;white-space:nowrap}
+.vl-back:hover,.vl-id:hover span{text-decoration:underline;text-underline-offset:3px}
+.vl-wm{position:absolute;top:10px;left:10px;z-index:4;display:flex;align-items:center;gap:6px;padding:4px 9px 4px 5px;border-radius:8px;background:rgba(11,31,75,.85);border:1px solid #25E0C4;color:#F5EFE0;font-size:.8rem;font-weight:600;line-height:1;pointer-events:none}
+.vl-wm img{display:block;height:20px;width:auto}
+#fsbox.fs .vl-wm{top:14px;left:14px;padding:6px 12px 6px 7px;font-size:.9rem}
+#fsbox.fs .vl-wm img{height:26px}
+@media (max-width:519px){.vl-wm span{display:none}}
+.vl-foot{margin:28px -16px 0;padding:22px 16px 28px;background:#0B1F4B;border-top:3px solid #25E0C4;color:#F5EFE0;font-size:.9rem;line-height:1.5}
+.vl-foot-in{display:grid;gap:12px;max-width:68ch;justify-items:start}
+.vl-foot img{display:block;height:30px;width:auto}
+.vl-foot-name{font-size:1rem;font-weight:700}
+.vl-foot-links{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;padding:0}
+.vl-foot a{color:#25E0C4;font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+.vl-foot p{margin:0}
+.vl-foot-by{color:#D7CFBA}
+.vl-switch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:12px 0 0}
+.vl-sw{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:6px 10px;border:1.5px solid var(--acc);border-radius:10px;background:var(--panel);color:var(--ink);font-size:.9rem;font-weight:700;line-height:1.2;text-decoration:none;min-width:0;overflow-wrap:anywhere}
+.vl-sw:hover{text-decoration:underline;text-underline-offset:3px}
+.vl-sw[aria-current="page"]{background:var(--acc);color:var(--on)}
+</style>
+</head>
+<body data-mode="explain">
+<div class="vl-top">
+  <div class="vl-top-in">
+    <a class="vl-id" href="index.html" aria-label="RxLife4, go to home"><img src="assets/img/logo-hd.webp" alt="RxLife4" width="141" height="40"><span>RxLife4</span></a>
+    <a class="vl-back" href="virtual-lab.html">&larr; Back to Virtual Lab</a>
+  </div>
+</div>
+<nav class="vl-switch" aria-label="Virtual Lab sections">
+  <a class="vl-sw" href="virtual-lab-sfe.html" aria-current="page">Supercritical Fluid Extraction</a>
+  <a class="vl-sw" href="virtual-lab-soxhlet.html">Soxhlet and Large Scale Extractors</a>
+</nav>
+<main>
+<header>
+  <p class="eyebrow">B.Pharm · Pharmacognosy · Book section 5.1.7, pp 245–246</p>
+  <h1>Supercritical fluid extraction</h1>
+  <p class="lead">How CO₂ above its critical point pulls out the active constituents of a drug. Explain the unit in 3D, or run the rig yourself in the order of your book. It follows Fig 5.5 and Fig 5.6.</p>
+  <div class="modes" role="group" aria-label="Choose a mode">
+    <button class="mode" id="mx-explain" type="button" aria-pressed="true">Explain the unit</button>
+    <button class="mode" id="mx-lab" type="button" aria-pressed="false">Do the experiment</button>
+  </div>
+</header>
+
+<section id="explain" class="explain-only" aria-label="3D process">
+  <div id="fsbox">
+  <div id="stage">
+    <div id="nogl" hidden>3D is not available on this device. The steps, chart and quiz below still work.</div>
+    <div id="callout" aria-hidden="true"></div>
+    <div class="hint" id="hint">Drag to turn · tap a machine</div>
+    <div id="mpanel" class="mc open mpanel" role="dialog" aria-labelledby="mp-t" hidden>
+      <div class="mp-head"><h3 id="mp-t"></h3><button class="mp-x" id="mp-x" type="button">Close</button></div>
+      <div class="mp-fig" id="mp-fig"></div>
+      <div class="mp-txt" id="mp-txt"></div>
+    </div>
+  </div>
+  <div class="vl-wm" aria-hidden="true"><img src="assets/img/logo-hd.webp" alt="" width="141" height="40"></div>
+  <button class="btn fsbtn" data-for="fsbox" type="button" aria-pressed="false">Fullscreen</button>
+  <div class="chips" id="mchips" role="group" aria-label="Tap a machine to see inside"></div>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+  <p class="stepline" id="num"></p>
+  <div class="chips" id="chips" role="group" aria-label="Jump to a part"></div>
+  <div id="text" aria-live="polite"></div>
+  <div class="row">
+    <button class="btn" id="build" type="button">Add part</button>
+    <button class="btn" id="prev" type="button">Back</button>
+    <button class="btn primary" id="play" type="button">Play</button>
+    <button class="btn" id="next" type="button">Next</button>
+  </div>
+</section>
+
+<section id="lab" class="lab-only" aria-labelledby="labh">
+  <h2 id="labh">Run the experiment</h2>
+  <p class="lead">Run the rig in the order of your book. Each switch shows its state. The hint under the gauges says what to try next. Nothing starts until you switch it on.</p>
+  <div class="row"><button class="btn fsbtn" data-for="lab" type="button" aria-pressed="false">Fullscreen</button></div>
+  <div id="alert" class="alert" role="alert" hidden><p><b>Safe shutdown.</b> <span id="alerttext"></span> The pump, heater and CO₂ valve are off. Lower the PC set point, then switch the pump on again.</p></div>
+
+  <div class="grp auto" id="auto">
+    <h3>Quick run: the whole extraction in about 1 minute</h3>
+    <p class="note">Press Start. If the rig is not set up, the page sets it for you: chamomile flowers, 200 bar, 40 °C, 2 g/min. The clock runs fast, so one minute here stands for about an hour of real extraction. The real timing is in the card at the bottom.</p>
+    <div class="choices" role="radiogroup" aria-label="Speed of the quick run">
+      <button class="choice" id="aspf" type="button" role="radio" aria-checked="true">Fast (1 min)</button>
+      <button class="choice" id="asps" type="button" role="radio" aria-checked="false">Slower (3 min)</button>
+    </div>
+    <div class="row">
+      <button class="btn primary" id="astart" type="button">Start extraction (fast, 1 min)</button>
+      <button class="btn" id="apause" type="button" disabled>Pause</button>
+      <button class="btn" id="areset" type="button">Reset</button>
+    </div>
+    <p id="astatus" class="stepline" aria-live="polite"></p>
+    <div class="aclock">
+      <p><span>Demo time</span> <b id="aclk">0:00</b> <span>of</span> <span id="aclkmax">1:00</span></p>
+      <p id="areal">Real time: 0 min of about 60 min</p>
+      <p id="aspeed">Speed: 60x (1 minute here = 60 minutes in real life)</p>
+    </div>
+    <ol class="stages" id="astages" aria-label="Stages of the run">
+      <li>1. The pump pushes CO₂ into the vessel.</li>
+      <li>2. The heater makes the CO₂ supercritical.</li>
+      <li>3. CO₂ flows through the plant powder and the extract dissolves (Extract dissolved).</li>
+      <li>4. The back-pressure valve drops the pressure.</li>
+      <li>5. In the separator, CO₂ turns to gas and leaves to be recycled. The extract drops out and collects at the bottom.</li>
+    </ol>
+    <div class="ymeter">
+      <label for="ayield">Extract collected (%)</label>
+      <progress id="ayield" max="100" value="0"></progress>
+      <output id="ayieldv" for="ayield">0 %</output>
+    </div>
+    <p class="note"><b>Separator, in short:</b> the pressure drops there, so CO₂ loses its dissolving power as its density falls. The extract separates out and collects at the bottom.</p>
+    <div id="aend" class="rev" hidden>
+      <h3 id="aendt"></h3>
+      <p id="aendy"></p>
+      <p id="aendyn" class="note"></p>
+      <p><b>Key point:</b> the pressure drop in the separator makes the extract separate. CO₂ loses its dissolving power as its density falls (book: heating or pressure reduction lowers density so extract comes out).</p>
+    </div>
+  </div>
+
+  <div class="grp">
+    <h3>1. Load the drug</h3>
+    <p class="note">Pick a drug, then load the powdered crude drug into the extraction vessel.</p>
+    <div class="choices" role="radiogroup" aria-label="Drug to extract">
+      <button class="choice" type="button" role="radio" aria-checked="false" data-d="coffee">Coffee beans (caffeine)</button>
+      <button class="choice" type="button" role="radio" aria-checked="false" data-d="chamomile">Chamomile flowers</button>
+      <button class="choice" type="button" role="radio" aria-checked="false" data-d="valerian">Valerian root</button>
+    </div>
+    <div class="row">
+      <button class="btn primary" id="lload" type="button" disabled>Load into vessel</button>
+      <span class="stepline" id="lloaded" aria-live="polite"></span>
+    </div>
+  </div>
+
+  <div class="grp">
+    <h3>2. The rig</h3>
+    <svg id="rig" data-ph="gas" viewBox="0 0 360 326" role="img" aria-label="Diagram of the rig in two rows. Top row: CO2 cylinder, chiller, high-pressure pump, heater. Bottom row: separator, back-pressure valve, extraction vessel. The CO2 recycle line runs from the separator back to the chiller. The particles show the state of the CO2 in the vessel. Tap a machine to see inside it.">
+      <path id="pa" class="pipe" d="M60 100H322V207"/>
+      <path id="pb" class="pipe" d="M304 235H165"/>
+      <path id="pr" class="pipe recyc" d="M150 211V120"/>
+      <g id="rigmachines"></g>
+      <rect id="powder" class="powder" x="305" y="236" width="34" height="22"/>
+      <rect id="pool" class="pool" x="305" y="259" width="34" height="0"/>
+      <g id="mols"></g>
+      <rect id="sepfill" class="sepfill" x="138" y="257" width="24" height="0"/>
+      <circle id="vcyl" class="valve" cx="68" cy="100" r="5"/>
+      <circle id="vsep" class="valve" cx="192" cy="235" r="6"/>
+      <g id="rigdots"></g>
+      <text x="44" y="40" text-anchor="middle">CO₂</text>
+      <text x="44" y="56" text-anchor="middle">cylinder</text>
+      <text x="150" y="56" text-anchor="middle">Chiller</text>
+      <text x="252" y="40" text-anchor="middle">High-pressure</text>
+      <text x="252" y="56" text-anchor="middle">pump</text>
+      <text x="322" y="56" text-anchor="middle">Heater</text>
+      <text x="240" y="180" text-anchor="middle">Back-pressure</text>
+      <text x="240" y="196" text-anchor="middle">valve</text>
+      <text x="143" y="165" text-anchor="end">CO₂ recycle</text>
+      <text x="322" y="282" text-anchor="middle">Vessel</text>
+      <text class="ink" x="150" y="282" text-anchor="middle">Separator</text>
+      <text id="sepmode" x="150" y="298" text-anchor="middle">Idle</text>
+      <text id="sepstate" class="st" x="150" y="314" text-anchor="middle">Valve closed</text>
+      <rect id="f-cyl" class="frame" data-m="m1" x="14" y="64" width="88" height="62" rx="8" tabindex="0" role="button" aria-label="CO2 cylinder: tap to see inside"/>
+      <rect id="f-chill" class="frame" data-m="m2" x="113" y="74" width="74" height="52" rx="8" tabindex="0" role="button" aria-label="Chiller: tap to see inside"/>
+      <rect id="f-pump" class="frame" data-m="m3" x="198" y="82" width="90" height="36" rx="8" tabindex="0" role="button" aria-label="High-pressure pump: tap to see inside"/>
+      <rect id="f-heat" class="frame" data-m="m4" x="290" y="74" width="66" height="52" rx="8" tabindex="0" role="button" aria-label="Heater: tap to see inside"/>
+      <rect id="f-bpr" class="frame" data-m="m6" x="216" y="204" width="48" height="44" rx="8" tabindex="0" role="button" aria-label="Back-pressure valve: tap to see inside"/>
+      <rect id="f-vessel" class="frame" data-m="m5" x="300" y="204" width="44" height="62" rx="8" tabindex="0" role="button" aria-label="Extraction vessel: tap to see inside"/>
+      <rect id="f-sep" class="frame" data-m="m7" x="130" y="206" width="40" height="58" rx="8" tabindex="0" role="button" aria-label="Separator: tap to see inside"/>
+    </svg>
+    <p class="note" id="rigcap">Tap a machine to see inside it.</p>
+    <div id="rigpanel" class="mc open" hidden></div>
+    <div class="gauges">
+      <div class="gauge">
+        <div class="gl"><span>Pressure</span><output id="gpv">1 bar</output></div>
+        <div class="track" id="gp"><i></i><em style="left:18.45%"></em><em class="trip" style="left:87.5%"></em></div>
+      </div>
+      <div class="gauge">
+        <div class="gl"><span>Temperature</span><output id="gtv">22.0 °C</output></div>
+        <div class="track" id="gt"><i></i><em style="left:31.06%"></em><em class="trip" style="left:80%"></em></div>
+      </div>
+    </div>
+    <p class="note">Dark marks show 73.8 bar and 31.06 °C, the critical point. Red marks show the safe shutdown limits, 350 bar and 80 °C.</p>
+    <div class="badge-row">
+      <span id="badge" class="badge gas" aria-live="polite">Gas</span>
+      <span class="stepline">The state of the CO₂ in the vessel.</span>
+    </div>
+    <div id="lhint" class="hintbox" role="status" aria-live="polite"><b>Hint</b><p id="ltext"></p></div>
+    <svg id="lab-phase" class="phase lphase" viewBox="0 0 360 285" role="img" aria-label="Phase diagram of CO2 with a dot that shows the current pressure and temperature of the rig"></svg>
+  </div>
+
+  <div class="grp">
+    <h3>3. Switches and valves</h3>
+    <p class="note">Follow the order in your book: cylinder valve, chiller, pump, heater. Each button shows its state.</p>
+    <div class="togs">
+      <button class="tog" id="tcyl" type="button" aria-pressed="false"><span class="tn">CO₂ cylinder valve</span><span class="ts">Closed</span></button>
+      <button class="tog" id="tchill" type="button" aria-pressed="false"><span class="tn">Chiller</span><span class="ts">Off</span></button>
+      <button class="tog" id="tpump" type="button" aria-pressed="false"><span class="tn">High-pressure pump</span><span class="ts">Off</span></button>
+      <button class="tog" id="theat" type="button" aria-pressed="false"><span class="tn">Heater</span><span class="ts">Off</span></button>
+      <button class="tog" id="tsep" type="button" aria-pressed="false"><span class="tn">Separator valve</span><span class="ts">Closed</span></button>
+    </div>
+  </div>
+
+  <div class="grp">
+    <h3>4. Separator mode</h3>
+    <div class="choices" role="radiogroup" aria-label="Separator mode">
+      <button class="choice" id="mpc" type="button" role="radio" aria-checked="false">Pressure-controlled</button>
+      <button class="choice" id="mtc" type="button" role="radio" aria-checked="false">Temperature-controlled</button>
+    </div>
+    <p class="note">Pressure-controlled: the solution is just expanded in the separation stage to precipitate the extract, then the gas is recompressed for recycle. Temperature-controlled: heating the solution lowers the solvent density and precipitates the extract.</p>
+  </div>
+
+  <div class="grp">
+    <h3>5. PC panel</h3>
+    <p class="note">The PC sets the pressure, temperature and flow rate. Move all three sliders to set them.</p>
+    <div class="slider"><label for="lps">Pressure</label><input id="lps" type="range" min="1" max="400" step="1" value="100"><output id="lpsv">100 bar</output></div>
+    <div class="slider"><label for="ltset">Temperature</label><input id="ltset" type="range" min="20" max="100" step="1" value="40"><output id="ltsv">40 °C</output></div>
+    <div class="slider"><label for="lflow">Flow rate</label><input id="lflow" type="range" min="0.5" max="5" step="0.1" value="2"><output id="lflv">2.0 g/min</output></div>
+  </div>
+
+  <div class="grp">
+    <h3>Checklist</h3>
+    <ol class="proc" id="proc">
+      <li><span class="tk">1</span><span>Pick a drug and load the powdered crude drug into the vessel.</span></li>
+      <li><span class="tk">2</span><span>Open the CO₂ cylinder valve.</span></li>
+      <li><span class="tk">3</span><span>Switch on the chiller.</span></li>
+      <li><span class="tk">4</span><span>Switch on the high-pressure pump and raise the pressure to at least 60 bar.</span></li>
+      <li><span class="tk">5</span><span>Switch on the heater and take the temperature above 31.06 °C.</span></li>
+      <li><span class="tk">6</span><span>Reach the supercritical zone: above 31.06 °C and 73.8 bar.</span></li>
+      <li><span class="tk">7</span><span>Open the separator valve and watch the extract collect.</span></li>
+      <li><span class="tk">8</span><span>Choose Pressure-controlled or Temperature-controlled.</span></li>
+      <li><span class="tk">9</span><span>Set all three PC sliders: pressure, temperature and flow rate.</span></li>
+      <li><span class="tk">10</span><span>Press Stop to see your result.</span></li>
+    </ol>
+    <div class="row">
+      <button class="btn primary" id="lstop" type="button">Stop the run and see the result</button>
+      <button class="btn" id="lreset" type="button">Start again</button>
+    </div>
+    <p class="note">This page keeps nothing. A reload starts the lab again.</p>
+  </div>
+
+  <div id="result" class="rev" hidden>
+    <h3 id="rtitle"></h3>
+    <p id="ryield"></p>
+    <p id="ryieldn" class="note"></p>
+    <p id="rwhy"></p>
+    <h3>Lab record</h3>
+    <ul id="rlist"></ul>
+    <h3>Takeaways</h3>
+    <ul id="rtake"></ul>
+    <div id="scfbox" class="scfbox" hidden>
+      <h3>Analyse this extract</h3>
+      <div class="scfbtns">
+        <a class="btn primary" href="virtual-lab-hplc.html">Analyse in HPLC</a>
+        <a class="btn" href="virtual-lab-hptlc.html">Analyse in HPTLC</a>
+      </div>
+      <p class="note">On the RxLife4 website the extract carries over automatically. On a standalone link, type the values in the HPLC or HPTLC page.</p>
+      <p id="scfmsg" class="note"></p>
+      <p class="note">Simulated numbers: a 10 g example charge of coffee beans.</p>
+    </div>
+  </div>
+
+  <div class="rev realtime" id="realtime">
+    <h3>How long does it take in real life?</h3>
+    <p>Real extraction takes from minutes to hours, not one minute. The quick run above shows about 60 minutes at 60x speed.</p>
+    <ul>
+      <li><b>Demo example (used by the clock above):</b> about 60 min for Arbutus unedo, with 15 g/min CO₂ at 150 to 350 bar and 40 to 80 °C. Lab scale.</li>
+      <li><b>Other plant samples:</b> from 20 min (Tilia flowers) to 300 min (tea waste, caffeine) in the 2020 review. The 2017 review lists 15 min to 510 min.</li>
+      <li><b>Coffee decaffeination (a patent example, batch):</b> about 12 hours in three steps of 4 h at 60, 70 and 85 °C. It removed 96.5% of the caffeine at 250 bar.</li>
+    </ul>
+    <p class="note">The time depends on the sample, the flow rate, the pressure and the scale. We could not check a timing figure in your standard textbook, so these numbers come from the published studies below.</p>
+    <p class="src"><b>Source:</b> Molecules 2020, 25(17):3847, https://pmc.ncbi.nlm.nih.gov/articles/PMC7504334 · Molecules 2017, 22(7):1186, https://pmc.ncbi.nlm.nih.gov/articles/PMC6152233 · US patent 4,728,525, https://patents.google.com/patent/US4728525</p>
+  </div>
+</section>
+
+<section id="machines" aria-labelledby="mh">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+    <linearGradient id="gSteel" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#4b575c"/><stop offset=".32" stop-color="#c3ced2"/><stop offset=".55" stop-color="#7b888e"/><stop offset="1" stop-color="#3a4549"/></linearGradient>
+    <pattern id="pDots" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#7a5a33"/><circle cx="2" cy="2" r="1.5" fill="#c09a5e"/><circle cx="6" cy="6" r="1.2" fill="#4d3a20"/></pattern>
+  </defs></svg>
+  <h2 id="mh">Inside the machines</h2>
+  <p class="lead">Each machine is drawn the way it looks in the lab. Tap <b>See inside</b> (or the picture) to see its cutaway: what is in it, and what happens to the CO₂ there. Pictures are for understanding only, not to scale.</p>
+
+  <div class="mcs">
+
+    <article class="mc" id="m1">
+      <div class="mhead"><h3>1. CO₂ cylinder</h3><span class="vw">Outside view</span></div>
+      <figure><svg viewBox="0 0 360 230" role="img" aria-label="CO2 cylinder. Outside: steel cylinder, red valve handle, pressure gauge and a pipe to the chiller. Inside: liquid CO2 at the bottom, gas at the top, and a dip tube that takes liquid from the bottom.">
+        <rect width="360" height="230" fill="#0f1d21"/>
+        <rect class="shell" x="120" y="62" width="110" height="138" rx="14" fill="url(#gSteel)"/>
+        <rect x="165" y="40" width="20" height="24" fill="#4a5559"/>
+        <g class="ext">
+          <rect x="142" y="30" width="66" height="10" rx="5" fill="#d9463a"/>
+          <path d="M185 46 H300 V180" stroke="#9fb0b6" stroke-width="6" fill="none"/>
+          <circle cx="300" cy="100" r="18" fill="#eef4f5" stroke="#1b2629" stroke-width="2"/>
+          <path d="M300 100 L310 90" stroke="#d9463a" stroke-width="3"/>
+          <text x="300" y="142" text-anchor="middle">Gauge</text>
+          <text x="8" y="50">Valve</text><path d="M60 46 H165" stroke="#e8f3f3" stroke-width="1.5"/>
+        </g>
+        <g class="in">
+          <rect x="122" y="150" width="106" height="50" fill="#2f7fb0" opacity=".85"/>
+          <rect x="122" y="64" width="106" height="86" fill="#cfe9f4" opacity=".35"/>
+          <line x1="122" y1="150" x2="228" y2="150" stroke="#e8f3f3" stroke-dasharray="4 4"/>
+          <rect x="176" y="62" width="7" height="136" fill="#c9d3d6" stroke="#1b2629"/>
+          <text x="8" y="100">Gas CO₂</text><path d="M72 96 H122" stroke="#e8f3f3" stroke-width="1.5"/>
+          <text x="8" y="132">Dip tube</text><path d="M80 128 H176" stroke="#e8f3f3" stroke-width="1.5"/>
+          <text x="8" y="182">Liquid CO₂</text><path d="M92 178 H122" stroke="#e8f3f3" stroke-width="1.5"/>
+        </g>
+      </svg></figure>
+      <button class="see" type="button" aria-pressed="false" aria-controls="m1">See inside</button>
+      <p class="plainl">A steel tank that holds CO₂ as a liquid under high pressure. The valve lets it out.</p>
+      <p class="exam"><b>Exam:</b> The dip tube reaches the liquid at the bottom, so liquid CO₂ leaves the cylinder and the gas stays at the top.</p>
+      <p class="note">Common rig part, not labelled in Fig 5.6.</p>
+    </article>
+
+    <article class="mc" id="m2">
+      <div class="mhead"><h3>2. Chiller</h3><span class="vw">Outside view</span></div>
+      <figure><svg viewBox="0 0 360 230" role="img" aria-label="Chiller. Outside: steel box with a control knob, CO2 pipe in on the left and out on the right. Inside: cold coolant bath with a coil, and the CO2 line running through the coil.">
+        <rect width="360" height="230" fill="#0f1d21"/>
+        <rect x="20" y="150" width="50" height="6" fill="#9fb0b6"/><rect x="290" y="150" width="50" height="6" fill="#9fb0b6"/>
+        <text x="8" y="138">CO₂ in</text><text x="292" y="138">CO₂ out</text>
+        <rect class="shell" x="70" y="50" width="220" height="130" rx="10" fill="url(#gSteel)"/>
+        <g class="ext">
+          <circle cx="110" cy="100" r="14" fill="#eef4f5" stroke="#1b2629" stroke-width="2"/>
+          <path d="M110 100 L118 90" stroke="#d9463a" stroke-width="3"/>
+          <text x="134" y="104">Control knob</text>
+        </g>
+        <g class="in">
+          <rect x="74" y="54" width="212" height="122" fill="#7fd0ff" opacity=".28"/>
+          <text x="180" y="74" text-anchor="middle">Coolant (cold water)</text>
+          <path d="M70 150 H90 C110 96, 150 180, 180 120 S240 92, 270 130 S290 150, 290 150" stroke="#c58b5a" stroke-width="8" fill="none"/>
+          <path class="flw" d="M70 150 H90 C110 96, 150 180, 180 120 S240 92, 270 130 S290 150, 290 150" stroke="#5fc8ff" stroke-width="3" fill="none"/>
+          <text x="180" y="200" text-anchor="middle">Cooling coil with CO₂ inside</text>
+        </g>
+      </svg></figure>
+      <button class="see" type="button" aria-pressed="false" aria-controls="m2">See inside</button>
+      <p class="plainl">Cools the CO₂ until it is a dense liquid, so the pump can push it.</p>
+      <p class="exam"><b>Exam:</b> The pump needs liquid, not gas. The chiller makes sure the CO₂ is liquid before it reaches the pump.</p>
+      <p class="note">Common rig part, not labelled in Fig 5.6.</p>
+    </article>
+
+    <article class="mc" id="m3">
+      <div class="mhead"><h3>3. High-pressure pump</h3><span class="vw">Outside view</span></div>
+      <figure><svg viewBox="0 0 360 230" role="img" aria-label="High pressure pump. Outside: motor box, steel pump head, inlet from below and high pressure outlet at the top. Inside: a piston moves back and forth in a bore, with check valves that let the CO2 flow only one way.">
+        <rect width="360" height="230" fill="#0f1d21"/>
+        <rect x="20" y="80" width="80" height="70" rx="8" fill="#3b4649" stroke="#1b2629" stroke-width="2"/>
+        <text x="60" y="118" text-anchor="middle">Motor</text>
+        <path d="M160 160 V200 H30" stroke="#9fb0b6" stroke-width="7" fill="none"/>
+        <path class="flw" d="M160 160 V200 H30" stroke="#5fc8ff" stroke-width="3" fill="none"/>
+        <text x="30" y="216">Liquid CO₂ in</text>
+        <path d="M260 70 V40 H350" stroke="#9fb0b6" stroke-width="7" fill="none"/>
+        <text x="350" y="24" text-anchor="end">High pressure out</text>
+        <rect class="shell" x="110" y="70" width="150" height="90" rx="8" fill="url(#gSteel)"/>
+        <g class="ext">
+          <circle cx="190" cy="112" r="16" fill="#eef4f5" stroke="#1b2629" stroke-width="2"/>
+          <path d="M190 112 L200 102" stroke="#d9463a" stroke-width="3"/>
+          <text x="190" y="144" text-anchor="middle">Gauge</text>
+        </g>
+        <g class="in">
+          <rect x="125" y="98" width="120" height="34" fill="#0f1d21" stroke="#1b2629" stroke-width="2"/>
+          <rect x="126" y="100" width="60" height="30" fill="#2f7fb0" opacity=".6"/>
+          <g class="pist"><rect x="215" y="102" width="18" height="26" fill="url(#gSteel)"/><rect x="233" y="110" width="20" height="10" fill="#9fb0b6"/></g>
+          <text x="125" y="150">Piston</text>
+          <circle class="ball" cx="150" cy="168" r="6" fill="#d9463a"/>
+          <circle class="ball" cx="260" cy="56" r="6" fill="#d9463a"/>
+          <text x="172" y="168">Inlet check valve</text>
+          <text x="250" y="60" text-anchor="end">Outlet valve</text>
+        </g>
+      </svg></figure>
+      <button class="see" type="button" aria-pressed="false" aria-controls="m3">See inside</button>
+      <p class="plainl">A piston pushes the liquid CO₂ up to the working pressure, one stroke at a time.</p>
+      <p class="exam"><b>Exam:</b> Check valves allow flow in one direction only, so the CO₂ cannot flow back into the pump.</p>
+    </article>
+
+    <article class="mc" id="m4">
+      <div class="mhead"><h3>4. Heater (pre-heats CO₂ to extraction temperature)</h3><span class="vw">Outside view</span></div>
+      <figure><svg viewBox="0 0 360 230" role="img" aria-label="Heater. Outside: steel body with a heating strip and a temperature gauge. Inside: a coil heats the CO2. The liquid (blue) turns supercritical (orange) as it is heated.">
+        <rect width="360" height="230" fill="#0f1d21"/>
+        <path d="M20 120 H80" stroke="#9fb0b6" stroke-width="7"/><text x="8" y="106">CO₂ in</text>
+        <path d="M280 120 H340" stroke="#9fb0b6" stroke-width="7"/><text x="284" y="106">CO₂ out</text>
+        <rect class="shell" x="80" y="50" width="200" height="140" rx="10" fill="url(#gSteel)"/>
+        <g class="ext">
+          <rect x="84" y="170" width="192" height="12" fill="#ff6a32" opacity=".6"/>
+          <circle cx="160" cy="90" r="14" fill="#eef4f5" stroke="#1b2629" stroke-width="2"/>
+          <path d="M160 90 L168 82" stroke="#d9463a" stroke-width="3"/>
+          <text x="184" y="96">Temperature gauge</text>
+          <text x="180" y="140" text-anchor="middle">Heater body</text>
+        </g>
+        <g class="in">
+          <path class="coilh" d="M85 120 C110 70, 140 170, 170 120 S230 70, 255 120 S275 150, 280 120" stroke="#ff6a32" stroke-width="12" fill="none" opacity=".5"/>
+          <path class="showA" d="M85 120 C110 70, 140 170, 170 120 S230 70, 255 120 S275 150, 280 120" stroke="#5fb4d3" stroke-width="4" fill="none"/>
+          <path class="showB" d="M85 120 C110 70, 140 170, 170 120 S230 70, 255 120 S275 150, 280 120" stroke="#f5b07a" stroke-width="4" fill="none"/>
+          <text x="92" y="74">Hot coil</text>
+          <text x="84" y="212">Blue: liquid. Orange: supercritical.</text>
+        </g>
+      </svg></figure>
+      <button class="see" type="button" aria-pressed="false" aria-controls="m4">See inside</button>
+      <p class="plainl">Pre-heats the CO₂ to the set extraction temperature, so it becomes supercritical. The colours in the picture are only a guide.</p>
+      <p class="exam"><b>Exam:</b> CO₂ is supercritical only when the temperature is above 31.06 °C and the pressure is above 73.8 bar, both together.</p>
+      <p class="note">In the book's Fig 5.6, (d) heat exchanger sits near the washing tower, on the water line. This heater is the same idea (a heat exchanger) used to bring CO2 to the set temperature.</p>
+    </article>
+
+    <article class="mc" id="m5">
+      <div class="mhead"><h3>5. Extraction vessel (Fig 5.6: extractor)</h3><span class="vw">Outside view</span></div>
+      <figure><svg viewBox="0 0 360 230" role="img" aria-label="Extraction vessel. Outside: tall steel vessel with a bolted lid. Inside: a mesh plate at each end, a powder bed, supercritical CO2 flowing down through it, and extract dissolving out of the powder.">
+        <rect width="360" height="230" fill="#0f1d21"/>
+        <path d="M20 60 H120" stroke="#9fb0b6" stroke-width="7"/>
+        <path d="M240 206 V222 H340" stroke="#9fb0b6" stroke-width="7" fill="none"/>
+        <text x="8" y="48">CO₂ in</text>
+        <text x="250" y="216">To separator</text>
+        <rect class="shell" x="120" y="36" width="120" height="170" rx="16" fill="url(#gSteel)"/>
+        <rect x="110" y="28" width="140" height="14" rx="4" fill="#5b676c"/>
+        <rect x="110" y="206" width="140" height="10" rx="3" fill="#5b676c"/>
+        <g class="ext">
+          <text x="180" y="124" text-anchor="middle">Extractor</text>
+        </g>
+        <g class="in">
+          <rect x="124" y="76" width="112" height="108" fill="#7a5a33"/>
+          <rect x="124" y="76" width="112" height="108" fill="url(#pDots)" opacity=".9"/>
+          <rect x="124" y="60" width="112" height="5" fill="#d9e2e5" stroke="#1b2629"/>
+          <rect x="124" y="184" width="112" height="5" fill="#d9e2e5" stroke="#1b2629"/>
+          <path class="flw" d="M120 60 H160 V190 H240" stroke="#f5b07a" stroke-width="3" fill="none"/>
+          <circle class="drift" cx="150" cy="92" r="2.5" fill="#f5b07a"/>
+          <circle class="drift" cx="200" cy="112" r="2.5" fill="#f5b07a"/>
+          <circle class="drift" cx="215" cy="140" r="2.5" fill="#f5b07a"/>
+          <circle class="diss" cx="140" cy="150" r="3.5" fill="#ffd27a"/>
+          <circle class="diss" cx="190" cy="166" r="3.5" fill="#ffd27a"/>
+          <circle class="diss" cx="200" cy="130" r="3" fill="#ffd27a"/>
+          <text x="250" y="72">Frit (mesh)</text>
+          <text x="250" y="134">Powder bed</text>
+          <text x="250" y="172">CO₂ flows</text>
+          <text x="8" y="152">Extract</text><path d="M60 148 H128" stroke="#e8f3f3" stroke-width="1.5"/>
+        </g>
+      </svg></figure>
+      <button class="see" type="button" aria-pressed="false" aria-controls="m5">See inside</button>
+      <p class="plainl">The powder goes in here. Supercritical CO₂ flows through it and takes the oil out.</p>
+      <p class="exam"><b>Exam:</b> Supercritical CO₂ spreads like a gas, so it gets into the powder, and dissolves the extract like a liquid, so it carries the extract away.</p>
+    </article>
+
+    <article class="mc" id="m6">
+      <div class="mhead"><h3>6. Back-pressure valve</h3><span class="vw">Outside view</span></div>
+      <figure><svg viewBox="0 0 360 230" role="img" aria-label="Back-pressure valve. Outside: steel valve body with a red handle wheel, high pressure in on the left and low pressure out on the right. Inside: a plug sits in a narrow seat, and the pressure drops across the gap.">
+        <rect width="360" height="230" fill="#0f1d21"/>
+        <path d="M20 120 H110" stroke="#9fb0b6" stroke-width="8"/>
+        <path d="M250 120 H340" stroke="#9fb0b6" stroke-width="8"/>
+        <text x="8" y="106">High P</text>
+        <text x="286" y="106">Low P</text>
+        <rect class="shell" x="110" y="90" width="140" height="60" rx="8" fill="url(#gSteel)"/>
+        <g class="ext">
+          <rect x="170" y="50" width="20" height="40" fill="#4a5559"/>
+          <circle cx="180" cy="44" r="16" fill="#d9463a" stroke="#1b2629" stroke-width="2"/>
+          <text x="206" y="50">Handle</text>
+        </g>
+        <g class="in">
+          <rect x="126" y="104" width="108" height="32" fill="#0f1d21"/>
+          <rect x="192" y="110" width="6" height="20" fill="#c9d3d6"/>
+          <rect class="plug" x="178" y="116" width="14" height="8" fill="#d9463a"/>
+          <path class="flw" d="M120 120 H250" stroke="#f5b07a" stroke-width="3" fill="none"/>
+          <text x="126" y="180">Narrow gap drops pressure</text>
+          <text x="126" y="200">Gas forms after this valve</text>
+        </g>
+      </svg></figure>
+      <button class="see" type="button" aria-pressed="false" aria-controls="m6">See inside</button>
+      <p class="plainl">Keeps the pressure high in the system, then lets the CO₂ out slowly.</p>
+      <p class="exam"><b>Exam:</b> The pressure drop at this valve is what turns the CO₂ into a gas in the separator.</p>
+      <p class="note">Common rig part, not labelled in Fig 5.6.</p>
+    </article>
+
+    <article class="mc" id="m7">
+      <div class="mhead"><h3>7. Separator (simplified)</h3><span class="vw">Outside view</span></div>
+      <figure><svg viewBox="0 0 360 230" role="img" aria-label="Separator. Outside: tall steel vessel with a gas outlet at the top, an inlet on the left and an extract drain at the bottom. Inside: CO2 bubbles rise as gas, and extract drops fall and collect at the bottom.">
+        <rect width="360" height="230" fill="#0f1d21"/>
+        <path d="M20 110 H130" stroke="#9fb0b6" stroke-width="7"/>
+        <text x="8" y="98">From valve</text>
+        <path d="M180 30 V20 H340" stroke="#9fb0b6" stroke-width="7" fill="none"/>
+        <text x="340" y="44" text-anchor="end">Gas to recycle</text>
+        <path d="M180 190 V214 H240" stroke="#9fb0b6" stroke-width="7" fill="none"/>
+        <text x="248" y="220">Extract out</text>
+        <rect class="shell" x="130" y="30" width="100" height="160" rx="14" fill="url(#gSteel)"/>
+        <g class="ext">
+          <text x="180" y="124" text-anchor="middle">Separator</text>
+        </g>
+        <g class="in">
+          <rect x="134" y="34" width="92" height="72" fill="#cfe9f4" opacity=".28"/>
+          <rect x="134" y="160" width="92" height="30" fill="#f5b07a" opacity=".8" class="pile"/>
+          <circle class="rise" cx="150" cy="150" r="4" fill="#cfe9f4"/>
+          <circle class="rise" cx="172" cy="158" r="3" fill="#cfe9f4"/>
+          <circle class="rise" cx="202" cy="150" r="4" fill="#cfe9f4"/>
+          <circle class="fall" cx="160" cy="60" r="3" fill="#f5b07a"/>
+          <circle class="fall" cx="200" cy="70" r="3" fill="#f5b07a"/>
+          <circle class="fall" cx="182" cy="90" r="2.5" fill="#f5b07a"/>
+          <text x="8" y="50">CO₂ turns to gas</text>
+          <text x="8" y="150">Extract settles</text>
+          <text x="236" y="176">Extract pool</text>
+        </g>
+      </svg></figure>
+      <button class="see" type="button" aria-pressed="false" aria-controls="m7">See inside</button>
+      <p class="plainl">Here the CO₂ turns back into a gas, so the extract falls out. The gas goes back for recycling.</p>
+      <p class="exam"><b>Exam:</b> When CO₂ becomes a gas it loses its power to dissolve the extract, so the extract settles. The gas goes back to the pump (recycle).</p>
+      <p class="note">Simplified. Your book's Fig 5.6 shows a washing tower (c), a distillation chamber (e) and a degassing chamber (f) instead.</p>
+    </article>
+
+  </div>
+</section>
+
+<section class="explain-only" aria-labelledby="ph">
+  <h2 id="ph">Phase diagram of CO₂ (Fig 5.5)</h2>
+  <p class="lead">The book marks the solid, liquid and gas areas, and three areas in the supercritical zone: deodorisation, extraction and fractionation. Move the sliders to see the state of CO₂ at a given pressure and temperature.</p>
+  <div class="tiles">
+    <div class="tile"><span>P(C) critical point</span><b>31.06 °C · 73.8 bar</b><span>Figure 5.5 shows 73.8 bar</span></div>
+    <div class="tile"><span>P(T) triple point</span><b>−56.6 °C · about 5.2 bar</b><span>Write 5.2 bar in exams unless your teacher says otherwise</span></div>
+  </div>
+  <p class="note"><b>Schematic, as in textbook Fig 5.5 (not to scale).</b> Pressure runs on a log scale, from 1 to 400 bar.</p>
+  <div class="misprint" role="note">Your book prints the triple point pressure as 52.8 bar. That is a misprint; the accepted value is about 5.2 bar. Write 5.2 bar in exams unless your teacher says otherwise.</div>
+  <svg id="phase-svg" class="phase" viewBox="0 0 360 285" role="img" aria-label="Schematic phase diagram of CO2, not to scale. The triple point P(T) is at −56.6 °C and about 5.2 bar. The critical point P(C) is at 31.06 °C and 73.8 bar, and the gas-liquid boundary rises from the triple point to the critical point. Solid, liquid, gas and supercritical areas are marked, with the deodorisation, extraction and fractionation areas. A dot moves with the sliders."></svg>
+  <div class="slider">
+    <label for="p">Pressure</label>
+    <input id="p" type="range" min="0" max="1000" step="1" value="731">
+    <output id="pv" for="p"></output>
+  </div>
+  <div class="slider">
+    <label for="t">Temperature</label>
+    <input id="t" type="range" min="-80" max="80" step="1" value="50">
+    <output id="tv" for="t"></output>
+  </div>
+  <p id="state" aria-live="polite"></p>
+  <p class="note">The curves follow the layout of Fig 5.5 and are not drawn to exact scale.</p>
+</section>
+
+<section aria-labelledby="op">
+  <h2 id="op">Two ways to run the unit</h2>
+  <p class="lead">The operating conditions, pressure and temperature, are selected for the job. The book describes two types.</p>
+  <div class="cards">
+    <div class="card">
+      <h3>Pressure-controlled</h3>
+      <p>The solution is just expanded in the separation stage to precipitate the extract. Then the gas is recompressed for recycle.</p>
+    </div>
+    <div class="card">
+      <h3>Temperature-controlled</h3>
+      <p>The extract is precipitated by heating the solution, which lowers the solvent density. The density is then raised by isobaric cooling, for recycling.</p>
+    </div>
+  </div>
+  <p class="note">The unit is run from a personal computer (PC). The PC sets the pressure, temperature and flow rate. It is programmed to shut the unit down safely in case of over-pressure or over-temperature.</p>
+</section>
+
+<section aria-labelledby="adv">
+  <h2 id="adv">Why CO₂ is used</h2>
+  <ul class="plain">
+    <li>Sterile and bacteriostatic</li>
+    <li>Noncombustible and nonexplosive</li>
+    <li>Harmless to the environment. No waste products are generated during the process.</li>
+    <li>Available in large amounts under favourable conditions</li>
+  </ul>
+</section>
+
+<section aria-labelledby="app">
+  <h2 id="app">Where it is used</h2>
+  <p class="lead">Supercritical extraction is used in pharmacognosy for extracting and isolating active constituents. The book lists these uses:</p>
+  <ul class="plain">
+    <li>Decaffeination of coffee</li>
+    <li>Extraction of pyrethrins</li>
+    <li>Production of terpeneless oils</li>
+    <li>Acorone from <i>Acorus calamus</i></li>
+    <li>Matricin and bisabolol from chamomile flowers</li>
+    <li>Heat-labile sesquiterpene hydrocarbons of <i>Valerian</i> and <i>Nardostachys</i> species</li>
+    <li>Removing off-odours or still notes from freshly distilled essential oil</li>
+  </ul>
+  <p class="note">It was first used in the food packing industry, for deodorisation of packed food products.</p>
+</section>
+
+<section aria-labelledby="rv">
+  <h2 id="rv">Quick revision</h2>
+  <div class="rev">
+    <ul>
+      <li><b>Supercritical fluid.</b> A gas held above its critical temperature and pressure. At the critical point CO₂ behaves as a liquefied gas or a free-flowing fluid, with high penetration and extraction efficiency.</li>
+      <li><b>Critical point P(C).</b> 31.06 °C and 73.8 bar.</li>
+      <li><b>Triple point P(T).</b> −56.6 °C and about 5.2 bar. Write 5.2 bar in exams unless your teacher says otherwise.</li>
+      <li><b>Advantages of CO₂.</b> Sterile and bacteriostatic. Noncombustible and nonexplosive. Harmless to the environment, with no waste products. Available in large amounts.</li>
+      <li><b>SCF extractor unit (Fig 5.6).</b> (a) Extractor, (b) CO₂ + product, (c) washing tower, (d) heat exchanger, (e) distillation chamber, (f) degassing chamber. Product outlet and CO₂ recycle. A PC controls it.</li>
+      <li><b>Pressure-controlled.</b> The solution is expanded in the separation stage to precipitate the extract, then the gas is recompressed for recycle.</li>
+      <li><b>Temperature-controlled.</b> Heating lowers the solvent density and precipitates the extract. Isobaric cooling raises the density for recycling.</li>
+      <li><b>PC control.</b> Sets pressure, temperature and flow rate. Shuts the unit down safely on over-pressure or over-temperature.</li>
+      <li><b>Applications.</b> Decaffeination of coffee, pyrethrins, terpeneless oils, acorone, matricin and bisabolol, heat-labile sesquiterpene hydrocarbons, and off-odour removal from essential oil.</li>
+    </ul>
+  </div>
+</section>
+
+<section aria-labelledby="qz">
+  <h2 id="qz">Self-test</h2>
+  <div id="quiz"></div>
+  <p id="score" aria-live="polite"></p>
+</section>
+
+</main>
+
+<footer class="vl-foot">
+  <div class="vl-foot-in">
+    <a class="vl-id" href="index.html" aria-label="RxLife4 home"><img src="assets/img/logo-hd.webp" alt="RxLife4" width="141" height="40"></a>
+    <p class="vl-foot-name">RxLife4</p>
+    <ul class="vl-foot-links" aria-label="Footer links">
+      <li><a href="https://rxlife4withshaaz-glitch.github.io/rxlife4/">Website: rxlife4withshaaz-glitch.github.io/rxlife4</a></li>
+      <li><a href="https://www.instagram.com/rxlife4/" target="_blank" rel="noopener">Instagram @rxlife4</a></li>
+    </ul>
+    <p class="vl-foot-by">Prepared by RxLife4. For exam study only.</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+const stage=$('stage');
+const setT=(el,t)=>{if(el.textContent!==t)el.textContent=t};
+const setA=(el,n,v)=>{const s=String(v);if(el.getAttribute(n)!==s)el.setAttribute(n,s)};
+
+/* Book values. Critical point P(C) and triple point P(T) as given in the book. */
+const TC={t:31.06,p:73.8};
+const TT={t:-56.6,p:5.2};
+/* Liquid-gas boundary, drawn to the layout of Fig 5.5 (schematic, not to scale). */
+const VAP=[[-56.6,5.2],[-40,10.0],[-20,19.7],[0,34.8],[20,57.3],[31.06,73.8]];
+/* Pressure is read on a log scale, so interpolate in log(p). */
+const vap=t=>{for(let i=1;i<VAP.length;i++){if(t<=VAP[i][0]){const a=VAP[i-1],b=VAP[i];return Math.exp(Math.log(a[1])+(Math.log(b[1])-Math.log(a[1]))*(t-a[0])/(b[0]-a[0]))}}return TC.p};
+/* Sublimation line below the triple point, down to 1 bar at -80 °C (a straight line on the log scale). */
+const SUB=t=>Math.exp(Math.log(TT.p)+(t-TT.t)*Math.log(TT.p)/(TT.t+80));
+const phaseOf=(t,p)=>{
+  if(t>=TC.t)return p>=TC.p?'sc':'gas';
+  if(t<TT.t)return p>=SUB(t)?'solid':'gas';
+  return p>=vap(t)?'liq':'gas';
+};
+const PHTXT={
+  sc:'Phase: supercritical fluid. This zone holds the deodorisation, extraction and fractionation areas.',
+  liq:'Phase: liquid CO₂.',
+  gas:'Phase: gas CO₂.',
+  solid:'Phase: solid CO₂.'
+};
+
+/* Phase chart: x from -80 to 100 °C (linear), y from 1 to 400 bar (log scale, so 5.2 and 73.8 both read clearly). */
+const PMAX=400;
+const X=t=>+(56+(t+80)*294/180).toFixed(1), Y=p=>+(236-Math.log(p)*206/Math.log(PMAX)).toFixed(1);
+const P2=(t,p)=>X(t)+','+Y(p);
+const vapPts=VAP.map(v=>P2(v[0],v[1]));
+const solidPts=[P2(-80,PMAX),P2(-80,1),P2(TT.t,TT.p),P2(TT.t,PMAX)].join(' ');
+const liqPts=vapPts.concat([P2(TC.t,PMAX),P2(TT.t,PMAX)]).join(' ');
+const gasPts=[P2(-80,1),P2(100,1),P2(100,TC.p)].concat(vapPts.slice().reverse()).join(' ');
+function phaseSvg(id){
+  return '<polygon class="r-solid" points="'+solidPts+'"/>'+
+  '<polygon class="r-liq" points="'+liqPts+'"/>'+
+  '<polygon class="r-gas" points="'+gasPts+'"/>'+
+  '<rect class="r-sc" x="'+X(TC.t)+'" y="'+Y(PMAX)+'" width="'+(X(100)-X(TC.t)).toFixed(1)+'" height="'+(Y(TC.p)-Y(PMAX)).toFixed(1)+'"/>'+
+  '<line class="guide" x1="'+X(TT.t)+'" y1="'+Y(TC.p)+'" x2="'+X(TC.t)+'" y2="'+Y(TC.p)+'"/>'+
+  '<line class="guide" x1="'+X(TC.t)+'" y1="'+Y(PMAX)+'" x2="'+X(TC.t)+'" y2="'+Y(1)+'"/>'+
+  '<line class="guide" x1="'+X(TT.t)+'" y1="'+Y(TT.p)+'" x2="50" y2="'+Y(TT.p)+'"/>'+
+  '<polyline class="curve" points="'+vapPts.join(' ')+'"/>'+
+  '<polyline class="curve" points="'+P2(TT.t,TT.p)+' '+P2(TT.t,PMAX)+'"/>'+
+  '<polyline class="curve" points="'+P2(TT.t,TT.p)+' '+P2(-80,1)+'"/>'+
+  '<line class="axis" x1="56" y1="236" x2="350" y2="236"/>'+
+  '<line class="axis" x1="56" y1="30" x2="56" y2="236"/>'+
+  [-80,-60,-40,-20,0,20,40,60,80].map(t=>'<text x="'+X(t)+'" y="252" text-anchor="middle">'+(t<0?'−'+(-t):t)+'</text>').join('')+
+  [1,10,100,400].map(p=>'<text x="50" y="'+(Y(p)+5)+'" text-anchor="end">'+p+'</text>').join('')+
+  '<text class="ink" x="50" y="'+(Y(TT.p)+5)+'" text-anchor="end">5.2</text>'+
+  '<text class="ink" x="50" y="'+(Y(TC.p)+5)+'" text-anchor="end">73.8</text>'+
+  '<text x="203" y="272" text-anchor="middle">Temperature (°C)</text>'+
+  '<text transform="translate(14 133) rotate(-90)" text-anchor="middle">Pressure (bar, log)</text>'+
+  '<text class="region" transform="translate(72 150) rotate(-90)" text-anchor="middle">Solid</text>'+
+  '<text class="region" x="132" y="120" text-anchor="middle">Liquid</text>'+
+  '<text class="region" x="306" y="150" text-anchor="middle">Gas</text>'+
+  '<rect class="pill" x="241" y="32" width="104" height="14" rx="7"/><text class="pt" x="293" y="42.5" text-anchor="middle">Fractionation</text>'+
+  '<rect class="pill" x="241" y="50" width="104" height="14" rx="7"/><text class="pt" x="293" y="60.5" text-anchor="middle">Deodorisation</text>'+
+  '<rect class="pill" x="241" y="68" width="104" height="14" rx="7"/><text class="pt" x="293" y="78.5" text-anchor="middle">Extraction</text>'+
+  '<text class="ink" x="104" y="196">P(T) triple point</text>'+
+  '<text class="ink" x="104" y="210">−56.6 °C</text>'+
+  '<text class="ink" x="104" y="224">about 5.2 bar</text>'+
+  '<text class="ink" x="226" y="60" text-anchor="end">P(C) critical point</text>'+
+  '<text class="ink" x="226" y="74" text-anchor="end">31.06 °C, 73.8 bar</text>'+
+  '<circle class="ink" cx="'+X(TT.t)+'" cy="'+Y(TT.p)+'" r="4"/>'+
+  '<circle class="ink" cx="'+X(TC.t)+'" cy="'+Y(TC.p)+'" r="4.5"/>'+
+  '<circle class="dot" id="'+id+'" r="6.5" cx="'+X(50)+'" cy="'+Y(80)+'"/>';
+}
+$('phase-svg').innerHTML=phaseSvg('dot');
+$('lab-phase').innerHTML=phaseSvg('ldot');
+
+/* Process steps follow Fig 5.6 parts (a) to (f), the product outlet and the PC. */
+const S=[
+['What is it?','Above 31.06 °C and 73.8 bar, CO₂ is a supercritical fluid. It behaves as a liquefied gas or a free-flowing fluid, with high penetration and extraction efficiency. The next steps follow Fig 5.6.',-1],
+['CO₂ pump','The CO₂ is recompressed here and sent round again. The line from the top of the washing tower brings the gas back to this pump for recycle.',0],
+['(a) Extractor','The drug is packed in the extractor. CO₂ is pressurised, and the drug material gets saturated in the supercritical fluid, which moves along the length of the column. The heater is along the column.',1],
+['(b) CO₂ + product','The CO₂ leaves the extractor carrying the dissolved product. This mixture passes on to the washing tower.',2],
+['(c) Washing tower','The CO₂ and product pass through the washing tower, which washes the mixture before the next stage.',3],
+['Heater','The heater pre-heats the CO₂ to the set extraction temperature. Heating lowers the solvent density, so the extract comes out of the solution. This is the temperature-controlled way. In the book\'s Fig 5.6, (d) heat exchanger sits near the washing tower, on the water line. This heater is the same idea (a heat exchanger) used to bring CO₂ to the set temperature.',4],
+['Separator (simplified)','The separator lets the product come out of the CO₂. Simplified. Your book\'s Fig 5.6 shows a washing tower (c), a distillation chamber (e) and a degassing chamber (f) instead.',5],
+['Separator (simplified), outlet','The product is drawn off at the base of the separator, and the CO₂ gas goes back for recycle.',6],
+['Product outlet','The finished product leaves the unit here. Fig 5.6 marks it as Product.',7],
+['PC control','A personal computer sets the pressure, temperature and flow rate. It is programmed to shut the unit down safely in case of over-pressure or over-temperature.',8]];
+/* Names for the 3D labels and chips, one per part. */
+const names=['CO₂ pump','(a) Extractor','(b) CO₂ + product','(c) Washing tower','Heater (pre-heats CO₂ to extraction temperature)','Separator (simplified)','Separator (simplified), outlet','Product outlet','PC control'];
+/* Where each part sits in the 3D scene, as drawn in Fig 5.6. */
+const P=[[-1.6,2.6,-2.2],[-4.6,0,0],[-2.1,-1.5,0],[0.4,0,0],[2.8,1.5,-2.2],[5.2,0,0],[3.4,-0.5,2.4],[5.2,-1.6,0],[-2.6,-0.3,3.4],[-8.2,-0.4,2.6],[-5.6,-1.2,3.6],[4.0,1.5,-2.2]];
+/* Touchable machines: the card each 3D part opens (null: no card). Parts 9 to 11 are the cylinder, chiller and back-pressure valve. */
+const CARDOF=['m3','m5',null,null,'m4','m7','m7',null,null,'m1','m2','m6'];
+/* Card id, short name and the 3D parts that make it up. */
+const MACHS=[['m1','CO₂ cylinder',[9]],['m2','Chiller',[10]],['m3','HP pump',[0]],['m4','Heater',[4]],['m5','Extractor',[1]],['m6','Back-pressure valve',[11]],['m7','Separator',[5,6]]];
+let openCard=null,pickFn=()=>null;
+const mpanel=$('mpanel');
+function cardCenter(id){const m=MACHS.find(x=>x[0]===id),c=[0,0,0];m[2].forEach(k=>{c[0]+=P[k][0];c[1]+=P[k][1];c[2]+=P[k][2]});return c.map(v=>v/m[2].length)}
+/* Show the touched machine's own cutaway: copies of the card's figure and text, so the look and animations match. */
+function openMach(id){
+  const card=$(id);if(!card)return;
+  setPlay(false);
+  if(built<9)built=9;
+  openCard=id;
+  $('mp-t').textContent=card.querySelector('h3').textContent;
+  $('mp-fig').replaceChildren(card.querySelector('figure').cloneNode(true));
+  $('mp-txt').replaceChildren(card.querySelector('.plainl').cloneNode(true),card.querySelector('.exam').cloneNode(true));
+  mpanel.hidden=false;
+  sync();
+  mchipEls.forEach(c=>c.setAttribute('aria-pressed',c.dataset.id===id?'true':'false'));
+}
+function closeMach(){
+  openCard=null;mpanel.hidden=true;
+  mchipEls.forEach(c=>c.setAttribute('aria-pressed','false'));
+}
+const mchipEls=MACHS.map(m=>{const b=document.createElement('button');b.type='button';b.className='chip';b.dataset.id=m[0];b.setAttribute('aria-pressed','false');b.textContent=m[1];b.onclick=()=>{if(openCard===m[0])closeMach();else openMach(m[0])};$('mchips').appendChild(b);return b});
+$('mp-x').onclick=closeMach;
+/* Fullscreen: the model (with its chips and inside view) or the lab. Real Fullscreen API where it exists; otherwise the CSS class pins the element to the window. */
+let fsEl=null;
+const fsBtns=[...document.querySelectorAll('.fsbtn')];
+function fsRealOn(){return !!(document.fullscreenElement||document.webkitFullscreenElement)}
+function fsLabel(){fsBtns.forEach(b=>{const on=!!fsEl&&fsEl.id===b.dataset.for;b.textContent=on?'Exit fullscreen':'Fullscreen';b.setAttribute('aria-pressed',on?'true':'false')})}
+function fsExit(keepApi){
+  const was=fsEl;fsEl=null;
+  if(was)was.classList.remove('fs');
+  if(!keepApi&&fsRealOn()){
+    const ex=document.exitFullscreen||document.webkitExitFullscreen;
+    if(ex){try{const p=ex.call(document);if(p&&p.catch)p.catch(()=>{})}catch(err){}}
+  }
+  fsLabel();
+}
+function fsEnter(el){
+  if(fsEl)fsExit(true);
+  fsEl=el;el.classList.add('fs');fsLabel();
+  const req=el.requestFullscreen||el.webkitRequestFullscreen;
+  if(req){try{const p=req.call(el);if(p&&p.catch)p.catch(()=>{})}catch(err){}}
+}
+fsBtns.forEach(b=>{b.onclick=()=>{const el=$(b.dataset.for);if(!el)return;if(fsEl===el)fsExit();else fsEnter(el)}});
+['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{if(fsEl&&!fsRealOn())fsExit(true)}));
+addEventListener('keydown',e=>{
+  if(e.key!=='Escape')return;
+  if(fsEl){fsExit();return}
+  if(openCard)closeMach();
+});
+fsLabel();
+
+let built=0,step=0,playing=false,clock=0,last=0,view=null;
+const chips=names.map((n,i)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=(i+1)+' '+n;b.onclick=()=>{setPlay(false);show(i+1)};$('chips').appendChild(b);return b});
+
+function sync(){$('build').textContent=built===9?'Take apart':'Add part'}
+function show(n){
+  step=(n+S.length)%S.length;clock=0;
+  const s=S[step];
+  if(s[2]>=0)built=Math.max(built,s[2]+1);
+  $('text').innerHTML='<h2>'+s[0]+'</h2><p>'+s[1]+'</p>';
+  $('num').textContent='Step '+(step+1)+' of '+S.length;
+  $('bar').style.width=((step+1)/S.length*100)+'%';
+  chips.forEach((c,i)=>{if(s[2]===i)c.setAttribute('aria-current','step');else c.removeAttribute('aria-current')});
+  sync();
+}
+function setPlay(v){playing=v;$('play').textContent=v?'Pause':'Play'}
+$('build').onclick=()=>{setPlay(false);if(built===9){built=0;closeMach();show(0)}else show(built+1);sync()};
+$('play').onclick=()=>{if(!playing&&step===S.length-1)show(0);setPlay(!playing)};
+$('prev').onclick=()=>{setPlay(false);show(step-1)};
+$('next').onclick=()=>{setPlay(false);show(step+1)};
+addEventListener('keydown',e=>{
+  if(document.body.dataset.mode!=='explain'||e.target.tagName==='INPUT')return;
+  if(e.key==='ArrowRight')$('next').click();
+  if(e.key==='ArrowLeft')$('prev').click();
+});
+
+/* Mode switch: explain (3D and steps) or lab (run the rig). */
+function setMode(m){
+  document.body.dataset.mode=m;
+  setA($('mx-explain'),'aria-pressed',m==='explain');
+  setA($('mx-lab'),'aria-pressed',m==='lab');
+  setPlay(false);
+}
+$('mx-explain').onclick=()=>setMode('explain');
+$('mx-lab').onclick=()=>setMode('lab');
+
+/* Pressure slider runs 0 to 1000 and maps to 1 to 400 bar on a log scale. */
+const barOf=v=>Math.exp(v/1000*Math.log(PMAX));
+function gauges(){
+  const p=barOf(+$('p').value),t=+$('t').value,ph=phaseOf(t,p);
+  $('pv').textContent=(p<10?p.toFixed(1):Math.round(p))+' bar';$('tv').textContent=(t<0?'−'+(-t):t)+' °C';
+  $('dot').setAttribute('cx',X(t));$('dot').setAttribute('cy',Y(p));
+  $('state').textContent=PHTXT[ph];
+}
+$('p').oninput=$('t').oninput=gauges;
+
+/* Drag to turn, wheel to zoom (3D only; harmless without it). */
+/* A tap (little movement, quick) on a machine opens its inside view; a drag turns the model. */
+let ay=.25,ax=.45,dist=1,drag=null,tap=null;
+stage.onpointerdown=e=>{
+  if(e.target.closest&&e.target.closest('#mpanel'))return;
+  drag=[e.clientX,e.clientY];tap={x:e.clientX,y:e.clientY,t:performance.now(),moved:false};
+  stage.setPointerCapture(e.pointerId);
+};
+stage.onpointermove=e=>{
+  if(!drag)return;
+  if(tap&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>8)tap.moved=true;
+  ay-=(e.clientX-drag[0])*.008;ax=Math.max(.1,Math.min(1.3,ax+(e.clientY-drag[1])*.006));drag=[e.clientX,e.clientY];
+};
+stage.onpointerup=e=>{
+  if(tap&&!tap.moved&&performance.now()-tap.t<450){const id=pickFn(e.clientX,e.clientY);if(id)openMach(id)}
+  drag=null;tap=null;
+};
+stage.onpointercancel=()=>{drag=null;tap=null};
+stage.addEventListener('wheel',e=>{e.preventDefault();dist=Math.max(.5,Math.min(1.8,dist+e.deltaY*.001))},{passive:false});
+
+/* ---------- Lab: the rig ---------- */
+const AMB=22;
+/* Example numbers for a simple model, in percent of the drug weight. Not measured data. */
+const MAXY={coffee:3.0,chamomile:1.2,valerian:0.8};
+const DRUG={coffee:'Coffee beans (caffeine)',chamomile:'Chamomile flowers',valerian:'Valerian root'};
+/* SCF extract contract, read by the HPLC and HPTLC pages. The page has no sample weight, so the figures use a simulated 10 g charge and simulated shares. Not measured data. */
+const SCF_KEY='rxlife4.scfExtract';
+const SCF_SAMPLE_MG=10000;
+const SCF_CAF_SHARE=0.25;
+const SCF_THEO_SHARE=0.1;
+/* Only a coffee run that finished normally (not tripped, mode chosen, reached supercritical, separator used) is saved. */
+function scfEligible(){return !L.tripped&&L.loaded&&L.drug==='coffee'&&L.reachedSC&&L.sepUsed&&!!L.mode}
+function scfContract(){
+  const pct=Math.round(L.y/maxY()*100);
+  const extractMg=Math.round(L.y/100*SCF_SAMPLE_MG*10)/10;
+  const caffeineMg=Math.round(extractMg*SCF_CAF_SHARE*10)/10;
+  const theoMg=Math.round(caffeineMg*SCF_THEO_SHARE*10)/10;
+  return{v:1,savedAt:Date.now(),source:'SFE',plant:DRUG[L.drug],extractMg,yieldPctOfExpected:pct,caffeineMg,
+    components:[{name:'Caffeine',mg:caffeineMg,uvMax:273,role:'target'},{name:'Theobromine',mg:theoMg,uvMax:273,role:'co-extractive, trace'}],
+    note:'Simulated typical composition of a supercritical CO2 extract of a caffeine source',sampleMg:SCF_SAMPLE_MG};
+}
+function saveScfExtract(){
+  try{localStorage.setItem(SCF_KEY,JSON.stringify(scfContract()));return true}catch(e){return false}
+}
+const TIPS=[
+  'Choose a drug, then press Load into vessel.',
+  'Open the CO₂ cylinder valve. The pump has nothing to move until it is open.',
+  'Switch on the chiller. It keeps the CO₂ cold and liquid for the pump.',
+  'Switch on the pump, then raise the pressure set point in the PC panel.',
+  'Switch on the heater and wait for the temperature to pass 31.06 °C.',
+  'Get both above 31.06 °C and 73.8 bar. Then the badge shows Supercritical.',
+  'Open the separator valve to let the extract drop out.',
+  'Pick Pressure-controlled or Temperature-controlled for the separator.',
+  'Move all three PC sliders, so each one has been set.',
+  'Press Stop to see your result.'
+];
+const fresh=()=>({drug:null,loaded:false,cyl:false,chill:false,pump:false,heat:false,sep:false,sepUsed:false,mode:null,
+  P:1,T:AMB,pset:100,tset:40,flow:2,trip:null,tripped:false,decay:false,finished:false,
+  y:0,dens:0,collecting:false,reachedSC:false,phase:'gas',maxP:1,maxT:AMB,
+  touched:{p:false,t:false,f:false}});
+let L=fresh();
+const maxY=()=>MAXY[L.drug]||1;
+/* Result wording: the percentage of the expected yield leads; the example ceiling follows. */
+function yieldWords(){
+  const pct=Math.round(L.y/maxY()*100);
+  const shown=(L.y>0&&pct===0)?'under 1':String(pct);
+  const lead='Extract collected: '+shown+'% of the expected yield.';
+  if(!MAXY[L.drug])return{lead,note:'No drug was loaded, so there is no example ceiling to compare with.'};
+  return{lead,note:'Example ceiling in this model for '+DRUG[L.drug]+': '+MAXY[L.drug].toFixed(2)+'% of the drug weight. These are example numbers for learning, not measured lab values; real yield depends on the drug, pressure, temperature, flow and time.'};
+}
+const flowing=()=>L.pump&&L.cyl&&L.chill&&!L.decay;
+function trip(kind){
+  L.trip=kind;L.tripped=true;L.decay=true;
+  L.pump=false;L.heat=false;L.cyl=false;L.sep=false;L.collecting=false;
+}
+function labTick(dt){
+  if(!L.decay&&!L.finished){
+    if(L.P>350)trip('pressure');
+    else if(L.T>80)trip('temperature');
+  }
+  if(L.decay){
+    L.P=Math.max(1,L.P-40*dt);
+    L.T=Math.max(AMB,L.T-(L.finished?3:4)*dt);
+    if(L.P<=5&&!L.finished)L.decay=false;
+  }else{
+    if(L.pump&&L.cyl&&L.chill){
+      if(L.P<L.pset)L.P=Math.min(L.pset,L.P+30*dt);
+      else if(L.P>L.pset)L.P=Math.max(L.pset,L.P-15*dt);
+    }
+    const tgt=L.heat?L.tset:AMB;
+    if(L.T<tgt)L.T=Math.min(tgt,L.T+2.5*dt);
+    else L.T=Math.max(tgt,L.T-0.8*dt);
+  }
+  L.phase=phaseOf(L.T,L.P);
+  L.maxP=Math.max(L.maxP,L.P);L.maxT=Math.max(L.maxT,L.T);
+  if(L.phase==='sc')L.reachedSC=true;
+  if(L.sep)L.sepUsed=true;
+  /* Simple density model: CO2 gets denser with pressure and less dense with temperature. */
+  L.dens=Math.max(0,Math.min(1,(L.P/(L.T+273.15)-0.2)/0.9));
+  L.collecting=!L.decay&&L.sep&&!!L.mode&&L.loaded&&L.pump&&L.cyl&&L.chill&&L.phase==='sc'&&L.y<maxY();
+  if(L.collecting)L.y=Math.min(maxY(),L.y+dt*L.dens*(L.flow/2)*maxY()*0.12);
+}
+
+/* Particles: CO2 in the vessel. Gas spreads out, liquid sits low, supercritical fills it. */
+const COUNT={gas:12,liq:36,sc:26};
+const SPEED={gas:38,liq:5,sc:16};
+/* Rig machines: each card's outside view, copied small and placed on the flow path. Nothing is redrawn. */
+const RIGM=[
+  {id:'m1',ax:44,ay:100,acx:175,acy:131},
+  {id:'m2',ax:150,ay:100,acx:180,acy:115},
+  {id:'m3',ax:252,ay:100,acx:185,acy:115},
+  {id:'m4',ax:322,ay:100,acx:180,acy:120},
+  {id:'m5',ax:322,ay:235,acx:180,acy:121},
+  {id:'m6',ax:240,ay:235,acx:180,acy:120},
+  {id:'m7',ax:150,ay:235,acx:180,acy:110}
+];
+/* Copy a card's outside view: keep the drawn parts, drop text, leader lines, pipes, the inside view and the background. */
+function rigCopy(fig){
+  const g=document.createElementNS(NS,'g');
+  [...fig.children].forEach(ch=>{if(ch.tagName!=='defs'&&ch.tagName!=='style')g.appendChild(ch.cloneNode(true))});
+  g.querySelectorAll('text,line,.in').forEach(n=>n.remove());
+  g.querySelectorAll('rect').forEach(r=>{if(r.getAttribute('width')==='360'||r.getAttribute('fill')==='#9fb0b6')r.remove()});
+  g.querySelectorAll('path').forEach(p=>{const s=p.getAttribute('stroke');if(s==='#9fb0b6'||s==='#e8f3f3')p.remove()});
+  g.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
+  return g;
+}
+RIGM.forEach(m=>{
+  const fig=$(m.id).querySelector('figure svg');
+  const g=rigCopy(fig);
+  g.setAttribute('transform','translate('+m.ax+' '+m.ay+') scale(0.3) translate('+(-m.acx)+' '+(-m.acy)+')');
+  g.setAttribute('aria-hidden','true');
+  $('rigmachines').appendChild(g);
+});
+/* Tap a frame: its card's inside view opens under the rig. */
+let rigOpen=null;
+function closeRig(){rigOpen=null;const p=$('rigpanel');p.hidden=true;p.replaceChildren()}
+function openRig(id){
+  if(rigOpen===id){closeRig();return}
+  const card=$(id);if(!card)return;
+  rigOpen=id;
+  const p=$('rigpanel');
+  const h=document.createElement('div');h.className='mhead';
+  const t=document.createElement('h3');t.textContent=card.querySelector('h3').textContent;
+  const x=document.createElement('button');x.type='button';x.className='see';x.textContent='Close';x.setAttribute('aria-pressed','true');x.onclick=closeRig;
+  h.append(t,x);
+  const fig=card.querySelector('figure').cloneNode(true);
+  fig.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
+  p.replaceChildren(h,fig,card.querySelector('.plainl').cloneNode(true),card.querySelector('.exam').cloneNode(true));
+  p.hidden=false;
+  p.scrollIntoView({block:'nearest'});
+}
+document.querySelectorAll('#rig .frame').forEach(f=>{
+  const id=f.dataset.m;
+  f.addEventListener('click',()=>openRig(id));
+  f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openRig(id)}});
+});
+/* Particles sit in the vessel (rig coordinates: x 305 to 339, pool at the bottom). */
+const REG={gas:[306,338,212,256],liq:[306,338,224,256],sc:[306,338,214,256]};
+const mols=[];
+const molG=$('mols');
+for(let i=0;i<36;i++){const c=document.createElementNS(NS,'circle');c.setAttribute('r','3');c.setAttribute('class','mol');molG.appendChild(c);mols.push({el:c,x:0,y:0,vx:0,vy:0})}
+function placeMols(){
+  const ph=L.phase,r=REG[ph],sp=SPEED[ph],n=COUNT[ph];
+  mols.forEach((m,i)=>{
+    m.el.style.display=i<n?'':'none';
+    if(i<n){
+      m.x=r[0]+3+Math.random()*(r[1]-r[0]-6);
+      m.y=r[2]+3+Math.random()*(r[3]-r[2]-6);
+      const a=Math.random()*6.283;m.vx=Math.cos(a)*sp;m.vy=Math.sin(a)*sp;
+    }
+  });
+}
+function moveMols(dt){
+  const r=REG[L.phase],n=COUNT[L.phase];
+  for(let i=0;i<n;i++){
+    const m=mols[i];
+    m.x+=m.vx*dt;m.y+=m.vy*dt;
+    if(m.x<r[0]+3){m.x=r[0]+3;m.vx=Math.abs(m.vx)}
+    else if(m.x>r[1]-3){m.x=r[1]-3;m.vx=-Math.abs(m.vx)}
+    if(m.y<r[2]+3){m.y=r[2]+3;m.vy=Math.abs(m.vy)}
+    else if(m.y>r[3]-3){m.y=r[3]-3;m.vy=-Math.abs(m.vy)}
+    m.el.setAttribute('cx',m.x.toFixed(1));m.el.setAttribute('cy',m.y.toFixed(1));
+  }
+}
+
+/* Flow dots along the three pipes. */
+const FLOWS=[
+  {p:'pa',n:5,amb:false,on:()=>flowing()},
+  {p:'pb',n:6,amb:true,on:()=>flowing()&&L.sep},
+  {p:'pr',n:6,amb:false,on:()=>flowing()}
+];
+FLOWS.forEach(f=>{
+  f.path=$(f.p);f.len=0;f.dots=[];
+  for(let k=0;k<f.n;k++){const c=document.createElementNS(NS,'circle');c.setAttribute('r','3.5');c.setAttribute('class','fl');$('rigdots').appendChild(c);f.dots.push(c)}
+});
+let lastPh=null,flowT=0;
+function labDraw(dt){
+  const ph=L.phase;
+  if(ph!==lastPh){lastPh=ph;placeMols()}
+  moveMols(dt);
+  flowT+=dt*0.12;
+  setA($('rig'),'data-ph',ph);
+  const pool=$('pool');
+  pool.setAttribute('class',ph==='sc'?'pool sc':'pool');
+  const pg=ph==='liq'?[223,36]:ph==='sc'?[213,46]:[259,0];
+  setA(pool,'y',pg[0]);setA(pool,'height',pg[1]);
+  const hh=Math.min(1,L.y/maxY())*40;
+  setA($('sepfill'),'height',hh.toFixed(1));setA($('sepfill'),'y',(257-hh).toFixed(1));
+  setT($('sepmode'),L.mode==='pc'?'Pressure-controlled':L.mode==='tc'?'Temperature-controlled':'Idle');
+  setT($('sepstate'),!L.sep?'Valve closed':L.collecting?'Extract collecting':'Valve open, no extract yet');
+  FLOWS.forEach(f=>{
+    const on=f.on();
+    if(on&&!f.len)f.len=f.path.getTotalLength()||0;
+    const cls=f.amb&&L.collecting?'fl amb':'fl';
+    f.dots.forEach((c,k)=>{
+      c.style.display=on?'':'none';
+      if(on&&f.len){
+        const pt=f.path.getPointAtLength((((k/f.n)+flowT)%1)*f.len);
+        c.setAttribute('cx',pt.x.toFixed(1));c.setAttribute('cy',pt.y.toFixed(1));
+      }
+      setA(c,'class',cls);
+    });
+  });
+  setA($('ldot'),'cx',X(Math.max(-80,Math.min(100,L.T))));
+  setA($('ldot'),'cy',Y(Math.max(1,Math.min(PMAX,L.P))));
+}
+
+function hint(fn){
+  if(L.finished)return ['Run finished. Press Start again for a new run.',false];
+  if(L.decay&&L.trip)return ['Lower the PC set point before you switch the pump or the heater back on.',true];
+  if(L.decay)return ['The pressure is coming down. Controls unlock below 5 bar.',false];
+  if(L.trip)return ['Lower the PC set point, then switch the pump on again.',true];
+  if(L.pump&&!L.loaded)return ['The pump is on, but the vessel is empty. Load a drug first.',true];
+  if(L.pump&&!L.cyl)return ['Nothing is flowing. The CO₂ cylinder valve is closed, so the pump has no CO₂ to move.',true];
+  if(L.pump&&!L.chill)return ['The pump stalls. Without the chiller the CO₂ is not liquid, so the pump cannot raise the pressure. Switch the chiller on.',true];
+  if(L.heat&&L.phase==='gas'&&L.T>=31.06)return ['Above 31.06 °C but under 73.8 bar, CO₂ is still a gas. Switch the pump on and raise the pressure.',false];
+  if(!L.heat&&L.phase==='liq')return ['The heater is off, so the CO₂ stays cold and liquid. Switch the heater on to reach 31.06 °C.',true];
+  if(L.sep&&!L.mode)return ['Pick Pressure-controlled or Temperature-controlled for the separator.',false];
+  if(L.sep&&L.loaded&&L.phase!=='sc'&&L.P>5)return ['Nothing collects below the critical point. CO₂ must be above 31.06 °C and 73.8 bar.',true];
+  if(L.collecting)return ['Extract is dropping out in the separator. More pressure and heat give denser CO₂ and more extract.',false];
+  return ['Next step: '+TIPS[fn<0?9:fn],false];
+}
+
+function labUI(){
+  const busy=L.decay||L.finished,run=flowing(),ph=L.phase;
+  const tog=(id,on,onT,offT,dis)=>{const b=$(id);setA(b,'aria-pressed',on);b.disabled=dis;setT(b.querySelector('.ts'),on?onT:offT)};
+  tog('tcyl',L.cyl,'Open','Closed',busy);
+  tog('tchill',L.chill,'On','Off',busy);
+  tog('tpump',L.pump,'On','Off',busy);
+  tog('theat',L.heat,'On','Off',busy);
+  tog('tsep',L.sep,'Open','Closed',busy);
+  document.querySelectorAll('.choice[data-d]').forEach(b=>{setA(b,'aria-checked',L.drug===b.dataset.d);b.disabled=L.loaded||L.finished});
+  setA($('mpc'),'aria-checked',L.mode==='pc');setA($('mtc'),'aria-checked',L.mode==='tc');
+  $('mpc').disabled=L.finished;$('mtc').disabled=L.finished;
+  const ld=$('lload');ld.disabled=!L.drug||L.loaded||L.finished;setT(ld,L.loaded?'Loaded':'Load into vessel');
+  setT($('lloaded'),L.loaded?DRUG[L.drug]+' is in the vessel.':L.drug?'Ready: '+DRUG[L.drug]+'.':'Choose a drug first.');
+  $('lstop').disabled=L.finished;
+  $('lps').disabled=L.finished;$('ltset').disabled=L.finished;$('lflow').disabled=L.finished;
+  setT($('lpsv'),L.pset+' bar');setT($('ltsv'),L.tset+' °C');setT($('lflv'),L.flow.toFixed(1)+' g/min');
+  /* Rig drawing */
+  const fr=(id,cls)=>setA($(id),'class','frame'+(cls?' '+cls:''));
+  fr('f-pump',run?'on':L.pump?'stall':'');
+  fr('f-chill',L.chill?'cold':'');
+  fr('f-heat',L.heat?'hot':'');
+  fr('f-cyl',L.cyl?'on':'');
+  fr('f-vessel',ph==='sc'?'on':ph==='liq'?'cold':'');
+  fr('f-bpr',run?'on':'');
+  fr('f-sep',L.collecting?'amb':L.sep?'on':'');
+  setA($('vcyl'),'class','valve'+(L.cyl?' open':''));
+  setA($('vsep'),'class','valve'+(L.sep?' open':''));
+  setA($('pa'),'class','pipe'+(run?' on':''));
+  setA($('pb'),'class','pipe'+(run&&L.sep?' on':'')+(L.collecting?' amb':''));
+  setA($('pr'),'class','pipe recyc'+(run?' on':''));
+  setA($('powder'),'class','powder'+(L.loaded?' on':''));
+  /* Gauges and badge */
+  setT($('gpv'),Math.round(L.P)+' bar');
+  $('gp').querySelector('i').style.width=Math.min(100,L.P/400*100).toFixed(1)+'%';
+  setT($('gtv'),L.T.toFixed(1)+' °C');
+  $('gt').querySelector('i').style.width=Math.min(100,L.T).toFixed(1)+'%';
+  const bd=$('badge');setT(bd,{gas:'Gas',liq:'Liquid',sc:'Supercritical',solid:'Solid'}[ph]||'Gas');setA(bd,'class','badge '+ph);
+  /* Alert */
+  $('alert').hidden=!L.trip;
+  if(L.trip)setT($('alerttext'),L.trip==='pressure'?'Pressure went over 350 bar.':'Temperature went over 80 °C.');
+  /* Checklist and hint */
+  const done=[L.loaded,L.cyl,L.chill,L.pump&&L.P>=60,L.heat&&L.T>=31.06,L.reachedSC,L.sepUsed,!!L.mode,L.touched.p&&L.touched.t&&L.touched.f,L.shown===true];
+  const fn=done.indexOf(false);
+  [...$('proc').children].forEach((li,i)=>{
+    const d=done[i];
+    li.classList.toggle('done',d);
+    li.classList.toggle('now',!d&&i===fn);
+    setT(li.firstElementChild,d?'✓':String(i+1));
+  });
+  const h=hint(fn);
+  setT($('ltext'),h[0]);
+  $('lhint').classList.toggle('warn',h[1]);
+}
+
+/* Lab controls */
+document.querySelectorAll('.choice[data-d]').forEach(b=>{b.onclick=()=>{if(!L.loaded&&!L.finished){L.drug=b.dataset.d;labUI()}}});
+$('lload').onclick=()=>{if(L.drug&&!L.loaded&&!L.finished){L.loaded=true;labUI()}};
+$('tcyl').onclick=()=>{L.cyl=!L.cyl};
+$('tchill').onclick=()=>{L.chill=!L.chill};
+$('tpump').onclick=()=>{L.pump=!L.pump;if(L.pump)L.trip=null};
+$('theat').onclick=()=>{L.heat=!L.heat};
+$('tsep').onclick=()=>{L.sep=!L.sep};
+$('mpc').onclick=()=>{if(!L.finished){L.mode='pc';labUI()}};
+$('mtc').onclick=()=>{if(!L.finished){L.mode='tc';labUI()}};
+$('lps').oninput=()=>{L.pset=+$('lps').value;L.touched.p=true};
+$('ltset').oninput=()=>{L.tset=+$('ltset').value;L.touched.t=true};
+$('lflow').oninput=()=>{L.flow=+$('lflow').value;L.touched.f=true};
+
+function finishRun(){
+  const drug=DRUG[L.drug]||'No drug chosen';
+  const mode=L.mode==='pc'?'Pressure-controlled':L.mode==='tc'?'Temperature-controlled':'None chosen';
+  const max=maxY();
+  let title,why;
+  if(!L.loaded){title='No run: the vessel was empty';why='Nothing was extracted, because no drug was loaded.';}
+  else if(!L.reachedSC){title='Poor run: CO₂ never went supercritical';why='CO₂ never got above 31.06 °C and 73.8 bar, so it was a poor solvent and little extract came out.';}
+  else if(!L.sepUsed){title='Poor run: the separator never opened';why='The extract never had a chance to drop out in the separator.';}
+  else if(!L.mode){title='Incomplete: no separator mode chosen';why='Pick Pressure-controlled or Temperature-controlled to collect the extract.';}
+  else if(L.y<max*0.05){title='Short run: very little extract';why='Keep the pump and heater on with the separator open for longer.';}
+  else {title='Good run: extract collected';why='Supercritical CO₂ carried the constituents to the separator, where they dropped out.';}
+  /* Stop the rig, then show the record. */
+  L.pump=false;L.heat=false;L.cyl=false;L.sep=false;L.collecting=false;
+  L.decay=true;L.finished=true;L.shown=true;
+  setT($('rtitle'),title);
+  const yw=yieldWords();
+  setT($('ryield'),yw.lead);
+  setT($('ryieldn'),yw.note);
+  setT($('rwhy'),why);
+  const rec=[
+    'Drug: '+drug,
+    'Loaded: '+(L.loaded?'yes':'no'),
+    'Highest pressure: '+Math.round(L.maxP)+' bar',
+    'Highest temperature: '+L.maxT.toFixed(1)+' °C',
+    'Separator mode: '+mode,
+    'Safe shutdown during the run: '+(L.tripped?'yes':'no')
+  ];
+  const take=[
+    'CO₂ is supercritical only above 31.06 °C and 73.8 bar.',
+    'In this model, more pressure gives denser CO₂ and more extract.',
+    'The heater keeps CO₂ above 31.06 °C. With it off, CO₂ stays liquid.',
+    'Pressure-controlled lets the pressure down in the separator. Temperature-controlled heats the solution to lower its density.',
+    'The PC shuts the unit down safely above about 350 bar or 80 °C.',
+    'Simple model with example numbers, not measured data.'
+  ];
+  $('rlist').innerHTML='';rec.forEach(t=>{const li=document.createElement('li');li.textContent=t;$('rlist').appendChild(li)});
+  $('rtake').innerHTML='';take.forEach(t=>{const li=document.createElement('li');li.textContent=t;$('rtake').appendChild(li)});
+  $('result').hidden=false;
+  /* Analyse block and the saved extract, only after a normal finish. A failure here cannot change the result above. */
+  try{
+    const scf=scfEligible();
+    $('scfbox').hidden=!scf;
+    if(scf){
+      const saved=saveScfExtract();
+      setT($('scfmsg'),saved?'':'This browser would not keep the extract, so type the values in the HPLC or HPTLC page.');
+    }
+  }catch(e){if(!finishRun.warned){finishRun.warned=true;console.error(e)}}
+}
+$('lstop').onclick=()=>{if(!L.finished){finishRun();labUI()}};
+function resetLab(){
+  L=fresh();
+  $('lps').value=100;$('ltset').value=40;$('lflow').value=2;
+  $('result').hidden=true;
+  AUTO.state='idle';AUTO.el=0;
+  $('aend').hidden=true;
+  autoRender(0);
+  labUI();
+}
+$('lreset').onclick=resetLab;
+
+/* Quick run: the whole extraction on a fast clock. One demo minute = 60 real minutes (the 60 min example). */
+const AUTO={state:'idle',el:0,fast:true};
+const curve=q=>(1-Math.exp(-4*q))/(1-Math.exp(-4));
+const mmss=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const autoDur=()=>AUTO.fast?60:180;
+const STAGE_AT=[0,.12,.24,.40,.50];
+function autoStatus(t){setT($('astatus'),t)}
+function autoRender(p){
+  const idx=p<STAGE_AT[1]?0:p<STAGE_AT[2]?1:p<STAGE_AT[3]?2:p<STAGE_AT[4]?3:4;
+  [...$('astages').children].forEach((li,i)=>{
+    const on=AUTO.state!=='idle'&&i===idx, done=AUTO.state!=='idle'&&i<idx;
+    li.className=(on?'on':done?'done':'');
+    li.setAttribute('aria-current',on?'step':'false');
+  });
+  const demo=p*autoDur();
+  setT($('aclk'),mmss(demo));
+  setT($('aclkmax'),mmss(autoDur()));
+  setT($('areal'),'Real time: '+Math.round(p*60)+' min of about 60 min');
+  setT($('aspeed'),'Speed: '+(AUTO.fast?'60x':'20x')+' ('+(AUTO.fast?'1 minute':'3 minutes')+' here = about 60 minutes in real life)');
+  const pct=Math.round(L.y/maxY()*100);
+  setT($('ayieldv'),pct+' %');
+  const pr=$('ayield');if(+pr.value!==pct)pr.value=pct;
+  const playing=AUTO.state==='run'||AUTO.state==='pause';
+  $('astart').disabled=playing;
+  setT($('astart'),AUTO.fast?'Start extraction (fast, 1 min)':'Start extraction (slower, 3 min)');
+  $('apause').disabled=!playing;
+  setT($('apause'),AUTO.state==='pause'?'Resume':'Pause');
+  $('aspf').disabled=playing;$('asps').disabled=playing;
+  $('aspf').setAttribute('aria-checked',AUTO.fast?'true':'false');
+  $('asps').setAttribute('aria-checked',AUTO.fast?'false':'true');
+}
+function setSpeed(fast){
+  if(AUTO.state==='run'||AUTO.state==='pause')return;
+  if(AUTO.state==='done')resetLab();
+  AUTO.fast=fast;autoRender(0);
+}
+$('aspf').onclick=()=>setSpeed(true);
+$('asps').onclick=()=>setSpeed(false);
+
+/* Set the rig up for the run, but keep any setting the member has already moved. */
+function prepRig(){
+  if(!L.drug)L.drug='chamomile';
+  L.loaded=true;
+  L.cyl=true;L.chill=true;L.pump=true;L.trip=null;L.heat=true;
+  if(!L.mode)L.mode='pc';
+  if(!L.touched.p){L.pset=200;$('lps').value=200}
+  if(!L.touched.t){L.tset=40;$('ltset').value=40}
+  if(!L.touched.f){L.flow=2;$('lflow').value=2}
+}
+function startQuick(){
+  if(AUTO.state==='run'||AUTO.state==='pause')return;
+  if(L.finished||L.tripped||AUTO.state!=='idle')resetLab();
+  prepRig();
+  AUTO.el=0;AUTO.state='run';
+  $('aend').hidden=true;
+  autoStatus('Rig ready: '+DRUG[L.drug]+', '+Math.round(L.pset)+' bar, '+L.tset+' °C, '+L.flow.toFixed(1)+' g/min. The clock moves from the start; the separator opens at half way, so the extract bar starts then.');
+  labUI();
+}
+$('astart').onclick=startQuick;
+$('apause').onclick=()=>{
+  if(AUTO.state==='run'){AUTO.state='pause';autoStatus('Paused. The rig keeps its settings.')}
+  else if(AUTO.state==='pause'){AUTO.state='run';autoStatus('Running again.')}
+  autoRender(AUTO.el/autoDur());
+};
+$('areset').onclick=()=>{resetLab();autoStatus('Reset. Press Start to run again.')};
+
+/* Called every frame: moves the demo clock, stops on a trip, and ends the run at 1:00 (or 3:00). */
+function autoTick(dt){
+  if(AUTO.state!=='run')return;
+  if(L.finished){AUTO.state='idle';autoStatus('The run was stopped.');autoRender(0);return}
+  AUTO.el+=dt;
+  const p=Math.min(1,AUTO.el/autoDur());
+  if(L.tripped){
+    AUTO.state='idle';
+    autoStatus('Safe shutdown: '+(L.trip==='pressure'?'pressure went above 350 bar':'temperature went above 80 °C')+'. Press Start to try again.');
+    autoRender(p);return;
+  }
+  /* The separator collects on a curve: fast at first, then slowing. */
+  /* The separator valve opens at stage 5 (half way), then the yield follows the curve. */
+  if(p>=.5&&!L.sep&&!L.decay)L.sep=true;
+  if(p>=.5&&L.collecting)L.y=maxY()*curve((p-.5)/.5);
+  autoRender(p);
+  if(p>=1){
+    AUTO.state='done';
+    finishRun();
+    const pct=Math.round(L.y/maxY()*100);
+    setT($('aendt'),pct>=95?'Run complete: extract collected':'Run complete: part of the extract collected');
+    const yw=yieldWords();
+    setT($('aendy'),yw.lead);
+    setT($('aendyn'),yw.note);
+    $('aend').hidden=false;
+    autoStatus('Done. The clock showed the whole run in about a minute.');
+    labUI();autoRender(1);
+  }
+}
+
+/* Self-test */
+const Q=[
+{q:'Which pair is the critical point P(C) of CO₂ in your book?',o:['73.8 °C and 31.06 bar','31.06 °C and 73.8 bar','0 °C and 1 bar'],a:1,
+ e:'Right. At 31.06 °C and 73.8 bar CO₂ is supercritical.',
+ w:'Not quite. The critical point is 31.06 °C and 73.8 bar.'},
+{q:'What is the critical temperature of CO₂ in your book?',o:['−56.6 °C','31.06 °C','73.8 °C'],a:1,
+ e:'Right. The critical temperature is 31.06 °C.',
+ w:'Not quite. The critical temperature is 31.06 °C. −56.6 °C is the triple point temperature, and 73.8 is the pressure in bar.'},
+{q:'In Fig 5.6, which part is (c)?',o:['Extractor','Washing tower','Distillation chamber'],a:1,
+ e:'Right. Part (c) is the washing tower.',
+ w:'Not quite. (a) is the extractor and (c) is the washing tower.'},
+{q:'Which part is (f) in Fig 5.6?',o:['Heat exchanger','Degassing chamber','Product outlet'],a:1,
+ e:'Right. Part (f) is the degassing chamber.',
+ w:'Not quite. (d) is the heat exchanger and (f) is the degassing chamber.'},
+{q:'What is the triple point pressure of CO₂ to write in exams?',o:['About 5.2 bar','73.8 bar','31.06 bar'],a:0,
+ e:'Right. The accepted triple point pressure is about 5.2 bar.',
+ w:'Not quite. The triple point pressure is about 5.2 bar. The book note above the chart explains why.'},
+{q:'In pressure-controlled operation, how is the extract precipitated?',o:['The solution is heated until it boils','The solution is just expanded in the separation stage','Water is added to the solution'],a:1,
+ e:'Right. The solution is expanded, the extract comes out, and the gas is recompressed for recycle.',
+ w:'Not quite. In pressure control the solution is just expanded in the separation stage.'},
+{q:'In temperature-controlled operation, what does heating the solution do?',o:['It raises the solvent density','It lowers the solvent density, so the extract precipitates','It stops the extraction'],a:1,
+ e:'Right. Lower density precipitates the extract. Isobaric cooling then raises the density for recycling.',
+ w:'Not quite. Heating lowers the solvent density, and that precipitates the extract.'},
+{q:'What does the PC do in the unit?',o:['Sets pressure, temperature and flow rate, and shuts down safely on over-pressure or over-temperature','Only records the colour of the extract','Heats the washing tower and nothing else'],a:0,
+ e:'Right. The PC sets the operating conditions and shuts the unit down safely if needed.',
+ w:'Not quite. The PC sets pressure, temperature and flow rate, and shuts the unit down safely in over-pressure or over-temperature cases.'},
+{q:'Which of these is one of the applications in your book?',o:['Decaffeination of coffee','Raising the critical point of CO₂','Making the CO₂ flammable'],a:0,
+ e:'Right. Decaffeination of coffee is one of the uses the book lists.',
+ w:'Not quite. The book lists decaffeination of coffee, pyrethrins, terpeneless oils and more.'},
+{q:'Which is an advantage of CO₂ given in your book?',o:['It is highly flammable, which speeds up extraction','It is noncombustible and nonexplosive','It leaves toxic waste products'],a:1,
+ e:'Right. CO₂ is noncombustible and nonexplosive, and no waste products are generated.',
+ w:'Not quite. The book says CO₂ is noncombustible and nonexplosive, and no waste products are generated.'}];
+const answered=Q.map(()=>null),btns=[];
+Q.forEach((item,qi)=>{
+  const wrap=document.createElement('div');wrap.className='q';
+  const qp=document.createElement('p');qp.textContent=(qi+1)+'. '+item.q;wrap.appendChild(qp);
+  const opts=document.createElement('div');opts.className='opts';
+  const fb=document.createElement('p');fb.className='fb';fb.setAttribute('aria-live','polite');
+  btns[qi]=item.o.map((txt,oi)=>{
+    const b=document.createElement('button');b.type='button';b.className='opt';b.textContent=txt;
+    b.onclick=()=>pick(qi,oi,fb);opts.appendChild(b);return b});
+  wrap.appendChild(opts);wrap.appendChild(fb);$('quiz').appendChild(wrap);
+});
+function pick(qi,oi,fb){
+  if(answered[qi]!==null)return;
+  const item=Q[qi];answered[qi]=oi;
+  btns[qi].forEach((b,k)=>{b.disabled=true;if(k===item.a)b.classList.add('right');else if(k===oi)b.classList.add('wrong')});
+  const right=oi===item.a;
+  fb.textContent=right?item.e:item.w;fb.className='fb '+(right?'ok':'bad');
+  const done=answered.filter(v=>v!==null).length;
+  if(done===Q.length){
+    const score=answered.filter((v,i)=>v===Q[i].a).length;
+    $('score').textContent='Score: '+score+' of '+Q.length+'.';
+  }
+}
+
+/* Frame loop: the Play timer always; the 3D view when WebGL is there; the lab when it is open. */
+let flowLast=0;
+function frame(ms){
+  /* The next frame is requested first, and each part runs on its own, so one error cannot stop the loop. */
+  requestAnimationFrame(frame);
+  /* Real elapsed time, with a 1 second cap so a pause in the tab does not jump the clock. */
+  const dt=last?Math.min(1,Math.max(0,(ms-last)/1000)):0;last=ms;
+  const safe=fn=>{try{fn()}catch(e){if(!safe.warned){safe.warned=true;console.error(e)}}};
+  safe(()=>{if(playing){clock+=Math.min(.25,dt);if(clock>7){if(step<S.length-1)show(step+1);else setPlay(false)}}});
+  if(view)safe(()=>view(ms,dt));
+  safe(()=>labTick(dt));
+  safe(()=>autoTick(dt));
+  if(document.body.dataset.mode==='lab'){safe(()=>labDraw(dt));safe(()=>labUI())}
+}
+
+/* 3D unit: built only when three.js and WebGL are available. */
+let ren=null;
+if(typeof THREE!=='undefined'){try{ren=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){ren=null}}
+if(!ren){$('nogl').hidden=false;$('hint').hidden=true}
+else{
+  ren.setPixelRatio(Math.min(devicePixelRatio,2));
+  stage.insertBefore(ren.domElement,stage.firstChild);
+  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,.1,100);
+  scene.add(new THREE.HemisphereLight(0xeaffff,0x0a2a2b,.75));
+  const key=new THREE.DirectionalLight(0xffffff,.9);key.position.set(4,9,6);scene.add(key);
+  const rim=new THREE.DirectionalLight(0x6fe8ff,.55);rim.position.set(-7,4,-6);scene.add(rim);
+  const floor=new THREE.Mesh(new THREE.CircleGeometry(12,64),new THREE.MeshStandardMaterial({color:0x0b2b2c,roughness:.95,metalness:0}));
+  floor.rotation.x=-Math.PI/2;floor.position.y=-1.7;scene.add(floor);
+  const grid=new THREE.GridHelper(14,28,0x35d6ff,0x1b7fa8);grid.position.y=-1.68;grid.material.opacity=.22;grid.material.transparent=true;scene.add(grid);
+  const edgeMat=new THREE.LineBasicMaterial({color:0x9fefff,transparent:true,opacity:.35});
+  const cyl=(r,h)=>new THREE.CylinderGeometry(r,r,h,28),ball=r=>new THREE.SphereGeometry(r,20,14),box=(a,b,c)=>new THREE.BoxGeometry(a,b,c);
+  const groups=P.map(p=>{const g=new THREE.Group();g.position.set(p[0],p[1],p[2]);scene.add(g);return g});
+  const partMats=P.map(()=>[]),pickables=[];
+  /* o: m metalness, r roughness, a opacity, rx tilt, edge outline */
+  function part(i,geom,color,lx,ly,lz,o){
+    o=o||{};const op=o.a===undefined?1:o.a;
+    const mt=new THREE.MeshStandardMaterial({color:color,metalness:o.m===undefined?.3:o.m,roughness:o.r===undefined?.45:o.r,transparent:op<1,opacity:op,depthWrite:op>=1,emissive:0x2fd6c4,emissiveIntensity:0});
+    const mm=new THREE.Mesh(geom,mt);mm.position.set(lx||0,ly||0,lz||0);if(o.rx)mm.rotation.x=o.rx;
+    groups[i].add(mm);partMats[i].push(mt);
+    if(CARDOF[i]){mm.userData.card=CARDOF[i];pickables.push(mm)}
+    if(o.edge!==false)mm.add(new THREE.LineSegments(new THREE.EdgesGeometry(geom,25),edgeMat));
+    return mm;
+  }
+  const plantA=new THREE.MeshStandardMaterial({color:0x5d8a2f,roughness:.8}),plantB=new THREE.MeshStandardMaterial({color:0x8a6a30,roughness:.8});
+  function packing(i,r,h,n){for(let k=0;k<n;k++){const a=Math.random()*6.283,rr=Math.sqrt(Math.random())*r;const m=new THREE.Mesh(ball(.09),k%3?plantA:plantB);m.position.set(Math.cos(a)*rr,-h/2+.25+Math.random()*(h-.5),Math.sin(a)*rr);groups[i].add(m)}}
+
+  /* 0 CO2 pump: a circle on the top line */
+  part(0,ball(.36),0x77808c,0,0,0,{m:.6,r:.35});
+  part(0,new THREE.TorusGeometry(.36,.06,8,28),0xd9dde3,0,0,0,{m:.8,r:.25,edge:false});
+  /* 1 (a) Extractor: packed column, gauge on top, two valves at the base */
+  part(1,cyl(.6,2.6),0x2f9e73,0,0,0,{m:.15,r:.4});
+  packing(1,.5,2.6,90);
+  part(1,cyl(.66,.14),0x9aa6ae,0,1.3,0,{m:.6,r:.3});
+  part(1,cyl(.2,.4),0xc9ced6,0,1.5,0,{m:.8,r:.25});
+  part(1,ball(.12),0xe5a800,.3,1.75,0,{m:.6,r:.3});
+  part(1,cyl(.08,.4),0x8a949e,-.3,-1.5,0,{m:.6,r:.35});
+  part(1,cyl(.08,.4),0x8a949e,.3,-1.5,0,{m:.6,r:.35});
+  /* 3 (c) Washing tower: packed column with valves */
+  part(3,cyl(.5,2.8),0x5aa9e6,0,0,0,{m:.1,r:.3});
+  packing(3,.4,2.8,80);
+  part(3,cyl(.12,.5),0xc9ced6,0,1.65,0,{m:.8,r:.25});
+  part(3,cyl(.1,.3),0x8a949e,0,-1.55,0,{m:.6,r:.35});
+  /* 4 Heater: a box with a coil (the rig heater, not the book's Fig 5.6 (d)) */
+  part(4,box(1.1,.9,.9),0xe0913a,0,0,0,{m:.1,r:.5});
+  for(let k=0;k<3;k++)part(4,new THREE.TorusGeometry(.34,.05,8,26),0xff5b2e,0,-.3+k*.3,0,{m:.2,r:.4,rx:Math.PI/2,edge:false});
+  /* 5 (e) Distillation chamber: glass vessel with product at the base */
+  part(5,cyl(.7,2.4),0xbfe8ff,0,0,0,{a:.3,m:0,r:.1});
+  part(5,cyl(.6,.8),0xe5a800,0,-.8,0,{m:.1,r:.35,edge:false});
+  part(5,cyl(.78,.22),0x8a949e,0,-1.3,0,{m:.6,r:.35});
+  part(5,cyl(.78,.22),0x8a949e,0,1.2,0,{m:.6,r:.35});
+  /* 6 (f) Degassing chamber */
+  part(6,cyl(.45,1.6),0x8fb3c9,0,0,0,{m:.4,r:.35});
+  part(6,cyl(.5,.16),0x8a949e,0,.85,0,{m:.6,r:.35});
+  /* 7 Product outlet: a cone pointing down */
+  part(7,new THREE.ConeGeometry(.22,.5,18),0xe5a800,0,0,0,{m:.1,r:.35,rx:Math.PI});
+  /* 8 PC control: a box with a screen */
+  part(8,box(1.3,.9,.14),0x2b3a44,0,0,0,{m:.3,r:.4});
+  part(8,box(1,.6,.02),0x35d6ff,0,0,.08,{m:0,r:.2,edge:false});
+  /* 9 CO2 cylinder (card 1): steel body, neck and red valve */
+  part(9,cyl(.5,2.2),0xb9c4cb,0,0,0,{m:.7,r:.3});
+  part(9,cyl(.2,.36),0x8a949e,0,1.28,0,{m:.6,r:.3});
+  part(9,box(.36,.1,.14),0xd9342b,0,1.56,0,{m:.3,r:.4});
+  /* 10 Chiller (card 2): cooling box with a knob */
+  part(10,box(1.1,.9,.9),0x3f7fa3,0,0,0,{m:.3,r:.4});
+  part(10,cyl(.09,.16),0xd9342b,.3,.6,.46,{m:.3,r:.4,rx:Math.PI/2});
+  /* 11 Back-pressure valve (card 6): valve body with a red handwheel, on the line */
+  part(11,box(.56,.5,.5),0xa7b3ba,0,0,0,{m:.6,r:.35});
+  part(11,new THREE.TorusGeometry(.2,.04,8,22),0xd9342b,0,.42,0,{m:.3,r:.4,rx:Math.PI/2,edge:false});
+
+  const pipeMat=new THREE.MeshStandardMaterial({color:0x35d6ff,transparent:true,opacity:.4,depthWrite:false,roughness:.2,metalness:.1,emissive:0x0c4f66,emissiveIntensity:.6});
+  const pipes=[],flow=[],ballG=ball(.1);
+  /* owner: the part whose step draws this pipe; colour: CO2 cyan, product amber */
+  function pipe(owner,pts,color){
+    const c=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(p[0],p[1],p[2])),false,'centripetal');
+    const mesh=new THREE.Mesh(new THREE.TubeGeometry(c,60,.07,8),pipeMat);
+    scene.add(mesh);pipes.push({owner:owner,mesh:mesh});
+    const dm=new THREE.MeshStandardMaterial({color:color,emissive:color,emissiveIntensity:.25});
+    for(let k=0;k<12;k++){const m=new THREE.Mesh(ballG,dm);scene.add(m);flow.push({c:c,owner:owner,o:k/12,m:m})}
+  }
+  const CO2=0x9fefff,PROD=0xffb020;
+  pipe(0,[[0.4,1.5,0],[0.4,2.6,-2.2],[-1.2,2.6,-2.2]],CO2);
+  pipe(1,[[-2.0,2.6,-2.2],[-6.0,2.6,-2.2],[-6.0,-1.5,-0.2],[-4.6,-1.5,0]],CO2);
+  pipe(2,[[-4.6,1.5,0],[-2.1,1.9,0],[-2.1,-1.5,0],[0.4,-1.5,0]],PROD);
+  pipe(4,[[0.9,0.9,0],[1.6,0.9,0],[1.6,1.5,-2.2],[2.2,1.5,-2.2]],PROD);
+  pipe(5,[[3.35,1.5,-2.2],[4.0,1.5,-2.2],[4.0,1.1,0],[4.6,1.1,0]],PROD);
+  pipe(6,[[0.9,-0.6,0],[2.0,-0.6,0],[2.0,-0.6,2.4],[2.95,-0.6,2.4]],CO2);
+  pipe(6,[[3.85,-0.6,2.4],[5.2,-0.6,2.4],[5.2,-0.6,0.75]],PROD);
+  pipe(7,[[5.2,-1.2,0],[5.2,-1.4,0]],PROD);
+  pipe(0,[[-8.2,1.2,2.6],[-8.2,1.2,3.4],[-6.15,-0.9,3.6]],CO2);
+
+  const halo=new THREE.Mesh(new THREE.TorusGeometry(1.1,.03,8,48),new THREE.MeshBasicMaterial({color:0x6fe8ff}));
+  halo.rotation.x=Math.PI/2;scene.add(halo);
+  const focus=new THREE.Vector3(),want=new THREE.Vector3();
+  const fromPos=i=>new THREE.Vector3(P[i][0]*2.2,7+i%3*2,P[i][2]*4);
+  const cEl=$('callout');
+  let lastName=-1,pan=0;
+  view=function(ms,dt){
+    if(!stage.clientWidth)return;
+    const t=ms/1000,a=S[step][2];
+    groups.forEach((g,i)=>{
+      g.visible=i<built||(i>=9&&built>0);
+      if(g.visible)g.position.lerp(new THREE.Vector3(P[i][0],P[i][1],P[i][2]),1-Math.pow(.03,dt));
+      else g.position.copy(fromPos(i));
+    });
+    partMats.forEach((arr,i)=>{const on=openCard?CARDOF[i]===openCard:(i===a&&built>i);const target=on?.35:0;arr.forEach(m=>{m.emissiveIntensity+=(target-m.emissiveIntensity)*Math.min(1,dt*8)})});
+    pipes.forEach(p=>{p.mesh.visible=built>p.owner});
+    flow.forEach(f=>{const on=built>f.owner;f.m.visible=on;if(on){const u=(f.o+t*.25)%1;f.m.position.copy(f.c.getPointAt(u))}});
+    const showHalo=!openCard&&a>=0&&built>a;
+    halo.visible=showHalo;
+    if(showHalo){halo.position.set(P[a][0],-1.66,P[a][2]);halo.scale.setScalar(1+Math.sin(t*4)*.08)}
+    const w=stage.clientWidth,h=stage.clientHeight;
+    if(ren.domElement.width!==Math.floor(w*ren.getPixelRatio())||ren.domElement.height!==Math.floor(h*ren.getPixelRatio())){ren.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}
+    const oc=openCard?cardCenter(openCard):null;
+    if(oc)want.set(oc[0],oc[1],oc[2]);
+    else if(a<0)want.set(0,.3,0);
+    else want.set(P[a][0],P[a][1],P[a][2]);
+    focus.lerp(want,.05);
+    const fit=Math.max(14,28/cam.aspect),d=((a<0&&!oc)?fit:Math.max(12,fit*.8))*dist;
+    cam.position.set(focus.x+d*Math.sin(ay)*Math.cos(ax),focus.y+d*Math.sin(ax),focus.z+d*Math.cos(ay)*Math.cos(ax));
+    cam.lookAt(focus);
+    /* With an inside view open, move the picture up so the machine sits above the panel. */
+    const panT=openCard&&!mpanel.hidden?mpanel.offsetHeight/2:0;
+    pan+=(panT-pan)*Math.min(1,dt*8);
+    if(Math.abs(pan)>.5)cam.setViewOffset(w,h,0,pan,w,h);
+    else if(cam.view)cam.clearViewOffset();
+    ren.render(scene,cam);
+    if(showHalo){
+      if(lastName!==a){cEl.textContent=names[a];lastName=a}
+      cEl.style.display='block';
+      const v=new THREE.Vector3(P[a][0],P[a][1]+1.1,P[a][2]).project(cam);
+      const x=(v.x+1)*w/2,y=(1-v.y)*h/2,cw=cEl.offsetWidth,ch=cEl.offsetHeight;
+      cEl.style.left=Math.min(w-cw/2-8,Math.max(cw/2+8,x))+'px';
+      cEl.style.top=Math.max(ch+12,y-10)+'px';
+    }else{cEl.style.display='none';lastName=-1}
+  };
+  /* A tap on the picture: which machine (card id) is under it, or null. */
+  const ndc=new THREE.Vector2(),ray=new THREE.Raycaster();
+  pickFn=function(cx,cy){
+    const r=stage.getBoundingClientRect();
+    ndc.set(((cx-r.left)/r.width)*2-1,-((cy-r.top)/r.height)*2+1);
+    ray.setFromCamera(ndc,cam);
+    const hit=ray.intersectObjects(pickables,false).find(x=>x.object.visible&&x.object.parent.visible);
+    return hit?hit.object.userData.card:null;
+  };
+}
+/* Machines: outside view or cutaway, from the button or a tap on the picture */
+document.querySelectorAll('article.mc').forEach(function(card){
+  var btn=card.querySelector('.see'), svg=card.querySelector('svg'), vw=card.querySelector('.vw');
+  function flip(){
+    var on=!card.classList.contains('open');
+    card.classList.toggle('open',on);
+    btn.setAttribute('aria-pressed',on?'true':'false');
+    btn.textContent=on?'Show outside':'See inside';
+    vw.textContent=on?'Inside view':'Outside view';
+  }
+  btn.addEventListener('click',flip);
+  svg.addEventListener('click',flip);
+});
+show(0);gauges();sync();labUI();
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
