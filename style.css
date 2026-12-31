@@ -76,19 +76,20 @@ header.top{position:sticky;top:0;z-index:30;background:rgba(7,23,46,.96);border-
 .latest:hover,.latest:focus-within{border-color:var(--cyan);color:#fff}
 .latest .cap:hover{color:#fff}
 /* featured drug card (rotates via script.js) */
-.fc-art{position:relative;aspect-ratio:4/5;container-type:inline-size;background:linear-gradient(172deg,#0A1A38 0%,#0C2A55 55%,#0F3B6E 100%);border-bottom:6px solid var(--teal)}
+.fc-art{position:relative;aspect-ratio:4/5;container-type:inline-size;background:linear-gradient(172deg,#0A1A38 0%,#0C2A55 55%,#0F3B6E 100%);border-bottom:6px solid var(--acc,var(--teal))}
 .fc-link{position:absolute;inset:0;display:block;color:#fff;text-decoration:none;overflow:hidden}
-.fc-deco{position:absolute;right:-4%;top:22%;width:62%;height:auto;pointer-events:none}
+.fc-link:focus-visible{outline-offset:-5px}
+.fc-deco{position:absolute;right:-4%;top:22%;width:62%;pointer-events:none}
+.fc-deco svg{display:block;width:100%;height:auto}
 .fc-top{position:absolute;left:6.5%;right:6.5%;top:5%;display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
 .fc-top img{width:30%;height:auto;min-width:84px}
-.fc-badge{margin-top:2.2cqw;padding:.35em .9em;border-radius:999px;background:var(--teal);color:#07203A;font-size:10px;font-size:2.65cqw;font-weight:800;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+.fc-badge{margin-top:2.2cqw;padding:.35em .9em;border-radius:999px;background:var(--acc,var(--teal));color:#07203A;font-size:10px;font-size:2.65cqw;font-weight:800;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
 .fc-body{position:absolute;left:6.5%;right:6.5%;top:19.5%;display:block;transition:opacity .35s ease,transform .35s ease}
-.fc-cat{display:block;color:#86D9DF;font-size:12px;font-size:3.5cqw;font-weight:700;letter-spacing:.13em}
+.fc-cat{display:block;color:var(--acc,#86D9DF);font-size:12px;font-size:3.5cqw;font-weight:700;letter-spacing:.13em}
 .fc-name{display:block;height:16cqw;margin-top:.1em;font-size:34px;font-size:min(13.5cqw,calc(86cqw / (var(--n,9) * .72)));font-weight:800;line-height:16cqw;letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap}
 .fc-desc{display:block;margin-top:.9em;color:#D4E6F2;font-size:14px;font-size:4.6cqw;line-height:1.4;max-width:30ch}
 .fc-pills{position:absolute;left:6.5%;right:6.5%;bottom:13%;display:flex;flex-wrap:wrap;gap:1.9cqw;transition:opacity .35s ease,transform .35s ease}
-.fc-pill{padding:.28em .85em;border-radius:999px;background:var(--teal);color:#07203A;font-size:11px;font-size:3.5cqw;font-weight:800;line-height:1.5}
-.fc-pill.fc-save{background:var(--cyan)}
+.fc-pill{padding:.28em .85em;border-radius:999px;background:var(--acc,var(--teal));color:#07203A;font-size:11px;font-size:3.5cqw;font-weight:800;line-height:1.5}
 .fc-link.is-out .fc-body,.fc-link.is-out .fc-pills{opacity:0;transform:translateX(-14px)}
 .fc-link.is-in .fc-body,.fc-link.is-in .fc-pills{opacity:0;transform:translateX(14px);transition:none}
 .fc-dots{position:absolute;left:0;right:0;bottom:2.5%;display:flex;justify-content:center;gap:2px;z-index:2}

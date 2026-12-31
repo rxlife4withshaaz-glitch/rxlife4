@@ -1,37 +1,48 @@
-/* ---------- homepage featured-drug card ----------
-   To add a drug, add one line to FEATURED_DRUGS (cat, name, tags = 2-3 pills, note, optional href).
-   "Exam ready" and "Save this for your exams" pills are added automatically. Greek letters: \u03b1 = alpha, \u03b2 = beta. */
-var FEATURED_DRUGS=[
-  {cat:'MIXED-ACTING DRUG',name:'Ephedrine',tags:['Direct action','Indirect action'],note:'Ephedrine: Double Action'},
-  {cat:'DIRECT-ACTING CATECHOLAMINE',name:'Adrenaline',tags:['\u03b1 and \u03b2 agonist','Emergency drug'],note:'Adrenaline: Alpha + Beta Agonist'},
-  {cat:'SELECTIVE \u03b22 AGONIST',name:'Salbutamol',tags:['Bronchodilator','Asthma'],note:'Salbutamol: Selective \u03b22 Agonist'},
-  {cat:'MUSCARINIC ANTAGONIST',name:'Atropine',tags:['Anticholinergic','Antidote'],note:'Atropine: Muscarinic Blocker'},
-  {cat:'NON-SELECTIVE \u03b2-BLOCKER',name:'Propranolol',tags:['\u03b21 + \u03b22 block','Hypertension'],note:'Propranolol: Non-selective \u03b2-blocker'}
+/* ---------- homepage hero: poster slideshow (one poster per main menu item; Home and About are not shown) ----------
+   To change a poster, edit its line in HERO_POSTERS: tag = pill at the top, cat = small caps line, name = big title,
+   desc = one plain line, chips = 3-4 short chips, href = where the poster opens ("#id" jumps on this page),
+   accent = colour, icon = 24x24 icon paths (drawn in the accent colour). Dots, auto-advance (5 s), swipe and reduced motion are handled below. */
+var HERO_POSTERS=[
+  {tag:'B.Pharm notes',cat:'NOTES & SYLLABUS',name:'Notes',desc:'Tick your semester and get notes arranged to follow the B.Pharm syllabus.',chips:['Semester-wise','B.Pharm syllabus','Exam prep'],href:'notes.html',accent:'#19C7BE',icon:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>'},
+  {tag:'Pharmacy reels',cat:'SHORT PHARMACY EXPLAINERS',name:'Reels',desc:'Short explainers that help you understand one concept at a time.',chips:['Short explainers','One concept','Watch and learn'],href:'#reels',accent:'#FF8A7A',icon:'<rect x="7" y="2" width="10" height="20" rx="3"/><path d="M11 9.5v5l4-2.5z" fill="currentColor"/>'},
+  {tag:'GPAT',cat:'GPAT ROADMAP',name:'GPAT',desc:'A GPAT roadmap and prep material, added as it becomes available.',chips:['Roadmap','In progress','Prep material'],href:'#gpat',accent:'#FFC56B',icon:'<path d="M6 21V4h11l-2 4 2 4H6"/>'},
+  {tag:'Career guidance',cat:'AFTER PHARMACY',name:'Careers',desc:'Explore what you can do after pharmacy, starting with career reels and posters.',chips:['After pharmacy','Career reels','Career posters'],href:'#careers',accent:'#9BE37E',icon:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>'},
+  {tag:'Study tools',cat:'STUDY HOURS, ORGANISED',name:'Study Tracker',desc:'Pomodoro timer, daily target, streak and a weekly summary of your study hours.',chips:['Pomodoro timer','Daily target','Streak','Weekly summary'],href:'studytracker.html',accent:'#B9A3FF',icon:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6M12 2v3"/>'},
+  {tag:'Virtual lab',cat:'3D EXPERIMENTS, LIVE GRAPHS',name:'Virtual Lab',desc:'Run SFE, Soxhlet, HPLC and HPTLC experiments in 3D and see the graphs live.',chips:['SFE','Soxhlet','HPLC','HPTLC'],href:'virtual-lab.html',accent:'#6CC4FF',icon:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 15h9"/>'}
 ];
 (function(){
   var card=document.getElementById('featcard');
-  if(!card||!FEATURED_DRUGS.length)return;
-  var link=card.querySelector('.fc-link'),cap=document.getElementById('fc-cap'),body=document.getElementById('fc-body'),
-      pills=document.getElementById('fc-pills'),note=document.getElementById('fc-note'),dotsBox=document.getElementById('fc-dots');
-  if(!link||!cap||!body||!pills||!note||!dotsBox)return;
-  var INTERVAL=5000,FADE=350,cur=0,timer=null,swap=null,hovered=false,
-      still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches; /* reduced motion: no animation, no auto-rotate (dots still work) */
+  if(!card||!HERO_POSTERS.length)return;
+  var art=document.getElementById('fc-art'),link=document.getElementById('fc-link'),deco=document.getElementById('fc-deco'),
+      badge=document.getElementById('fc-badge'),body=document.getElementById('fc-body'),pills=document.getElementById('fc-pills'),
+      dotsBox=document.getElementById('fc-dots');
+  if(!art||!link||!deco||!badge||!body||!pills||!dotsBox)return;
+  var N=HERO_POSTERS.length,INTERVAL=5000,FADE=350,cur=0,timer=null,swap=null,hovered=false,dots=[],
+      still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches; /* reduced motion: no animation, no auto-rotate (dots and swipe still work) */
   function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;e.textContent=txt;return e}
+  function decoSVG(p){
+    return '<svg viewBox="0 0 200 250" aria-hidden="true" focusable="false">'+
+      '<polygon points="122,58 182,92 182,162 122,196 62,162 62,92" fill="none" stroke="rgba(150,190,230,.16)" stroke-width="1.4"/>'+
+      '<polygon points="150,82 200,111 200,169 150,198 100,169 100,111" fill="none" stroke="rgba(150,190,230,.12)" stroke-width="1.2"/>'+
+      '<circle cx="132" cy="136" r="33" fill="'+p.accent+'" fill-opacity=".16"/>'+
+      '<g transform="translate(105.6 109.6) scale(2.2)" color="'+p.accent+'" fill="none" stroke="'+p.accent+'" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+p.icon+'</g></svg>';
+  }
   function paint(i){
-    var d=FEATURED_DRUGS[i];
-    body.style.setProperty('--n',d.name.length);
+    var p=HERO_POSTERS[i];
+    art.style.setProperty('--acc',p.accent);
+    deco.innerHTML=decoSVG(p);
+    badge.textContent=p.tag;
+    body.style.setProperty('--n',p.name.length);
     body.textContent='';
-    body.appendChild(el('span','fc-cat',d.cat));
-    body.appendChild(el('span','fc-name',d.name));
-    body.appendChild(el('span','fc-desc','Select your semester to get notes for your exams'));
+    body.appendChild(el('span','fc-cat',p.cat));
+    body.appendChild(el('span','fc-name',p.name));
+    body.appendChild(el('span','fc-desc',p.desc));
     pills.textContent='';
-    d.tags.concat(['Exam ready']).forEach(function(t){pills.appendChild(el('span','fc-pill',t))});
-    pills.appendChild(el('span','fc-pill fc-save','Save this for your exams'));
-    note.textContent='Select your semester to get notes';
-    var h='notes.html';
-    link.setAttribute('href',h);cap.setAttribute('href',h);
-    cap.setAttribute('aria-label','Select your semester to get notes.');
-    card.setAttribute('aria-label','Featured drug: '+d.name+', '+d.cat.toLowerCase()+' ('+(i+1)+' of '+FEATURED_DRUGS.length+')');
+    p.chips.forEach(function(t){pills.appendChild(el('span','fc-pill',t))});
+    link.setAttribute('href',p.href);
+    if(p.href.charAt(0)==='#')link.setAttribute('data-nav','');else link.removeAttribute('data-nav');
+    link.setAttribute('aria-label',p.name+'. '+p.desc);
+    card.setAttribute('aria-label','Poster '+(i+1)+' of '+N+': '+p.name);
     for(var k=0;k<dots.length;k++){if(k===i)dots[k].setAttribute('aria-current','true');else dots[k].removeAttribute('aria-current')}
   }
   function show(i,anim){
@@ -52,22 +63,33 @@ var FEATURED_DRUGS=[
   }
   function schedule(){
     clearTimeout(timer);
-    if(still||FEATURED_DRUGS.length<2)return;
+    if(still||N<2)return;
     timer=setTimeout(function(){
-      if(!paused())show((cur+1)%FEATURED_DRUGS.length,true);
+      if(!paused())show((cur+1)%N,true);
       schedule();
     },INTERVAL);
   }
-  var dots=[];
-  if(FEATURED_DRUGS.length>1){
-    FEATURED_DRUGS.forEach(function(d,i){
+  if(N>1){
+    HERO_POSTERS.forEach(function(p,i){
       var b=document.createElement('button');b.type='button';b.className='fc-dot';
-      b.setAttribute('aria-label','Show '+d.name);
+      b.setAttribute('aria-label','Show '+p.name);
       b.onclick=function(){show(i,true);schedule()};
       dotsBox.appendChild(b);dots.push(b);
     });
     dotsBox.hidden=false;
   }
+  /* swipe left or right on the poster to change it; a swipe does not open the link */
+  var sx=null,sy=null,swiped=false,clearT=null;
+  art.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY;swiped=false},{passive:true});
+  art.addEventListener('touchcancel',function(){sx=null},{passive:true});
+  art.addEventListener('touchend',function(e){
+    if(sx===null)return;
+    var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;
+    if(N<2||Math.abs(dx)<=40||Math.abs(dx)<=Math.abs(dy))return;
+    swiped=true;clearTimeout(clearT);clearT=setTimeout(function(){swiped=false},400);
+    show((cur+(dx<0?1:-1)+N)%N,true);schedule();
+  });
+  link.addEventListener('click',function(e){if(swiped){e.preventDefault();swiped=false}});
   card.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')hovered=true});
   card.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'){hovered=false;schedule()}});
   card.addEventListener('focusout',function(){schedule()});
