@@ -1,4 +1,4 @@
-/* ---------- homepage hero: poster slideshow (one poster per main menu item; Home and About are not shown) ----------
+/* ---------- homepage hero: poster slideshow (one poster per main menu item; Home is not shown) ----------
    To change a poster, edit its line in HERO_POSTERS: tag = pill at the top, cat = small caps line, name = big title,
    desc = one plain line, chips = 3-4 short chips, href = where the poster opens ("#id" jumps on this page),
    accent = colour, icon = 24x24 icon paths (drawn in the accent colour). Dots, auto-advance (5 s), swipe and reduced motion are handled below. */
@@ -8,7 +8,8 @@ var HERO_POSTERS=[
   {tag:'GPAT',cat:'GPAT ROADMAP',name:'GPAT',desc:'A GPAT roadmap and prep material, added as it becomes available.',chips:['Roadmap','In progress','Prep material'],href:'#gpat',accent:'#FFC56B',icon:'<path d="M6 21V4h11l-2 4 2 4H6"/>'},
   {tag:'Career guidance',cat:'AFTER PHARMACY',name:'Careers',desc:'Explore what you can do after pharmacy, starting with career reels and posters.',chips:['After pharmacy','Career reels','Career posters'],href:'#careers',accent:'#9BE37E',icon:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>'},
   {tag:'Study tools',cat:'STUDY HOURS, ORGANISED',name:'Study Tracker',desc:'Pomodoro timer, daily target, streak and a weekly summary of your study hours.',chips:['Pomodoro timer','Daily target','Streak','Weekly summary'],href:'studytracker.html',accent:'#B9A3FF',icon:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6M12 2v3"/>'},
-  {tag:'Virtual lab',cat:'3D EXPERIMENTS, LIVE GRAPHS',name:'Virtual Lab',desc:'Run SFE, Soxhlet, HPLC and HPTLC experiments in 3D and see the graphs live.',chips:['SFE','Soxhlet','HPLC','HPTLC'],href:'virtual-lab.html',accent:'#6CC4FF',icon:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 15h9"/>'}
+  {tag:'Virtual lab',cat:'3D EXPERIMENTS, LIVE GRAPHS',name:'Virtual Lab',desc:'Run SFE, Soxhlet, HPLC and HPTLC experiments in 3D and see the graphs live.',chips:['SFE','Soxhlet','HPLC','HPTLC'],href:'virtual-lab.html',accent:'#6CC4FF',icon:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 15h9"/>'},
+  {tag:'Student-made',cat:'ABOUT RXLIFE4',name:'About',desc:'A student-focused platform for pharmacy learning, from B.Pharm notes to exam prep and career awareness.',chips:['Built by a student','B.Pharm notes','Exam prep','Career awareness'],href:'#about',accent:'#F4A6D7',icon:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.5"/>'}
 ];
 (function(){
   var card=document.getElementById('featcard');
