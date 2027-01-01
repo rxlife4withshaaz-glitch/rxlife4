@@ -212,6 +212,45 @@ body[data-mode="explain"] .lab-only{display:none}
 @media (max-width:420px){.cgrid{grid-template-columns:1fr}}
 
 .vl-foot .vl-id{background:#0B1F4B;padding:8px 14px;border-radius:12px}.vl-foot .vl-id img{height:34px;width:auto}
+/* Instrument: horizontal gel tank, power supply, lid, micropipette, stain box */
+.rigsec{display:grid;gap:14px;min-width:0}
+.rigtop{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;min-width:0}
+@media (min-width:760px){.rigtop{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+.rigbox{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:8px}
+.rigsvg{display:block;width:100%;height:auto;max-width:520px;margin:0 auto}
+.rigsvg text{font:11px system-ui,sans-serif;fill:var(--ink)}
+.rigsvg .lbl{font-weight:700}
+.rigsvg .hit{fill:transparent;stroke:transparent;stroke-width:2;cursor:pointer}
+.rigsvg .hit:hover,.rigsvg .hit:focus{stroke:var(--accent);fill:rgba(37,224,196,.10);outline:none}
+.rigsvg .hit:focus-visible{stroke:var(--teal);stroke-dasharray:4 3}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:8px 0}
+.tog{font:inherit;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;border:2px solid var(--navy);background:var(--card);color:var(--ink);cursor:pointer;min-height:44px}
+.tog .tn{font-weight:700;font-size:.92rem}
+.tog .ts{font-size:.85rem;border-radius:999px;padding:2px 10px;background:var(--bg);border:1px solid var(--line)}
+.tog[aria-pressed="true"]{background:var(--navy);color:var(--cream)}
+.tog[aria-pressed="true"] .ts{background:var(--teal);color:var(--navy);border-color:var(--teal)}
+.tog:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.psu{display:grid;gap:8px}
+.psu .fld{margin:0}
+.psread{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.psread div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 8px;text-align:center}
+.psread b{display:block;font-size:1.1rem;font-variant-numeric:tabular-nums}
+.psread span{font-size:.75rem;color:var(--mut)}
+.rigpanel{border:2px solid var(--teal);border-radius:14px;padding:12px;background:var(--card);margin-top:10px}
+.rigpanel[hidden]{display:none}
+.rigpanel h3{margin:0 0 6px}
+.rigpanel .row{margin:8px 0 0}
+.guide{display:grid;gap:8px;counter-reset:g}
+.grp{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--card)}
+.grp .num{grid-row:1/3;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--soft);color:var(--ink)}
+.grp[data-state="done"] .num{background:var(--ok);color:#fff}
+.grp[data-state="now"] .num{background:var(--teal);color:var(--navy)}
+.grp h4{margin:0;font-size:.95rem}
+.grp p{margin:0;font-size:.85rem;color:var(--mut)}
+.grp .btn{grid-column:2;justify-self:start;min-height:40px;padding:7px 12px}
+.rhint{min-height:1.4em;font-weight:600;margin:8px 0}
+.rhint.warn{color:var(--warn)}
+.rhint.ok{color:var(--ok)}
 </style>
 </head>
 <body data-mode="explain">
@@ -246,6 +285,112 @@ body[data-mode="explain"] .lab-only{display:none}
   <p><b>Aim:</b> separate charged compounds by their movement in an electric field, choose a buffer pH and field that resolve them, and check that the run is valid before you read it.</p>
   <p><b>Principle:</b> a charged compound moves toward the electrode of opposite charge. Its mobility depends on its charge, which depends on the buffer pH through its pKa, and on its size. Mobility is the speed divided by the field, µ = v ÷ E. In capillary zone electrophoresis, the electro-osmotic flow carries even neutral compounds along the capillary.</p>
   <p class="note">This is a teaching simulation. The pKa values, sizes and constants are teaching values, not measured data for any drug or protein. Use your own method and reference values for real work.</p>
+</section>
+
+<section id="rigsec" class="rigsec" aria-labelledby="righ">
+  <h2 id="righ">The instrument</h2>
+  <p class="note">This is the rig you work at. Tap any part of it to see what it is and what happens inside. Then use the guided steps below, in order, to run a gel or a capillary.</p>
+  <div class="rigtop">
+    <div>
+      <div class="rigbox">
+        <svg id="elrig" class="rigsvg" viewBox="0 0 360 310" role="group" aria-label="Electrophoresis rig: power supply, gel tank with electrodes, lid, micropipette and stain box">
+          <rect x="116" y="4" width="128" height="70" rx="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.5"/>
+          <text x="180" y="18" text-anchor="middle" class="lbl">Power supply</text>
+          <text id="sV" x="124" y="34">0 V</text>
+          <text id="sA" x="124" y="48">0.0 mA</text>
+          <text id="sT" x="124" y="62">Time: –</text>
+          <circle cx="226" cy="44" r="12" style="fill:var(--bg);stroke:var(--ink);stroke-width:1.5"/>
+          <line x1="226" y1="44" x2="231" y2="35" style="stroke:var(--ink);stroke-width:2"/>
+          <path d="M28 100 V44 H116" style="fill:none;stroke:#C62828;stroke-width:3"/>
+          <path d="M332 100 V30 H244" style="fill:none;stroke:#111;stroke-width:3"/>
+          <rect x="40" y="118" width="280" height="100" rx="8" style="fill:var(--bg);stroke:var(--ink);stroke-width:1.5"/>
+          <rect id="rBuf" x="44" y="122" width="272" height="92" rx="6" style="fill:#5DADE2;opacity:0"/>
+          <g id="rDots"></g>
+          <text x="180" y="213" text-anchor="middle" style="font-size:10px">running buffer</text>
+          <g id="rGel">
+            <rect x="58" y="134" width="244" height="64" rx="4" style="fill:#C9B98B;opacity:.5;stroke:var(--mut)"/>
+            <text x="298" y="130" text-anchor="end">gel</text>
+            <text x="180" y="130" text-anchor="middle">wells</text>
+            <rect x="174" y="144" width="12" height="6" rx="1" style="fill:var(--ink)"/>
+            <rect x="174" y="170" width="12" height="6" rx="1" style="fill:var(--ink)"/>
+          </g>
+          <g id="rCap" style="display:none">
+            <line x1="58" y1="166" x2="302" y2="166" style="stroke:#9FB3C8;stroke-width:6;stroke-linecap:round"/>
+            <line x1="58" y1="166" x2="302" y2="166" style="stroke:var(--mut);stroke-width:1.5"/>
+            <text x="58" y="154">inlet</text>
+            <line x1="253" y1="146" x2="253" y2="186" style="stroke:var(--warn);stroke-width:1.5;stroke-dasharray:4 3"/>
+            <text x="253" y="142" text-anchor="middle">detector</text>
+          </g>
+          <rect x="22" y="100" width="12" height="122" rx="3" style="fill:#C62828"/>
+          <rect x="326" y="100" width="12" height="122" rx="3" style="fill:#111"/>
+          <text x="28" y="95" text-anchor="middle" style="fill:#C62828;font-weight:700;font-size:15px">+</text>
+          <text x="332" y="95" text-anchor="middle" style="fill:var(--ink);font-weight:700;font-size:15px">−</text>
+          <rect id="rLid" x="34" y="112" width="292" height="112" rx="10" style="fill:var(--mut);opacity:0;stroke:var(--mut);stroke-width:1.5;stroke-dasharray:5 4"/>
+          <g id="rBands"></g>
+          <rect x="16" y="240" width="120" height="56" rx="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.5"/>
+          <text x="76" y="258" text-anchor="middle">Stain and UV box</text>
+          <circle id="rUV" cx="76" cy="280" r="8" style="fill:var(--mut)"/>
+          <g id="rMicro">
+            <rect x="262" y="236" width="12" height="46" rx="3" style="fill:var(--ink)"/>
+            <rect x="258" y="226" width="20" height="12" rx="3" style="fill:var(--mut)"/>
+            <path d="M265 282 L268 298 L271 282 Z" style="fill:var(--mut)"/>
+          </g>
+          <text x="268" y="306" text-anchor="middle">micropipette</text>
+          <rect class="hit" data-m="lid" x="30" y="104" width="300" height="12" tabindex="0" role="button" aria-label="Lid and leads"/>
+          <rect class="hit" data-m="buffer" x="40" y="118" width="280" height="100" tabindex="0" role="button" aria-label="Running buffer"/>
+          <rect class="hit" data-m="gel" x="58" y="134" width="244" height="64" tabindex="0" role="button" aria-label="Gel with wells"/>
+          <rect class="hit" data-m="anode" x="16" y="98" width="24" height="126" tabindex="0" role="button" aria-label="Anode, red, positive"/>
+          <rect class="hit" data-m="cathode" x="320" y="98" width="24" height="126" tabindex="0" role="button" aria-label="Cathode, black, negative"/>
+          <rect class="hit" data-m="psu" x="116" y="4" width="128" height="70" tabindex="0" role="button" aria-label="Power supply"/>
+          <rect class="hit" data-m="micro" x="252" y="222" width="34" height="80" tabindex="0" role="button" aria-label="Micropipette"/>
+          <rect class="hit" data-m="box" x="14" y="238" width="124" height="60" tabindex="0" role="button" aria-label="Stain and UV box"/>
+        </svg>
+      </div>
+      <div id="rigpanel" class="rigpanel" hidden tabindex="-1" aria-live="polite">
+        <h3 id="rpTitle"></h3>
+        <p id="rpPlain"></p>
+        <p class="note" id="rpInside"></p>
+        <div class="row"><button class="btn" type="button" id="rpClose">Close this part</button></div>
+      </div>
+    </div>
+
+    <div>
+      <h3>Power supply</h3>
+      <div class="psu">
+        <div class="fld"><label for="psV">Voltage <output id="psVOut" for="psV"></output></label><input type="range" id="psV" min="50" max="200" step="5" value="100"></div>
+        <div class="fld"><label for="psA">Current limit (mA) <output id="psAOut" for="psA"></output></label><input type="range" id="psA" min="5" max="60" step="1" value="30"></div>
+        <div class="fld"><label for="psT">Time (min) <output id="psTOut" for="psT"></output></label><input type="range" id="psT" min="2" max="60" step="1" value="20"></div>
+      </div>
+      <div class="psread">
+        <div><b id="psRV">0 V</b><span>live voltage</span></div>
+        <div><b id="psRA">0.0 mA</b><span>live current</span></div>
+        <div><b id="psRT">–</b><span>time left</span></div>
+      </div>
+      <div class="tgrid">
+        <button class="tog" id="tPower" type="button" aria-pressed="false"><span class="tn">Power</span><span class="ts">Off</span></button>
+        <button class="tog" id="tLid" type="button" aria-pressed="true"><span class="tn">Lid</span><span class="ts">Closed</span></button>
+        <button class="tog" id="tUV" type="button" aria-pressed="false"><span class="tn">Stain box</span><span class="ts">Visible</span></button>
+      </div>
+      <p class="note">The power switch, the lid and the box switch work the same as the buttons in the steps. If a step is not ready, the hint tells you what to do first.</p>
+    </div>
+  </div>
+
+  <div class="card" id="guidecard">
+    <h3>Guided run: do the steps in order</h3>
+    <div class="guide" id="guide">
+      <div class="grp" data-step="1"><span class="num">1</span><h4 id="g1t">Prepare gel and buffer</h4><p>Makes the buffer at the pH and strength you set in card 2.</p><button class="btn" type="button" id="gs1">Prepare gel and buffer</button></div>
+      <div class="grp" data-step="2"><span class="num">2</span><h4 id="g2t">Place gel in tank</h4><p>The gel goes in the tank, wells at the middle, before anything is added.</p><button class="btn" type="button" id="gs2">Place gel in tank</button></div>
+      <div class="grp" data-step="3"><span class="num">3</span><h4>Fill tank with running buffer</h4><p>Covers the gel so current can flow.</p><button class="btn" type="button" id="gs3">Fill tank with running buffer</button></div>
+      <div class="grp" data-step="4"><span class="num">4</span><h4>Load samples with micropipette</h4><p>Each analyte goes into its own well.</p><button class="btn" type="button" id="gs4">Load samples with micropipette</button></div>
+      <div class="grp" data-step="5"><span class="num">5</span><h4>Close lid and connect leads</h4><p>The leads reach the electrodes only with the lid shut.</p><button class="btn" type="button" id="gs5">Close lid and connect leads</button></div>
+      <div class="grp" data-step="6"><span class="num">6</span><h4>Set voltage and time, power on</h4><p>Set the knobs, then switch on. The bands start to move.</p><button class="btn" type="button" id="gs6">Power on</button></div>
+      <div class="grp" data-step="7"><span class="num">7</span><h4>Watch the bands, then power off</h4><p>Switch off when the timer is done, or earlier to stop.</p><button class="btn" type="button" id="gs7">Power off</button></div>
+      <div class="grp" data-step="8"><span class="num">8</span><h4>Stain the gel</h4><p>Stain makes the bands show in the box.</p><button class="btn" type="button" id="gs8">Stain the gel</button></div>
+      <div class="grp" data-step="9"><span class="num">9</span><h4>View under UV or visible light</h4><p>Pick Visible or UV with the stain box switch, then look.</p><button class="btn" type="button" id="gs9">Put gel in the box</button></div>
+    </div>
+    <p class="rhint" id="rhint" aria-live="polite"></p>
+    <div class="row"><button class="btn" type="button" id="rReset">Start again</button></div>
+  </div>
 </section>
 
 <section id="explain" class="explain-only" aria-label="Steps of an electrophoresis run">
@@ -839,6 +984,8 @@ function paintRaw() {
   writeHeat(c);
   writeChecks(c);
   writeTable(c);
+  drawRig(c);
+  syncPSU();
 }
 var paint = guard('electrophoresis paint', paintRaw);
 window.__paint = paint;
@@ -855,6 +1002,7 @@ function setPreset(key) {
 function bufferChanged() {
   if (!STATE.prepped) return;
   STATE.prepped = false;
+  rigReset(1);
   setMsg('prepMsg', 'Buffer settings changed. Prepare the buffer and blank run again before you read the bands.', 'warn');
 }
 var runTok = 0;
@@ -866,12 +1014,14 @@ function startRun() {
     if (t0 === null) t0 = now;
     var p = Math.min(1, (now - t0) / DUR);
     STATE.anim = p;
+    RIG.frac = p;
     paint();
     if (p < 1) requestAnimationFrame(step);
     else {
       STATE.anim = null;
       paint();
       setMsg('runMsg', 'Run finished. Read the checks before you use the bands.', 'ok');
+      if (RIG.on) rigSay('Timer done. Switch the power off now.', false);
     }
   }
   requestAnimationFrame(step);
@@ -990,6 +1140,204 @@ $('scfBtn').addEventListener('click', function () {
     f(s.extractMg, 0) + ' mg extract, ' + f(s.caffeineMg, 1) + ' mg caffeine. This lab uses a phenolic acid pattern with a near-neutral xanthine. A caffeine-type xanthine is almost neutral near pH 7, so it will not separate by charge here.';
   paint();
 });
+
+// ---------- instrument: gel tank, power supply, lid, micropipette, stain box ----------
+// The rig uses the same calc() and the same 4 s run (startRun) as the cards above.
+var RIG = {placed: false, filled: false, loaded: false, lid: false, on: false, started: false,
+  stained: false, uv: false, viewed: false, limit: 30, frac: 0};
+var RPARTS = {
+  psu: {t: 'Power supply', d: 'Sets the voltage (kV in capillary mode), the current limit and the time. The screen shows the live voltage and current while the power is on.', x: 'It pushes the charged compounds toward the electrodes. The current is the flow of ions through the buffer, and that flow is what heats the run.'},
+  anode: {t: 'Anode (red, +)', d: 'The positive electrode. Compounds with a negative charge, the acids, move toward it.', x: 'Electrolysis at the electrodes can shift the pH near them, so the buffer in the tank has to resist that change.'},
+  cathode: {t: 'Cathode (black, −)', d: 'The negative electrode. Compounds with a positive charge, the bases, move toward it.', x: 'Charge sets the direction and size and field set the speed. Swap the leads and every band runs the other way.'},
+  gel: {t: 'Gel with wells', d: 'In gel mode, a porous gel with wells at its middle. Samples go into the wells. In capillary mode this is a thin tube, with the sample at the inlet and the detector near the far end.', x: 'Smaller compounds slip through the pores faster. Larger ones are slowed more, and that is how the gel separates them.'},
+  buffer: {t: 'Running buffer', d: 'Fills the tank and carries the current between the two electrodes.', x: 'It keeps a steady pH so each compound keeps its charge during the run. Without it the bands drift and smear.'},
+  lid: {t: 'Lid with leads', d: 'Closes the tank and connects the leads to the electrodes. Voltage reaches the tank only with the lid shut.', x: 'Safety: never open the lid while the power is on.'},
+  micro: {t: 'Micropipette', d: 'Loads a small, exact volume of sample into a well.', x: 'Put the tip into the well under the buffer and release slowly. A wide or floating sample gives wide bands.'},
+  box: {t: 'Stain and UV box', d: 'After the run the gel is stained so the bands show. The box shows the bands in visible light, or under UV light where some stained bands glow.', x: 'The stain binds to the compounds, so each band becomes visible. Staining does not move a band.'}
+};
+var FLAG = [null, 'prepped', 'placed', 'filled', 'loaded', 'lid', 'started', null, 'stained', 'viewed'];
+var DONE = [null,
+  function () { return STATE.prepped; },
+  function () { return RIG.placed; },
+  function () { return RIG.filled; },
+  function () { return RIG.loaded; },
+  function () { return RIG.lid; },
+  function () { return RIG.started; },
+  function () { return RIG.started && !RIG.on; },
+  function () { return RIG.stained; },
+  function () { return RIG.viewed; }];
+var HINT = [null,
+  'Make the gel (or capillary) and the buffer first. Press step 1.',
+  'Place the gel in the tank before you fill it.',
+  'Fill the tank with running buffer so current can flow.',
+  'Load the samples into the wells with the micropipette.',
+  'Close the lid. The leads connect only with the lid shut.',
+  'Set the voltage, current limit and time, then switch the power on.',
+  'Watch the bands move. Switch the power off when the run is done.',
+  'Stain the gel in the stain box so the bands show.',
+  'Put the gel in the box and look at the bands.'];
+function firstOpen() { for (var k = 1; k <= 9; k++) if (!DONE[k]()) return k; return 10; }
+function rigSay(text, warn) { var el = $('rhint'); el.textContent = text; el.className = 'rhint ' + (warn ? 'warn' : 'ok'); }
+function currentMA() { return STATE.meth === 'gel' ? STATE.ion * STATE.volt * 0.0012 : STATE.ion * STATE.kv * 1000 * 0.000012; }
+function mmss(s) { s = Math.max(0, Math.round(s)); var m = Math.floor(s / 60), r = s % 60; return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r; }
+function setTxt(id, text) { var el = $(id); if (el && el.textContent !== text) el.textContent = text; }
+function rigReset(k) {
+  if (RIG.on) { RIG.on = false; runTok++; STATE.anim = null; }
+  for (var i = 2; i <= 9; i++) if (i >= k && FLAG[i]) RIG[FLAG[i]] = false;
+  if (k <= 6) RIG.frac = 0;
+}
+function powerOn() {
+  var I = currentMA();
+  if (I > RIG.limit) {
+    rigSay('The current would be ' + f(I, 1) + ' mA, above your limit of ' + RIG.limit + ' mA. Lower the voltage or raise the current limit, then switch on.', true);
+    return;
+  }
+  RIG.on = true; RIG.started = true; RIG.frac = 0;
+  rigSay('Power on. Watch the bands move from the wells.', false);
+  startRun();
+}
+function powerOff() {
+  var early = RIG.frac < 1;
+  RIG.on = false; runTok++; STATE.anim = null;
+  rigSay(early ? 'Power off before the timer ended. The bands stopped where they were.' : 'Power off. Now stain the gel.', false);
+  paint();
+}
+// one function for the guided steps and the switches: a step is only done in order
+function rigAct(k) {
+  var first = firstOpen();
+  if (k === 6 && RIG.on) k = 7;
+  if (k === 6 && !RIG.on && RIG.started && !RIG.stained) { powerOn(); paint(); return; }
+  if (k === 7) {
+    if (RIG.on) powerOff();
+    else rigSay(RIG.started ? 'The power is already off.' : 'Not yet. ' + HINT[first], !RIG.started);
+    paint(); return;
+  }
+  if (k > first) { rigSay('Not yet. ' + HINT[first], true); paint(); return; }
+  if (k < first) { rigSay('That step is already done.', false); paint(); return; }
+  switch (k) {
+    case 1: $('prepBtn').click(); rigSay('Gel and buffer are ready. Place the gel in the tank.', false); break;
+    case 2: RIG.placed = true; rigSay('Gel is in the tank. Now fill the tank with running buffer.', false); break;
+    case 3: RIG.filled = true; rigSay('The buffer covers the gel. Now load the samples.', false); break;
+    case 4: RIG.loaded = true; rigSay('Samples are in the wells. Close the lid next.', false); break;
+    case 5: RIG.lid = true; rigSay('Lid closed and leads connected. Set the power supply, then power on.', false); break;
+    case 6: powerOn(); break;
+    case 8: RIG.stained = true; rigSay('Gel stained. Put it in the box and look at the bands.', false); break;
+    case 9: RIG.viewed = true; rigSay(RIG.uv ? 'Viewed under UV light. Now read the bands and the checks.' : 'Viewed in visible light. Switch the box to UV to see glowing bands.', false); break;
+  }
+  paint();
+}
+function lidToggle() {
+  if (RIG.lid) {
+    if (RIG.on) { rigSay('Switch the power off before you open the lid.', true); paint(); return; }
+    rigReset(5);
+    rigSay('Lid open. The leads are off. Close the lid before you power on.', true);
+    paint();
+  } else rigAct(5);
+}
+function svgEl(tag, attrs) {
+  var e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (var k in attrs) e.setAttribute(k, attrs[k]);
+  return e;
+}
+function syncPSU() {
+  var gel = STATE.meth === 'gel', s = $('psV'), mode = gel ? 'gel' : 'cze';
+  if (s.getAttribute('data-range') !== mode) {
+    s.setAttribute('data-range', mode);
+    s.min = gel ? 50 : 5; s.max = gel ? 200 : 30; s.step = gel ? 5 : 1;
+  }
+  s.value = gel ? STATE.volt : STATE.kv;
+  $('psVOut').textContent = gel ? STATE.volt + ' V' : STATE.kv + ' kV';
+  $('psT').value = STATE.min;
+  $('psTOut').textContent = STATE.min + ' min';
+  $('psAOut').textContent = RIG.limit + ' mA';
+}
+function drawRig(c) {
+  var gel = STATE.meth === 'gel', frac = RIG.frac, on = RIG.on, i, k;
+  var col = [cs('--accent'), cs('--chart')];
+  // labels follow the mode
+  var t1 = gel ? 'Prepare gel and buffer' : 'Prepare buffer and fill capillary';
+  var t2 = gel ? 'Place gel in tank' : 'Place capillary in tank';
+  setTxt('g1t', t1); setTxt('gs1', t1); setTxt('g2t', t2); setTxt('gs2', t2);
+  // tank parts
+  $('rGel').style.display = gel && RIG.placed ? '' : 'none';
+  $('rCap').style.display = !gel && RIG.placed ? '' : 'none';
+  $('rBuf').style.opacity = RIG.filled ? '0.22' : '0';
+  $('rLid').style.opacity = RIG.lid ? '0.12' : '0';
+  // current flow: small dots moving from the anode to the cathode while the power is on
+  var dots = $('rDots'); dots.innerHTML = '';
+  if (on) for (i = 0; i < 4; i++) dots.appendChild(svgEl('circle', {cx: 50 + ((frac * 3 + i / 4) % 1) * 260, cy: 124, r: 2.5, style: 'fill:var(--teal)'}));
+  // bands: move from the wells toward the correct electrode (bases to the cathode, acids to the anode)
+  var bands = $('rBands'); bands.innerHTML = '';
+  if (RIG.loaded) c.rows.forEach(function (r, n) {
+    var op = RIG.stained ? 0.9 : 0.35, x, y, w, h, cm;
+    if (gel) {
+      cm = posAt(r, frac * c.runS, false);
+      x = 180 + (r.v >= 0 ? 1 : -1) * cm * 12;
+      y = n === 0 ? 147 : 173;
+      w = 14; h = clamp(r.sig * 24, 4, 10);
+    } else {
+      cm = posAt(r, frac * c.runS, true);
+      x = 58 + cm * 244 / CAP_CM;
+      y = n === 0 ? 161 : 171;
+      w = 10; h = 8;
+    }
+    if (RIG.uv && RIG.stained) bands.appendChild(svgEl('rect', {x: x - w / 2 - 3, y: y - h / 2 - 3, width: w + 6, height: h + 6, rx: 5, style: 'fill:#B39DDB;opacity:0.35'}));
+    bands.appendChild(svgEl('rect', {x: x - w / 2, y: y - h / 2, width: w, height: h, rx: 3, style: 'fill:' + col[n] + ';opacity:' + op}));
+  });
+  // power screen, SVG and HTML, with live values
+  var Vtxt = on ? (gel ? STATE.volt + ' V' : STATE.kv + ' kV') : (gel ? '0 V' : '0 kV');
+  var Itxt = on ? f(currentMA(), 1) + ' mA' : '0.0 mA';
+  var left = RIG.started ? mmss(STATE.min * 60 * (1 - frac)) : '–';
+  $('sV').textContent = Vtxt; $('sA').textContent = Itxt; $('sT').textContent = 'Time ' + left;
+  $('psRV').textContent = Vtxt; $('psRA').textContent = Itxt; $('psRT').textContent = left;
+  // switches
+  var tp = $('tPower'), tl = $('tLid'), tu = $('tUV');
+  tp.setAttribute('aria-pressed', String(on)); tp.querySelector('.ts').textContent = on ? 'On' : 'Off';
+  tl.setAttribute('aria-pressed', String(RIG.lid)); tl.querySelector('.ts').textContent = RIG.lid ? 'Closed' : 'Open';
+  tu.setAttribute('aria-pressed', String(RIG.uv)); tu.querySelector('.ts').textContent = RIG.uv ? 'UV' : 'Visible';
+  $('rUV').style.fill = RIG.stained ? (RIG.uv ? '#8E44AD' : '#2E86C1') : 'var(--mut)';
+  // step states
+  var first = firstOpen();
+  for (k = 1; k <= 9; k++) {
+    var g = document.querySelector('.grp[data-step="' + k + '"]');
+    if (g) g.setAttribute('data-state', k < first ? 'done' : (k === first ? 'now' : 'todo'));
+  }
+}
+function openPart(k) {
+  var p = RPARTS[k]; if (!p) return;
+  $('rpTitle').textContent = p.t;
+  $('rpPlain').textContent = p.d;
+  $('rpInside').textContent = 'What happens inside: ' + p.x;
+  var panel = $('rigpanel'); panel.hidden = false; panel.focus();
+}
+var hits = document.querySelectorAll('#elrig [data-m]');
+for (var hi = 0; hi < hits.length; hi++) {
+  hits[hi].addEventListener('click', function () { openPart(this.getAttribute('data-m')); });
+  hits[hi].addEventListener('keydown', function (ev) {
+    if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openPart(this.getAttribute('data-m')); }
+  });
+}
+$('rpClose').addEventListener('click', function () { $('rigpanel').hidden = true; });
+for (var gi = 1; gi <= 9; gi++) {
+  (function (k) { $('gs' + k).addEventListener('click', function () { rigAct(k); }); })(gi);
+}
+$('tPower').addEventListener('click', function () { rigAct(6); });
+$('tLid').addEventListener('click', lidToggle);
+$('tUV').addEventListener('click', function () { RIG.uv = !RIG.uv; paint(); });
+$('psV').addEventListener('input', function () {
+  $(STATE.meth === 'gel' ? 'voltIn' : 'kvIn').value = this.value;
+  paint();
+});
+$('psA').addEventListener('input', function () { RIG.limit = +this.value; paint(); });
+$('psT').addEventListener('input', function () { $('timeIn').value = this.value; paint(); });
+$('rReset').addEventListener('click', function () {
+  rigReset(1);
+  STATE.prepped = false;
+  setMsg('prepMsg', 'Started again. Make the gel and buffer first.', 'ok');
+  rigSay(HINT[1], false);
+  paint();
+});
+rigSay(HINT[1], false);
 
 paint();
 
