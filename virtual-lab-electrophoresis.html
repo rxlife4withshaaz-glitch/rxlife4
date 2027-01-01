@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="hyv-type" content="tool">
+<meta name="hyv-layout" content="document">
+<meta name="hyv-look" content="own">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Electrophoresis Virtual Lab | RxLife4</title>
+<meta name="description" content="RxLife4 Electrophoresis Virtual Lab: run gel or capillary zone electrophoresis with a teaching model, watch the bands move, check resolution, heating and buffer, and read the migration table.">
+<link rel="canonical" href="https://rxlife4withshaaz-glitch.github.io/rxlife4/virtual-lab-electrophoresis.html">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/img/favicon-48.png?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png?v=3">
+<link rel="shortcut icon" href="favicon.ico?v=3">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=3">
+<meta name="theme-color" content="#0B1F4B">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RxLife4">
+<meta property="og:url" content="https://rxlife4withshaaz-glitch.github.io/rxlife4/virtual-lab-electrophoresis.html">
+<meta property="og:title" content="Electrophoresis Virtual Lab | RxLife4">
+<meta property="og:description" content="Run gel or capillary electrophoresis, watch the bands move, and check resolution, heating and buffer. Live lanes, migration graph and validity checks.">
+<meta property="og:image" content="https://rxlife4withshaaz-glitch.github.io/rxlife4/assets/img/og-card.png?v=1">
+<meta property="og:image:alt" content="RxLife4 virtual lab">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Electrophoresis Virtual Lab | RxLife4">
+<meta name="twitter:description" content="Run gel or capillary electrophoresis, watch the bands move, and check resolution, heating and buffer. Live lanes, migration graph and validity checks.">
+<meta name="twitter:image" content="https://rxlife4withshaaz-glitch.github.io/rxlife4/assets/img/og-card.png?v=1">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1F4B;--teal:#25E0C4;--cream:#F5EFE0;--line:#D7CFBA;--bg:#FBF8F0;--card:#FFFFFF;--ink:#0B1F4B;--mut:#4A5673;--grid:#E5DDC9;--chart:#0B1F4B;--warn:#8A4B00;--bad:#A3261C;--ok:#136B50;--soft:#EFE8D6;--accent:#0E7C6B}
+@media (prefers-color-scheme:dark){:root{--bg:#0D1830;--card:#14224A;--ink:#F5EFE0;--mut:#B9C2D9;--line:#2B3D6B;--grid:#2B3D6B;--chart:#F5EFE0;--warn:#FFB36B;--bad:#FF8A80;--ok:#6EE7B7;--soft:#1B2B57;--accent:#25E0C4}}
+:root[data-hyv-theme="dark"]{--bg:#0D1830;--card:#14224A;--ink:#F5EFE0;--mut:#B9C2D9;--line:#2B3D6B;--grid:#2B3D6B;--chart:#F5EFE0;--warn:#FFB36B;--bad:#FF8A80;--ok:#6EE7B7;--soft:#1B2B57;--accent:#25E0C4}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;-webkit-text-size-adjust:100%;overflow-x:hidden}
+img{max-width:100%;height:auto}
+main{max-width:1080px;margin:0 auto;padding:14px 14px 40px}
+h1{font-size:clamp(1.55rem,4.2vw,2.3rem);line-height:1.12;margin:.2em 0 .3em;color:var(--ink)}
+h2{font-size:clamp(1.2rem,3vw,1.5rem);margin:1.2em 0 .4em}
+h3{font-size:1.05rem;margin:.2em 0 .5em}
+p{margin:.45em 0}
+.eyebrow{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:.4em 0 0}
+.lead{font-size:1.02rem;color:var(--ink)}
+.note{font-size:.9rem;color:var(--mut)}
+.plain li{margin:.35em 0}
+[hidden]{display:none!important}
+/* brand bars */
+.vl-top{background:var(--navy);color:var(--cream)}
+.vl-top-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px}
+.vl-id{display:flex;align-items:center;gap:8px;color:var(--cream);text-decoration:none;font-weight:700}
+.vl-id img{height:32px;width:auto}
+.vl-back{color:var(--teal);text-decoration:none;font-size:.9rem;white-space:nowrap}
+.vl-switch{background:var(--soft);border-bottom:1px solid var(--line)}
+.vl-switch{display:flex;flex-wrap:wrap;gap:4px 6px;justify-content:center;padding:6px 10px}
+.vl-sw{font-size:.84rem;padding:4px 10px;border-radius:999px;color:var(--ink);text-decoration:none;border:1px solid var(--line)}
+.vl-sw[aria-current="page"]{background:var(--navy);color:var(--cream);border-color:var(--navy)}
+.vl-foot{border-top:1px solid var(--line);margin-top:28px;background:var(--card)}
+.vl-foot-in{max-width:1080px;margin:0 auto;padding:16px 14px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.vl-foot-name{font-weight:700}
+.vl-foot-links a{color:var(--accent);margin-left:10px}
+.vl-foot-by{font-size:.85rem;color:var(--mut);margin:0}
+/* modes */
+.modes{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.mode{font:inherit;font-weight:700;padding:9px 16px;border-radius:999px;border:2px solid var(--navy);background:transparent;color:var(--ink);cursor:pointer}
+.mode[aria-pressed="true"]{background:var(--navy);color:var(--cream);border-color:var(--navy)}
+:root[data-hyv-theme="dark"] .mode[aria-pressed="true"]{background:var(--teal);color:var(--navy);border-color:var(--teal)}
+/* explain */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{font:inherit;font-size:.82rem;padding:5px 9px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-current="step"]{background:var(--teal);color:var(--navy);border-color:var(--teal);font-weight:700}
+#diagram{width:100%;max-width:480px;min-width:540px;display:block;margin:0 auto;color:var(--ink)}
+.hscroll{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+#diagram .part rect{fill:var(--card);stroke:var(--navy);stroke-width:1.6}
+#diagram .part text{fill:var(--ink);font-size:13px;text-anchor:middle;font-family:inherit}
+#diagram .part{cursor:pointer}
+#diagram .part.on rect{fill:var(--teal);stroke:var(--navy)}
+#diagram .part.on text{fill:var(--navy);font-weight:700}
+#diagram .oven rect{fill:transparent;stroke-dasharray:5 4}
+#diagram .flow{fill:none;stroke:var(--mut);stroke-width:1.6}
+#diagram .waste{fill:var(--mut);font-size:12px;text-anchor:middle}
+.bar{height:6px;background:var(--soft);border-radius:4px;overflow:hidden;margin:10px 0 4px}
+.bar i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+.stepline{font-size:.85rem;color:var(--mut);margin:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.btn{font:inherit;font-weight:700;font-size:.95rem;padding:9px 15px;border-radius:10px;border:2px solid var(--navy);background:var(--card);color:var(--ink);cursor:pointer;min-height:44px}
+.btn.primary{background:var(--navy);color:var(--cream)}
+:root[data-hyv-theme="dark"] .btn.primary{background:var(--teal);color:var(--navy);border-color:var(--teal)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,.frame:focus-visible,.chip:focus-visible,.seg button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+/* lab */
+.lab-grid{display:grid;gap:14px;grid-template-columns:1fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+.card.wide{grid-column:1/-1}
+@media(min-width:900px){.lab-grid{grid-template-columns:1fr 1fr}.card.wide{grid-column:1/-1}}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.seg button{font:inherit;font-size:.88rem;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:40px}
+.seg button[aria-pressed="true"]{background:var(--navy);color:var(--cream);border-color:var(--navy)}
+:root[data-hyv-theme="dark"] .seg button[aria-pressed="true"]{background:var(--teal);color:var(--navy);border-color:var(--teal)}
+.fld{display:grid;gap:4px;margin:10px 0}
+.fld label,.fld .lbl{font-size:.92rem;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.fld output{font-weight:700;color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--teal);margin:4px 0}
+input[type=number],input[type=text],select{font:inherit;font-size:.95rem;padding:8px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:42px;width:100%;max-width:100%}
+.inline{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fgrid{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.fgrid .full{grid-column:1/-1}
+@media(max-width:380px){.fgrid{grid-template-columns:1fr}}
+.fgrid label{font-size:.85rem;display:grid;gap:3px;color:var(--mut)}
+.msg{font-size:.9rem;margin:8px 0;min-height:1.3em}
+.msg.warn{color:var(--warn)}
+.msg.bad{color:var(--bad);font-weight:700}
+.msg.ok{color:var(--ok)}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.tbl{border-collapse:collapse;width:100%;font-size:.88rem;min-width:420px}
+.tbl th,.tbl td{text-align:left;padding:6px 7px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-size:.8rem;color:var(--mut);font-weight:700}
+.tbl td.num{font-variant-numeric:tabular-nums}
+.sst{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
+.sst li{font-size:.9rem;padding:7px 10px;border-radius:9px;background:var(--soft)}
+.sst li b{font-weight:700}
+.sst li.pass{border-left:4px solid var(--ok)}
+.sst li.fail{border-left:4px solid var(--bad)}
+.chartlab{font-weight:700;font-size:.9rem;color:var(--accent);margin:0 0 4px}
+#chart{width:100%;height:260px;display:block;background:var(--bg);border-radius:10px;border:1px solid var(--line);touch-action:manipulation}
+.readouts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+@media(min-width:700px){.readouts{grid-template-columns:repeat(4,1fr)}}
+.readouts div{background:var(--soft);border-radius:10px;padding:8px 10px}
+.readouts b{display:block;font-size:1.05rem;font-variant-numeric:tabular-nums}
+.readouts span{font-size:.78rem;color:var(--mut)}
+.clist{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+.clist li{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:.9rem;padding:7px 9px;border:1px solid var(--line);border-radius:9px;flex-wrap:wrap}
+.clist button{font:inherit;font-size:.8rem;padding:5px 9px;border-radius:8px;border:1px solid var(--bad);background:transparent;color:var(--bad);cursor:pointer;min-height:34px}
+.tag{font-size:.74rem;padding:1px 7px;border-radius:999px;background:var(--soft);color:var(--mut)}
+.quant{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:.93rem}
+.scfbox{font-size:.9rem;background:var(--soft);border-radius:10px;padding:8px 10px;margin:8px 0}
+/* rig */
+#rig{width:100%;max-width:560px;min-width:520px;display:block;margin:6px auto;color:var(--ink)}
+#rig .frame{cursor:pointer}
+#rig .frame rect{fill:var(--bg);stroke:var(--navy);stroke-width:1.6;transition:fill .2s}
+#rig .frame:hover rect,#rig .frame:focus rect{fill:var(--soft)}
+#rig .frame.on rect{fill:var(--teal)}
+#rig .frame.trip rect{stroke:var(--bad);stroke-width:2.6}
+#rig .frame text{fill:var(--ink);font-size:11px;text-anchor:middle;pointer-events:none;font-family:inherit}
+#rig .frame .sub{font-size:9.5px;fill:var(--mut)}
+#rig .frame.on text{fill:var(--navy)}
+#rig .frame.on .sub{fill:var(--navy)}
+#rig .oven rect{fill:transparent;stroke:var(--mut);stroke-dasharray:5 4}
+#rig .oven text{fill:var(--mut)}
+#rig .pipe{fill:none;stroke:var(--mut);stroke-width:2.2}
+#rig .pipe.wet{stroke:var(--accent)}
+#rig.flowing .pipe.wet{stroke-dasharray:7 6;animation:flowd .7s linear infinite}
+@keyframes flowd{to{stroke-dashoffset:-13}}
+#rig #rigP{font-size:15px;font-weight:700;fill:var(--ink);text-anchor:middle}
+#rig #rigP.trip{fill:var(--bad)}
+#rig #rigS{font-size:10.5px;fill:var(--mut);text-anchor:middle}
+#rig .legend{font-size:10px;fill:var(--mut);text-anchor:middle}
+.rigpanel{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);margin:8px 0}
+.rigfig{max-width:240px;margin:4px 0 8px}
+.rigfig svg{width:100%;height:auto;display:block;color:var(--ink)}
+.rigfig .frame rect{fill:var(--teal);stroke:var(--navy)}
+.rigfig text{fill:var(--navy);font-size:11px;text-anchor:middle}
+.rigfig .sub{font-size:9.5px}
+.rigfig .oven rect{fill:transparent;stroke:var(--mut);stroke-dasharray:5 4}
+.rigfig .pipe{fill:none;stroke:var(--mut);stroke-width:2.2}
+.steps{padding-left:0;list-style:none;display:grid;gap:6px;margin:10px 0;counter-reset:st}
+.steps li{font-size:.92rem;padding:7px 10px 7px 38px;border-radius:9px;background:var(--soft);position:relative}
+.steps li::before{content:"";position:absolute;left:11px;top:10px;width:16px;height:16px;border-radius:50%;border:2px solid var(--mut);box-sizing:border-box}
+.steps li.done::before{background:var(--ok);border-color:var(--ok)}
+.steps li.doing::before{background:var(--teal);border-color:var(--teal)}
+.steps li.doing{font-weight:700}
+/* prose */
+.cards{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:760px){.cards{grid-template-columns:1fr 1fr}}
+.vtable{width:100%;border-collapse:collapse;font-size:.9rem}
+.vtable th,.vtable td{text-align:left;padding:6px 7px;border-bottom:1px solid var(--line);vertical-align:top}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.exam-two{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:760px){.exam-two{grid-template-columns:1fr 1fr}}
+#quiz .q{margin:12px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+#quiz .q p{font-weight:700;margin:0 0 6px}
+#quiz .opt{display:block;width:100%;text-align:left;font:inherit;font-size:.92rem;padding:8px 10px;margin:4px 0;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:40px}
+#quiz .opt.right{border-color:var(--ok);background:var(--soft)}
+#quiz .opt.wrong{border-color:var(--bad)}
+#quiz .why{font-size:.88rem;color:var(--mut);margin:4px 0 0}
+#score{font-weight:700}
+.vl-foot{}
+@media (prefers-reduced-motion:reduce){#rig.flowing .pipe.wet{animation:none}.bar i{transition:none}}
+
+body[data-mode="lab"] .explain-only{display:none}
+body[data-mode="explain"] .lab-only{display:none}
+.pb rect{fill:var(--card);stroke:var(--navy);stroke-width:1.6}
+.pb text{fill:var(--ink);font-size:13px;text-anchor:middle;font-family:inherit}
+.pb .s{font-size:11px;fill:var(--mut)}
+.pl{stroke:var(--mut);stroke-width:2;fill:none}
+.pb.on rect{fill:var(--teal)}
+.pb.on text{fill:var(--navy);font-weight:700}
+#pathsvg{width:100%;min-width:520px;max-width:600px;display:block;margin:0 auto;color:var(--ink)}
+#spec,#cal{width:100%;height:240px;display:block;background:var(--bg);border-radius:10px;border:1px solid var(--line);margin:4px 0}
+.tbl td.ok{color:var(--ok);font-weight:700}
+.tbl td.no{color:var(--bad);font-weight:700}
+.fgrid input{font:inherit}
+.fgrid label{font-size:.85rem;display:grid;gap:3px;color:var(--mut)}
+
+.chip[aria-pressed="true"]{background:var(--teal);color:var(--navy);border-color:var(--teal);font-weight:700}
+#lanes,#pos{width:100%;display:block;background:var(--bg);border-radius:10px;border:1px solid var(--line);margin:4px 0;touch-action:pan-y}
+#lanes{height:220px}
+#pos{height:200px}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;margin:8px 0}
+.cgrid label{display:flex;flex-direction:column;gap:4px;font-size:.9rem;color:var(--ink)}
+.cgrid input,.cgrid select{font:inherit;min-height:36px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);width:100%;box-sizing:border-box}
+@media (max-width:420px){.cgrid{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body data-mode="explain">
+<div class="vl-top">
+  <div class="vl-top-in">
+    <a class="vl-id" href="index.html" aria-label="RxLife4, go to home"><img src="assets/img/logo-hd.webp" alt="RxLife4" width="141" height="40"><span>RxLife4</span></a>
+    <a class="vl-back" href="virtual-lab.html">&larr; Back to Virtual Lab</a>
+  </div>
+</div>
+<nav class="vl-switch" aria-label="Virtual Lab sections">
+  <a class="vl-sw" href="virtual-lab-sfe.html">Supercritical Fluid Extraction</a>
+  <a class="vl-sw" href="virtual-lab-soxhlet.html">Soxhlet and Large Scale Extractors</a>
+  <a class="vl-sw" href="virtual-lab-hplc.html">HPLC</a>
+  <a class="vl-sw" href="virtual-lab-hptlc.html">HPTLC</a>
+  <a class="vl-sw" href="virtual-lab-uv.html">UV-Visible</a>
+  <a class="vl-sw" href="virtual-lab-ir.html">IR</a>
+  <a class="vl-sw" href="virtual-lab-electrophoresis.html" aria-current="page">Electrophoresis</a>
+</nav>
+<main>
+<header>
+  <p class="eyebrow">B.Pharm · Pharmaceutical Analysis · Instrumental methods · Unit V</p>
+  <h1>Electrophoresis (Gel and Capillary Zone)</h1>
+  <p class="lead">Set the buffer pH and ionic strength, apply a field, and watch charged compounds move. Their speed depends on charge, size and the field. Check the resolution and the heating before you read the bands.</p>
+  <div class="modes" role="group" aria-label="Choose a mode">
+    <button class="mode" id="mx-explain" type="button" aria-pressed="true">Explain the steps</button>
+    <button class="mode" id="mx-lab" type="button" aria-pressed="false">Run it yourself</button>
+  </div>
+</header>
+
+<section class="rev" aria-label="Aim and principle">
+  <h2>Aim and principle</h2>
+  <p><b>Aim:</b> separate charged compounds by their movement in an electric field, choose a buffer pH and field that resolve them, and check that the run is valid before you read it.</p>
+  <p><b>Principle:</b> a charged compound moves toward the electrode of opposite charge. Its mobility depends on its charge, which depends on the buffer pH through its pKa, and on its size. Mobility is the speed divided by the field, µ = v ÷ E. In capillary zone electrophoresis, the electro-osmotic flow carries even neutral compounds along the capillary.</p>
+  <p class="note">This is a teaching simulation. The pKa values, sizes and constants are teaching values, not measured data for any drug or protein. Use your own method and reference values for real work.</p>
+</section>
+
+<section id="explain" class="explain-only" aria-label="Steps of an electrophoresis run">
+  <h2>The steps, in order</h2>
+  <p class="note">Tap a step, or use Next. Each step shows what goes wrong if you skip it.</p>
+  <div class="chips" id="chips" role="group" aria-label="Steps in order"></div>
+  <div class="bar"><i id="bar"></i></div>
+  <p class="stepline" id="num"></p>
+  <div id="text"><h3 id="ttl"></h3><p id="txt"></p></div>
+  <div class="row">
+    <button class="btn" type="button" id="prev">Previous</button>
+    <button class="btn primary" type="button" id="next">Next</button>
+  </div>
+</section>
+
+<section id="lab" class="lab-only" aria-labelledby="labh">
+  <h2 id="labh">Run it yourself</h2>
+  <p class="note">Change the method, buffer, field or time. The lanes, the position graph, the checks and the table redraw at once. Press Run to watch the bands move for about four seconds.</p>
+
+  <div class="lab-grid">
+    <div class="card" id="methodcard">
+      <h3>1. Pick the method and the sample</h3>
+      <div class="seg" role="group" aria-label="Method">
+        <button type="button" data-meth="gel" aria-pressed="false">Gel</button>
+        <button type="button" data-meth="cze" aria-pressed="true">Capillary (CZE)</button>
+      </div>
+      <div class="seg" role="group" aria-label="Sample presets">
+        <button type="button" data-preset="alk" aria-pressed="true">Basic alkaloids</button>
+        <button type="button" data-preset="phen" aria-pressed="false">Phenolic acids</button>
+        <button type="button" data-preset="prot" aria-pressed="false">Protein-like</button>
+        <button type="button" data-preset="custom" aria-pressed="false">My analytes</button>
+      </div>
+      <p class="note" id="presetNote"></p>
+      <p class="scfbox" id="activeLbl"></p>
+    </div>
+
+    <div class="card" id="buffercard">
+      <h3>2. Prepare the buffer</h3>
+      <div class="fld">
+        <label for="pHIn">Buffer pH <output id="pHOut" for="pHIn"></output></label>
+        <input type="range" id="pHIn" min="2" max="10" step="0.1" value="7.4">
+      </div>
+      <div class="fld">
+        <label for="ionIn">Ionic strength (mM) <output id="ionOut" for="ionIn"></output></label>
+        <input type="range" id="ionIn" min="10" max="100" step="5" value="50">
+      </div>
+      <div class="inline"><button class="btn primary" type="button" id="prepBtn">Prepare buffer and blank run</button></div>
+      <p class="msg" id="prepMsg"></p>
+    </div>
+
+    <div class="card" id="runcard">
+      <h3>3. Set the field and the time</h3>
+      <div class="fld" id="gelField">
+        <label for="voltIn">Voltage (V), gel <output id="voltOut" for="voltIn"></output></label>
+        <input type="range" id="voltIn" min="50" max="200" step="5" value="100">
+        <label for="gelIn">Gel (%), gel <output id="gelOut" for="gelIn"></output></label>
+        <input type="range" id="gelIn" min="4" max="20" step="1" value="10">
+      </div>
+      <div class="fld" id="czeField">
+        <label for="kvIn">Voltage (kV), capillary <output id="kvOut" for="kvIn"></output></label>
+        <input type="range" id="kvIn" min="5" max="30" step="1" value="15">
+      </div>
+      <div class="fld">
+        <label for="timeIn">Run time (min) <output id="timeOut" for="timeIn"></output></label>
+        <input type="range" id="timeIn" min="2" max="60" step="1" value="20">
+      </div>
+      <div class="inline"><button class="btn primary" type="button" id="runBtn">Run</button></div>
+      <p class="msg" id="runMsg"></p>
+      <div class="readouts">
+        <div><b id="rField">–</b><span>field strength</span></div>
+        <div><b id="rMu">–</b><span>mobility, analyte 1 (cm²/V·s)</span></div>
+        <div><b id="rZ">–</b><span>charge of analyte 1</span></div>
+        <div><b id="rTime">–</b><span>analyte 1 result</span></div>
+      </div>
+    </div>
+
+    <div class="card" id="scfcard">
+      <h3>4. Carry over your SCF extract</h3>
+      <p class="note">If you finished a coffee run on the SCF page, load it here. It sets the sample to the phenolic acid pattern with a near-neutral xanthine.</p>
+      <div class="inline"><button class="btn" type="button" id="scfBtn">Load SCF extract</button></div>
+      <p class="scfbox" id="scfInfo"></p>
+    </div>
+
+    <div class="card" id="customcard">
+      <h3>5. My analytes</h3>
+      <p class="note">Give two analytes a name, a type, a pKa (2 to 12, teaching value) and a relative size (0.5 to 3). Bases are protonated below their pKa; acids lose protons above it.</p>
+      <div class="cgrid">
+        <label>Analyte 1 name<input type="text" id="c1Name" maxlength="24" value="Analyte 1"></label>
+        <label>Type
+          <select id="c1Type"><option value="base" selected>Base</option><option value="acid">Acid</option></select>
+        </label>
+        <label>pKa<input type="number" id="c1Pka" min="2" max="12" step="0.1" value="8"></label>
+        <label>Relative size<input type="number" id="c1Size" min="0.5" max="3" step="0.1" value="1"></label>
+        <label>Analyte 2 name<input type="text" id="c2Name" maxlength="24" value="Analyte 2"></label>
+        <label>Type
+          <select id="c2Type"><option value="base">Base</option><option value="acid" selected>Acid</option></select>
+        </label>
+        <label>pKa<input type="number" id="c2Pka" min="2" max="12" step="0.1" value="5"></label>
+        <label>Relative size<input type="number" id="c2Size" min="0.5" max="3" step="0.1" value="1.5"></label>
+      </div>
+      <div class="inline">
+        <button class="btn primary" type="button" id="useCustom">Use my analytes</button>
+        <button class="btn" type="button" id="clearCustom">Back to presets</button>
+      </div>
+      <p class="msg" id="cmsg"></p>
+    </div>
+
+    <div class="card wide" id="chartcard">
+      <h3>6. Live lanes and position graph</h3>
+      <p class="chartlab">Lanes: where each analyte is after the run. Gel on the left, capillary on the right.</p>
+      <canvas id="lanes" role="img" aria-label="Band positions, live"></canvas>
+      <p class="note" id="laneKey"></p>
+      <p class="chartlab">Position against time: distance moved in cm. Analyte 1 and analyte 2 use the same colours as their bands above.</p>
+      <canvas id="pos" role="img" aria-label="Distance moved against time, live"></canvas>
+      <p class="msg" id="jouleMsg"></p>
+      <div class="readouts">
+        <div><b id="rRs">–</b><span>resolution, analytes 1 and 2</span></div>
+        <div><b id="rDT">–</b><span>heating rise (°C)</span></div>
+        <div><b id="rOk">–</b><span>checks passed</span></div>
+        <div><b id="rLen">–</b><span>run time</span></div>
+      </div>
+    </div>
+
+    <div class="card" id="resultcard">
+      <h3>7. Checks and result</h3>
+      <ul class="sst" id="sst" aria-label="Checks"></ul>
+      <p class="quant" id="verdict"></p>
+      <h3>Band table</h3>
+      <div class="tblwrap">
+        <table class="tbl">
+          <thead><tr><th>Analyte</th><th>Charge z</th><th>Mobility µ (cm²/V·s)</th><th>Speed (mm/min)</th><th>Band width (mm)</th><th>Result</th></tr></thead>
+          <tbody id="obsBody"></tbody>
+        </table>
+      </div>
+      <p class="note">Speed is signed: positive means toward the detector (capillary) or toward the opposite electrode (gel).</p>
+    </div>
+
+    <div class="card wide" id="modelcard">
+      <h3>Model used</h3>
+      <ul class="plain">
+        <li><b>Charge:</b> base z = 1 ÷ [1 + 10<sup>(pH − pKa)</sup>]; acid z = −1 ÷ [1 + 10<sup>(pKa − pH)</sup>]. The pKa values are teaching values.</li>
+        <li><b>Mobility:</b> µ = z × 3.0 × 10⁻⁴ ÷ size × 1 ÷ (1 + I ÷ 250), with I the ionic strength in mM.</li>
+        <li><b>Gel retardation:</b> µ<sub>gel</sub> = µ × exp(−0.03 × gel % × size). A gel has no electro-osmotic flow in this model.</li>
+        <li><b>Electro-osmotic flow (CZE):</b> µ<sub>eof</sub> = 6.0 × 10⁻⁴ × clamp[(pH − 2) ÷ 6, 0, 1].</li>
+        <li><b>Field:</b> gel E = V ÷ 10 cm; capillary E = kV × 1000 ÷ 50 cm. Speed v = (µ + µ<sub>eof</sub>) × E, so µ = v ÷ E.</li>
+        <li><b>Distance and arrival:</b> gel distance d = |v| × t; capillary arrival time t = 40 cm ÷ v, with the detector at 40 cm.</li>
+        <li><b>Band width:</b> σ = √(0.05² + 2Dt) in cm, with D = 1 × 10⁻⁵ cm²/s. The width is multiplied by 1.5 when heating is above 10 °C. The band table shows the full band width as about 4σ, in mm.</li>
+        <li><b>Joule heating:</b> gel ΔT = 8 × V × I ÷ 1000, with I = ionic × V × 0.0012 mA; capillary ΔT = 1.5 × 10⁻⁶ × E² × ionic.</li>
+        <li><b>Resolution:</b> Rs = |x<sub>1</sub> − x<sub>2</sub>| ÷ [2(σ<sub>1</sub> + σ<sub>2</sub>)], with x as distance (gel) or as arrival time (capillary).</li>
+      </ul>
+      <p class="note">This page is a teaching model. The constants and pKa values are chosen to show the trends, and they are not measured data for any drug, protein or buffer.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="whath">
+  <h2 id="whath">What the numbers mean</h2>
+  <div class="rev">
+    <ul class="plain">
+      <li><b>pH</b> sets the charge. Below a base's pKa it is protonated (+); above an acid's pKa it is deprotonated (−). Near the pKa, small pH changes move the charge a lot.</li>
+      <li><b>Mobility</b> is the speed per unit field. Bigger, more highly charged compounds move slower, and gel slows everything further.</li>
+      <li><b>Resolution</b> compares how far apart two bands are with how wide they are. 1.5 or more means the bands are baseline separated.</li>
+      <li><b>Joule heating</b> warms the run. Heat widens bands and changes the buffer, so a hot run loses resolution even when the pH is right.</li>
+    </ul>
+  </div>
+</section>
+
+<section aria-labelledby="valh">
+  <h2 id="valh">Checking a run: system checks</h2>
+  <div class="tblwrap">
+    <table class="vtable">
+      <thead><tr><th>Check</th><th>What is checked here</th><th>Teaching limit used</th></tr></thead>
+      <tbody>
+        <tr><td>Resolution</td><td>Separation of analytes 1 and 2</td><td>Rs at least 1.5</td></tr>
+        <tr><td>Heating</td><td>Joule heating rise during the run</td><td>Below 10 °C</td></tr>
+        <tr><td>Field</td><td>Field strength for the method</td><td>Gel at most 20 V/cm; capillary at most 500 V/cm</td></tr>
+        <tr><td>Arrival</td><td>Every band stays on the gel or reaches the detector in the run</td><td>Within the run time</td></tr>
+        <tr><td>Charge</td><td>Every analyte charged at this pH</td><td>|z| at least 0.5</td></tr>
+        <tr><td>Buffer</td><td>Buffer prepared and blank run at these settings</td><td>Run this session</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">These limits are teaching limits for this lab, not values quoted from a pharmacopoeia. Your method and SOP set the real criteria.</p>
+</section>
+
+<section aria-labelledby="advh">
+  <h2 id="advh">Advantages and limitations</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Advantages</h3>
+      <ul class="plain">
+        <li>Very high resolution for charged compounds and proteins.</li>
+        <li>Capillary runs are fast and need only nanolitres of sample.</li>
+        <li>pH and buffer are easy to change, so methods are flexible.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Limitations</h3>
+      <ul class="plain">
+        <li>Neutral compounds do not separate by charge in gel; in CZE they move only with the flow.</li>
+        <li>High voltage heats the run and broadens bands.</li>
+        <li>Small capillary volumes make detection less sensitive than HPLC.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="useh">
+  <h2 id="useh">Where it is used</h2>
+  <p>Purity and related-substance checks of charged drugs, chiral separations with a selector in the buffer, protein and peptide profiles in biologics, and checking plant extracts for charged constituents such as alkaloids and acids.</p>
+</section>
+
+<section aria-labelledby="revh">
+  <h2 id="revh">Quick revision</h2>
+  <ul class="plain">
+    <li>Charge follows pH through pKa: bases are + below pKa, acids are − above pKa.</li>
+    <li>Mobility µ = v ÷ E. Speed = mobility × field.</li>
+    <li>CZE: electro-osmotic flow moves everything toward the detector, so neutral compounds are also seen.</li>
+    <li>Heating above about 10 °C widens bands. Keep the field moderate and check the run.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="vivah">
+  <h2 id="vivah">Viva questions</h2>
+  <div class="exam-two">
+    <div>
+      <p><b>What does the pH do in electrophoresis?</b><br>It sets the charge of each ionisable compound through its pKa, so it sets the mobility.</p>
+      <p><b>What is mobility and how is it found?</b><br>Mobility is the speed divided by the field strength, µ = v ÷ E, in cm² per V per second.</p>
+      <p><b>Why does high voltage hurt the run?</b><br>It raises Joule heating. Heat widens bands and changes the buffer, so resolution falls.</p>
+    </div>
+    <div>
+      <p><b>How does CZE see a neutral compound?</b><br>The electro-osmotic flow carries it to the detector, but it is not separated by charge.</p>
+      <p><b>What does a resolution of 1.5 mean?</b><br>The two bands are baseline separated, so each can be read on its own.</p>
+      <p><b>Why is a blank run needed?</b><br>It shows the buffer and set-up give a clean baseline before the sample is run.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="selfh">
+  <h2 id="selfh">Self-test</h2>
+  <div id="quiz"></div>
+  <p class="score" id="score" aria-live="polite"></p>
+</section>
+</main>
+
+<footer class="vl-foot">
+  <div class="vl-foot-in">
+    <a class="vl-id" href="index.html" aria-label="RxLife4 home"><img src="assets/img/logo-hd.webp" alt="RxLife4" width="141" height="40"></a>
+    <p class="vl-foot-name">RxLife4</p>
+    <ul class="vl-foot-links" aria-label="Footer links">
+      <li><a href="https://rxlife4withshaaz-glitch.github.io/rxlife4/">Website: rxlife4withshaaz-glitch.github.io/rxlife4</a></li>
+      <li><a href="https://www.instagram.com/rxlife4/" target="_blank" rel="noopener">Instagram @rxlife4</a></li>
+    </ul>
+    <p class="vl-foot-by">Prepared by RxLife4. For exam study only.</p>
+  </div>
+</footer>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function clamp(x,a,b){return Math.min(b,Math.max(a,x))}
+function f(x,d){return (typeof x==='number'&&isFinite(x))?x.toFixed(d):'–'}
+function toNum(s){var t=String(s==null?'':s).trim().replace(',','.');if(t==='')return NaN;var n=Number(t);return isFinite(n)?n:NaN}
+function seeded(n){var x=Math.sin(n*12.9898+78.233)*43758.5453;return x-Math.floor(x)}
+function setMsg(id,text,cls){var el=$(id);if(!el)return;el.textContent=text;el.className='msg'+(cls?' '+cls:'')}
+var warned={};
+function guard(name,fn){return function(){try{return fn.apply(this,arguments)}catch(e){if(!warned[name]){warned[name]=true;console.warn(name+': '+(e&&e.message))}}}}
+function cs(name){return getComputedStyle(document.documentElement).getPropertyValue(name).trim()||'#888'}
+function prep(cv){var dpr=window.devicePixelRatio||1;var w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return null;cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);var g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);return {g:g,w:w,h:h}}
+function niceStep(range,n){var raw=range/n,p=Math.pow(10,Math.floor(Math.log10(raw))),m=raw/p;var s=m<1.5?1:m<3?2:m<7?5:10;return s*p}
+function ticksOf(a,b,n){var st=niceStep(b-a,n),out=[];for(var v=Math.ceil(a/st)*st;v<=b+1e-9;v+=st){out.push(Math.round(v*1e6)/1e6)}return out}
+var SCF_KEY='rxlife4.scfExtract';
+function parseSCF(){
+  try{
+    var raw=localStorage.getItem(SCF_KEY);if(!raw)return null;
+    var o=JSON.parse(raw);if(!o||o.v!==1)return null;
+    var ex=Number(o.extractMg),cf=Number(o.caffeineMg);
+    if(!(ex>0)||!(cf>=0)||cf>ex)return null;
+    return {extractMg:ex,caffeineMg:cf,savedAt:String(o.savedAt||'').slice(0,40)};
+  }catch(e){return null}
+}
+function buildQuiz(items){
+  var host=$('quiz');if(!host)return;
+  host.innerHTML=items.map(function(q,i){
+    return '<div class="q" data-q="'+i+'"><p>'+(i+1)+'. '+esc(q.q)+'</p>'+q.o.map(function(o,j){return '<button type="button" class="opt" data-q="'+i+'" data-o="'+j+'">'+esc(o)+'</button>'}).join('')+'<p class="why" hidden></p></div>';
+  }).join('');
+  var right=0,answered=0;
+  host.addEventListener('click',function(ev){
+    var b=ev.target.closest?ev.target.closest('.opt'):null;if(!b)return;
+    var qi=+b.getAttribute('data-q'),oi=+b.getAttribute('data-o');
+    var card=host.querySelector('.q[data-q="'+qi+'"]');
+    if(!card||card.getAttribute('data-done'))return;
+    card.setAttribute('data-done','1');answered++;
+    var it=items[qi],ok=oi===it.a;if(ok)right++;
+    var btns=card.querySelectorAll('.opt');
+    for(var k=0;k<btns.length;k++){btns[k].disabled=true;if(+btns[k].getAttribute('data-o')===it.a)btns[k].classList.add('right')}
+    if(!ok)b.classList.add('wrong');
+    var why=card.querySelector('.why');why.hidden=false;why.textContent=(ok?'Right. ':'Not quite. ')+it.why;
+    setMsg('score','');
+    var sc=$('score');if(sc)sc.textContent='Score: '+right+' of '+items.length+' correct'+(answered===items.length?'. Well done, read the explanations above.':'.');
+  });
+}
+function setMode(m){
+  document.body.setAttribute('data-mode',m);
+  $('mx-explain').setAttribute('aria-pressed',String(m==='explain'));
+  $('mx-lab').setAttribute('aria-pressed',String(m==='lab'));
+  if(window.__paint)window.__paint();
+}
+
+// Electrophoresis lab. Teaching simulation: the pKa values, relative sizes and constants are
+// teaching values chosen to show trends. They are not measured data for any drug or protein.
+var PRESETS = {
+  alk: {name: 'Basic alkaloid pair', tag: 'teaching pKa and sizes', an: [
+    {name: 'Alkaloid 1', type: 'base', pka: 8.5, size: 1.0},
+    {name: 'Alkaloid 2', type: 'base', pka: 9.3, size: 1.3}]},
+  phen: {name: 'Phenolic acids with a neutral xanthine', tag: 'teaching pKa and sizes', an: [
+    {name: 'Phenolic acid 1', type: 'acid', pka: 4.3, size: 1.0},
+    {name: 'Phenolic acid 2', type: 'acid', pka: 8.5, size: 1.1},
+    {name: 'Xanthine', type: 'base', pka: 0.6, size: 1.0}]},
+  prot: {name: 'Protein-like set', tag: 'teaching pKa and sizes', an: [
+    {name: 'Acidic protein', type: 'acid', pka: 3.8, size: 1.8},
+    {name: 'Basic protein 1', type: 'base', pka: 6.9, size: 2.4},
+    {name: 'Basic protein 2', type: 'base', pka: 9.6, size: 2.9}]}
+};
+var NOTES = {
+  alk: 'Two basic alkaloids with teaching pKa values of 8.5 and 9.3. Well below those pKa values both are protonated, so both carry a positive charge and move toward the cathode.',
+  phen: 'Two phenolic acids (pKa 4.3 and 8.5) and a xanthine with a base pKa of 0.6. Near neutral pH the xanthine carries almost no charge, so it will not separate by charge. Load a coffee SCF extract in card 4 to use this set.',
+  prot: 'A protein-like set: one acid (pKa 3.8) and two bases (pKa 6.9 and 9.6). Larger relative sizes slow the gel more.',
+  custom: 'Your two analytes from card 5. Charge, mobility and the checks are worked out from their pKa and relative size.'
+};
+var PARTS = [
+  {t: 'Buffer', d: 'The buffer sets the pH and the ionic strength. The pH decides the charge of each compound through its pKa. More ionic strength carries more current, so it heats the run and slows the ions a little. Prepare the buffer and run a blank before the sample.'},
+  {t: 'Sample', d: 'Load the sample as a narrow plug or spot. A wide plug makes wide bands, and wide bands overlap even when the compounds are different.'},
+  {t: 'Field and time', d: 'A voltage in a gel, or kV in a capillary, sets the field in volts per centimetre. The run time sets how far a band can travel. A high field heats the run.'},
+  {t: 'Migration', d: 'Each analyte moves at a speed v. Mobility is µ = v ÷ E, so speed is mobility times field. In capillary zone electrophoresis the electro-osmotic flow moves the whole buffer toward the detector, so even neutral compounds reach it.'},
+  {t: 'Detection and band width', d: 'Bands widen with time (diffusion) and with heat. In a gel, a band that runs past the end is lost. In a capillary, a band must reach the detector, 40 cm along, before the run ends.'},
+  {t: 'Judge', d: 'Check resolution (1.5 or more), heating (below 10 °C), the field limit, arrival, charge at this pH, and the buffer check. Read the bands only when all six pass.'}
+];
+var STATE = {key: 'alk', custom: null, meth: 'cze', pH: 7.4, ion: 50, volt: 100, gel: 10, kv: 15, min: 20, prepped: false, anim: null};
+var PART = 0;
+var MU0 = 3.0e-4, MU_EOF = 6.0e-4, DIFF = 1.0e-5, SIG0 = 0.05, GEL_CM = 10, CAP_CM = 50, DET_CM = 40;
+
+function active() { return STATE.key === 'custom' ? STATE.custom : PRESETS[STATE.key]; }
+function nameList(rows) { return rows.map(function (r) { return r.a.name; }).join(', '); }
+// charge of a base or acid at this pH (Henderson-Hasselbalch, teaching form)
+function chargeOf(a, pH) {
+  return a.type === 'base' ? 1 / (1 + Math.pow(10, pH - a.pka)) : -1 / (1 + Math.pow(10, a.pka - pH));
+}
+function fieldOf() { return STATE.meth === 'gel' ? STATE.volt / 10 : STATE.kv * 1000 / CAP_CM; }
+function heatOf() {
+  if (STATE.meth === 'gel') {
+    var I = STATE.ion * STATE.volt * 0.0012;
+    return 8 * STATE.volt * I / 1000;
+  }
+  var E = fieldOf();
+  return 1.5e-6 * E * E * STATE.ion;
+}
+// position along the gel (cm moved) or along the capillary (cm from inlet) at time tS (seconds)
+function posAt(r, tS, cze) {
+  return cze ? clamp(r.v * tS, 0, CAP_CM) : Math.min(Math.abs(r.v) * tS, GEL_CM);
+}
+function calc() {
+  var act = active(), cze = STATE.meth === 'cze', E = fieldOf(), runS = STATE.min * 60;
+  var dT = heatOf(), hot = dT > 10, sigMul = hot ? 1.5 : 1;
+  var ionF = 1 / (1 + STATE.ion / 250);
+  var eof = cze ? MU_EOF * clamp((STATE.pH - 2) / 6, 0, 1) : 0;
+  var rows = act.an.map(function (a) {
+    var z = chargeOf(a, STATE.pH);
+    var muEp = z * MU0 / a.size * ionF;
+    var mu = cze ? muEp + eof : muEp * Math.exp(-0.03 * STATE.gel * a.size);
+    var v = mu * E;
+    var tArr = (cze && v > 0) ? DET_CM / v : Infinity;
+    var detected = cze ? (v > 0 && tArr <= runS) : true;
+    var tUse = (cze && detected) ? tArr : runS;
+    var sig = Math.sqrt(SIG0 * SIG0 + 2 * DIFF * tUse) * sigMul;
+    var r = {a: a, z: z, mu: mu, v: v, tArr: tArr, detected: detected,
+      dist: Math.abs(v) * runS, sig: sig, sigT: v ? sig / Math.abs(v) : Infinity};
+    r.ok = cze ? detected : r.dist <= GEL_CM;
+    return r;
+  });
+  var r1 = rows[0], r2 = rows[1], rs = 0;
+  if (cze) {
+    if (r1.detected && r2.detected) rs = Math.abs(r1.tArr - r2.tArr) / (2 * (r1.sigT + r2.sigT));
+  } else {
+    rs = Math.abs(r1.dist - r2.dist) / (2 * (r1.sig + r2.sig));
+  }
+  return {act: act, cze: cze, rows: rows, E: E, runS: runS, dT: dT, hot: hot, rs: rs};
+}
+
+// ---------- drawing ----------
+function drawLanes(c, frac) {
+  var p = prep($('lanes'));
+  if (!p) return;
+  var g = p.g, w = p.w, h = p.h, ink = cs('--mut'), grid = cs('--grid');
+  var colA = cs('--accent'), colB = cs('--chart'), i;
+  g.font = '12px system-ui, sans-serif';
+  g.lineWidth = 1;
+  if (c.cze) {
+    var L = 14, R = 14, span = w - L - R, yc = h / 2 - 6;
+    var X = function (cm) { return L + cm / CAP_CM * span; };
+    g.fillStyle = grid; g.fillRect(X(0), yc - 10, span, 20);
+    g.strokeStyle = ink; g.strokeRect(X(0), yc - 10, span, 20);
+    g.setLineDash([4, 3]); g.strokeStyle = cs('--warn'); g.beginPath();
+    g.moveTo(X(DET_CM), yc - 34); g.lineTo(X(DET_CM), yc + 34); g.stroke(); g.setLineDash([]);
+    g.fillStyle = ink; g.textBaseline = 'alphabetic';
+    g.textAlign = 'left'; g.fillText('inlet', X(0), yc - 16);
+    g.textAlign = 'center'; g.fillText('detector (40 cm)', X(DET_CM), yc - 38);
+    // show the capillary at the moment the slower detected band reaches the detector,
+    // so the bands spread out visibly and the picture changes with pH, kV and the buffer
+    var tView = 0;
+    c.rows.forEach(function (r) { if (r.detected && r.tArr > tView) tView = r.tArr; });
+    if (!tView) tView = c.runS;
+    c.rows.forEach(function (r, k) {
+      var x = X(posAt(r, frac * tView, true)), y = yc + (k === 0 ? -4 : 4);
+      var rad = clamp(r.sig * span / CAP_CM * 2.5, 3, 16);
+      g.globalAlpha = 0.85; g.fillStyle = k === 0 ? colA : colB;
+      g.beginPath(); g.arc(x, y, rad, 0, Math.PI * 2); g.fill(); g.globalAlpha = 1;
+    });
+  } else {
+    var T = 26, B = h - 34, gl = 30, gr = w - 30, gw = gr - gl, lanes = 3, lw = gw / lanes;
+    var Y = function (cm) { return T + cm / GEL_CM * (B - T); };
+    g.fillStyle = grid; g.fillRect(gl, T, gw, B - T);
+    g.strokeStyle = ink; g.strokeRect(gl, T, gw, B - T);
+    g.fillStyle = ink;
+    for (i = 0; i < lanes; i++) g.fillRect(gl + i * lw + lw * 0.2, T - 5, lw * 0.6, 5);
+    g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.fillText('wells', gl, T - 9);
+    g.textAlign = 'right'; g.fillText('gel end', gr, B + 12);
+    var labs = ['analyte 1', 'analyte 2', 'mixture'];
+    g.textAlign = 'center';
+    for (i = 0; i < lanes; i++) g.fillText(labs[i], gl + (i + 0.5) * lw, h - 8);
+    c.rows.forEach(function (r, k) {
+      var y = Y(posAt(r, frac * c.runS, false));
+      var th = clamp(r.sig / GEL_CM * (B - T) * 4, 3, 14);
+      var where = k === 0 ? [0, 2] : [1, 2];
+      g.globalAlpha = 0.85; g.fillStyle = k === 0 ? colA : colB;
+      where.forEach(function (li) { g.fillRect(gl + li * lw + lw * 0.2, y - th / 2, lw * 0.6, th); });
+      g.globalAlpha = 1;
+    });
+  }
+}
+function drawPos(c, frac) {
+  var p = prep($('pos'));
+  if (!p) return;
+  var g = p.g, w = p.w, h = p.h, L = 44, R = 12, T = 12, B = 28;
+  var ink = cs('--mut'), grid = cs('--grid');
+  var lim = c.cze ? CAP_CM : GEL_CM, tmax = STATE.min;
+  var X = function (t) { return L + t / tmax * (w - L - R); };
+  var Y = function (d) { return T + d / lim * (h - T - B); };
+  g.font = '11px system-ui, sans-serif';
+  g.lineWidth = 1;
+  ticksOf(0, tmax, 4).forEach(function (t) {
+    var x = X(t);
+    g.strokeStyle = grid; g.beginPath(); g.moveTo(x, T); g.lineTo(x, h - B); g.stroke();
+    g.fillStyle = ink; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillText(String(t), x, h - B + 14);
+  });
+  ticksOf(0, lim, 4).forEach(function (d) {
+    var y = Y(d);
+    g.strokeStyle = grid; g.beginPath(); g.moveTo(L, y); g.lineTo(w - R, y); g.stroke();
+    g.fillStyle = ink; g.textAlign = 'right'; g.textBaseline = 'middle'; g.fillText(String(d), L - 5, y);
+  });
+  g.strokeStyle = ink; g.beginPath(); g.moveTo(L, T); g.lineTo(L, h - B); g.lineTo(w - R, h - B); g.stroke();
+  var lineY = Y(c.cze ? DET_CM : GEL_CM);
+  g.setLineDash([4, 3]); g.strokeStyle = cs('--warn'); g.beginPath();
+  g.moveTo(L, lineY); g.lineTo(w - R, lineY); g.stroke(); g.setLineDash([]);
+  g.fillStyle = ink; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  g.fillText(c.cze ? 'detector, 40 cm' : 'gel end, 10 cm', L + 4, lineY - 4);
+  g.textAlign = 'center'; g.fillText('time (min)', (L + w - R) / 2, h - 4);
+  g.save(); g.translate(12, (T + h - B) / 2); g.rotate(-Math.PI / 2); g.textAlign = 'center';
+  g.fillText(c.cze ? 'cm from inlet' : 'distance moved, cm', 0, 0); g.restore();
+  c.rows.forEach(function (r, k) {
+    var col = k === 0 ? cs('--accent') : cs('--chart'), s, tS, x, y;
+    g.strokeStyle = col; g.lineWidth = 2; g.beginPath();
+    for (s = 0; s <= 60; s++) {
+      tS = c.runS * s / 60;
+      x = X(tS / 60); y = Y(posAt(r, tS, c.cze));
+      if (s) g.lineTo(x, y); else g.moveTo(x, y);
+    }
+    g.stroke(); g.lineWidth = 1;
+    g.fillStyle = col; g.beginPath();
+    g.arc(X(frac * tmax), Y(posAt(r, frac * c.runS, c.cze)), 4.5, 0, Math.PI * 2); g.fill();
+  });
+}
+
+// ---------- readouts, checks, table ----------
+function writeReads(c) {
+  var r0 = c.rows[0];
+  $('rField').textContent = f(c.E, c.cze ? 0 : 1) + ' V/cm';
+  $('rMu').textContent = f(r0.mu * 1e4, 2) + ' × 10⁻⁴';
+  $('rZ').textContent = f(r0.z, 2);
+  if (c.cze) $('rTime').textContent = r0.detected ? 'Detected at ' + f(r0.tArr / 60, 1) + ' min' : 'Not detected';
+  else $('rTime').textContent = r0.dist > GEL_CM ? 'Ran off the gel' : 'Moved ' + f(r0.dist, 2) + ' cm';
+  $('rRs').textContent = f(c.rs, 2);
+  $('rDT').textContent = f(c.dT, 1);
+  $('rLen').textContent = f(STATE.min, 0) + ' min';
+}
+function writeHeat(c) {
+  setMsg('jouleMsg', c.hot
+    ? 'Joule heating is about ' + f(c.dT, 1) + ' °C, above 10 °C. Bands will widen and resolution falls. Lower the voltage or kV, or the ionic strength.'
+    : 'Joule heating is about ' + f(c.dT, 1) + ' °C, within the 10 °C limit.', c.hot ? 'warn' : 'ok');
+}
+function checkItems(c) {
+  var cze = c.cze, items = [];
+  var bad = c.rows.filter(function (r) { return !r.ok; });
+  var weak = c.rows.filter(function (r) { return Math.abs(r.z) < 0.5; });
+  var fLim = cze ? 500 : 20;
+  items.push({k: 'resolution', ok: c.rs >= 1.5,
+    t: 'Resolution between analyte 1 and 2: ' + f(c.rs, 2) + '. At least 1.5 is needed.'});
+  items.push({k: 'heating', ok: c.dT < 10,
+    t: 'Joule heating about ' + f(c.dT, 1) + ' °C. Keep it below 10 °C.'});
+  items.push({k: 'field', ok: c.E <= fLim,
+    t: 'Field ' + f(c.E, 0) + ' V/cm. Teaching limit for this method: ' + fLim + ' V/cm.'});
+  items.push({k: 'arrival', ok: bad.length === 0,
+    t: bad.length
+      ? nameList(bad) + (cze ? ' did not reach the detector in the run time.' : ' ran off the gel. Shorten the run or lower the field.')
+      : (cze ? 'Every analyte reaches the detector within the run time.' : 'Every band stays on the gel.')});
+  items.push({k: 'charge', ok: weak.length === 0,
+    t: weak.length
+      ? nameList(weak) + ' has almost no charge at this pH, so it will not separate by charge.'
+      : 'Every analyte is charged at this pH (size of charge at least 0.5).'});
+  items.push({k: 'buffer', ok: STATE.prepped,
+    t: STATE.prepped ? 'Buffer prepared and blank run done at these settings.' : 'Prepare the buffer and blank run in card 2 after any change.'});
+  return items;
+}
+function writeChecks(c) {
+  var items = checkItems(c), passed = items.filter(function (it) { return it.ok; }).length;
+  $('sst').innerHTML = items.map(function (it) {
+    return '<li class="' + (it.ok ? 'pass' : 'fail') + '"><b>' + (it.ok ? 'Pass.' : 'Fail.') + '</b> ' + esc(it.t) + '</li>';
+  }).join('');
+  var fails = items.filter(function (it) { return !it.ok; });
+  $('verdict').textContent = !fails.length
+    ? 'PASS. The bands are resolved, the run is cool, and each analyte moves as its charge predicts. Real limits come from your own method.'
+    : 'Not valid yet. Still to fix: ' + fails.map(function (it) { return it.k; }).join(', ') + '.';
+  $('rOk').textContent = passed + ' of ' + items.length;
+  $('rRs').setAttribute('data-ok', String(c.rs >= 1.5));
+}
+function writeTable(c) {
+  $('obsBody').innerHTML = c.rows.map(function (r) {
+    var res, good;
+    if (c.cze) {
+      if (!r.detected) { res = 'Not detected in the run'; good = false; }
+      else if (Math.abs(r.z) < 0.5) { res = 'Reaches detector by flow only (neutral)'; good = false; }
+      else { res = 'Detected at ' + f(r.tArr / 60, 1) + ' min'; good = true; }
+    } else if (r.dist > GEL_CM) { res = 'Ran off the gel'; good = false; }
+    else if (Math.abs(r.z) < 0.5) { res = 'Neutral: does not move by charge'; good = false; }
+    else { res = 'On gel, moved ' + f(r.dist, 2) + ' cm'; good = true; }
+    return '<tr><td>' + esc(r.a.name) + '</td><td>' + f(r.z, 2) + '</td><td>' + f(r.mu * 1e4, 2) +
+      ' × 10⁻⁴</td><td>' + f(r.v * 600, 2) + '</td><td>' + f(4 * r.sig * 10, 1) + '</td><td class="' +
+      (good ? 'ok' : 'no') + '">' + esc(res) + '</td></tr>';
+  }).join('');
+}
+
+// ---------- labels and controls ----------
+function labels() {
+  var act = active(), key = STATE.key, i, btns;
+  btns = document.querySelectorAll('[data-meth]');
+  for (i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', String(btns[i].getAttribute('data-meth') === STATE.meth));
+  btns = document.querySelectorAll('[data-preset]');
+  for (i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', String(btns[i].getAttribute('data-preset') === key));
+  $('presetNote').textContent = NOTES[key];
+  $('activeLbl').textContent = 'Active: ' + act.name + ' (' + act.tag + '). Analytes: ' +
+    act.an.map(function (a) { return a.name; }).join(', ') + '.';
+  $('gelField').style.display = STATE.meth === 'gel' ? '' : 'none';
+  $('czeField').style.display = STATE.meth === 'cze' ? '' : 'none';
+  $('laneKey').textContent = STATE.meth === 'gel'
+    ? 'Gel lanes from left: analyte 1 alone, analyte 2 alone, then both together. Bands start at the wells (top) and move down.'
+    : 'Capillary from inlet (left) to detector (dashed line). Bands are shown at the moment the slower one reaches the detector, so a change in kV shows in the timing on the position graph rather than in the spacing here. Analyte 1 is drawn above the bar, analyte 2 below it.';
+}
+function readInputs() {
+  STATE.pH = Number($('pHIn').value);
+  STATE.ion = Number($('ionIn').value);
+  STATE.volt = Number($('voltIn').value);
+  STATE.gel = Number($('gelIn').value);
+  STATE.kv = Number($('kvIn').value);
+  STATE.min = Number($('timeIn').value);
+  $('pHOut').textContent = f(STATE.pH, 1);
+  $('ionOut').textContent = STATE.ion + ' mM';
+  $('voltOut').textContent = STATE.volt + ' V';
+  $('gelOut').textContent = STATE.gel + ' %';
+  $('kvOut').textContent = STATE.kv + ' kV';
+  $('timeOut').textContent = STATE.min + ' min';
+}
+function paintRaw() {
+  readInputs();
+  labels();
+  var frac = STATE.anim === null ? 1 : STATE.anim;
+  var c = calc();
+  drawLanes(c, frac);
+  drawPos(c, frac);
+  writeReads(c);
+  writeHeat(c);
+  writeChecks(c);
+  writeTable(c);
+}
+var paint = guard('electrophoresis paint', paintRaw);
+window.__paint = paint;
+
+function setPreset(key) {
+  if (key === 'custom' && !STATE.custom) {
+    setMsg('cmsg', 'Type your two analytes in card 5 and press Use my analytes first.', 'warn');
+    return;
+  }
+  STATE.key = key;
+  paint();
+}
+// any change to buffer pH, ionic strength or method means the buffer must be made again
+function bufferChanged() {
+  if (!STATE.prepped) return;
+  STATE.prepped = false;
+  setMsg('prepMsg', 'Buffer settings changed. Prepare the buffer and blank run again before you read the bands.', 'warn');
+}
+var runTok = 0;
+function startRun() {
+  var tok = ++runTok, t0 = null, DUR = 4000;
+  setMsg('runMsg', 'Running: the bands are moving.', 'ok');
+  function step(now) {
+    if (tok !== runTok) return;
+    if (t0 === null) t0 = now;
+    var p = Math.min(1, (now - t0) / DUR);
+    STATE.anim = p;
+    paint();
+    if (p < 1) requestAnimationFrame(step);
+    else {
+      STATE.anim = null;
+      paint();
+      setMsg('runMsg', 'Run finished. Read the checks before you use the bands.', 'ok');
+    }
+  }
+  requestAnimationFrame(step);
+}
+
+// ---------- explain section ----------
+function showPart(i) {
+  PART = clamp(i, 0, PARTS.length - 1);
+  var chips = document.querySelectorAll('#chips [data-i]');
+  for (var k = 0; k < chips.length; k++) chips[k].setAttribute('aria-pressed', String(k === PART));
+  $('bar').style.width = ((PART + 1) / PARTS.length * 100) + '%';
+  $('num').textContent = 'Step ' + (PART + 1) + ' of ' + PARTS.length;
+  $('ttl').textContent = PARTS[PART].t;
+  $('txt').textContent = PARTS[PART].d;
+  $('prev').disabled = PART === 0;
+  $('next').disabled = PART === PARTS.length - 1;
+}
+function buildChips() {
+  $('chips').innerHTML = PARTS.map(function (p, i) {
+    return '<button class="chip" type="button" data-i="' + i + '" aria-pressed="false">' + esc(p.t) + '</button>';
+  }).join('');
+}
+
+// ---------- custom analytes ----------
+function readAnalyte(p) {
+  var name = ($(p + 'Name').value || '').trim().slice(0, 24);
+  var type = $(p + 'Type').value === 'acid' ? 'acid' : 'base';
+  var pka = toNum($(p + 'Pka').value), size = toNum($(p + 'Size').value);
+  if (!name) return 'Check the analyte: give it a name.';
+  if (!(pka >= 2 && pka <= 12)) return 'Check the analyte ' + name + ': pKa must be 2 to 12.';
+  if (!(size >= 0.5 && size <= 3)) return 'Check the analyte ' + name + ': relative size must be 0.5 to 3.';
+  return {name: name, type: type, pka: pka, size: size};
+}
+
+// ---------- start ----------
+buildChips();
+showPart(0);
+setMsg('runMsg', 'Press Run to watch the bands move for about four seconds.', '');
+buildQuiz([
+  {q: 'A basic alkaloid with a pKa of 8.5 sits in a buffer at pH 5. What is its charge?',
+   o: ['Positive, because it is protonated well below its pKa', 'Negative, because it is deprotonated', 'Zero at any pH', 'Positive only above its pKa'],
+   a: 0,
+   why: 'For a base, protonation rises as the pH falls below the pKa. At pH 5, about 3.5 units below 8.5, the base is almost fully positive.'},
+  {q: 'A band moves 0.002 cm/s in a field of 10 V/cm. What is its mobility?',
+   o: ['2 × 10⁻⁴ cm²/V·s', '2 × 10⁻² cm²/V·s', '0.02 cm/s', '5 × 10³ cm²/V·s'],
+   a: 0,
+   why: 'Mobility is speed divided by field: 0.002 ÷ 10 = 2 × 10⁻⁴ cm²/V·s.'},
+  {q: 'Why does strong Joule heating lower resolution?',
+   o: ['It changes the pH of the buffer to zero', 'It widens the bands so they overlap more', 'It stops the current', 'It makes every compound neutral'],
+   a: 1,
+   why: 'Heat widens the bands, so two bands close in position overlap. Keep the field moderate and the ionic strength low enough to stay below about 10 °C.'},
+  {q: 'In capillary zone electrophoresis, why does a neutral compound still reach the detector?',
+   o: ['It is carried by the electro-osmotic flow', 'It has a negative charge', 'It stays at the inlet', 'It is detected by the gel'],
+   a: 0,
+   why: 'The electro-osmotic flow moves the whole buffer. A neutral compound is carried along, but it is not separated by charge.'},
+  {q: 'A resolution of 1.5 between two peaks means what?',
+   o: ['The two bands are baseline separated', 'The bands overlap completely', 'The field is too high', 'The buffer is ready to use'],
+   a: 0,
+   why: 'A resolution of 1.5 or more means the bands are separated to the baseline, so each can be read on its own.'}
+]);
+
+$('mx-explain').addEventListener('click', function () { setMode('explain'); });
+$('mx-lab').addEventListener('click', function () { setMode('lab'); });
+$('chips').addEventListener('click', function (ev) {
+  var b = ev.target.closest ? ev.target.closest('[data-i]') : null;
+  if (b) showPart(+b.getAttribute('data-i'));
+});
+$('prev').addEventListener('click', function () { showPart(PART - 1); });
+$('next').addEventListener('click', function () { showPart(PART + 1); });
+
+['pHIn', 'ionIn'].forEach(function (id) {
+  $(id).addEventListener('input', function () { bufferChanged(); paint(); });
+});
+['voltIn', 'gelIn', 'kvIn', 'timeIn'].forEach(function (id) {
+  $(id).addEventListener('input', paint);
+});
+var mbtns = document.querySelectorAll('[data-meth]');
+for (var mi = 0; mi < mbtns.length; mi++) {
+  mbtns[mi].addEventListener('click', function () {
+    var m = this.getAttribute('data-meth');
+    if (m !== STATE.meth) { STATE.meth = m; bufferChanged(); }
+    paint();
+  });
+}
+var pbtns = document.querySelectorAll('[data-preset]');
+for (var pi = 0; pi < pbtns.length; pi++) {
+  pbtns[pi].addEventListener('click', function () { setPreset(this.getAttribute('data-preset')); });
+}
+$('prepBtn').addEventListener('click', function () {
+  STATE.prepped = true;
+  setMsg('prepMsg', 'Buffer made at pH ' + f(STATE.pH, 1) + ' and ' + STATE.ion + ' mM. The blank run is clean.', 'ok');
+  paint();
+});
+$('runBtn').addEventListener('click', startRun);
+$('useCustom').addEventListener('click', function () {
+  var a1 = readAnalyte('c1'), a2 = readAnalyte('c2');
+  var bad = typeof a1 === 'string' ? a1 : (typeof a2 === 'string' ? a2 : '');
+  if (bad) { setMsg('cmsg', bad, 'bad'); return; }
+  STATE.custom = {name: 'Your analytes', tag: 'typed by you', an: [a1, a2]};
+  setMsg('cmsg', 'Using your analytes: ' + a1.name + ' and ' + a2.name + '.', 'ok');
+  setPreset('custom');
+});
+$('clearCustom').addEventListener('click', function () {
+  STATE.custom = null;
+  setMsg('cmsg', 'Back to the presets.', 'ok');
+  setPreset('alk');
+});
+$('scfBtn').addEventListener('click', function () {
+  var s = parseSCF();
+  if (!s) {
+    $('scfInfo').textContent = 'No finished SCF run was found in this browser. Finish a coffee run on the SCF page first, then come back here.';
+    return;
+  }
+  STATE.key = 'phen';
+  $('scfInfo').textContent = 'Loaded SCF run' + (s.savedAt ? ' saved ' + s.savedAt : '') + ': ' +
+    f(s.extractMg, 0) + ' mg extract, ' + f(s.caffeineMg, 1) + ' mg caffeine. This lab uses a phenolic acid pattern with a near-neutral xanthine. A caffeine-type xanthine is almost neutral near pH 7, so it will not separate by charge here.';
+  paint();
+});
+
+paint();
+
+})();
+</script>
+</body>
+</html>

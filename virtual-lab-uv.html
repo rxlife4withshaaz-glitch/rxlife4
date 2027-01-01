@@ -1,0 +1,1139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="hyv-type" content="tool">
+<meta name="hyv-layout" content="document">
+<meta name="hyv-look" content="own">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UV-Visible Virtual Lab | RxLife4</title>
+<meta name="description" content="RxLife4 UV-Visible Virtual Lab: scan 200 to 800 nm, find the lambda max, build a Beer-Lambert calibration with standards and read an unknown, with live spectrum and calibration graphs.">
+<link rel="canonical" href="https://rxlife4withshaaz-glitch.github.io/rxlife4/virtual-lab-uv.html">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/img/favicon-48.png?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png?v=3">
+<link rel="shortcut icon" href="favicon.ico?v=3">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=3">
+<meta name="theme-color" content="#0B1F4B">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RxLife4">
+<meta property="og:url" content="https://rxlife4withshaaz-glitch.github.io/rxlife4/virtual-lab-uv.html">
+<meta property="og:title" content="UV-Visible Virtual Lab | RxLife4">
+<meta property="og:description" content="Scan a compound from 200 to 800 nm, find its lambda max, then build a calibration curve and read an unknown. Live graphs and validity checks.">
+<meta property="og:image" content="https://rxlife4withshaaz-glitch.github.io/rxlife4/assets/img/og-card.png?v=1">
+<meta property="og:image:alt" content="RxLife4 virtual lab">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="UV-Visible Virtual Lab | RxLife4">
+<meta name="twitter:description" content="Scan a compound from 200 to 800 nm, find its lambda max, then build a calibration curve and read an unknown. Live graphs and validity checks.">
+<meta name="twitter:image" content="https://rxlife4withshaaz-glitch.github.io/rxlife4/assets/img/og-card.png?v=1">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1F4B;--teal:#25E0C4;--cream:#F5EFE0;--line:#D7CFBA;--bg:#FBF8F0;--card:#FFFFFF;--ink:#0B1F4B;--mut:#4A5673;--grid:#E5DDC9;--chart:#0B1F4B;--warn:#8A4B00;--bad:#A3261C;--ok:#136B50;--soft:#EFE8D6;--accent:#0E7C6B}
+@media (prefers-color-scheme:dark){:root{--bg:#0D1830;--card:#14224A;--ink:#F5EFE0;--mut:#B9C2D9;--line:#2B3D6B;--grid:#2B3D6B;--chart:#F5EFE0;--warn:#FFB36B;--bad:#FF8A80;--ok:#6EE7B7;--soft:#1B2B57;--accent:#25E0C4}}
+:root[data-hyv-theme="dark"]{--bg:#0D1830;--card:#14224A;--ink:#F5EFE0;--mut:#B9C2D9;--line:#2B3D6B;--grid:#2B3D6B;--chart:#F5EFE0;--warn:#FFB36B;--bad:#FF8A80;--ok:#6EE7B7;--soft:#1B2B57;--accent:#25E0C4}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;-webkit-text-size-adjust:100%;overflow-x:hidden}
+img{max-width:100%;height:auto}
+main{max-width:1080px;margin:0 auto;padding:14px 14px 40px}
+h1{font-size:clamp(1.55rem,4.2vw,2.3rem);line-height:1.12;margin:.2em 0 .3em;color:var(--ink)}
+h2{font-size:clamp(1.2rem,3vw,1.5rem);margin:1.2em 0 .4em}
+h3{font-size:1.05rem;margin:.2em 0 .5em}
+p{margin:.45em 0}
+.eyebrow{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:.4em 0 0}
+.lead{font-size:1.02rem;color:var(--ink)}
+.note{font-size:.9rem;color:var(--mut)}
+.plain li{margin:.35em 0}
+[hidden]{display:none!important}
+/* brand bars */
+.vl-top{background:var(--navy);color:var(--cream)}
+.vl-top-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px}
+.vl-id{display:flex;align-items:center;gap:8px;color:var(--cream);text-decoration:none;font-weight:700}
+.vl-id img{height:32px;width:auto}
+.vl-back{color:var(--teal);text-decoration:none;font-size:.9rem;white-space:nowrap}
+.vl-switch{background:var(--soft);border-bottom:1px solid var(--line)}
+.vl-switch{display:flex;flex-wrap:wrap;gap:4px 6px;justify-content:center;padding:6px 10px}
+.vl-sw{font-size:.84rem;padding:4px 10px;border-radius:999px;color:var(--ink);text-decoration:none;border:1px solid var(--line)}
+.vl-sw[aria-current="page"]{background:var(--navy);color:var(--cream);border-color:var(--navy)}
+.vl-foot{border-top:1px solid var(--line);margin-top:28px;background:var(--card)}
+.vl-foot-in{max-width:1080px;margin:0 auto;padding:16px 14px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.vl-foot-name{font-weight:700}
+.vl-foot-links a{color:var(--accent);margin-left:10px}
+.vl-foot-by{font-size:.85rem;color:var(--mut);margin:0}
+/* modes */
+.modes{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.mode{font:inherit;font-weight:700;padding:9px 16px;border-radius:999px;border:2px solid var(--navy);background:transparent;color:var(--ink);cursor:pointer}
+.mode[aria-pressed="true"]{background:var(--navy);color:var(--cream);border-color:var(--navy)}
+:root[data-hyv-theme="dark"] .mode[aria-pressed="true"]{background:var(--teal);color:var(--navy);border-color:var(--teal)}
+/* explain */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{font:inherit;font-size:.82rem;padding:5px 9px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-current="step"]{background:var(--teal);color:var(--navy);border-color:var(--teal);font-weight:700}
+#diagram{width:100%;max-width:480px;min-width:540px;display:block;margin:0 auto;color:var(--ink)}
+.hscroll{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+#diagram .part rect{fill:var(--card);stroke:var(--navy);stroke-width:1.6}
+#diagram .part text{fill:var(--ink);font-size:13px;text-anchor:middle;font-family:inherit}
+#diagram .part{cursor:pointer}
+#diagram .part.on rect{fill:var(--teal);stroke:var(--navy)}
+#diagram .part.on text{fill:var(--navy);font-weight:700}
+#diagram .oven rect{fill:transparent;stroke-dasharray:5 4}
+#diagram .flow{fill:none;stroke:var(--mut);stroke-width:1.6}
+#diagram .waste{fill:var(--mut);font-size:12px;text-anchor:middle}
+.bar{height:6px;background:var(--soft);border-radius:4px;overflow:hidden;margin:10px 0 4px}
+.bar i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+.stepline{font-size:.85rem;color:var(--mut);margin:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.btn{font:inherit;font-weight:700;font-size:.95rem;padding:9px 15px;border-radius:10px;border:2px solid var(--navy);background:var(--card);color:var(--ink);cursor:pointer;min-height:44px}
+.btn.primary{background:var(--navy);color:var(--cream)}
+:root[data-hyv-theme="dark"] .btn.primary{background:var(--teal);color:var(--navy);border-color:var(--teal)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,.frame:focus-visible,.chip:focus-visible,.seg button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+/* lab */
+.lab-grid{display:grid;gap:14px;grid-template-columns:1fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+.card.wide{grid-column:1/-1}
+@media(min-width:900px){.lab-grid{grid-template-columns:1fr 1fr}.card.wide{grid-column:1/-1}}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.seg button{font:inherit;font-size:.88rem;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:40px}
+.seg button[aria-pressed="true"]{background:var(--navy);color:var(--cream);border-color:var(--navy)}
+:root[data-hyv-theme="dark"] .seg button[aria-pressed="true"]{background:var(--teal);color:var(--navy);border-color:var(--teal)}
+.fld{display:grid;gap:4px;margin:10px 0}
+.fld label,.fld .lbl{font-size:.92rem;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.fld output{font-weight:700;color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--teal);margin:4px 0}
+input[type=number],input[type=text],select{font:inherit;font-size:.95rem;padding:8px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:42px;width:100%;max-width:100%}
+.inline{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fgrid{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.fgrid .full{grid-column:1/-1}
+@media(max-width:380px){.fgrid{grid-template-columns:1fr}}
+.fgrid label{font-size:.85rem;display:grid;gap:3px;color:var(--mut)}
+.msg{font-size:.9rem;margin:8px 0;min-height:1.3em}
+.msg.warn{color:var(--warn)}
+.msg.bad{color:var(--bad);font-weight:700}
+.msg.ok{color:var(--ok)}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.tbl{border-collapse:collapse;width:100%;font-size:.88rem;min-width:420px}
+.tbl th,.tbl td{text-align:left;padding:6px 7px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-size:.8rem;color:var(--mut);font-weight:700}
+.tbl td.num{font-variant-numeric:tabular-nums}
+.sst{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
+.sst li{font-size:.9rem;padding:7px 10px;border-radius:9px;background:var(--soft)}
+.sst li b{font-weight:700}
+.sst li.pass{border-left:4px solid var(--ok)}
+.sst li.fail{border-left:4px solid var(--bad)}
+.chartlab{font-weight:700;font-size:.9rem;color:var(--accent);margin:0 0 4px}
+#chart{width:100%;height:260px;display:block;background:var(--bg);border-radius:10px;border:1px solid var(--line);touch-action:manipulation}
+.readouts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+@media(min-width:700px){.readouts{grid-template-columns:repeat(4,1fr)}}
+.readouts div{background:var(--soft);border-radius:10px;padding:8px 10px}
+.readouts b{display:block;font-size:1.05rem;font-variant-numeric:tabular-nums}
+.readouts span{font-size:.78rem;color:var(--mut)}
+.clist{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+.clist li{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:.9rem;padding:7px 9px;border:1px solid var(--line);border-radius:9px;flex-wrap:wrap}
+.clist button{font:inherit;font-size:.8rem;padding:5px 9px;border-radius:8px;border:1px solid var(--bad);background:transparent;color:var(--bad);cursor:pointer;min-height:34px}
+.tag{font-size:.74rem;padding:1px 7px;border-radius:999px;background:var(--soft);color:var(--mut)}
+.quant{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:.93rem}
+.scfbox{font-size:.9rem;background:var(--soft);border-radius:10px;padding:8px 10px;margin:8px 0}
+/* rig */
+#rig{width:100%;max-width:560px;min-width:520px;display:block;margin:6px auto;color:var(--ink)}
+#rig .frame{cursor:pointer}
+#rig .frame rect{fill:var(--bg);stroke:var(--navy);stroke-width:1.6;transition:fill .2s}
+#rig .frame:hover rect,#rig .frame:focus rect{fill:var(--soft)}
+#rig .frame.on rect{fill:var(--teal)}
+#rig .frame.trip rect{stroke:var(--bad);stroke-width:2.6}
+#rig .frame text{fill:var(--ink);font-size:11px;text-anchor:middle;pointer-events:none;font-family:inherit}
+#rig .frame .sub{font-size:9.5px;fill:var(--mut)}
+#rig .frame.on text{fill:var(--navy)}
+#rig .frame.on .sub{fill:var(--navy)}
+#rig .oven rect{fill:transparent;stroke:var(--mut);stroke-dasharray:5 4}
+#rig .oven text{fill:var(--mut)}
+#rig .pipe{fill:none;stroke:var(--mut);stroke-width:2.2}
+#rig .pipe.wet{stroke:var(--accent)}
+#rig.flowing .pipe.wet{stroke-dasharray:7 6;animation:flowd .7s linear infinite}
+@keyframes flowd{to{stroke-dashoffset:-13}}
+#rig #rigP{font-size:15px;font-weight:700;fill:var(--ink);text-anchor:middle}
+#rig #rigP.trip{fill:var(--bad)}
+#rig #rigS{font-size:10.5px;fill:var(--mut);text-anchor:middle}
+#rig .legend{font-size:10px;fill:var(--mut);text-anchor:middle}
+.rigpanel{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);margin:8px 0}
+.rigfig{max-width:240px;margin:4px 0 8px}
+.rigfig svg{width:100%;height:auto;display:block;color:var(--ink)}
+.rigfig .frame rect{fill:var(--teal);stroke:var(--navy)}
+.rigfig text{fill:var(--navy);font-size:11px;text-anchor:middle}
+.rigfig .sub{font-size:9.5px}
+.rigfig .oven rect{fill:transparent;stroke:var(--mut);stroke-dasharray:5 4}
+.rigfig .pipe{fill:none;stroke:var(--mut);stroke-width:2.2}
+.steps{padding-left:0;list-style:none;display:grid;gap:6px;margin:10px 0;counter-reset:st}
+.steps li{font-size:.92rem;padding:7px 10px 7px 38px;border-radius:9px;background:var(--soft);position:relative}
+.steps li::before{content:"";position:absolute;left:11px;top:10px;width:16px;height:16px;border-radius:50%;border:2px solid var(--mut);box-sizing:border-box}
+.steps li.done::before{background:var(--ok);border-color:var(--ok)}
+.steps li.doing::before{background:var(--teal);border-color:var(--teal)}
+.steps li.doing{font-weight:700}
+/* prose */
+.cards{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:760px){.cards{grid-template-columns:1fr 1fr}}
+.vtable{width:100%;border-collapse:collapse;font-size:.9rem}
+.vtable th,.vtable td{text-align:left;padding:6px 7px;border-bottom:1px solid var(--line);vertical-align:top}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.exam-two{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:760px){.exam-two{grid-template-columns:1fr 1fr}}
+#quiz .q{margin:12px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+#quiz .q p{font-weight:700;margin:0 0 6px}
+#quiz .opt{display:block;width:100%;text-align:left;font:inherit;font-size:.92rem;padding:8px 10px;margin:4px 0;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:40px}
+#quiz .opt.right{border-color:var(--ok);background:var(--soft)}
+#quiz .opt.wrong{border-color:var(--bad)}
+#quiz .why{font-size:.88rem;color:var(--mut);margin:4px 0 0}
+#score{font-weight:700}
+.vl-foot{}
+@media (prefers-reduced-motion:reduce){#rig.flowing .pipe.wet{animation:none}.bar i{transition:none}}
+
+body[data-mode="lab"] .explain-only{display:none}
+body[data-mode="explain"] .lab-only{display:none}
+.pb rect{fill:var(--card);stroke:var(--navy);stroke-width:1.6}
+.pb text{fill:var(--ink);font-size:13px;text-anchor:middle;font-family:inherit}
+.pb .s{font-size:11px;fill:var(--mut)}
+.pl{stroke:var(--mut);stroke-width:2;fill:none}
+.pb.on rect{fill:var(--teal)}
+.pb.on text{fill:var(--navy);font-weight:700}
+#pathsvg{width:100%;min-width:520px;max-width:600px;display:block;margin:0 auto;color:var(--ink)}
+#spec,#cal{width:100%;height:240px;display:block;background:var(--bg);border-radius:10px;border:1px solid var(--line);margin:4px 0}
+.tbl td.ok{color:var(--ok);font-weight:700}
+.tbl td.no{color:var(--bad);font-weight:700}
+.fgrid input{font:inherit}
+.fgrid label{font-size:.85rem;display:grid;gap:3px;color:var(--mut)}
+
+.chip[aria-pressed="true"]{background:var(--teal);color:var(--navy);border-color:var(--teal);font-weight:700}
+#pathsvg .pb{cursor:pointer}
+#spec,#cal{touch-action:pan-y}
+.uv-scan-note{font-size:.9rem;color:var(--mut);margin:6px 0 0}
+
+</style>
+</head>
+<body data-mode="explain">
+<div class="vl-top">
+  <div class="vl-top-in">
+    <a class="vl-id" href="index.html" aria-label="RxLife4, go to home"><img src="assets/img/logo-hd.webp" alt="RxLife4" width="141" height="40"><span>RxLife4</span></a>
+    <a class="vl-back" href="virtual-lab.html">&larr; Back to Virtual Lab</a>
+  </div>
+</div>
+<nav class="vl-switch" aria-label="Virtual Lab sections">
+  <a class="vl-sw" href="virtual-lab-sfe.html">Supercritical Fluid Extraction</a>
+  <a class="vl-sw" href="virtual-lab-soxhlet.html">Soxhlet and Large Scale Extractors</a>
+  <a class="vl-sw" href="virtual-lab-hplc.html">HPLC</a>
+  <a class="vl-sw" href="virtual-lab-hptlc.html">HPTLC</a>
+  <a class="vl-sw" href="virtual-lab-uv.html" aria-current="page">UV-Visible</a>
+  <a class="vl-sw" href="virtual-lab-ir.html">IR</a>
+  <a class="vl-sw" href="virtual-lab-electrophoresis.html">Electrophoresis</a>
+</nav>
+<main>
+<header>
+  <p class="eyebrow">B.Pharm · Pharmaceutical Analysis · Instrumental methods · Unit V</p>
+  <h1>UV-Visible Spectroscopy</h1>
+  <p class="lead">Scan a compound from 200 to 800 nm, find its λmax, then build a calibration line with standards and read an unknown from it. Each reading is checked against the usual 0.2 to 0.8 absorbance range before you trust it.</p>
+  <div class="modes" role="group" aria-label="Choose a mode">
+    <button class="mode" id="mx-explain" type="button" aria-pressed="true">Explain the parts</button>
+    <button class="mode" id="mx-lab" type="button" aria-pressed="false">Run it yourself</button>
+  </div>
+</header>
+
+<section class="rev" aria-label="Aim and principle">
+  <h2>Aim and principle</h2>
+  <p><b>Aim:</b> find the λmax of a compound, build a Beer–Lambert calibration curve, and find the concentration of an unknown inside the valid absorbance range.</p>
+  <p><b>Principle:</b> a molecule with conjugated or aromatic bonds absorbs UV or visible light at particular wavelengths. Absorbance is proportional to concentration, A = ε·b·c, so a plot of A against c is a straight line over a valid range. The unknown is read from that line.</p>
+  <p class="note">This is a teaching simulation built from the Beer–Lambert law. It is not measured data. The λmax and ε values are teaching values.</p>
+</section>
+
+<section id="explain" class="explain-only" aria-label="Parts of a UV-Visible spectrophotometer">
+  <h2>The parts, in light-path order</h2>
+  <p class="note">Tap a part, or use Next. The light leaves the lamp, is cut to one wavelength, passes the sample, then reaches the detector.</p>
+  <div class="hscroll">
+    <svg id="pathsvg" viewBox="0 0 560 110" role="img" aria-label="Light path: lamp, monochromator, cuvette, detector, readout">
+      <line class="pl" x1="98" y1="55" x2="118" y2="55"/>
+      <line class="pl" x1="198" y1="55" x2="218" y2="55"/>
+      <line class="pl" x1="298" y1="55" x2="318" y2="55"/>
+      <line class="pl" x1="398" y1="55" x2="418" y2="55"/>
+      <g class="pb" data-i="0"><rect x="6" y="30" width="92" height="50" rx="8"/><text x="52" y="52">Lamp</text><text class="s" x="52" y="68">D2 or W</text></g>
+      <g class="pb" data-i="1"><rect x="118" y="30" width="80" height="50" rx="8"/><text x="158" y="52">Monochromator</text></g>
+      <g class="pb" data-i="2"><rect x="218" y="30" width="80" height="50" rx="8"/><text x="258" y="52">Cuvette</text><text class="s" x="258" y="68">sample + blank</text></g>
+      <g class="pb" data-i="3"><rect x="318" y="30" width="80" height="50" rx="8"/><text x="358" y="52">Detector</text></g>
+      <g class="pb" data-i="4"><rect x="418" y="30" width="136" height="50" rx="8"/><text x="486" y="52">Readout</text><text class="s" x="486" y="68">A = log(I0/I)</text></g>
+    </svg>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Parts in order"></div>
+  <div class="bar"><i id="bar"></i></div>
+  <p class="stepline" id="num"></p>
+  <div id="text"><h3 id="ttl"></h3><p id="txt"></p></div>
+  <div class="row">
+    <button class="btn" type="button" id="prev">Previous</button>
+    <button class="btn primary" type="button" id="next">Next</button>
+  </div>
+</section>
+
+<section id="lab" class="lab-only" aria-labelledby="labh">
+  <h2 id="labh">Run it yourself</h2>
+  <p class="note">Change the wavelength, cuvette, sample or standards. The spectrum and the calibration line redraw at once. Press Start scan for a live sweep from 200 to 800 nm.</p>
+
+  <div class="lab-grid">
+    <div class="card" id="samplecard">
+      <h3>1. Pick the sample</h3>
+      <div class="seg" role="group" aria-label="Sample presets">
+        <button type="button" data-preset="caff" aria-pressed="true">Caffeine</button>
+        <button type="button" data-preset="caffco" aria-pressed="false">Caffeine + theobromine</button>
+      </div>
+      <p class="note" id="presetNote"></p>
+      <p class="scfbox" id="activeLbl"></p>
+      <h3>Where the unknown comes from</h3>
+      <div class="seg" role="group" aria-label="Sample source">
+        <button type="button" data-src="conc" aria-pressed="true">Made-up solution</button>
+        <button type="button" data-src="prep" aria-pressed="false">Prepared from extract</button>
+      </div>
+      <div class="fld">
+        <label for="unkIn"><span id="unkLbl">Concentration in the cuvette</span> <output id="unkOut" for="unkIn"></output></label>
+        <input type="range" id="unkIn" min="1" max="30" step="0.5" value="7">
+      </div>
+      <div class="fld" id="coWrap">
+        <label for="coIn">Co-compound, share of target <output id="coOut" for="coIn"></output></label>
+        <input type="range" id="coIn" min="0" max="50" step="5" value="10">
+      </div>
+      <p class="note">Use the slider for a made-up solution. Extract prepared in card 4 is used when the source is set to prepared.</p>
+    </div>
+
+    <div class="card" id="setcard">
+      <h3>2. Set the instrument</h3>
+      <div class="fld">
+        <label for="lamIn">Wavelength λ <output id="lamOut" for="lamIn"></output></label>
+        <input type="range" id="lamIn" min="200" max="800" step="1" value="273">
+      </div>
+      <div class="inline"><button class="btn" type="button" id="toMax">Set λ to this compound's λmax</button></div>
+      <div class="fld">
+        <label for="pathIn">Cuvette path length b <output id="pathOut" for="pathIn"></output></label>
+        <input type="range" id="pathIn" min="0.5" max="2" step="0.5" value="1">
+      </div>
+      <div class="fld">
+        <label for="strayIn">Stray light <output id="strayOut" for="strayIn"></output></label>
+        <input type="range" id="strayIn" min="0" max="2" step="0.1" value="0.3">
+      </div>
+      <p class="note">Stray light is light that reaches the detector without passing through the sample. It makes high absorbance read too low.</p>
+      <h3>Cuvette</h3>
+      <div class="seg" role="group" aria-label="Cuvette">
+        <button type="button" data-cuv="clean" aria-pressed="true">Clean quartz</button>
+        <button type="button" data-cuv="plastic" aria-pressed="false">Plastic</button>
+        <button type="button" data-cuv="dirty" aria-pressed="false">Dirty</button>
+      </div>
+      <div class="inline"><button class="btn primary" type="button" id="zeroBtn">Zero on blank</button></div>
+      <p class="msg" id="zeroMsg"></p>
+    </div>
+
+    <div class="card" id="customcard">
+      <h3>3. Your own compound (optional)</h3>
+      <p class="note">Enter λmax, molar absorptivity ε (L mol⁻¹ cm⁻¹) and molar mass from your notes or a reference sheet. Leave the co-compound name empty if there is none.</p>
+      <div class="fgrid">
+        <label>Name<input type="text" id="cname" maxlength="30" value="My compound"></label>
+        <label>λmax (nm, 200 to 800)<input type="number" id="clam" min="200" max="800" value="273"></label>
+        <label>ε (100 to 100000)<input type="number" id="ceps" min="100" max="100000" value="10000"></label>
+        <label>Molar mass (g/mol, 50 to 2000)<input type="number" id="cmw" min="50" max="2000" value="194.19"></label>
+        <label class="full">Optional co-compound name<input type="text" id="ccname" maxlength="30" placeholder="leave empty for none"></label>
+        <label>Co λmax (nm, 200 to 800)<input type="number" id="cclam" min="200" max="800"></label>
+        <label>Co ε (100 to 100000)<input type="number" id="cceps" min="100" max="100000"></label>
+        <label class="full">Co molar mass (g/mol, 50 to 2000)<input type="number" id="ccmw" min="50" max="2000"></label>
+      </div>
+      <div class="inline">
+        <button class="btn primary" type="button" id="useCustom">Use my compound</button>
+        <button class="btn" type="button" id="clearCustom">Back to the presets</button>
+      </div>
+      <p class="msg" id="cmsg"></p>
+    </div>
+
+    <div class="card" id="scfcard">
+      <h3>4. Bring in the SCF extract</h3>
+      <p class="note">When a coffee run on the supercritical CO₂ page finishes normally, its simulated extract is saved here. If nothing is saved, type the caffeine share of the extract.</p>
+      <div class="inline"><button class="btn" type="button" id="scfBtn">Load SCF extract</button></div>
+      <div class="scfbox" id="scfInfo">No SCF extract loaded. Typed share is used.</div>
+      <div class="fgrid">
+        <label>Caffeine share of extract (%, 1 to 100)<input type="number" id="pfIn" min="1" max="100" step="0.5" value="25"></label>
+        <label>Extract weighed (mg, 1 to 500)<input type="number" id="pW" min="1" max="500" step="1" value="20"></label>
+        <label>Dissolved to (mL, 10 to 500)<input type="number" id="pV" min="10" max="500" step="1" value="100"></label>
+        <label>Dilution factor (1 to 100)<input type="number" id="pD" min="1" max="100" step="1" value="10"></label>
+      </div>
+      <p class="quant" id="prepOut"></p>
+      <p class="msg" id="prepMsg"></p>
+    </div>
+
+    <div class="card" id="stdcard">
+      <h3>5. Standards for the calibration</h3>
+      <p class="note">Five pure standards of the target, in µg/mL. Keep them where the absorbance stays between 0.2 and 0.8.</p>
+      <div class="fgrid">
+        <label>Standard 1<input type="number" id="std0" min="0.5" max="30" step="0.5" value="4"></label>
+        <label>Standard 2<input type="number" id="std1" min="0.5" max="30" step="0.5" value="6"></label>
+        <label>Standard 3<input type="number" id="std2" min="0.5" max="30" step="0.5" value="8"></label>
+        <label>Standard 4<input type="number" id="std3" min="0.5" max="30" step="0.5" value="10"></label>
+        <label class="full">Standard 5<input type="number" id="std4" min="0.5" max="30" step="0.5" value="12"></label>
+      </div>
+      <div class="inline"><button class="btn" type="button" id="stdReset">Reset to 4, 6, 8, 10, 12</button></div>
+      <p class="msg" id="stdMsg"></p>
+    </div>
+
+    <div class="card wide" id="chartcard">
+      <h3>6. Live graphs</h3>
+      <p class="chartlab">Spectrum, 200 to 800 nm</p>
+      <canvas id="spec" role="img" aria-label="Absorbance against wavelength, live"></canvas>
+      <p class="note">Shaded band = absorbance 0.2 to 0.8. Dashed lines = each compound's own contribution before stray light and baseline. Solid line = the solution as the instrument reads it.</p>
+      <div class="row">
+        <button class="btn primary" type="button" id="runBtn">Start scan</button>
+        <button class="btn" type="button" id="resetBtn">Reset</button>
+      </div>
+      <p class="chartlab">Calibration, absorbance against concentration</p>
+      <canvas id="cal" role="img" aria-label="Calibration line with standards and unknown, live"></canvas>
+      <div class="readouts">
+        <div><b id="rLam">–</b><span>λ set (nm)</span></div>
+        <div><b id="rScan">–</b><span>scan position (nm)</span></div>
+        <div><b id="rAbs">–</b><span>A at λ, unknown</span></div>
+        <div><b id="rMax">–</b><span>detected λmax (nm)</span></div>
+        <div><b id="rSlope">–</b><span>slope m (AU per µg/mL)</span></div>
+        <div><b id="rR2">–</b><span>R²</span></div>
+        <div><b id="rFound">–</b><span>found (µg/mL)</span></div>
+        <div><b id="rRec">–</b><span>recovery (%)</span></div>
+      </div>
+    </div>
+
+    <div class="card" id="resultcard">
+      <h3>7. Checks and result</h3>
+      <ul class="sst" id="sst" aria-label="Checks"></ul>
+      <p class="quant" id="verdict"></p>
+      <h3>Observation table</h3>
+      <div class="tblwrap">
+        <table class="tbl">
+          <thead><tr><th>Solution</th><th>Conc. (µg/mL)</th><th>Expected A</th><th>Read A</th><th>In 0.2 to 0.8?</th></tr></thead>
+          <tbody id="obsBody"></tbody>
+        </table>
+      </div>
+      <p class="note">Expected A = ε·c·b at λ, with no stray light or baseline. Read A is what the instrument shows after blank zeroing.</p>
+    </div>
+
+    <div class="card wide" id="modelcard">
+      <h3>Model used</h3>
+      <ul class="plain">
+        <li><b>Band shape:</b> ε(λ) = ε<sub>max</sub> · exp[−(λ − λ<sub>max</sub>)² / (2σ²)], with σ = 14 nm (teaching band width).</li>
+        <li><b>Beer–Lambert law:</b> A(λ) = Σ ε<sub>i</sub>(λ) · c<sub>i</sub> · b, where c (mol/L) = (µg/mL × 10⁻³) ÷ molar mass.</li>
+        <li><b>Cuvette and solvent baseline:</b> B(λ) = 0.12 · e<sup>−(λ − 200)/15</sup>, plus 0.8 × (300 − λ)/50 for a plastic cell below 300 nm, plus 0.02 for a dirty cell.</li>
+        <li><b>Stray light:</b> A<sub>read</sub> = −log₁₀(10<sup>−(A + B)</sup> + s), where s is the stray fraction.</li>
+        <li><b>Blank zeroing:</b> the reading minus the same cell read with no analyte.</li>
+        <li><b>Calibration:</b> y = m·x + b by least squares; R² = 1 − SS<sub>res</sub> ÷ SS<sub>tot</sub>.</li>
+        <li><b>Recovery:</b> found ÷ true × 100. A co-compound that absorbs at the same wavelength adds to the reading, so the result reads high.</li>
+      </ul>
+      <p class="note">The λmax, ε and molar mass for caffeine and theobromine are teaching values used to show the principle. Use your own reference standards for real work.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="whath">
+  <h2 id="whath">What the numbers mean</h2>
+  <div class="rev">
+    <ul class="plain">
+      <li><b>Transmittance T</b> is I/I₀. <b>Absorbance A</b> is −log₁₀T, which is why it adds up over compounds and is linear with concentration.</li>
+      <li><b>λmax</b> is the wavelength of maximum absorbance. Reading at λmax gives the best sensitivity and the flattest response to small wavelength drift.</li>
+      <li><b>Molar absorptivity ε</b> is a property of the compound at one wavelength. The slope of A against c is ε·b, so a longer cell or a stronger chromophore gives a steeper line.</li>
+      <li><b>Range:</b> the usual working range is about 0.2 to 0.8 absorbance. Above that, stray light and instrument limits bend the line, and the reading falls below the true value.</li>
+    </ul>
+  </div>
+</section>
+
+<section aria-labelledby="valh">
+  <h2 id="valh">Checking a run: validation</h2>
+  <div class="tblwrap">
+    <table class="vtable">
+      <thead><tr><th>Parameter</th><th>What is checked here</th><th>Teaching limit used</th></tr></thead>
+      <tbody>
+        <tr><td>Linearity</td><td>Standards against a straight line</td><td>R² at least 0.999</td></tr>
+        <tr><td>Range</td><td>Standards and unknown inside the working absorbance band</td><td>0.2 to 0.8</td></tr>
+        <tr><td>Accuracy</td><td>Found concentration against the true value</td><td>98 to 102 % recovery</td></tr>
+        <tr><td>Specificity</td><td>Other compounds absorbing at the same wavelength</td><td>Recovery check above</td></tr>
+        <tr><td>Stray light</td><td>Light reaching the detector without passing the sample</td><td>At most 1 %</td></tr>
+        <tr><td>Blank</td><td>Solvent and cuvette set to zero</td><td>Zeroed before reading</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">The limits above are teaching limits used in this lab, not values quoted from a guideline. ICH Q2(R2) describes how linearity, range, accuracy and specificity are validated; your method and pharmacopoeia set the real criteria.</p>
+</section>
+
+<section aria-labelledby="advh">
+  <h2 id="advh">Advantages and limitations</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Advantages</h3>
+      <ul class="plain">
+        <li>Simple, fast and low cost.</li>
+        <li>Good precision for one absorbing compound in a clean matrix.</li>
+        <li>Used for most routine assays and dissolution tests.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Limitations</h3>
+      <ul class="plain">
+        <li>No selectivity on its own: overlapping bands add up (see the co-compound case).</li>
+        <li>Needs a chromophore; many drugs need a reaction or another method.</li>
+        <li>Non-linear above about 0.8, and stray light makes this worse.</li>
+        <li>Solvent and plastic cells absorb below about 300 nm.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="usedh">
+  <h2 id="usedh">Where UV-Visible is used in pharma</h2>
+  <p>Assay of a drug in tablets or capsules, dissolution testing, content uniformity checks, checking the λmax for a detector choice in HPLC, and simple impurity checks against a reference.</p>
+</section>
+
+<section aria-labelledby="revh">
+  <h2 id="revh">Quick revision</h2>
+  <div class="rev">
+    <ul class="plain">
+      <li>A = ε·b·c. Slope = ε·b. Keep A between 0.2 and 0.8.</li>
+      <li>Zero on the blank, in the same cuvette, before reading.</li>
+      <li>Quartz for UV; plastic absorbs below about 300 nm.</li>
+      <li>Use λmax for sensitivity; check for co-absorbing compounds.</li>
+      <li>Calibration: 5 standards, R² at least 0.999, unknown read from the line.</li>
+    </ul>
+  </div>
+</section>
+
+<section aria-labelledby="vivah">
+  <h2 id="vivah">Viva and exam answers</h2>
+  <div class="exam-two">
+    <div class="rev">
+      <h3>2 marks: Beer–Lambert law</h3>
+      <p>A = ε·b·c, where ε is molar absorptivity, b the path length in cm and c the concentration in mol/L. Absorbance is additive and, over a valid range, linear with concentration.</p>
+    </div>
+    <div class="rev">
+      <h3>5 marks: parts of the instrument</h3>
+      <p>Lamp (deuterium for UV, tungsten or halogen for visible), monochromator with slit, sample and reference cells, detector (photodiode or photomultiplier), and readout. Quartz cells for UV.</p>
+    </div>
+    <div class="rev">
+      <h3>10 marks: calibration and validation</h3>
+      <p>Pick λmax. Zero on the blank. Prepare five standards in the linear range. Plot A against c, check R² and the intercept, and read the unknown from the line. Check recovery, specificity against co-absorbing compounds, stray light and the 0.2 to 0.8 absorbance range.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="quizh">
+  <h2 id="quizh">Self-test</h2>
+  <div id="quiz"></div>
+  <p id="score" class="note" aria-live="polite"></p>
+</section>
+</main>
+
+<footer class="vl-foot">
+  <div class="vl-foot-in">
+    <a class="vl-id" href="index.html" aria-label="RxLife4 home"><img src="assets/img/logo-hd.webp" alt="RxLife4" width="141" height="40"></a>
+    <p class="vl-foot-name">RxLife4</p>
+    <ul class="vl-foot-links" aria-label="Footer links">
+      <li><a href="https://rxlife4withshaaz-glitch.github.io/rxlife4/">Website: rxlife4withshaaz-glitch.github.io/rxlife4</a></li>
+      <li><a href="https://www.instagram.com/rxlife4/" target="_blank" rel="noopener">Instagram @rxlife4</a></li>
+    </ul>
+    <p class="vl-foot-by">Prepared by RxLife4. For exam study only.</p>
+  </div>
+</footer>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function clamp(x,a,b){return Math.min(b,Math.max(a,x))}
+function f(x,d){return (typeof x==='number'&&isFinite(x))?x.toFixed(d):'–'}
+function toNum(s){var t=String(s==null?'':s).trim().replace(',','.');if(t==='')return NaN;var n=Number(t);return isFinite(n)?n:NaN}
+function seeded(n){var x=Math.sin(n*12.9898+78.233)*43758.5453;return x-Math.floor(x)}
+function setMsg(id,text,cls){var el=$(id);if(!el)return;el.textContent=text;el.className='msg'+(cls?' '+cls:'')}
+var warned={};
+function guard(name,fn){return function(){try{return fn.apply(this,arguments)}catch(e){if(!warned[name]){warned[name]=true;console.warn(name+': '+(e&&e.message))}}}}
+function cs(name){return getComputedStyle(document.documentElement).getPropertyValue(name).trim()||'#888'}
+function prep(cv){var dpr=window.devicePixelRatio||1;var w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return null;cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);var g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);return {g:g,w:w,h:h}}
+function niceStep(range,n){var raw=range/n,p=Math.pow(10,Math.floor(Math.log10(raw))),m=raw/p;var s=m<1.5?1:m<3?2:m<7?5:10;return s*p}
+function ticksOf(a,b,n){var st=niceStep(b-a,n),out=[];for(var v=Math.ceil(a/st)*st;v<=b+1e-9;v+=st){out.push(Math.round(v*1e6)/1e6)}return out}
+var SCF_KEY='rxlife4.scfExtract';
+function parseSCF(){
+  try{
+    var raw=localStorage.getItem(SCF_KEY);if(!raw)return null;
+    var o=JSON.parse(raw);if(!o||o.v!==1)return null;
+    var ex=Number(o.extractMg),cf=Number(o.caffeineMg);
+    if(!(ex>0)||!(cf>=0)||cf>ex)return null;
+    return {extractMg:ex,caffeineMg:cf,savedAt:String(o.savedAt||'').slice(0,40)};
+  }catch(e){return null}
+}
+function buildQuiz(items){
+  var host=$('quiz');if(!host)return;
+  host.innerHTML=items.map(function(q,i){
+    return '<div class="q" data-q="'+i+'"><p>'+(i+1)+'. '+esc(q.q)+'</p>'+q.o.map(function(o,j){return '<button type="button" class="opt" data-q="'+i+'" data-o="'+j+'">'+esc(o)+'</button>'}).join('')+'<p class="why" hidden></p></div>';
+  }).join('');
+  var right=0,answered=0;
+  host.addEventListener('click',function(ev){
+    var b=ev.target.closest?ev.target.closest('.opt'):null;if(!b)return;
+    var qi=+b.getAttribute('data-q'),oi=+b.getAttribute('data-o');
+    var card=host.querySelector('.q[data-q="'+qi+'"]');
+    if(!card||card.getAttribute('data-done'))return;
+    card.setAttribute('data-done','1');answered++;
+    var it=items[qi],ok=oi===it.a;if(ok)right++;
+    var btns=card.querySelectorAll('.opt');
+    for(var k=0;k<btns.length;k++){btns[k].disabled=true;if(+btns[k].getAttribute('data-o')===it.a)btns[k].classList.add('right')}
+    if(!ok)b.classList.add('wrong');
+    var why=card.querySelector('.why');why.hidden=false;why.textContent=(ok?'Right. ':'Not quite. ')+it.why;
+    setMsg('score','');
+    var sc=$('score');if(sc)sc.textContent='Score: '+right+' of '+items.length+' correct'+(answered===items.length?'. Well done, read the explanations above.':'.');
+  });
+}
+function setMode(m){
+  document.body.setAttribute('data-mode',m);
+  $('mx-explain').setAttribute('aria-pressed',String(m==='explain'));
+  $('mx-lab').setAttribute('aria-pressed',String(m==='lab'));
+  if(window.__paint)window.__paint();
+}
+
+// UV-Visible lab. Teaching simulation: Beer-Lambert with stray light, cell baseline and blank zeroing.
+// Values are teaching values, not measured data.
+var PRESETS = {
+  caff: {name: 'Caffeine', lam: 273, eps: 10000, mw: 194.19, co: null, tag: 'example values'},
+  caffco: {name: 'Caffeine', lam: 273, eps: 10000, mw: 194.19,
+           co: {name: 'Theobromine', lam: 272, eps: 8000, mw: 180.16}, tag: 'example values'}
+};
+var SIG = 14, SCAN_MS = 4000, LMIN = 200, LMAX = 800;
+var PARTS = [
+  {t: 'Lamp', d: 'A deuterium lamp covers the UV range (about 200 to 350 nm) and a tungsten or halogen lamp covers the visible range. Together they give 200 to 800 nm.'},
+  {t: 'Monochromator', d: 'A grating and a slit pick one narrow band of wavelengths out of the white light. A narrow slit gives better resolution. A wide slit lets in more stray light.'},
+  {t: 'Cuvette', d: 'Holds the sample and the blank. Quartz is needed for UV because glass and most plastics absorb below about 300 nm. Use matched cells and the same path length for blank and sample.'},
+  {t: 'Detector', d: 'A photodiode or photomultiplier turns the light that gets through into a signal. It measures I, and the instrument compares it with I0 from the blank.'},
+  {t: 'Readout', d: 'The instrument works out A = log(I0/I), the same as minus log of T. This is the number you plot, and you keep it between 0.2 and 0.8.'}
+];
+var STATE = {key: 'caff', active: PRESETS.caff, lam: 273, path: 1, stray: 0.3, cuv: 'clean',
+             zeroed: false, src: 'conc', unk: 7, coShare: 10, scfLoaded: false};
+var SCAN = {started: false, running: false, done: false, elapsed: 0, last: null, pos: null, detected: null, raf: 0};
+var PART = 0;
+
+function epsOf(t, l) {
+  return t.eps * Math.exp(-((l - t.lam) * (l - t.lam)) / (2 * SIG * SIG));
+}
+// ug/mL to mol/L: (ug/mL x 1e-3 g/L) / molar mass
+function molar(ugmL, mw) { return ugmL * 1e-3 / mw; }
+
+// list of {t, m} components for a solution of the target at ugmL (and co-compound if asked)
+function solComps(ugmL, withCo) {
+  var list = [{t: STATE.active, m: molar(ugmL, STATE.active.mw)}];
+  if (withCo && STATE.active.co) {
+    list.push({t: STATE.active.co, m: molar(ugmL * STATE.coShare / 100, STATE.active.co.mw)});
+  }
+  return list;
+}
+function trueA(l, list) {
+  var s = 0;
+  for (var i = 0; i < list.length; i++) s += epsOf(list[i].t, l) * list[i].m;
+  return s * STATE.path;
+}
+// cell and solvent baseline
+function baseB(l) {
+  var b = 0.12 * Math.exp(-(l - 200) / 15);
+  if (STATE.cuv === 'plastic') b += 0.8 * clamp((300 - l) / 50, 0, 1);
+  if (STATE.cuv === 'dirty') b += 0.02;
+  return b;
+}
+// reading with stray light: A_read = -log10(10^-(A+B) + s)
+function obsA(A, B) { return -Math.log10(Math.pow(10, -(A + B)) + STATE.stray / 100); }
+function noise(l) { return (seeded(l * 7.31) - 0.5) * 0.003; }
+// what the instrument shows at wavelength l for a solution
+function readingAt(l, list) {
+  var A = trueA(l, list), B = baseB(l);
+  var r = obsA(A, B);
+  if (STATE.zeroed) r -= obsA(0, B);
+  return r + noise(l);
+}
+function inR(x) { return isFinite(x) && x >= 0.2 && x <= 0.8; }
+
+function readPrep() {
+  var W = toNum($('pW').value), V = toNum($('pV').value), D = toNum($('pD').value), F = toNum($('pfIn').value);
+  var ok = W >= 1 && W <= 500 && V >= 10 && V <= 500 && D >= 1 && D <= 100 && F >= 1 && F <= 100;
+  if (!ok) return {ok: false, c: NaN, W: W, V: V, D: D, F: F};
+  return {ok: true, c: 1000 * W * (F / 100) / (V * D), W: W, V: V, D: D, F: F};
+}
+function readStd() {
+  var vals = [], ok = true, i, j;
+  for (i = 0; i < 5; i++) {
+    var v = toNum($('std' + i).value);
+    if (!(v >= 0.5 && v <= 30)) { ok = false; v = NaN; }
+    vals.push(v);
+  }
+  if (ok) {
+    for (i = 0; i < 5; i++) for (j = i + 1; j < 5; j++) if (vals[i] === vals[j]) ok = false;
+  }
+  setMsg('stdMsg', ok ? 'Five standards ready. The calibration uses all five.' : 'Enter five different standards between 0.5 and 30 µg/mL.', ok ? 'ok' : 'bad');
+  return {ok: ok, vals: vals};
+}
+function unkConc() {
+  var pr = readPrep();
+  return (STATE.src === 'prep' && pr.ok) ? pr.c : STATE.unk;
+}
+function linfit(x, y) {
+  var n = x.length, mx = 0, my = 0, i;
+  for (i = 0; i < n; i++) { mx += x[i]; my += y[i]; }
+  mx /= n; my /= n;
+  var sxy = 0, sxx = 0, syy = 0;
+  for (i = 0; i < n; i++) {
+    var dx = x[i] - mx, dy = y[i] - my;
+    sxy += dx * dy; sxx += dx * dx; syy += dy * dy;
+  }
+  if (!(sxx > 0)) return null;
+  var m = sxy / sxx, b = my - m * mx;
+  var r2 = syy > 0 ? (sxy * sxy) / (sxx * syy) : 1;
+  if (!isFinite(m) || !isFinite(b)) return null;
+  return {m: m, b: b, r2: r2};
+}
+function calc() {
+  var pr = readPrep();
+  var unkC = (STATE.src === 'prep' && pr.ok) ? pr.c : STATE.unk;
+  var std = readStd();
+  var lam = STATE.lam;
+  var stdRead = std.vals.map(function (c) { return isFinite(c) ? readingAt(lam, solComps(c, false)) : NaN; });
+  var unkRead = readingAt(lam, solComps(unkC, true));
+  var unkTrue = trueA(lam, solComps(unkC, true));
+  var reg = std.ok ? linfit(std.vals, stdRead) : null;
+  var found = reg ? (unkRead - reg.b) / reg.m : NaN;
+  var recov = found / unkC * 100;
+  return {prep: pr, unkC: unkC, std: std, stdRead: stdRead, unkRead: unkRead, unkTrue: unkTrue,
+          reg: reg, found: found, recov: recov};
+}
+// how many calibration points are visible (they reveal as the scan moves on)
+function visN() {
+  if (!SCAN.started || SCAN.done) return 6;
+  return Math.floor(clamp(SCAN.elapsed / SCAN_MS, 0, 1) * 6);
+}
+function detectMax() {
+  var comps = solComps(unkConc(), true), best = LMIN, bv = -Infinity;
+  for (var l = LMIN; l <= LMAX; l++) {
+    var r = readingAt(l, comps);
+    if (r > bv) { bv = r; best = l; }
+  }
+  return best;
+}
+
+// ---------- drawing ----------
+function plot(cv, o) {
+  var p = prep(cv);
+  if (!p) return null;
+  var g = p.g, w = p.w, h = p.h, L = 46, R = 12, T = 12, B = 32;
+  function X(x) { return L + (x - o.x0) / (o.x1 - o.x0) * (w - L - R); }
+  function Y(y) { return T + (1 - (y - o.y0) / (o.y1 - o.y0)) * (h - T - B); }
+  var ink = cs('--mut'), grid = cs('--grid');
+  g.font = '12px system-ui, sans-serif';
+  g.lineWidth = 1;
+  ticksOf(o.x0, o.x1, 6).forEach(function (v) {
+    var x = X(v);
+    g.strokeStyle = grid; g.beginPath(); g.moveTo(x, T); g.lineTo(x, h - B); g.stroke();
+    g.fillStyle = ink; g.textAlign = 'center'; g.fillText(String(v), x, h - B + 14);
+  });
+  ticksOf(o.y0, o.y1, 5).forEach(function (v) {
+    var y = Y(v);
+    g.strokeStyle = grid; g.beginPath(); g.moveTo(L, y); g.lineTo(w - R, y); g.stroke();
+    g.fillStyle = ink; g.textAlign = 'right'; g.fillText(String(Math.round(v * 100) / 100), L - 5, y + 4);
+  });
+  g.strokeStyle = ink; g.beginPath(); g.moveTo(L, T); g.lineTo(L, h - B); g.lineTo(w - R, h - B); g.stroke();
+  g.fillStyle = ink; g.textAlign = 'center'; g.fillText(o.xl, (L + w - R) / 2, h - 4);
+  g.save(); g.translate(12, (T + h - B) / 2); g.rotate(-Math.PI / 2); g.fillText(o.yl, 0, 0); g.restore();
+  return {g: g, w: w, h: h, X: X, Y: Y, L: L, R: R, T: T, B: B};
+}
+function series(P, pts, color, dash, lw) {
+  if (!pts.length) return;
+  var g = P.g;
+  g.save();
+  g.beginPath();
+  pts.forEach(function (q, i) {
+    var x = P.X(q[0]), y = P.Y(q[1]);
+    if (i) g.lineTo(x, y); else g.moveTo(x, y);
+  });
+  g.strokeStyle = color; g.lineWidth = lw; g.setLineDash(dash || []); g.stroke();
+  g.restore();
+}
+function drawSpec(c) {
+  var lim = (SCAN.started && !SCAN.done && SCAN.pos !== null) ? SCAN.pos : LMAX;
+  var comps = solComps(c.unkC, true), tgt = STATE.active, co = STATE.active.co;
+  var sol = [], tg = [], cp = [];
+  for (var l = LMIN; l <= LMAX; l += 2) {
+    sol.push([l, readingAt(l, comps)]);
+    tg.push([l, epsOf(tgt, l) * molar(c.unkC, tgt.mw) * STATE.path]);
+    if (co) cp.push([l, epsOf(co, l) * molar(c.unkC * STATE.coShare / 100, co.mw) * STATE.path]);
+  }
+  var ymax = 1, ymin = 0;
+  [sol, tg, cp].forEach(function (arr) {
+    arr.forEach(function (q) { if (q[1] > ymax) ymax = q[1]; if (q[1] < ymin) ymin = q[1]; });
+  });
+  var P = plot($('spec'), {x0: LMIN, x1: LMAX, y0: ymin - 0.02, y1: ymax * 1.1, xl: 'wavelength (nm)', yl: 'absorbance'});
+  if (!P) return;
+  var g = P.g;
+  g.fillStyle = 'rgba(37,224,196,0.16)';
+  g.fillRect(P.X(LMIN), P.Y(0.8), P.X(LMAX) - P.X(LMIN), P.Y(0.2) - P.Y(0.8));
+  function upTo(arr) { return arr.filter(function (q) { return q[0] <= lim; }); }
+  series(P, upTo(tg), cs('--mut'), [5, 4], 1.5);
+  if (co) series(P, upTo(cp), cs('--warn'), [5, 4], 1.5);
+  series(P, upTo(sol), cs('--accent'), [], 2.4);
+  var xl = P.X(STATE.lam);
+  g.strokeStyle = cs('--chart'); g.lineWidth = 1.2; g.setLineDash([3, 3]);
+  g.beginPath(); g.moveTo(xl, P.T); g.lineTo(xl, P.h - P.B); g.stroke(); g.setLineDash([]);
+  g.fillStyle = cs('--chart'); g.textAlign = 'left'; g.fillText('λ set', xl + 4, P.T + 12);
+  if (SCAN.pos !== null && !SCAN.done) {
+    var xs = P.X(SCAN.pos);
+    g.strokeStyle = cs('--ink'); g.lineWidth = 1;
+    g.beginPath(); g.moveTo(xs, P.T); g.lineTo(xs, P.h - P.B); g.stroke();
+  }
+}
+function drawCal(c) {
+  var vn = visN();
+  var sv = c.std.vals.filter(function (v) { return isFinite(v); });
+  var maxC = Math.max(c.unkC, sv.length ? Math.max.apply(null, sv) : 0);
+  var xmax = Math.max(6, maxC * 1.15);
+  var reads = c.stdRead.concat([c.unkRead]).filter(function (v) { return isFinite(v); });
+  var ymax = Math.max(1, reads.length ? Math.max.apply(null, reads) * 1.15 : 1);
+  var ymin = Math.min(0, reads.length ? Math.min.apply(null, reads) : 0);
+  var P = plot($('cal'), {x0: 0, x1: xmax, y0: ymin, y1: ymax, xl: 'concentration (µg/mL)', yl: 'absorbance'});
+  if (!P) return;
+  var g = P.g;
+  g.fillStyle = 'rgba(37,224,196,0.16)';
+  g.fillRect(P.L, P.Y(0.8), P.w - P.R - P.L, P.Y(0.2) - P.Y(0.8));
+  if (c.reg && vn >= 5) {
+    series(P, [[0, c.reg.b], [xmax, c.reg.b + c.reg.m * xmax]], cs('--accent'), [], 2);
+  }
+  for (var i = 0; i < 5; i++) {
+    if (i >= vn || !isFinite(c.std.vals[i]) || !isFinite(c.stdRead[i])) continue;
+    g.beginPath(); g.arc(P.X(c.std.vals[i]), P.Y(c.stdRead[i]), 4, 0, Math.PI * 2);
+    g.fillStyle = cs('--ink'); g.fill();
+  }
+  if (vn >= 6 && isFinite(c.unkRead) && isFinite(c.unkC)) {
+    var ux = P.X(c.unkC), uy = P.Y(c.unkRead);
+    if (c.reg && isFinite(c.found)) {
+      g.strokeStyle = cs('--warn'); g.lineWidth = 1; g.setLineDash([3, 3]);
+      g.beginPath(); g.moveTo(P.X(c.found), P.Y(0)); g.lineTo(P.X(c.found), uy); g.stroke(); g.setLineDash([]);
+    }
+    g.beginPath(); g.arc(ux, uy, 5, 0, Math.PI * 2);
+    g.fillStyle = cs('--warn'); g.fill();
+  }
+}
+
+// ---------- readouts, checks, table ----------
+function fv(x, d) { return f(x, d); }
+function writeReadouts(c) {
+  var vn = visN();
+  $('rLam').textContent = String(STATE.lam);
+  $('rScan').textContent = SCAN.done ? 'done' : (SCAN.pos !== null ? f(SCAN.pos, 0) : '–');
+  $('rAbs').textContent = fv(c.unkRead, 3);
+  $('rMax').textContent = SCAN.detected !== null ? String(SCAN.detected) : '–';
+  $('rSlope').textContent = (vn >= 5 && c.reg) ? fv(c.reg.m, 4) : '–';
+  $('rR2').textContent = (vn >= 5 && c.reg) ? fv(c.reg.r2, 4) : '–';
+  $('rFound').textContent = (vn >= 6 && c.reg) ? fv(c.found, 2) : '–';
+  $('rRec').textContent = (vn >= 6 && c.reg) ? fv(c.recov, 1) : '–';
+}
+function checkItems(c) {
+  var A = STATE.active, lam = STATE.lam, sv = c.std, items = [];
+  items.push({k: 'wavelength', ok: Math.abs(lam - A.lam) <= 3,
+    t: 'Wavelength within 3 nm of the λmax: set ' + lam + ' nm, λmax ' + A.lam + ' nm.'});
+  items.push({k: 'blank zeroed', ok: STATE.zeroed, t: 'Blank zeroed with this cell and stray setting.'});
+  items.push({k: 'cell', ok: STATE.cuv === 'clean' || (STATE.cuv === 'plastic' && lam >= 300),
+    t: 'Cell suitable: clean quartz, or plastic only at 300 nm and above.'});
+  items.push({k: 'stray light', ok: STATE.stray <= 1, t: 'Stray light at most 1 %: now ' + f(STATE.stray, 1) + ' %.'});
+  var r2 = (sv.ok && c.reg) ? c.reg.r2 : NaN;
+  items.push({k: 'linearity', ok: isFinite(r2) && r2 >= 0.999,
+    t: sv.ok ? 'Linearity R² at least 0.999: now ' + f(r2, 4) + '.' : 'Five different standards between 0.5 and 30 µg/mL.'});
+  items.push({k: 'standards range', ok: sv.ok && c.stdRead.every(inR), t: 'All five standards read between 0.2 and 0.8.'});
+  items.push({k: 'unknown range', ok: inR(c.unkRead), t: 'Unknown reads between 0.2 and 0.8: now ' + f(c.unkRead, 3) + '.'});
+  items.push({k: 'recovery', ok: isFinite(c.recov) && c.recov >= 98 && c.recov <= 102,
+    t: 'Recovery 98 to 102 %: now ' + f(c.recov, 1) + ' %.'});
+  items.push({k: 'scan λmax', ok: SCAN.done ? Math.abs(SCAN.detected - A.lam) <= 3 : null,
+    t: SCAN.done ? 'Scan λmax within 3 nm of the λmax: found ' + SCAN.detected + ' nm.' : 'Run the full scan (card 6) to find λmax.'});
+  return items;
+}
+function writeChecks(c) {
+  var items = checkItems(c);
+  $('sst').innerHTML = items.map(function (it) {
+    var cls = it.ok === null ? '' : (it.ok ? 'pass' : 'fail');
+    var lab = it.ok === null ? 'Pending.' : (it.ok ? 'Pass.' : 'Fail.');
+    return '<li class="' + cls + '"><b>' + lab + '</b> ' + esc(it.t) + '</li>';
+  }).join('');
+  var v;
+  if (SCAN.started && !SCAN.done) {
+    v = 'Scan in progress. The result shows when the scan finishes.';
+  } else {
+    var fails = items.filter(function (it) { return it.ok !== true; });
+    if (!fails.length) {
+      v = 'PASS. The calibration is valid. The unknown reads ' + f(c.found, 2) + ' µg/mL against ' + f(c.unkC, 2) +
+          ' µg/mL set (recovery ' + f(c.recov, 1) + ' %).';
+    } else {
+      v = 'Not valid yet. Still to fix: ' + fails.map(function (it) { return it.k; }).join(', ') + '.';
+    }
+  }
+  $('verdict').textContent = v;
+}
+function rowHtml(name, conc, ex, rd) {
+  var ok = inR(rd);
+  return '<tr><td>' + esc(name) + '</td><td>' + fv(conc, 1) + '</td><td>' + fv(ex, 3) + '</td><td>' + fv(rd, 3) +
+         '</td><td class="' + (ok ? 'ok' : 'no') + '">' + (ok ? 'Yes' : 'No') + '</td></tr>';
+}
+function writeTable(c) {
+  var rows = [], i;
+  for (i = 0; i < 5; i++) {
+    var cv = c.std.vals[i];
+    var ex = isFinite(cv) ? trueA(STATE.lam, solComps(cv, false)) : NaN;
+    rows.push(rowHtml('Standard ' + (i + 1), cv, ex, c.stdRead[i]));
+  }
+  rows.push(rowHtml('Unknown' + (STATE.active.co ? ' (with co-compound)' : ''), c.unkC,
+                    trueA(STATE.lam, solComps(c.unkC, true)), c.unkRead));
+  $('obsBody').innerHTML = rows.join('');
+}
+
+// ---------- labels and controls ----------
+function labels() {
+  var A = STATE.active, key = STATE.key;
+  var btns = document.querySelectorAll('[data-preset]');
+  for (var i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', String(btns[i].getAttribute('data-preset') === key));
+  var sb = document.querySelectorAll('[data-src]');
+  for (i = 0; i < sb.length; i++) sb[i].setAttribute('aria-pressed', String(sb[i].getAttribute('data-src') === STATE.src));
+  var cb = document.querySelectorAll('[data-cuv]');
+  for (i = 0; i < cb.length; i++) cb[i].setAttribute('aria-pressed', String(cb[i].getAttribute('data-cuv') === STATE.cuv));
+  $('presetNote').textContent = key === 'caff'
+    ? 'Caffeine alone. Example values used to show the principle: λmax 273 nm, ε 10000 L mol⁻¹ cm⁻¹, molar mass 194.19.'
+    : key === 'caffco'
+      ? 'Caffeine with theobromine in the unknown. Theobromine absorbs at nearly the same wavelength, so it adds to the reading.'
+      : 'Your own typed compound. Check the values against your notes.';
+  $('activeLbl').textContent = 'Active: ' + A.name + ' (' + A.tag + ')' +
+    (A.co ? ', co-compound ' + A.co.name + ' at ' + STATE.coShare + ' % of target' : ', no co-compound');
+  $('coWrap').style.display = A.co ? '' : 'none';
+  $('coOut').textContent = STATE.coShare + ' %';
+  $('unkLbl').textContent = STATE.src === 'prep' ? 'Set by the extract (card 4)' : 'Concentration in the cuvette';
+  $('unkIn').disabled = false;
+  $('lamOut').textContent = STATE.lam + ' nm';
+  $('pathOut').textContent = STATE.path + ' cm';
+  $('strayOut').textContent = STATE.stray + ' %';
+  $('unkOut').textContent = STATE.unk + ' µg/mL';
+}
+function readInputs() {
+  var nl = Number($('lamIn').value), np = Number($('pathIn').value), ns = Number($('strayIn').value);
+  var nc = Number($('coIn').value), nu = Number($('unkIn').value);
+  if (ns !== STATE.stray) invalidate();
+  STATE.lam = nl; STATE.path = np; STATE.stray = ns; STATE.coShare = nc; STATE.unk = nu;
+}
+function invalidate() {
+  if (STATE.zeroed) {
+    STATE.zeroed = false;
+    setMsg('zeroMsg', 'The set-up changed, so zero on the blank again.', 'warn');
+  }
+}
+function paintRaw() {
+  readInputs();
+  labels();
+  var c = calc();
+  var pr = c.prep;
+  if (STATE.src === 'prep') {
+    $('unkIn').disabled = pr.ok;
+    $('unkOut').textContent = pr.ok ? f(c.unkC, 2) + ' µg/mL, from the extract' : 'Fix card 4 to use the extract';
+  }
+  $('prepOut').textContent = pr.ok
+    ? 'Estimated caffeine in the cuvette: ' + f(pr.c, 2) + ' µg/mL (1000 × weight × share ÷ (volume × dilution)).'
+    : 'Enter valid values to estimate the cuvette concentration.';
+  if (!pr.ok) setMsg('prepMsg', 'Weight 1 to 500 mg, volume 10 to 500 mL, dilution 1 to 100, share 1 to 100 %.', 'bad');
+  else if (STATE.src === 'prep') setMsg('prepMsg', 'Using this value for the unknown.', 'ok');
+  else setMsg('prepMsg', '', '');
+  drawSpec(c);
+  drawCal(c);
+  writeReadouts(c);
+  writeChecks(c);
+  writeTable(c);
+}
+var paint = guard('uv paint', paintRaw);
+window.__paint = paint;
+
+function setPreset(key) {
+  STATE.key = key;
+  STATE.active = PRESETS[key];
+  paint();
+}
+function applyCustom() {
+  var name = ($('cname').value || '').trim().slice(0, 30) || 'My compound';
+  var lam = toNum($('clam').value), eps = toNum($('ceps').value), mw = toNum($('cmw').value);
+  if (!(lam >= 200 && lam <= 800 && eps >= 100 && eps <= 100000 && mw >= 50 && mw <= 2000)) {
+    setMsg('cmsg', 'Check the compound: λmax 200 to 800 nm, ε 100 to 100000, molar mass 50 to 2000.', 'bad');
+    return;
+  }
+  var co = null, coName = ($('ccname').value || '').trim().slice(0, 30);
+  if (coName) {
+    var cl = toNum($('cclam').value), ce = toNum($('cceps').value), cm = toNum($('ccmw').value);
+    if (!(cl >= 200 && cl <= 800 && ce >= 100 && ce <= 100000 && cm >= 50 && cm <= 2000)) {
+      setMsg('cmsg', 'Check the co-compound: λmax 200 to 800 nm, ε 100 to 100000, molar mass 50 to 2000.', 'bad');
+      return;
+    }
+    co = {name: coName, lam: cl, eps: ce, mw: cm};
+  }
+  PRESETS.custom = {name: name, lam: lam, eps: eps, mw: mw, co: co, tag: 'typed by you'};
+  setMsg('cmsg', 'Using your compound. Set λ to its λmax in card 2 if you want the peak.', 'ok');
+  setPreset('custom');
+}
+function clearCustom() {
+  setMsg('cmsg', 'Back to the presets.', 'ok');
+  setPreset('caff');
+}
+function loadScf() {
+  var o = parseSCF();
+  if (!o) {
+    STATE.scfLoaded = false;
+    $('scfInfo').textContent = 'No finished SCF run was found in this browser. Run the coffee extraction on the SCF page, or type the share.';
+    paint();
+    return;
+  }
+  var share = clamp(Math.round(100 * o.caffeineMg / o.extractMg * 2) / 2, 1, 100);
+  $('pfIn').value = share;
+  STATE.scfLoaded = true;
+  STATE.src = 'prep';
+  $('scfInfo').textContent = 'Loaded the simulated SCF extract: extract ' + Math.round(o.extractMg) +
+    ' mg, caffeine share ' + share + ' %. Saved: ' + (o.savedAt || 'time not given') + '. The numbers are simulated.';
+  paint();
+}
+
+// ---------- scan ----------
+function tick(ts) {
+  if (!SCAN.running) return;
+  if (SCAN.last !== null) SCAN.elapsed += ts - SCAN.last;
+  SCAN.last = ts;
+  if (SCAN.elapsed >= SCAN_MS) {
+    SCAN.elapsed = SCAN_MS; SCAN.running = false; SCAN.done = true; SCAN.pos = null;
+    SCAN.detected = detectMax();
+    $('runBtn').textContent = 'Start scan';
+    paint();
+    return;
+  }
+  SCAN.pos = LMIN + (LMAX - LMIN) * SCAN.elapsed / SCAN_MS;
+  paint();
+  SCAN.raf = requestAnimationFrame(tick);
+}
+function startScan() {
+  if (SCAN.done) { SCAN.done = false; SCAN.elapsed = 0; SCAN.detected = null; SCAN.pos = null; }
+  SCAN.started = true; SCAN.running = true; SCAN.last = null;
+  $('runBtn').textContent = 'Pause';
+  SCAN.raf = requestAnimationFrame(tick);
+}
+function pauseScan() {
+  SCAN.running = false;
+  cancelAnimationFrame(SCAN.raf);
+  SCAN.last = null;
+  $('runBtn').textContent = 'Resume';
+  paint();
+}
+function resetScan() {
+  cancelAnimationFrame(SCAN.raf);
+  SCAN.started = false; SCAN.running = false; SCAN.done = false;
+  SCAN.elapsed = 0; SCAN.last = null; SCAN.pos = null; SCAN.detected = null;
+  $('runBtn').textContent = 'Start scan';
+  paint();
+}
+
+// ---------- explain section ----------
+function showPart(i) {
+  PART = clamp(i, 0, PARTS.length - 1);
+  var chips = document.querySelectorAll('#chips [data-i]');
+  for (var k = 0; k < chips.length; k++) chips[k].setAttribute('aria-pressed', String(k === PART));
+  var parts = document.querySelectorAll('#pathsvg .pb');
+  for (k = 0; k < parts.length; k++) parts[k].classList.toggle('on', +parts[k].getAttribute('data-i') === PART);
+  $('bar').style.width = ((PART + 1) / PARTS.length * 100) + '%';
+  $('num').textContent = 'Part ' + (PART + 1) + ' of ' + PARTS.length;
+  $('ttl').textContent = PARTS[PART].t;
+  $('txt').textContent = PARTS[PART].d;
+  $('prev').disabled = PART === 0;
+  $('next').disabled = PART === PARTS.length - 1;
+}
+function buildChips() {
+  $('chips').innerHTML = PARTS.map(function (p, i) {
+    return '<button class="chip" type="button" data-i="' + i + '" aria-pressed="false">' + esc(p.t) + '</button>';
+  }).join('');
+}
+
+// ---------- start ----------
+buildChips();
+showPart(0);
+buildQuiz([
+  {q: 'Your unknown reads 0.95 on the instrument. What should you do first?',
+   o: ['Report 0.95 as it is', 'Dilute the sample so the reading falls between 0.2 and 0.8, then read again', 'Widen the slit to get more light', 'Run a longer scan'],
+   a: 1,
+   why: 'Above about 0.8 the line bends because stray light and instrument limits take over. Dilute, read again, and correct for the dilution.'},
+  {q: 'Why do you zero the instrument on a blank?',
+   o: ['It makes the lamp brighter', 'It removes the absorbance of the solvent and cell, so only the analyte is read', 'It sets the λmax', 'It changes the path length'],
+   a: 1,
+   why: 'The blank holds the solvent and the cell. Zeroing takes that away, so the reading is the analyte alone.'},
+  {q: 'You want to read at 260 nm. Which cell is right?',
+   o: ['Plastic, it is cheaper', 'Quartz, because plastic absorbs below about 300 nm', 'Glass, it is the same as quartz', 'Any cell, if it is clean'],
+   a: 1,
+   why: 'Quartz passes UV. Glass and most plastics absorb below about 300 nm and would add a false reading.'},
+  {q: 'The path length doubles. What happens to the slope of the calibration line?',
+   o: ['It halves', 'It stays the same', 'It doubles', 'It becomes zero'],
+   a: 2,
+   why: 'Slope = ε·b. Doubling b doubles the slope, so the absorbance at each concentration doubles too.'},
+  {q: 'A co-absorbing compound is in the sample at the same wavelength. What happens to the result?',
+   o: ['The result reads low', 'The result reads high, and recovery goes above 100 %', 'Nothing changes', 'The calibration line becomes zero'],
+   a: 1,
+   why: 'The instrument cannot tell the two compounds apart. Their absorbances add, so the unknown looks stronger than it is.'}
+]);
+
+$('mx-explain').addEventListener('click', function () { setMode('explain'); });
+$('mx-lab').addEventListener('click', function () { setMode('lab'); });
+$('chips').addEventListener('click', function (ev) {
+  var b = ev.target.closest ? ev.target.closest('[data-i]') : null;
+  if (b) showPart(+b.getAttribute('data-i'));
+});
+$('pathsvg').addEventListener('click', function (ev) {
+  var b = ev.target.closest ? ev.target.closest('[data-i]') : null;
+  if (b) showPart(+b.getAttribute('data-i'));
+});
+$('prev').addEventListener('click', function () { showPart(PART - 1); });
+$('next').addEventListener('click', function () { showPart(PART + 1); });
+
+['lamIn', 'pathIn', 'strayIn', 'unkIn', 'coIn', 'pW', 'pV', 'pD', 'std0', 'std1', 'std2', 'std3', 'std4'].forEach(function (id) {
+  $(id).addEventListener('input', paint);
+});
+$('pfIn').addEventListener('input', function () {
+  STATE.scfLoaded = false;
+  $('scfInfo').textContent = 'Typed share is used.';
+  paint();
+});
+var pbtns = document.querySelectorAll('[data-preset]');
+for (var pi = 0; pi < pbtns.length; pi++) {
+  pbtns[pi].addEventListener('click', function () { setPreset(this.getAttribute('data-preset')); });
+}
+var sbtns = document.querySelectorAll('[data-src]');
+for (var si = 0; si < sbtns.length; si++) {
+  sbtns[si].addEventListener('click', function () { STATE.src = this.getAttribute('data-src'); paint(); });
+}
+var cbtns = document.querySelectorAll('[data-cuv]');
+for (var ci = 0; ci < cbtns.length; ci++) {
+  cbtns[ci].addEventListener('click', function () {
+    var k = this.getAttribute('data-cuv');
+    if (k !== STATE.cuv) { STATE.cuv = k; invalidate(); }
+    paint();
+  });
+}
+$('zeroBtn').addEventListener('click', function () {
+  STATE.zeroed = true;
+  setMsg('zeroMsg', 'Zeroed. The blank now reads 0 at every wavelength, with this cell and stray setting.', 'ok');
+  paint();
+});
+$('toMax').addEventListener('click', function () {
+  $('lamIn').value = STATE.active.lam;
+  paint();
+});
+$('useCustom').addEventListener('click', applyCustom);
+$('clearCustom').addEventListener('click', clearCustom);
+$('scfBtn').addEventListener('click', loadScf);
+$('stdReset').addEventListener('click', function () {
+  var v = [4, 6, 8, 10, 12];
+  for (var i = 0; i < 5; i++) $('std' + i).value = v[i];
+  paint();
+});
+$('runBtn').addEventListener('click', function () {
+  if (SCAN.running) pauseScan(); else startScan();
+});
+$('resetBtn').addEventListener('click', resetScan);
+
+paint();
+
+})();
+</script>
+</body>
+</html>

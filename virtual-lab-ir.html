@@ -1,0 +1,968 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="hyv-type" content="tool">
+<meta name="hyv-layout" content="document">
+<meta name="hyv-look" content="own">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FTIR Virtual Lab | RxLife4</title>
+<meta name="description" content="RxLife4 FTIR Virtual Lab: prepare a KBr pellet or ATR sample, run the background, read the 4000 to 400 cm-1 spectrum, match peaks to textbook group ranges and identify the groups.">
+<link rel="canonical" href="https://rxlife4withshaaz-glitch.github.io/rxlife4/virtual-lab-ir.html">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/img/favicon-48.png?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png?v=3">
+<link rel="shortcut icon" href="favicon.ico?v=3">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=3">
+<meta name="theme-color" content="#0B1F4B">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RxLife4">
+<meta property="og:url" content="https://rxlife4withshaaz-glitch.github.io/rxlife4/virtual-lab-ir.html">
+<meta property="og:title" content="FTIR Virtual Lab | RxLife4">
+<meta property="og:description" content="Prepare a KBr pellet or ATR sample, scan 4000 to 400 cm-1, match peaks to group ranges and check identification. Live spectrum and validity checks.">
+<meta property="og:image" content="https://rxlife4withshaaz-glitch.github.io/rxlife4/assets/img/og-card.png?v=1">
+<meta property="og:image:alt" content="RxLife4 virtual lab">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FTIR Virtual Lab | RxLife4">
+<meta name="twitter:description" content="Prepare a KBr pellet or ATR sample, scan 4000 to 400 cm-1, match peaks to group ranges and check identification. Live spectrum and validity checks.">
+<meta name="twitter:image" content="https://rxlife4withshaaz-glitch.github.io/rxlife4/assets/img/og-card.png?v=1">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1F4B;--teal:#25E0C4;--cream:#F5EFE0;--line:#D7CFBA;--bg:#FBF8F0;--card:#FFFFFF;--ink:#0B1F4B;--mut:#4A5673;--grid:#E5DDC9;--chart:#0B1F4B;--warn:#8A4B00;--bad:#A3261C;--ok:#136B50;--soft:#EFE8D6;--accent:#0E7C6B}
+@media (prefers-color-scheme:dark){:root{--bg:#0D1830;--card:#14224A;--ink:#F5EFE0;--mut:#B9C2D9;--line:#2B3D6B;--grid:#2B3D6B;--chart:#F5EFE0;--warn:#FFB36B;--bad:#FF8A80;--ok:#6EE7B7;--soft:#1B2B57;--accent:#25E0C4}}
+:root[data-hyv-theme="dark"]{--bg:#0D1830;--card:#14224A;--ink:#F5EFE0;--mut:#B9C2D9;--line:#2B3D6B;--grid:#2B3D6B;--chart:#F5EFE0;--warn:#FFB36B;--bad:#FF8A80;--ok:#6EE7B7;--soft:#1B2B57;--accent:#25E0C4}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;-webkit-text-size-adjust:100%;overflow-x:hidden}
+img{max-width:100%;height:auto}
+main{max-width:1080px;margin:0 auto;padding:14px 14px 40px}
+h1{font-size:clamp(1.55rem,4.2vw,2.3rem);line-height:1.12;margin:.2em 0 .3em;color:var(--ink)}
+h2{font-size:clamp(1.2rem,3vw,1.5rem);margin:1.2em 0 .4em}
+h3{font-size:1.05rem;margin:.2em 0 .5em}
+p{margin:.45em 0}
+.eyebrow{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:.4em 0 0}
+.lead{font-size:1.02rem;color:var(--ink)}
+.note{font-size:.9rem;color:var(--mut)}
+.plain li{margin:.35em 0}
+[hidden]{display:none!important}
+/* brand bars */
+.vl-top{background:var(--navy);color:var(--cream)}
+.vl-top-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px}
+.vl-id{display:flex;align-items:center;gap:8px;color:var(--cream);text-decoration:none;font-weight:700}
+.vl-id img{height:32px;width:auto}
+.vl-back{color:var(--teal);text-decoration:none;font-size:.9rem;white-space:nowrap}
+.vl-switch{background:var(--soft);border-bottom:1px solid var(--line)}
+.vl-switch{display:flex;flex-wrap:wrap;gap:4px 6px;justify-content:center;padding:6px 10px}
+.vl-sw{font-size:.84rem;padding:4px 10px;border-radius:999px;color:var(--ink);text-decoration:none;border:1px solid var(--line)}
+.vl-sw[aria-current="page"]{background:var(--navy);color:var(--cream);border-color:var(--navy)}
+.vl-foot{border-top:1px solid var(--line);margin-top:28px;background:var(--card)}
+.vl-foot-in{max-width:1080px;margin:0 auto;padding:16px 14px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.vl-foot-name{font-weight:700}
+.vl-foot-links a{color:var(--accent);margin-left:10px}
+.vl-foot-by{font-size:.85rem;color:var(--mut);margin:0}
+/* modes */
+.modes{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.mode{font:inherit;font-weight:700;padding:9px 16px;border-radius:999px;border:2px solid var(--navy);background:transparent;color:var(--ink);cursor:pointer}
+.mode[aria-pressed="true"]{background:var(--navy);color:var(--cream);border-color:var(--navy)}
+:root[data-hyv-theme="dark"] .mode[aria-pressed="true"]{background:var(--teal);color:var(--navy);border-color:var(--teal)}
+/* explain */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{font:inherit;font-size:.82rem;padding:5px 9px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-current="step"]{background:var(--teal);color:var(--navy);border-color:var(--teal);font-weight:700}
+#diagram{width:100%;max-width:480px;min-width:540px;display:block;margin:0 auto;color:var(--ink)}
+.hscroll{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+#diagram .part rect{fill:var(--card);stroke:var(--navy);stroke-width:1.6}
+#diagram .part text{fill:var(--ink);font-size:13px;text-anchor:middle;font-family:inherit}
+#diagram .part{cursor:pointer}
+#diagram .part.on rect{fill:var(--teal);stroke:var(--navy)}
+#diagram .part.on text{fill:var(--navy);font-weight:700}
+#diagram .oven rect{fill:transparent;stroke-dasharray:5 4}
+#diagram .flow{fill:none;stroke:var(--mut);stroke-width:1.6}
+#diagram .waste{fill:var(--mut);font-size:12px;text-anchor:middle}
+.bar{height:6px;background:var(--soft);border-radius:4px;overflow:hidden;margin:10px 0 4px}
+.bar i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+.stepline{font-size:.85rem;color:var(--mut);margin:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.btn{font:inherit;font-weight:700;font-size:.95rem;padding:9px 15px;border-radius:10px;border:2px solid var(--navy);background:var(--card);color:var(--ink);cursor:pointer;min-height:44px}
+.btn.primary{background:var(--navy);color:var(--cream)}
+:root[data-hyv-theme="dark"] .btn.primary{background:var(--teal);color:var(--navy);border-color:var(--teal)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,.frame:focus-visible,.chip:focus-visible,.seg button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+/* lab */
+.lab-grid{display:grid;gap:14px;grid-template-columns:1fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+.card.wide{grid-column:1/-1}
+@media(min-width:900px){.lab-grid{grid-template-columns:1fr 1fr}.card.wide{grid-column:1/-1}}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.seg button{font:inherit;font-size:.88rem;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:40px}
+.seg button[aria-pressed="true"]{background:var(--navy);color:var(--cream);border-color:var(--navy)}
+:root[data-hyv-theme="dark"] .seg button[aria-pressed="true"]{background:var(--teal);color:var(--navy);border-color:var(--teal)}
+.fld{display:grid;gap:4px;margin:10px 0}
+.fld label,.fld .lbl{font-size:.92rem;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.fld output{font-weight:700;color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--teal);margin:4px 0}
+input[type=number],input[type=text],select{font:inherit;font-size:.95rem;padding:8px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:42px;width:100%;max-width:100%}
+.inline{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fgrid{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.fgrid .full{grid-column:1/-1}
+@media(max-width:380px){.fgrid{grid-template-columns:1fr}}
+.fgrid label{font-size:.85rem;display:grid;gap:3px;color:var(--mut)}
+.msg{font-size:.9rem;margin:8px 0;min-height:1.3em}
+.msg.warn{color:var(--warn)}
+.msg.bad{color:var(--bad);font-weight:700}
+.msg.ok{color:var(--ok)}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.tbl{border-collapse:collapse;width:100%;font-size:.88rem;min-width:420px}
+.tbl th,.tbl td{text-align:left;padding:6px 7px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-size:.8rem;color:var(--mut);font-weight:700}
+.tbl td.num{font-variant-numeric:tabular-nums}
+.sst{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
+.sst li{font-size:.9rem;padding:7px 10px;border-radius:9px;background:var(--soft)}
+.sst li b{font-weight:700}
+.sst li.pass{border-left:4px solid var(--ok)}
+.sst li.fail{border-left:4px solid var(--bad)}
+.chartlab{font-weight:700;font-size:.9rem;color:var(--accent);margin:0 0 4px}
+#chart{width:100%;height:260px;display:block;background:var(--bg);border-radius:10px;border:1px solid var(--line);touch-action:manipulation}
+.readouts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+@media(min-width:700px){.readouts{grid-template-columns:repeat(4,1fr)}}
+.readouts div{background:var(--soft);border-radius:10px;padding:8px 10px}
+.readouts b{display:block;font-size:1.05rem;font-variant-numeric:tabular-nums}
+.readouts span{font-size:.78rem;color:var(--mut)}
+.clist{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+.clist li{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:.9rem;padding:7px 9px;border:1px solid var(--line);border-radius:9px;flex-wrap:wrap}
+.clist button{font:inherit;font-size:.8rem;padding:5px 9px;border-radius:8px;border:1px solid var(--bad);background:transparent;color:var(--bad);cursor:pointer;min-height:34px}
+.tag{font-size:.74rem;padding:1px 7px;border-radius:999px;background:var(--soft);color:var(--mut)}
+.quant{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:.93rem}
+.scfbox{font-size:.9rem;background:var(--soft);border-radius:10px;padding:8px 10px;margin:8px 0}
+/* rig */
+#rig{width:100%;max-width:560px;min-width:520px;display:block;margin:6px auto;color:var(--ink)}
+#rig .frame{cursor:pointer}
+#rig .frame rect{fill:var(--bg);stroke:var(--navy);stroke-width:1.6;transition:fill .2s}
+#rig .frame:hover rect,#rig .frame:focus rect{fill:var(--soft)}
+#rig .frame.on rect{fill:var(--teal)}
+#rig .frame.trip rect{stroke:var(--bad);stroke-width:2.6}
+#rig .frame text{fill:var(--ink);font-size:11px;text-anchor:middle;pointer-events:none;font-family:inherit}
+#rig .frame .sub{font-size:9.5px;fill:var(--mut)}
+#rig .frame.on text{fill:var(--navy)}
+#rig .frame.on .sub{fill:var(--navy)}
+#rig .oven rect{fill:transparent;stroke:var(--mut);stroke-dasharray:5 4}
+#rig .oven text{fill:var(--mut)}
+#rig .pipe{fill:none;stroke:var(--mut);stroke-width:2.2}
+#rig .pipe.wet{stroke:var(--accent)}
+#rig.flowing .pipe.wet{stroke-dasharray:7 6;animation:flowd .7s linear infinite}
+@keyframes flowd{to{stroke-dashoffset:-13}}
+#rig #rigP{font-size:15px;font-weight:700;fill:var(--ink);text-anchor:middle}
+#rig #rigP.trip{fill:var(--bad)}
+#rig #rigS{font-size:10.5px;fill:var(--mut);text-anchor:middle}
+#rig .legend{font-size:10px;fill:var(--mut);text-anchor:middle}
+.rigpanel{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);margin:8px 0}
+.rigfig{max-width:240px;margin:4px 0 8px}
+.rigfig svg{width:100%;height:auto;display:block;color:var(--ink)}
+.rigfig .frame rect{fill:var(--teal);stroke:var(--navy)}
+.rigfig text{fill:var(--navy);font-size:11px;text-anchor:middle}
+.rigfig .sub{font-size:9.5px}
+.rigfig .oven rect{fill:transparent;stroke:var(--mut);stroke-dasharray:5 4}
+.rigfig .pipe{fill:none;stroke:var(--mut);stroke-width:2.2}
+.steps{padding-left:0;list-style:none;display:grid;gap:6px;margin:10px 0;counter-reset:st}
+.steps li{font-size:.92rem;padding:7px 10px 7px 38px;border-radius:9px;background:var(--soft);position:relative}
+.steps li::before{content:"";position:absolute;left:11px;top:10px;width:16px;height:16px;border-radius:50%;border:2px solid var(--mut);box-sizing:border-box}
+.steps li.done::before{background:var(--ok);border-color:var(--ok)}
+.steps li.doing::before{background:var(--teal);border-color:var(--teal)}
+.steps li.doing{font-weight:700}
+/* prose */
+.cards{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:760px){.cards{grid-template-columns:1fr 1fr}}
+.vtable{width:100%;border-collapse:collapse;font-size:.9rem}
+.vtable th,.vtable td{text-align:left;padding:6px 7px;border-bottom:1px solid var(--line);vertical-align:top}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.exam-two{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:760px){.exam-two{grid-template-columns:1fr 1fr}}
+#quiz .q{margin:12px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+#quiz .q p{font-weight:700;margin:0 0 6px}
+#quiz .opt{display:block;width:100%;text-align:left;font:inherit;font-size:.92rem;padding:8px 10px;margin:4px 0;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:40px}
+#quiz .opt.right{border-color:var(--ok);background:var(--soft)}
+#quiz .opt.wrong{border-color:var(--bad)}
+#quiz .why{font-size:.88rem;color:var(--mut);margin:4px 0 0}
+#score{font-weight:700}
+.vl-foot{}
+@media (prefers-reduced-motion:reduce){#rig.flowing .pipe.wet{animation:none}.bar i{transition:none}}
+
+body[data-mode="lab"] .explain-only{display:none}
+body[data-mode="explain"] .lab-only{display:none}
+.pb rect{fill:var(--card);stroke:var(--navy);stroke-width:1.6}
+.pb text{fill:var(--ink);font-size:13px;text-anchor:middle;font-family:inherit}
+.pb .s{font-size:11px;fill:var(--mut)}
+.pl{stroke:var(--mut);stroke-width:2;fill:none}
+.pb.on rect{fill:var(--teal)}
+.pb.on text{fill:var(--navy);font-weight:700}
+#pathsvg{width:100%;min-width:520px;max-width:600px;display:block;margin:0 auto;color:var(--ink)}
+#spec,#cal{width:100%;height:240px;display:block;background:var(--bg);border-radius:10px;border:1px solid var(--line);margin:4px 0}
+.tbl td.ok{color:var(--ok);font-weight:700}
+.tbl td.no{color:var(--bad);font-weight:700}
+.fgrid input{font:inherit}
+.fgrid label{font-size:.85rem;display:grid;gap:3px;color:var(--mut)}
+
+.chip[aria-pressed="true"]{background:var(--teal);color:var(--navy);border-color:var(--teal);font-weight:700}
+#spec,#ranges{width:100%;height:240px;display:block;background:var(--bg);border-radius:10px;border:1px solid var(--line);margin:4px 0;touch-action:pan-y}
+#ranges{height:auto}
+.cb{display:flex;align-items:center;gap:8px;font-size:.92rem;min-height:32px;line-height:1.3}
+.cb input{width:18px;height:18px;flex:0 0 auto;margin:0}
+.ir-note{font-size:.9rem;color:var(--mut);margin:6px 0 0}
+
+</style>
+</head>
+<body data-mode="explain">
+<div class="vl-top">
+  <div class="vl-top-in">
+    <a class="vl-id" href="index.html" aria-label="RxLife4, go to home"><img src="assets/img/logo-hd.webp" alt="RxLife4" width="141" height="40"><span>RxLife4</span></a>
+    <a class="vl-back" href="virtual-lab.html">&larr; Back to Virtual Lab</a>
+  </div>
+</div>
+<nav class="vl-switch" aria-label="Virtual Lab sections">
+  <a class="vl-sw" href="virtual-lab-sfe.html">Supercritical Fluid Extraction</a>
+  <a class="vl-sw" href="virtual-lab-soxhlet.html">Soxhlet and Large Scale Extractors</a>
+  <a class="vl-sw" href="virtual-lab-hplc.html">HPLC</a>
+  <a class="vl-sw" href="virtual-lab-hptlc.html">HPTLC</a>
+  <a class="vl-sw" href="virtual-lab-uv.html">UV-Visible</a>
+  <a class="vl-sw" href="virtual-lab-ir.html" aria-current="page">IR</a>
+  <a class="vl-sw" href="virtual-lab-electrophoresis.html">Electrophoresis</a>
+</nav>
+<main>
+<header>
+  <p class="eyebrow">B.Pharm · Pharmaceutical Analysis · Instrumental methods · Unit V</p>
+  <h1>Infrared (FTIR) Spectroscopy</h1>
+  <p class="lead">Prepare a KBr pellet or use an ATR crystal, run a background, scan 4000 to 400 cm⁻¹, then read the peaks. Match each peak to a functional group, check the fingerprint region, and only then name the identity.</p>
+  <div class="modes" role="group" aria-label="Choose a mode">
+    <button class="mode" id="mx-explain" type="button" aria-pressed="true">Explain the steps</button>
+    <button class="mode" id="mx-lab" type="button" aria-pressed="false">Run it yourself</button>
+  </div>
+</header>
+
+<section class="rev" aria-label="Aim and principle">
+  <h2>Aim and principle</h2>
+  <p><b>Aim:</b> prepare a sample for IR, record a clean spectrum, assign the main peaks to functional groups, and decide whether the groups agree with the sample you are testing.</p>
+  <p><b>Principle:</b> a bond vibrates at a frequency that depends on its strength and on the masses at its ends. When the frequency matches the infrared light, the bond absorbs. So a C=O bond absorbs near 1700 cm⁻¹ and an O–H bond near 3300 cm⁻¹, and the pattern of peaks tells you which groups are present.</p>
+  <p class="note">This is a teaching simulation. The peak positions are textbook group ranges, drawn as simple bands. They are not a measured spectrum of any drug. Before you identify a real sample, compare it with a reference spectrum.</p>
+</section>
+
+<section id="explain" class="explain-only" aria-label="Steps of an IR identification">
+  <h2>The steps, in order</h2>
+  <p class="note">Tap a step, or use Next. Each step shows what goes wrong if you skip it.</p>
+  <div class="chips" id="chips" role="group" aria-label="Steps in order"></div>
+  <div class="bar"><i id="bar"></i></div>
+  <p class="stepline" id="num"></p>
+  <div id="text"><h3 id="ttl"></h3><p id="txt"></p></div>
+  <div class="row">
+    <button class="btn" type="button" id="prev">Previous</button>
+    <button class="btn primary" type="button" id="next">Next</button>
+  </div>
+</section>
+
+<section id="lab" class="lab-only" aria-labelledby="labh">
+  <h2 id="labh">Run it yourself</h2>
+  <p class="note">Change the sample, the sampling method or the instrument offset. The spectrum, the range chart and the checks redraw at once. Tick the groups you see in the spectrum, then read the checks.</p>
+
+  <div class="lab-grid">
+    <div class="card" id="samplecard">
+      <h3>1. Pick the sample</h3>
+      <div class="seg" role="group" aria-label="Sample presets">
+        <button type="button" data-preset="para" aria-pressed="true">Paracetamol-type</button>
+        <button type="button" data-preset="asp" aria-pressed="false">Aspirin-type</button>
+        <button type="button" data-preset="xan" aria-pressed="false">Caffeine-type</button>
+        <button type="button" data-preset="custom" aria-pressed="false">My compound</button>
+      </div>
+      <p class="note" id="presetNote"></p>
+      <p class="scfbox" id="activeLbl"></p>
+    </div>
+
+    <div class="card" id="preparecard">
+      <h3>2. Prepare and run the background</h3>
+      <div class="seg" role="group" aria-label="Sampling method">
+        <button type="button" data-samp="kbr" aria-pressed="true">KBr pellet</button>
+        <button type="button" data-samp="atr" aria-pressed="false">ATR crystal</button>
+      </div>
+      <div class="fld">
+        <label for="mgIn">Sample in the pellet (mg) <output id="mgOut" for="mgIn"></output></label>
+        <input type="range" id="mgIn" min="0.2" max="5" step="0.1" value="1.5">
+      </div>
+      <div class="fld">
+        <label for="moistIn">KBr moisture (%) <output id="moistOut" for="moistIn"></output></label>
+        <input type="range" id="moistIn" min="0" max="10" step="0.5" value="1">
+      </div>
+      <div class="fld">
+        <label for="contIn">Crystal contact (%) <output id="contOut" for="contIn"></output></label>
+        <input type="range" id="contIn" min="20" max="100" step="5" value="80">
+      </div>
+      <div class="fld">
+        <label for="offIn">Instrument offset (cm⁻¹) <output id="offOut" for="offIn"></output></label>
+        <input type="range" id="offIn" min="-4" max="4" step="0.5" value="0">
+      </div>
+      <div class="inline"><button class="btn primary" type="button" id="bgBtn">Run background</button></div>
+      <p class="msg" id="bgMsg"></p>
+    </div>
+
+    <div class="card" id="readcard">
+      <h3>3. Read the spectrum</h3>
+      <div class="fld">
+        <label for="curIn">Read at (cm⁻¹) <output id="curOut" for="curIn"></output></label>
+        <input type="range" id="curIn" min="400" max="4000" step="1" value="1700">
+      </div>
+      <div class="readouts">
+        <div><b id="rCur">–</b><span>%T at cursor</span></div>
+        <div><b id="rA">–</b><span>absorbance at cursor</span></div>
+        <div><b id="rNear">–</b><span>nearest group</span></div>
+        <div><b id="rPoly">–</b><span>polystyrene band (cm⁻¹)</span></div>
+      </div>
+    </div>
+
+    <div class="card" id="scfcard">
+      <h3>4. Carry over your SCF extract</h3>
+      <p class="note">If you finished a coffee run on the SCF page, load it here. It sets the sample to the caffeine-type pattern.</p>
+      <div class="inline"><button class="btn" type="button" id="scfBtn">Load SCF extract</button></div>
+      <p class="scfbox" id="scfInfo"></p>
+    </div>
+
+    <div class="card" id="customcard">
+      <h3>5. My compound</h3>
+      <p class="note">Name it and tick the groups it has. The spectrum then shows those groups only.</p>
+      <div class="fld">
+        <label for="cname">Name<input type="text" id="cname" maxlength="30" value="My compound"></label>
+      </div>
+      <div class="fgrid" id="custGroups"></div>
+      <div class="inline">
+        <button class="btn primary" type="button" id="useCustom">Use my compound</button>
+        <button class="btn" type="button" id="clearCustom">Back to presets</button>
+      </div>
+      <p class="msg" id="cmsg"></p>
+    </div>
+
+    <div class="card" id="idcard">
+      <h3>6. Identification checklist</h3>
+      <p class="note">Tick every group you can see in the spectrum. Leave the others empty.</p>
+      <div class="fgrid" id="readGroups"></div>
+      <p class="msg" id="idMsg"></p>
+    </div>
+
+    <div class="card wide" id="chartcard">
+      <h3>7. Live graphs</h3>
+      <p class="chartlab">Spectrum, %T against wavenumber (4000 on the left)</p>
+      <canvas id="spec" role="img" aria-label="Transmittance against wavenumber, live"></canvas>
+      <p class="note">Each dip is a peak. The dashed line marks the cursor. Peaks move with the instrument offset.</p>
+      <p class="chartlab">Range chart: textbook range for each group in the sample, and the peak found</p>
+      <canvas id="ranges" role="img" aria-label="Textbook ranges and observed peaks, live"></canvas>
+      <div class="readouts">
+        <div><b id="rMax">–</b><span>strongest absorbance</span></div>
+        <div><b id="rPeaks">–</b><span>groups in sample</span></div>
+        <div><b id="rFp">–</b><span>peaks below 1500 cm⁻¹</span></div>
+        <div><b id="rSamp">–</b><span>sampling check</span></div>
+      </div>
+    </div>
+
+    <div class="card" id="resultcard">
+      <h3>8. Checks and result</h3>
+      <ul class="sst" id="sst" aria-label="Checks"></ul>
+      <p class="quant" id="verdict"></p>
+      <h3>Peak table</h3>
+      <div class="tblwrap">
+        <table class="tbl">
+          <thead><tr><th>Group</th><th>Textbook range (cm⁻¹)</th><th>Peak found (cm⁻¹)</th><th>A at peak</th><th>In range?</th></tr></thead>
+          <tbody id="obsBody"></tbody>
+        </table>
+      </div>
+      <p class="note">The peak found is the strongest point inside the group's range. Two groups can share one peak when their ranges overlap.</p>
+    </div>
+
+    <div class="card wide" id="modelcard">
+      <h3>Model used</h3>
+      <ul class="plain">
+        <li><b>Band shape:</b> L(ν) = 1 ÷ [1 + ((ν − c) ÷ w)²], a Lorentzian. c is the textbook centre, w the half-width (teaching).</li>
+        <li><b>Absorbance:</b> A(ν) = k · Σ a<sub>i</sub> · L<sub>i</sub>(ν) + moisture, and %T = 100 · 10<sup>−A</sup>.</li>
+        <li><b>Sample strength:</b> k = mg ÷ 1.5 for a KBr pellet; k = 1.2 × contact ÷ 100 for ATR.</li>
+        <li><b>KBr moisture:</b> A<sub>w</sub> = 0.05 × m × [L(3400, w = 180) + 0.5 × L(1640, w = 25)], where m is the moisture in %.</li>
+        <li><b>Instrument offset:</b> every centre moves by the offset, so the polystyrene band reads 1601 + offset.</li>
+        <li><b>Peak found:</b> the strongest point of the total spectrum inside the group's textbook range.</li>
+      </ul>
+      <p class="note">Group ranges are standard textbook values for each bond type. The band shapes and strengths are teaching values, so this page does not show the real spectrum of any drug.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="whath">
+  <h2 id="whath">What the numbers mean</h2>
+  <div class="rev">
+    <ul class="plain">
+      <li><b>%T</b> is the light that gets through. A peak is a dip in %T, and absorbance A = −log₁₀(T/100) is the scale that adds up.</li>
+      <li><b>Wavenumber (cm⁻¹)</b> is the usual IR unit. Higher means more energy. Stiffer bonds, such as C≡N, and bonds to light atoms, such as O–H, absorb at higher wavenumbers.</li>
+      <li><b>Group region (4000 to 1500 cm⁻¹)</b> is where most functional groups show their peaks. Use it to ask which groups are there.</li>
+      <li><b>Fingerprint region (below about 1500 cm⁻¹)</b> has many overlapping peaks from the whole skeleton. It is hard to name, but it is very specific, so it is used to match against a reference spectrum.</li>
+    </ul>
+  </div>
+</section>
+
+<section aria-labelledby="valh">
+  <h2 id="valh">Checking a run: system checks</h2>
+  <div class="tblwrap">
+    <table class="vtable">
+      <thead><tr><th>Check</th><th>What is checked here</th><th>Teaching limit used</th></tr></thead>
+      <tbody>
+        <tr><td>Background</td><td>Air and holder removed before the sample is scanned</td><td>Run this session</td></tr>
+        <tr><td>Wavenumber accuracy</td><td>Polystyrene band read against its known position</td><td>Within ±1 cm⁻¹ of 1601</td></tr>
+        <tr><td>Pellet</td><td>Sample mass and KBr moisture</td><td>0.5 to 2 mg, moisture at most 2 %</td></tr>
+        <tr><td>ATR contact</td><td>Sample pressed onto the crystal</td><td>At least 60 %</td></tr>
+        <tr><td>Flat peaks</td><td>Strongest band still above about 5 %T</td><td>A at most 1.3</td></tr>
+        <tr><td>Peak position</td><td>Strongest point of each group inside its textbook range</td><td>Range from the group table</td></tr>
+        <tr><td>Identification</td><td>Ticked groups against the groups in the sample</td><td>Exact match</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">These limits are teaching limits for this lab, not values quoted from a pharmacopoeia. Your method and SOP set the real criteria.</p>
+</section>
+
+<section aria-labelledby="advh">
+  <h2 id="advh">Advantages and limitations</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Advantages</h3>
+      <ul class="plain">
+        <li>Fast, and works on solids, liquids and gases.</li>
+        <li>Shows functional groups directly, so it is good for identity checks.</li>
+        <li>ATR needs almost no sample preparation.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Limitations</h3>
+      <ul class="plain">
+        <li>Water in KBr or in the sample hides O–H and N–H peaks.</li>
+        <li>Mixtures give overlapping bands, so a crude extract is hard to read.</li>
+        <li>It names groups, not whole molecules. Identity needs a matched reference spectrum.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="useh">
+  <h2 id="useh">Where it is used</h2>
+  <p>Identity tests of raw materials and finished products, checking a polymorph or salt form, checking that a known group is present or gone after a reaction, and looking at excipients and packaging.</p>
+</section>
+
+<section aria-labelledby="revh">
+  <h2 id="revh">Quick revision</h2>
+  <ul class="plain">
+    <li>KBr pellet: 1 to 2 mg sample in dry KBr, ground and pressed clear. Run a KBr background first.</li>
+    <li>ATR: press the solid on the crystal, and check contact. Clean the crystal between samples.</li>
+    <li>Strong C=O near 1650 to 1750 cm⁻¹; O–H and N–H in 3200 to 3550 cm⁻¹; C≡N near 2250 cm⁻¹.</li>
+    <li>Polystyrene film is the usual wavenumber check, with its band at 1601 cm⁻¹.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="vivah">
+  <h2 id="vivah">Viva questions</h2>
+  <div class="exam-two">
+    <div>
+      <p><b>Why do you run a background?</b><br>To remove the signal from air (CO₂ and water vapour) and from the holder or crystal, so only the sample remains.</p>
+      <p><b>Why is the KBr pellet kept dry?</b><br>Water gives a broad band near 3400 and 1640 cm⁻¹ that hides the O–H and N–H peaks of the sample.</p>
+      <p><b>Why must the pellet be thin and the sample small?</b><br>A very strong band goes almost to zero transmittance. The detail is lost and the reading stops following Beer's law.</p>
+    </div>
+    <div>
+      <p><b>Why is the fingerprint region useful?</b><br>Many bands from the whole skeleton overlap there, so the pattern is unique to a compound when matched to a reference.</p>
+      <p><b>What is the polystyrene check for?</b><br>It confirms the wavenumber scale. A reading far from 1601 cm⁻¹ means all peak positions are shifted.</p>
+      <p><b>Can IR alone prove identity?</b><br>No. It shows groups. Identity needs a matched reference and usually another test such as HPLC or a melting point.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="selfh">
+  <h2 id="selfh">Self-test</h2>
+  <div id="quiz"></div>
+  <p class="score" id="score" aria-live="polite"></p>
+</section>
+</main>
+
+<footer class="vl-foot">
+  <div class="vl-foot-in">
+    <a class="vl-id" href="index.html" aria-label="RxLife4 home"><img src="assets/img/logo-hd.webp" alt="RxLife4" width="141" height="40"></a>
+    <p class="vl-foot-name">RxLife4</p>
+    <ul class="vl-foot-links" aria-label="Footer links">
+      <li><a href="https://rxlife4withshaaz-glitch.github.io/rxlife4/">Website: rxlife4withshaaz-glitch.github.io/rxlife4</a></li>
+      <li><a href="https://www.instagram.com/rxlife4/" target="_blank" rel="noopener">Instagram @rxlife4</a></li>
+    </ul>
+    <p class="vl-foot-by">Prepared by RxLife4. For exam study only.</p>
+  </div>
+</footer>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function clamp(x,a,b){return Math.min(b,Math.max(a,x))}
+function f(x,d){return (typeof x==='number'&&isFinite(x))?x.toFixed(d):'–'}
+function toNum(s){var t=String(s==null?'':s).trim().replace(',','.');if(t==='')return NaN;var n=Number(t);return isFinite(n)?n:NaN}
+function seeded(n){var x=Math.sin(n*12.9898+78.233)*43758.5453;return x-Math.floor(x)}
+function setMsg(id,text,cls){var el=$(id);if(!el)return;el.textContent=text;el.className='msg'+(cls?' '+cls:'')}
+var warned={};
+function guard(name,fn){return function(){try{return fn.apply(this,arguments)}catch(e){if(!warned[name]){warned[name]=true;console.warn(name+': '+(e&&e.message))}}}}
+function cs(name){return getComputedStyle(document.documentElement).getPropertyValue(name).trim()||'#888'}
+function prep(cv){var dpr=window.devicePixelRatio||1;var w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return null;cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);var g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);return {g:g,w:w,h:h}}
+function niceStep(range,n){var raw=range/n,p=Math.pow(10,Math.floor(Math.log10(raw))),m=raw/p;var s=m<1.5?1:m<3?2:m<7?5:10;return s*p}
+function ticksOf(a,b,n){var st=niceStep(b-a,n),out=[];for(var v=Math.ceil(a/st)*st;v<=b+1e-9;v+=st){out.push(Math.round(v*1e6)/1e6)}return out}
+var SCF_KEY='rxlife4.scfExtract';
+function parseSCF(){
+  try{
+    var raw=localStorage.getItem(SCF_KEY);if(!raw)return null;
+    var o=JSON.parse(raw);if(!o||o.v!==1)return null;
+    var ex=Number(o.extractMg),cf=Number(o.caffeineMg);
+    if(!(ex>0)||!(cf>=0)||cf>ex)return null;
+    return {extractMg:ex,caffeineMg:cf,savedAt:String(o.savedAt||'').slice(0,40)};
+  }catch(e){return null}
+}
+function buildQuiz(items){
+  var host=$('quiz');if(!host)return;
+  host.innerHTML=items.map(function(q,i){
+    return '<div class="q" data-q="'+i+'"><p>'+(i+1)+'. '+esc(q.q)+'</p>'+q.o.map(function(o,j){return '<button type="button" class="opt" data-q="'+i+'" data-o="'+j+'">'+esc(o)+'</button>'}).join('')+'<p class="why" hidden></p></div>';
+  }).join('');
+  var right=0,answered=0;
+  host.addEventListener('click',function(ev){
+    var b=ev.target.closest?ev.target.closest('.opt'):null;if(!b)return;
+    var qi=+b.getAttribute('data-q'),oi=+b.getAttribute('data-o');
+    var card=host.querySelector('.q[data-q="'+qi+'"]');
+    if(!card||card.getAttribute('data-done'))return;
+    card.setAttribute('data-done','1');answered++;
+    var it=items[qi],ok=oi===it.a;if(ok)right++;
+    var btns=card.querySelectorAll('.opt');
+    for(var k=0;k<btns.length;k++){btns[k].disabled=true;if(+btns[k].getAttribute('data-o')===it.a)btns[k].classList.add('right')}
+    if(!ok)b.classList.add('wrong');
+    var why=card.querySelector('.why');why.hidden=false;why.textContent=(ok?'Right. ':'Not quite. ')+it.why;
+    setMsg('score','');
+    var sc=$('score');if(sc)sc.textContent='Score: '+right+' of '+items.length+' correct'+(answered===items.length?'. Well done, read the explanations above.':'.');
+  });
+}
+function setMode(m){
+  document.body.setAttribute('data-mode',m);
+  $('mx-explain').setAttribute('aria-pressed',String(m==='explain'));
+  $('mx-lab').setAttribute('aria-pressed',String(m==='lab'));
+  if(window.__paint)window.__paint();
+}
+
+// FTIR lab. Teaching simulation: textbook group ranges drawn as simple bands.
+// This is not a measured spectrum of any drug. Band centres are standard group ranges.
+var GROUPS = [
+  {k: 'oh', s: 'O–H', n: 'O–H (alcohol, phenol)', bands: [{lo: 3200, hi: 3550, c: 3350, a: 0.9, w: 50}]},
+  {k: 'cooh', s: 'COOH', n: 'COOH (acid O–H, broad)', bands: [{lo: 2500, hi: 3300, c: 2900, a: 0.7, w: 80}]},
+  {k: 'nh', s: 'N–H', n: 'N–H (amide, amine)', bands: [{lo: 3200, hi: 3500, c: 3300, a: 0.6, w: 30}]},
+  {k: 'arch', s: 'Ar C–H', n: 'Aromatic C–H', bands: [{lo: 3000, hi: 3100, c: 3050, a: 0.25, w: 12}]},
+  {k: 'sp3', s: 'sp³ C–H', n: 'sp³ C–H (CH₃, CH₂)', bands: [{lo: 2850, hi: 2960, c: 2935, a: 0.35, w: 14}]},
+  {k: 'cn', s: 'C≡N', n: 'C≡N (nitrile)', bands: [{lo: 2210, hi: 2260, c: 2235, a: 0.5, w: 9}]},
+  {k: 'ester', s: 'Ester C=O', n: 'Ester C=O', bands: [{lo: 1735, hi: 1750, c: 1742, a: 1.0, w: 8}]},
+  {k: 'acid', s: 'Acid C=O', n: 'Carboxylic acid C=O', bands: [{lo: 1700, hi: 1725, c: 1712, a: 1.0, w: 9}]},
+  {k: 'imide', s: 'Imide C=O', n: 'Imide C=O', bands: [{lo: 1690, hi: 1720, c: 1703, a: 1.0, w: 9}]},
+  {k: 'ketone', s: 'Ketone C=O', n: 'Ketone C=O', bands: [{lo: 1705, hi: 1725, c: 1716, a: 1.0, w: 8}]},
+  {k: 'amide', s: 'Amide C=O', n: 'Amide C=O', bands: [{lo: 1630, hi: 1690, c: 1658, a: 1.0, w: 12}]},
+  {k: 'arcc', s: 'Ar C=C', n: 'Aromatic C=C', bands: [{lo: 1450, hi: 1610, c: 1510, a: 0.45, w: 14}]},
+  {k: 'cn2', s: 'Ring C=N', n: 'Ring C=N', bands: [{lo: 1530, hi: 1580, c: 1555, a: 0.55, w: 10}]},
+  {k: 'no2', s: 'NO₂', n: 'NO₂ (two bands)', bands: [{lo: 1515, hi: 1560, c: 1535, a: 0.9, w: 12}, {lo: 1340, hi: 1360, c: 1350, a: 0.7, w: 10}]},
+  {k: 'so2', s: 'SO₂', n: 'SO₂ (two bands)', bands: [{lo: 1310, hi: 1345, c: 1330, a: 0.9, w: 10}, {lo: 1150, hi: 1170, c: 1160, a: 0.8, w: 9}]},
+  {k: 'co', s: 'C–O', n: 'C–O (ester, ether, alcohol)', bands: [{lo: 1150, hi: 1300, c: 1240, a: 0.6, w: 22}]},
+  {k: 'cn3', s: 'C–N', n: 'C–N (amine, amide)', bands: [{lo: 1020, hi: 1250, c: 1120, a: 0.4, w: 22}]},
+  {k: 'para', s: 'para bend', n: 'para-disubstituted ring bend', bands: [{lo: 800, hi: 840, c: 826, a: 0.45, w: 12}]}
+];
+var PRESETS = {
+  para: {name: 'Paracetamol-type', groups: ['oh', 'nh', 'arch', 'amide', 'arcc', 'co', 'para'], tag: 'group pattern, not a measured spectrum'},
+  asp: {name: 'Aspirin-type', groups: ['cooh', 'ester', 'acid', 'arch', 'arcc', 'co'], tag: 'group pattern, not a measured spectrum'},
+  xan: {name: 'Caffeine-type', groups: ['imide', 'amide', 'cn2', 'sp3', 'cn3'], tag: 'group pattern, not a measured spectrum'}
+};
+var NOTES = {
+  para: 'Groups of a paracetamol-type compound: phenol O–H, amide N–H and C=O, aromatic ring, C–O and a para-substituted ring. A teaching pattern, not its real spectrum.',
+  asp: 'Groups of an aspirin-type compound: carboxylic acid, ester and acid C=O, aromatic ring and C–O. A teaching pattern, not its real spectrum.',
+  xan: 'Groups of a caffeine-type xanthine: ring C=O groups, ring C=N, N–CH₃ and C–N. A teaching pattern, not its real spectrum.',
+  custom: 'Your own groups from card 5. The spectrum shows only the groups you ticked.'
+};
+var PARTS = [
+  {t: 'Sample', d: 'Choose a KBr pellet or an ATR crystal. A pellet is about 1 to 2 mg of sample ground in dry KBr, pressed into a clear disc. ATR needs no pellet: the solid is pressed onto the crystal. Wet KBr or too much sample spoils the spectrum.'},
+  {t: 'Background', d: 'Scan the empty holder, or a clean crystal or blank KBr disc, first. The instrument stores it and takes it away from each sample spectrum, so CO₂ and water in the air do not show as peaks. Run it again if you change the sampling.'},
+  {t: 'Scan', d: 'Scan 4000 to 400 cm⁻¹ and read %T. A peak is a dip in %T. Too much sample drives a strong band to almost 0 %T, and then the reading is no longer reliable.'},
+  {t: 'Group region', d: 'Read from 4000 to about 1500 cm⁻¹. O–H and N–H sit near 3200 to 3550 cm⁻¹, C–H just below and above 3000, C≡N near 2250, and C=O between about 1650 and 1750. Match each peak to a group, not to a whole drug.'},
+  {t: 'Fingerprint region', d: 'Below about 1500 cm⁻¹ many bands from the whole skeleton overlap. Use this region to compare with a reference spectrum, not to name groups one by one.'},
+  {t: 'Identify', d: 'Check the polystyrene wavenumber, tick the groups you see, and confirm each peak sits inside its textbook range. Then compare with a reference spectrum. Groups alone do not prove identity.'}
+];
+var STATE = {key: 'para', custom: null, samp: 'kbr', mg: 1.5, moist: 1, contact: 80, off: 0, cur: 1700, bg: false};
+var PART = 0;
+
+function gOf(k) {
+  for (var i = 0; i < GROUPS.length; i++) if (GROUPS[i].k === k) return GROUPS[i];
+  return null;
+}
+function names(keys) {
+  return keys.map(function (k) { var g = gOf(k); return g ? g.s : k; }).join(', ');
+}
+function active() { return STATE.key === 'custom' ? STATE.custom : PRESETS[STATE.key]; }
+function lor(v, c, w) { var x = (v - c) / w; return 1 / (1 + x * x); }
+// sample strength: pellet mass, or crystal contact for ATR
+function kOf() { return STATE.samp === 'kbr' ? STATE.mg / 1.5 : 1.2 * STATE.contact / 100; }
+// KBr moisture only matters for a pellet
+function moistOf() { return STATE.samp === 'kbr' ? STATE.moist : 0; }
+function absAt(v, groups) {
+  var s = 0, i, j, b;
+  for (i = 0; i < groups.length; i++) {
+    for (j = 0; j < groups[i].bands.length; j++) {
+      b = groups[i].bands[j];
+      s += b.a * lor(v, b.c + STATE.off, b.w);
+    }
+  }
+  var A = kOf() * s, m = moistOf();
+  if (m) A += 0.05 * m * (lor(v, 3400, 180) + 0.5 * lor(v, 1640, 25));
+  return A;
+}
+// strongest point of the whole spectrum inside a band window (widened by 15 cm-1 on each side)
+function peakOf(lo, hi, groups) {
+  var best = lo, bv = -1, v;
+  for (v = Math.max(400, lo - 15); v <= Math.min(4000, hi + 15); v++) {
+    var a = absAt(v, groups);
+    if (a > bv) { bv = a; best = v; }
+  }
+  return {v: best, a: bv};
+}
+function sampOk() {
+  if (STATE.samp === 'kbr') return STATE.mg >= 0.5 && STATE.mg <= 2 && STATE.moist <= 2;
+  return STATE.contact >= 60;
+}
+function calc() {
+  var act = active(), gs = act.groups.map(gOf).filter(function (g) { return !!g; });
+  var rows = gs.map(function (g) {
+    var main = g.bands[0], i, ok = true, pk = null;
+    for (i = 1; i < g.bands.length; i++) if (g.bands[i].a > main.a) main = g.bands[i];
+    for (i = 0; i < g.bands.length; i++) {
+      var b = g.bands[i], p = peakOf(b.lo, b.hi, gs);
+      if (p.v < b.lo || p.v > b.hi) ok = false;
+      if (b === main) pk = p;
+    }
+    return {g: g, v: pk.v, a: pk.a, ok: ok};
+  });
+  var spec = [], mx = 0, v;
+  for (v = 4000; v >= 400; v -= 4) {
+    var a = absAt(v, gs);
+    spec.push([v, a]);
+    if (a > mx) mx = a;
+  }
+  var fp = 0;
+  for (var i = 1; i < spec.length - 1; i++) {
+    var y = spec[i][1];
+    if (spec[i][0] < 1500 && y > 0.08 && y >= spec[i - 1][1] && y > spec[i + 1][1]) fp++;
+  }
+  return {act: act, gs: gs, rows: rows, spec: spec, mx: mx, fp: fp};
+}
+
+// ---------- drawing ----------
+// x0 is the left value and x1 the right value (4000 to 400 runs right to left on the page)
+function frame(cv, o) {
+  var p = prep(cv);
+  if (!p) return null;
+  var g = p.g, w = p.w, h = p.h, L = o.L, R = 12, T = 12, B = 30;
+  var ink = cs('--mut'), grid = cs('--grid');
+  function X(x) { return L + (o.x0 - x) / (o.x0 - o.x1) * (w - L - R); }
+  function Y(y) { return T + (1 - (y - o.y0) / (o.y1 - o.y0)) * (h - T - B); }
+  g.font = '12px system-ui, sans-serif';
+  g.lineWidth = 1;
+  o.xt.forEach(function (v) {
+    var x = X(v);
+    g.strokeStyle = grid; g.beginPath(); g.moveTo(x, T); g.lineTo(x, h - B); g.stroke();
+    g.fillStyle = ink; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillText(String(v), x, h - B + 14);
+  });
+  o.yt.forEach(function (v) {
+    var y = Y(v);
+    g.strokeStyle = grid; g.beginPath(); g.moveTo(L, y); g.lineTo(w - R, y); g.stroke();
+    g.fillStyle = ink; g.textAlign = 'right'; g.textBaseline = 'middle'; g.fillText(String(v), L - 5, y);
+  });
+  g.strokeStyle = ink; g.beginPath(); g.moveTo(L, T); g.lineTo(L, h - B); g.lineTo(w - R, h - B); g.stroke();
+  g.fillStyle = ink; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+  g.fillText(o.xl, (L + w - R) / 2, h - 4);
+  if (o.yl) {
+    g.save(); g.translate(12, (T + h - B) / 2); g.rotate(-Math.PI / 2);
+    g.textAlign = 'center'; g.fillText(o.yl, 0, 0); g.restore();
+  }
+  return {g: g, w: w, h: h, X: X, Y: Y, L: L, R: R, T: T, B: B};
+}
+function drawSpec(c) {
+  var P = frame($('spec'), {x0: 4000, x1: 400, y0: 0, y1: 100, L: 46, xt: [4000, 3000, 2000, 1000, 400],
+    yt: [0, 20, 40, 60, 80, 100], xl: 'wavenumber (cm⁻¹)', yl: '%T'});
+  if (!P) return;
+  var g = P.g;
+  g.fillStyle = 'rgba(37,224,196,0.14)';
+  g.fillRect(P.X(1500), P.T, P.X(400) - P.X(1500), P.h - P.T - P.B);
+  g.fillStyle = cs('--mut'); g.font = '11px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+  g.fillText('fingerprint', (P.X(1500) + P.X(400)) / 2, P.T + 12);
+  g.beginPath();
+  c.spec.forEach(function (q, i) {
+    var x = P.X(q[0]), y = P.Y(100 * Math.pow(10, -q[1]));
+    if (i) g.lineTo(x, y); else g.moveTo(x, y);
+  });
+  g.strokeStyle = cs('--accent'); g.lineWidth = 2; g.setLineDash([]); g.stroke();
+  var xc = P.X(STATE.cur);
+  g.strokeStyle = cs('--chart'); g.lineWidth = 1.2; g.setLineDash([3, 3]);
+  g.beginPath(); g.moveTo(xc, P.T); g.lineTo(xc, P.h - P.B); g.stroke(); g.setLineDash([]);
+}
+function drawRanges(c) {
+  var cv = $('ranges'), n = Math.max(1, c.rows.length);
+  cv.style.height = Math.max(200, 44 + n * 26) + 'px';
+  var P = frame(cv, {x0: 4000, x1: 400, y0: 0, y1: 1, L: 96, xt: [4000, 3000, 2000, 1000, 400], yt: [],
+    xl: 'wavenumber (cm⁻¹)', yl: ''});
+  if (!P || !c.rows.length) return;
+  var g = P.g, rowH = (P.h - P.T - P.B) / n;
+  c.rows.forEach(function (r, i) {
+    var yc = P.T + (i + 0.5) * rowH;
+    g.fillStyle = cs('--ink'); g.font = '12px system-ui, sans-serif'; g.textAlign = 'right'; g.textBaseline = 'middle';
+    g.fillText(r.g.s, P.L - 6, yc);
+    r.g.bands.forEach(function (b) {
+      var x1 = P.X(b.hi), x2 = P.X(b.lo);
+      g.fillStyle = cs('--grid'); g.fillRect(x1, yc - 5, x2 - x1, 10);
+      g.strokeStyle = cs('--mut'); g.lineWidth = 1; g.strokeRect(x1, yc - 5, x2 - x1, 10);
+    });
+    g.beginPath(); g.arc(P.X(r.v), yc, 5, 0, Math.PI * 2);
+    g.fillStyle = r.ok ? cs('--ok') : cs('--bad'); g.fill();
+  });
+  g.textBaseline = 'alphabetic';
+}
+
+// ---------- readouts, checks, table ----------
+function nearest(c) {
+  var best = null, bd = Infinity;
+  c.gs.forEach(function (g) {
+    g.bands.forEach(function (b) {
+      var d = Math.abs(STATE.cur - (b.c + STATE.off));
+      if (d < bd) { bd = d; best = g; }
+    });
+  });
+  if (!best || bd > 30) return 'none within 30 cm⁻¹';
+  return best.s + ' (' + Math.round(bd) + ' cm⁻¹ away)';
+}
+function writeReads(c) {
+  var A = absAt(STATE.cur, c.gs);
+  $('rCur').textContent = f(100 * Math.pow(10, -A), 1) + ' %';
+  $('rA').textContent = f(A, 2);
+  $('rNear').textContent = nearest(c);
+  $('rPoly').textContent = f(1601 + STATE.off, 1);
+  $('rMax').textContent = f(c.mx, 2);
+  $('rPeaks').textContent = String(c.gs.length);
+  $('rFp').textContent = String(c.fp);
+  $('rSamp').textContent = sampOk() ? 'OK' : 'Check';
+}
+function idState(c) {
+  var present = c.gs.map(function (g) { return g.k; });
+  var ticked = GROUPS.filter(function (g) { var el = $('rg_' + g.k); return !!(el && el.checked); })
+    .map(function (g) { return g.k; });
+  var miss = present.filter(function (k) { return ticked.indexOf(k) < 0; });
+  var extra = ticked.filter(function (k) { return present.indexOf(k) < 0; });
+  if (!miss.length && !extra.length) {
+    return {ok: true, text: 'Identification: the ticked groups match the sample exactly.'};
+  }
+  var t = 'Identification: ';
+  if (miss.length) t += 'not ticked but present: ' + names(miss) + '. ';
+  if (extra.length) t += 'ticked but not in this sample: ' + names(extra) + '.';
+  return {ok: false, text: t.trim()};
+}
+function checkItems(c) {
+  var items = [], off = STATE.off;
+  items.push({k: 'background', ok: STATE.bg,
+    t: STATE.bg ? 'Background run with this sampling set-up.' : 'Run the background (card 2) with this sampling set-up.'});
+  items.push({k: 'wavenumber', ok: Math.abs(off) <= 1,
+    t: 'Polystyrene band at ' + f(1601 + off, 1) + ' cm⁻¹, within 1 cm⁻¹ of 1601.'});
+  items.push({k: 'sampling', ok: sampOk(),
+    t: STATE.samp === 'kbr'
+      ? 'Pellet: 0.5 to 2 mg and KBr moisture at most 2 %. Now ' + f(STATE.mg, 1) + ' mg and ' + f(STATE.moist, 1) + ' %.'
+      : 'ATR: contact at least 60 %. Now ' + f(STATE.contact, 0) + ' %.'});
+  items.push({k: 'flat peaks', ok: c.mx <= 1.3,
+    t: 'Strongest band absorbance at most 1.3 (above about 5 %T). Now ' + f(c.mx, 2) + '.'});
+  var bad = c.rows.filter(function (r) { return !r.ok; }).length;
+  items.push({k: 'peak positions', ok: c.rows.length > 0 && bad === 0,
+    t: !c.rows.length ? 'No groups in this sample.'
+      : (bad ? bad + ' group peak(s) fall outside the textbook range.' : 'Every group peak sits inside its textbook range.')});
+  var idc = idState(c);
+  items.push({k: 'identification', ok: idc.ok, t: idc.text});
+  return items;
+}
+function writeChecks(c) {
+  var items = checkItems(c);
+  $('sst').innerHTML = items.map(function (it) {
+    return '<li class="' + (it.ok ? 'pass' : 'fail') + '"><b>' + (it.ok ? 'Pass.' : 'Fail.') + '</b> ' + esc(it.t) + '</li>';
+  }).join('');
+  var fails = items.filter(function (it) { return !it.ok; });
+  $('verdict').textContent = !fails.length
+    ? 'PASS. The spectrum is valid and the groups match the sample. Identity still needs a matched reference spectrum.'
+    : 'Not valid yet. Still to fix: ' + fails.map(function (it) { return it.k; }).join(', ') + '.';
+  var idc = idState(c);
+  setMsg('idMsg', idc.text, idc.ok ? 'ok' : 'warn');
+}
+function writeTable(c) {
+  $('obsBody').innerHTML = c.rows.map(function (r) {
+    var rng = r.g.bands.map(function (b) { return b.lo + '–' + b.hi; }).join(' and ');
+    return '<tr><td>' + esc(r.g.n) + '</td><td>' + esc(rng) + '</td><td>' + f(r.v, 0) + '</td><td>' +
+      f(r.a, 2) + '</td><td class="' + (r.ok ? 'ok' : 'no') + '">' + (r.ok ? 'Yes' : 'No') + '</td></tr>';
+  }).join('');
+}
+
+// ---------- labels and controls ----------
+function labels() {
+  var act = active(), key = STATE.key, i, btns;
+  btns = document.querySelectorAll('[data-preset]');
+  for (i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', String(btns[i].getAttribute('data-preset') === key));
+  btns = document.querySelectorAll('[data-samp]');
+  for (i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', String(btns[i].getAttribute('data-samp') === STATE.samp));
+  $('presetNote').textContent = NOTES[key];
+  $('activeLbl').textContent = 'Active: ' + act.name + ' (' + act.tag + '). Groups: ' + names(act.groups) + '.';
+  $('mgIn').disabled = STATE.samp === 'atr';
+  $('moistIn').disabled = STATE.samp === 'atr';
+  $('contIn').disabled = STATE.samp === 'kbr';
+}
+function readInputs() {
+  STATE.mg = Number($('mgIn').value);
+  STATE.moist = Number($('moistIn').value);
+  STATE.contact = Number($('contIn').value);
+  STATE.off = Number($('offIn').value);
+  STATE.cur = Number($('curIn').value);
+  $('mgOut').textContent = f(STATE.mg, 1) + ' mg';
+  $('moistOut').textContent = f(STATE.moist, 1) + ' %' + (STATE.samp === 'atr' ? ' (not used for ATR)' : '');
+  $('contOut').textContent = f(STATE.contact, 0) + ' %' + (STATE.samp === 'kbr' ? ' (not used for KBr)' : '');
+  $('offOut').textContent = (STATE.off > 0 ? '+' : '') + f(STATE.off, 1) + ' cm⁻¹';
+  $('curOut').textContent = f(STATE.cur, 0) + ' cm⁻¹';
+}
+function paintRaw() {
+  readInputs();
+  labels();
+  var c = calc();
+  drawSpec(c);
+  drawRanges(c);
+  writeReads(c);
+  writeChecks(c);
+  writeTable(c);
+}
+var paint = guard('ir paint', paintRaw);
+window.__paint = paint;
+
+function setPreset(key) {
+  if (key === 'custom' && !STATE.custom) {
+    setMsg('cmsg', 'Tick the groups in card 5 and press Use my compound first.', 'warn');
+    return;
+  }
+  STATE.key = key;
+  paint();
+}
+
+// ---------- explain section ----------
+function showPart(i) {
+  PART = clamp(i, 0, PARTS.length - 1);
+  var chips = document.querySelectorAll('#chips [data-i]');
+  for (var k = 0; k < chips.length; k++) chips[k].setAttribute('aria-pressed', String(k === PART));
+  $('bar').style.width = ((PART + 1) / PARTS.length * 100) + '%';
+  $('num').textContent = 'Step ' + (PART + 1) + ' of ' + PARTS.length;
+  $('ttl').textContent = PARTS[PART].t;
+  $('txt').textContent = PARTS[PART].d;
+  $('prev').disabled = PART === 0;
+  $('next').disabled = PART === PARTS.length - 1;
+}
+function buildChips() {
+  $('chips').innerHTML = PARTS.map(function (p, i) {
+    return '<button class="chip" type="button" data-i="' + i + '" aria-pressed="false">' + esc(p.t) + '</button>';
+  }).join('');
+}
+function boxes(prefix) {
+  return GROUPS.map(function (g) {
+    return '<label class="cb"><input type="checkbox" id="' + prefix + g.k + '"> ' + esc(g.n) + '</label>';
+  }).join('');
+}
+
+// ---------- start ----------
+$('custGroups').innerHTML = boxes('cg_');
+$('readGroups').innerHTML = boxes('rg_');
+buildChips();
+showPart(0);
+buildQuiz([
+  {q: 'A KBr pellet shows a broad band near 3400 cm⁻¹ that hides the sample N–H. What is the most likely cause?',
+   o: ['Too much sample in the pellet', 'Moisture in the KBr', 'A wrong lamp', 'A wrong crystal'],
+   a: 1,
+   why: 'Water in KBr gives a broad O–H band near 3400 cm⁻¹ and a bending band near 1640 cm⁻¹. Keep KBr dry and run a fresh background.'},
+  {q: 'Why do you run a background first?',
+   o: ['To measure the sample mass', 'To remove the signal from air and the holder', 'To set the wavelength', 'To measure the path length'],
+   a: 1,
+   why: 'The background holds CO₂, water vapour and the holder or crystal. Removing it leaves the sample spectrum alone.'},
+  {q: 'A strong C=O band is at 1715 cm⁻¹. Which group does it most likely show?',
+   o: ['C≡N', 'O–H', 'A ketone or carboxylic acid C=O', 'Aromatic C–H'],
+   a: 2,
+   why: 'C=O stretches sit between about 1650 and 1750 cm⁻¹. Ketones and acids fall near 1700 to 1725, esters higher, amides lower. Other bands help decide which.'},
+  {q: 'The strongest band reads almost 0 %T. What should you do?',
+   o: ['Report it as it is', 'Use less sample or a thinner pellet, then run it again', 'Widen the slit', 'Add more moisture'],
+   a: 1,
+   why: 'A band that goes to almost zero transmittance is outside the reliable range. Reduce the amount of sample and scan again.'},
+  {q: 'Why is an IR spectrum alone not enough to prove identity?',
+   o: ['IR cannot show any functional groups', 'IR shows groups that many compounds share, so match to a reference spectrum', 'IR needs a radioactive label', 'IR only measures mass'],
+   a: 1,
+   why: 'Many compounds have the same groups. Identity needs the full pattern matched to a reference, often with a second test.'}
+]);
+
+$('mx-explain').addEventListener('click', function () { setMode('explain'); });
+$('mx-lab').addEventListener('click', function () { setMode('lab'); });
+$('chips').addEventListener('click', function (ev) {
+  var b = ev.target.closest ? ev.target.closest('[data-i]') : null;
+  if (b) showPart(+b.getAttribute('data-i'));
+});
+$('prev').addEventListener('click', function () { showPart(PART - 1); });
+$('next').addEventListener('click', function () { showPart(PART + 1); });
+
+['mgIn', 'moistIn', 'contIn', 'offIn', 'curIn'].forEach(function (id) {
+  $(id).addEventListener('input', paint);
+});
+$('readGroups').addEventListener('change', paint);
+var pbtns = document.querySelectorAll('[data-preset]');
+for (var pi = 0; pi < pbtns.length; pi++) {
+  pbtns[pi].addEventListener('click', function () { setPreset(this.getAttribute('data-preset')); });
+}
+var sbtns = document.querySelectorAll('[data-samp]');
+for (var si = 0; si < sbtns.length; si++) {
+  sbtns[si].addEventListener('click', function () {
+    var k = this.getAttribute('data-samp');
+    if (k !== STATE.samp) {
+      STATE.samp = k;
+      STATE.bg = false;
+      setMsg('bgMsg', 'The sampling changed, so run the background again.', 'warn');
+    }
+    paint();
+  });
+}
+$('bgBtn').addEventListener('click', function () {
+  STATE.bg = true;
+  setMsg('bgMsg', 'Background recorded with this sampling set-up.', 'ok');
+  paint();
+});
+$('useCustom').addEventListener('click', function () {
+  var keys = GROUPS.filter(function (g) { var el = $('cg_' + g.k); return !!(el && el.checked); })
+    .map(function (g) { return g.k; });
+  var name = ($('cname').value || '').trim().slice(0, 30) || 'My compound';
+  if (!keys.length) {
+    setMsg('cmsg', 'Check the compound: tick at least one group.', 'bad');
+    return;
+  }
+  STATE.custom = {name: name, groups: keys, tag: 'typed by you'};
+  setMsg('cmsg', 'Using your compound: ' + name + ', ' + keys.length + ' group(s).', 'ok');
+  setPreset('custom');
+});
+$('clearCustom').addEventListener('click', function () {
+  STATE.custom = null;
+  setMsg('cmsg', 'Back to the presets.', 'ok');
+  setPreset('para');
+});
+$('scfBtn').addEventListener('click', function () {
+  var s = parseSCF();
+  if (!s) {
+    $('scfInfo').textContent = 'No finished SCF run was found in this browser. Finish a coffee run on the SCF page first, then come back here.';
+    return;
+  }
+  STATE.key = 'xan';
+  $('scfInfo').textContent = 'Loaded SCF run' + (s.savedAt ? ' saved ' + s.savedAt : '') + ': ' +
+    f(s.extractMg, 0) + ' mg extract, ' + f(s.caffeineMg, 1) + ' mg caffeine. IR shows the groups in the mixture, not how much caffeine it holds, so the caffeine-type pattern is used here.';
+  paint();
+});
+
+paint();
+
+})();
+</script>
+</body>
+</html>
