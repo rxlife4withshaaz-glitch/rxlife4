@@ -1,0 +1,773 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="hyv-type" content="tool">
+<meta name="hyv-layout" content="document">
+<meta name="hyv-look" content="own">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gas Chromatography Virtual Lab | RxLife4</title>
+<meta name="description" content="RxLife4 Gas Chromatography Virtual Lab: set the capillary column, carrier gas flow and oven temperature programme, inject volatile oil components, and read the live chromatogram, retention times, resolution, plate number and tailing.">
+<link rel="canonical" href="https://rxlife4withshaaz-glitch.github.io/rxlife4/virtual-lab-gc.html">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/img/favicon-48.png?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png?v=3">
+<link rel="shortcut icon" href="favicon.ico?v=3">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=3">
+<meta name="theme-color" content="#0B1F4B">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RxLife4">
+<meta property="og:url" content="https://rxlife4withshaaz-glitch.github.io/rxlife4/virtual-lab-gc.html">
+<meta property="og:title" content="Gas Chromatography Virtual Lab | RxLife4">
+<meta property="og:description" content="Gas chromatography on a virtual capillary column: carrier gas flow, temperature programme, FID chromatogram, retention times, resolution, plates and tailing.">
+<meta property="og:image" content="https://rxlife4withshaaz-glitch.github.io/rxlife4/assets/img/og-card.png?v=1">
+<meta property="og:image:alt" content="RxLife4 logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gas Chromatography Virtual Lab | RxLife4">
+<meta name="twitter:description" content="Gas chromatography on a virtual capillary column: carrier gas flow, temperature programme, FID chromatogram, retention times, resolution, plates and tailing.">
+<meta name="twitter:image" content="https://rxlife4withshaaz-glitch.github.io/rxlife4/assets/img/og-card.png?v=1">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1F4B;--teal:#25E0C4;--cream:#F5EFE0;--line:#D7CFBA;--bg:#FBF8F0;--card:#FFFFFF;--ink:#0B1F4B;--mut:#4A5673;--grid:#E5DDC9;--chart:#0B1F4B;--warn:#8A4B00;--bad:#A3261C;--ok:#136B50;--soft:#EFE8D6;--accent:#0E7C6B}
+@media (prefers-color-scheme:dark){:root{--bg:#0D1830;--card:#14224A;--ink:#F5EFE0;--mut:#B9C2D9;--line:#2B3D6B;--grid:#2B3D6B;--chart:#F5EFE0;--warn:#FFB36B;--bad:#FF8A80;--ok:#6EE7B7;--soft:#1B2B57;--accent:#25E0C4}}
+:root[data-hyv-theme="dark"]{--bg:#0D1830;--card:#14224A;--ink:#F5EFE0;--mut:#B9C2D9;--line:#2B3D6B;--grid:#2B3D6B;--chart:#F5EFE0;--warn:#FFB36B;--bad:#FF8A80;--ok:#6EE7B7;--soft:#1B2B57;--accent:#25E0C4}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;-webkit-text-size-adjust:100%;overflow-x:hidden}
+img{max-width:100%;height:auto}
+main{max-width:1080px;margin:0 auto;padding:14px 14px 40px}
+h1{font-size:clamp(1.55rem,4.2vw,2.3rem);line-height:1.12;margin:.2em 0 .3em;overflow-wrap:anywhere}
+h2{font-size:clamp(1.2rem,3vw,1.5rem);margin:1.2em 0 .4em}
+h3{font-size:1.05rem;margin:.2em 0 .5em}
+p{margin:.45em 0}
+.eyebrow{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:.4em 0 0}
+.lead{font-size:1.02rem}
+.note{font-size:.9rem;color:var(--mut)}
+.vl-top{background:var(--navy);color:#fff}
+.vl-top-in{max-width:1080px;margin:0 auto;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.vl-id{display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:700}
+.vl-id img{height:30px;width:auto}
+.vl-back{color:var(--teal);text-decoration:none;font-size:.92rem}
+.vl-switch{max-width:1080px;margin:0 auto;padding:10px 14px 0;display:flex;flex-wrap:wrap;gap:6px}
+.vl-sw{font-size:.84rem;padding:5px 10px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;background:var(--card)}
+.vl-sw[aria-current="page"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.mode,.btn{font:inherit;font-size:.92rem;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:40px}
+.mode[aria-pressed="true"],.btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+:root[data-hyv-theme="dark"] .mode[aria-pressed="true"],:root[data-hyv-theme="dark"] .btn.primary{background:var(--teal);color:#0B1F4B;border-color:var(--teal)}
+@media (prefers-color-scheme:dark){:root:not([data-hyv-theme="light"]) .mode[aria-pressed="true"],:root:not([data-hyv-theme="light"]) .btn.primary{background:var(--teal);color:#0B1F4B;border-color:var(--teal)}}
+.btn:focus-visible,.mode:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+body[data-mode="explain"] .lab-only{display:none}
+body[data-mode="lab"] .explain-only{display:none}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:12px 0}
+.box h2{margin:.1em 0 .3em;font-size:1.1rem}
+.eq{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;background:var(--soft);border-radius:8px;padding:6px 9px;margin:.35em 0;overflow-wrap:anywhere}
+.lab-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0}
+.card h2{font-size:1.05rem;margin:0 0 6px}
+.card.wide{grid-column:1/-1}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.fld{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;margin:8px 0;font-size:.92rem}
+.fld label{grid-column:1/-1}
+.fld input[type=range]{width:100%;grid-column:1/-1}
+.fld output{font-variant-numeric:tabular-nums;color:var(--mut)}
+select,input[type=text],input[type=number]{font:inherit;font-size:.92rem;padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);max-width:100%;min-height:38px}
+input[type=number]{width:100px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.msg{font-size:.9rem;margin:6px 0;min-height:1.2em}
+.msg.warn{color:var(--warn)}.msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}
+.chartlab{font-size:.85rem;color:var(--mut);margin:4px 0}
+canvas{display:block;width:100%;height:260px;max-width:100%}
+canvas.plate{height:300px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.84rem;color:var(--mut);margin:4px 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.readouts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.readouts div{background:var(--soft);border-radius:10px;padding:7px 9px;min-width:0}
+.readouts b{display:block;font-size:.78rem;color:var(--mut);font-weight:500}
+.readouts span{font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;margin-top:8px}
+.tbl{width:100%;border-collapse:collapse;font-size:.86rem}
+.tbl th,.tbl td{padding:6px 8px;border-bottom:1px solid var(--grid);text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.tbl th{background:var(--soft);font-weight:600}
+.tbl td.num{font-variant-numeric:tabular-nums}
+.sst{list-style:none;padding:0;margin:6px 0}
+.sst li{padding:6px 8px 6px 30px;border-radius:8px;margin:4px 0;position:relative;background:var(--soft);font-size:.9rem;overflow-wrap:anywhere}
+.sst li::before{position:absolute;left:9px;top:5px;font-weight:700}
+.sst li.pass::before{content:"Pass";color:var(--ok);font-size:.72rem;top:8px;left:6px}
+.sst li.fail::before{content:"Fail";color:var(--bad);font-size:.72rem;top:8px;left:6px}
+.sst li.na::before{content:"n/a";color:var(--mut);font-size:.72rem;top:8px;left:6px}
+.sst li.pass{padding-left:44px}.sst li.fail{padding-left:44px}.sst li.na{padding-left:44px}
+.verdict{font-size:1.02rem;font-weight:700;margin:8px 0;overflow-wrap:anywhere}
+.clist{list-style:none;padding:0;margin:6px 0}
+.clist li{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--grid);font-size:.9rem;min-width:0}
+.clist li span{overflow-wrap:anywhere}
+.rev,.exam-two,.vtable{margin-top:8px}
+.rev ul,.exam-two ul{padding-left:1.2em}
+.exam-two{display:grid;grid-template-columns:1fr;gap:10px}
+.exam-two .card b{display:block;margin-bottom:4px}
+#quiz .q{margin:10px 0}
+#quiz .opt{display:block;width:100%;text-align:left;margin:4px 0;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:inherit;font-size:.92rem;cursor:pointer;min-height:40px}
+#quiz .opt.right{border-color:var(--ok);background:rgba(19,107,80,.15)}
+#quiz .opt.wrong{border-color:var(--bad);background:rgba(163,38,28,.12)}
+#score{font-weight:700;margin-top:6px}
+.vl-foot{border-top:1px solid var(--line);margin-top:28px;background:var(--card)}
+.vl-foot-in{max-width:1080px;margin:0 auto;padding:16px 14px;display:grid;gap:6px;justify-items:start}
+.vl-foot-name{margin:0;font-weight:700}
+.vl-foot-links{list-style:none;padding:0;margin:0;display:grid;gap:4px;font-size:.9rem}
+.vl-foot-by{margin:0;font-size:.84rem;color:var(--mut)}
+@media (min-width:519px){.readouts{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:700px){.exam-two{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:900px){.lab-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:380px){main{padding:10px 10px 32px}.fgrid{grid-template-columns:1fr}.readouts{grid-template-columns:1fr 1fr}.vl-sw{font-size:.8rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body data-mode="explain">
+<div class="vl-top">
+  <div class="vl-top-in">
+    <a class="vl-id" href="index.html" aria-label="RxLife4, go to home"><img src="assets/img/logo-hd.webp" alt="RxLife4" width="141" height="40"><span>RxLife4</span></a>
+    <a class="vl-back" href="virtual-lab.html">&larr; Back to Virtual Lab</a>
+  </div>
+</div>
+<nav class="vl-switch" aria-label="Virtual Lab sections">
+  <a class="vl-sw" href="virtual-lab-sfe.html">Supercritical Fluid Extraction</a>
+  <a class="vl-sw" href="virtual-lab-soxhlet.html">Soxhlet and Large Scale Extractors</a>
+  <a class="vl-sw" href="virtual-lab-hplc.html">HPLC</a>
+  <a class="vl-sw" href="virtual-lab-hptlc.html">HPTLC</a>
+  <a class="vl-sw" href="virtual-lab-tlc.html">TLC</a>
+  <a class="vl-sw" href="virtual-lab-column.html">Column chromatography</a>
+  <a class="vl-sw" href="virtual-lab-gc.html" aria-current="page">GC</a>
+</nav>
+<main>
+<header>
+  <p class="eyebrow">B.Pharm · BP504T Unit V · Chromatography</p>
+  <h1>Gas Chromatography (GC)</h1>
+  <p class="lead">Set a capillary column, a carrier gas flow and an oven temperature programme, inject a volatile oil, and watch the FID chromatogram build up. Retention times, resolution, plates and tailing update as you change the settings.</p>
+  <div class="modes" role="group" aria-label="Choose a mode">
+    <button class="mode" id="mx-explain" aria-pressed="true">Explain the steps</button>
+    <button class="mode" id="mx-lab" aria-pressed="false">Run it yourself</button>
+  </div>
+</header>
+
+<section class="box" aria-label="Aim and principle">
+  <h2>Aim</h2>
+  <p>To separate the volatile components of an essential oil on a capillary GC column, using a carrier gas flow and a temperature programme, and to judge the run by resolution, plate number and tailing.</p>
+  <h2>Principle</h2>
+  <p>The sample is injected into a hot injector, where it vaporises and is swept onto the column by an inert carrier gas. The column is a long, thin tube coated with a stationary liquid. Each component partitions between the gas and the liquid. Compounds with a lower boiling point stay in the gas more and come off first. A polar phase also holds polar compounds longer. A flame ionisation detector (FID) responds to the carbon in each compound as it leaves the column.</p>
+</section>
+
+<section id="explain" class="explain-only" aria-label="Steps of a GC run">
+  <h2>The steps, in order</h2>
+  <ol class="note">
+    <li>Choose the column: its length, inner diameter and stationary phase. A longer column gives more plates but a longer run.</li>
+    <li>Set the carrier gas (helium, hydrogen or nitrogen) and its flow. Too slow and the bands spread by diffusion. Too fast and the bands do not have time to partition.</li>
+    <li>Set the oven programme: a starting temperature, a hold, a ramp and a final temperature. A ramp brings late, high-boiling compounds off sooner.</li>
+    <li>Set the injector temperature high enough to vaporise every component, and the split ratio so that only a small part of the sample enters the column.</li>
+    <li>Run the analysis. Read each peak: its retention time, its width and the resolution between neighbours.</li>
+    <li>Pass the run only if the target is resolved (Rs of 1.5 or more), its tailing is 1.5 or less and the column is not overloaded.</li>
+  </ol>
+</section>
+
+<section id="lab" class="lab-only" aria-label="Run the GC">
+  <h2>Run it yourself</h2>
+  <p class="note">Change any setting. The chromatogram, the oven graph, the Van Deemter graph and the pass or fail list update at once. Press Start to watch the run.</p>
+  <div class="lab-grid">
+
+    <section class="card" aria-label="Column and carrier gas">
+      <h2>1. Column and carrier gas</h2>
+      <div class="fgrid">
+        <div class="fld"><label for="colL">Column length (m)</label>
+          <select id="colL"><option value="10">10 m</option><option value="15">15 m</option><option value="30" selected>30 m</option></select>
+        </div>
+        <div class="fld"><label for="colID">Inner diameter (mm)</label>
+          <select id="colID"><option value="0.18">0.18 mm</option><option value="0.25" selected>0.25 mm</option><option value="0.32">0.32 mm</option></select>
+        </div>
+      </div>
+      <div class="fld"><label for="phase">Stationary phase</label>
+        <select id="phase">
+          <option value="np">Non-polar</option>
+          <option value="polar">Polar</option>
+        </select>
+      </div>
+      <div class="fld"><label for="gas">Carrier gas</label>
+        <select id="gas">
+          <option value="he">Helium</option>
+          <option value="h2">Hydrogen</option>
+          <option value="n2">Nitrogen</option>
+        </select>
+      </div>
+      <div class="fld"><label for="flow">Carrier gas flow (mL per min)</label>
+        <input type="range" id="flow" min="0.6" max="3" step="0.1" value="1"><output id="oFlow">1.0 mL/min</output>
+      </div>
+      <div class="fld"><label for="act">Column condition</label>
+        <select id="act">
+          <option value="clean">New or deactivated</option>
+          <option value="used">Used, some active sites</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Oven programme">
+      <h2>2. Oven temperature programme</h2>
+      <div class="fld"><label for="T0">Starting temperature (°C)</label>
+        <input type="range" id="T0" min="40" max="120" step="1" value="60"><output id="oT0">60 °C</output>
+      </div>
+      <div class="fld"><label for="hold">Hold at the start (min)</label>
+        <input type="range" id="hold" min="0" max="10" step="0.5" value="1"><output id="oHold">1 min</output>
+      </div>
+      <div class="fld"><label for="ramp">Ramp rate (°C per min, 0 = isothermal)</label>
+        <input type="range" id="ramp" min="0" max="30" step="1" value="10"><output id="oRamp">10 °C/min</output>
+      </div>
+      <div class="fld"><label for="Tf">Final temperature (°C)</label>
+        <input type="range" id="Tf" min="150" max="300" step="5" value="250"><output id="oTf">250 °C</output>
+      </div>
+      <p class="note">With a ramp of 0 the oven stays at the starting temperature for a 20 minute run. The final temperature is held for 3 minutes at the end.</p>
+    </section>
+
+    <section class="card" aria-label="Injector and sample">
+      <h2>3. Injector and sample</h2>
+      <div class="fld"><label for="inj">Injector temperature (°C)</label>
+        <input type="range" id="inj" min="150" max="280" step="5" value="250"><output id="oInj">250 °C</output>
+      </div>
+      <div class="fld"><label for="split">Split ratio (1 part enters the column)</label>
+        <select id="split"><option value="10">1 : 10</option><option value="50" selected>1 : 50</option><option value="100">1 : 100</option></select>
+      </div>
+      <p class="note">Amounts are the mass injected in micrograms (µg). Set a component to 0 to leave it out.</p>
+      <div class="fgrid">
+        <div class="fld"><label for="mApin">α-Pinene (µg)</label><input type="number" id="mApin" min="0" max="500" step="1" value="20"></div>
+        <div class="fld"><label for="mLim">Limonene (µg)</label><input type="number" id="mLim" min="0" max="500" step="1" value="20"></div>
+        <div class="fld"><label for="mLin">Linalool (µg)</label><input type="number" id="mLin" min="0" max="500" step="1" value="20"></div>
+        <div class="fld"><label for="mMen">Menthol (µg)</label><input type="number" id="mMen" min="0" max="500" step="1" value="20"></div>
+        <div class="fld"><label for="mThy">Thymol (µg)</label><input type="number" id="mThy" min="0" max="500" step="1" value="20"></div>
+        <div class="fld"><label for="mEug">Eugenol (µg)</label><input type="number" id="mEug" min="0" max="500" step="1" value="20"></div>
+        <div class="fld"><label for="mCaf">Caffeine (µg)</label><input type="number" id="mCaf" min="0" max="500" step="1" value="0"></div>
+      </div>
+      <div class="fld"><label for="target">Target to judge</label>
+        <select id="target"></select>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Run and readouts">
+      <h2>4. Run</h2>
+      <div class="row">
+        <label for="speed">Animation length</label>
+        <select id="speed"><option value="8">Quick (8 s)</option><option value="25">Slow (25 s)</option></select>
+      </div>
+      <div class="row">
+        <button class="btn primary" id="start" type="button">Start run</button>
+        <button class="btn" id="pause" type="button">Pause</button>
+        <button class="btn" id="reset" type="button">Show final chromatogram</button>
+      </div>
+      <div class="readouts">
+        <div><b>Oven now</b><span id="rdT">-</span></div>
+        <div><b>Run time now</b><span id="rdTime">-</span></div>
+        <div><b>Carrier velocity</b><span id="rdU">-</span></div>
+        <div><b>Plates (N)</b><span id="rdN">-</span></div>
+        <div><b>Target retention</b><span id="rdTR">-</span></div>
+        <div><b>Target Rs</b><span id="rdRs">-</span></div>
+        <div><b>Run length</b><span id="rdLen">-</span></div>
+        <div><b>Result</b><span id="rdVerdict">-</span></div>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Sample from the SFE lab">
+      <h2>5. Caffeine from the SFE lab</h2>
+      <p class="note">Caffeine is not a volatile oil. It is here only to link with the SFE run. The loader takes the saved caffeine mass as micrograms injected, which assumes a teaching dilution of 1 in 1000.</p>
+      <div class="row"><button class="btn" id="scfload" type="button">Load SFE caffeine</button></div>
+      <p id="scfinfo" class="msg" role="status"></p>
+    </section>
+
+    <section class="card" aria-label="Own compounds">
+      <h2>6. Own compounds (up to 5)</h2>
+      <p class="note">Give a name, a boiling point in °C, a polarity index from 0 (nonpolar) to 10 (very polar) and the amount injected in µg.</p>
+      <div class="fgrid">
+        <div class="fld"><label for="cName">Name</label><input type="text" id="cName" maxlength="24" placeholder="e.g. Compound X"></div>
+        <div class="fld"><label for="cTb">Boiling point (°C)</label><input type="number" id="cTb" min="60" max="350" step="1" value="200"></div>
+        <div class="fld"><label for="cP">Polarity index (0 to 10)</label><input type="number" id="cP" min="0" max="10" step="0.5" value="5"></div>
+        <div class="fld"><label for="cUg">Amount injected (µg)</label><input type="number" id="cUg" min="0" max="500" step="1" value="20"></div>
+      </div>
+      <div class="row">
+        <button class="btn primary" id="cAdd" type="button">Add to sample</button>
+        <button class="btn" id="cClear" type="button">Clear own list</button>
+      </div>
+      <p id="cmsg" class="msg" role="status"></p>
+      <ul class="clist" id="clist"></ul>
+    </section>
+
+    <section class="card wide" aria-label="Graphs">
+      <h2>7. Live graphs</h2>
+      <p class="chartlab">Chromatogram: FID signal against run time. Each peak sits at its retention time. The dotted line is the run time now.</p>
+      <canvas id="chrom" aria-label="Chromatogram graph"></canvas>
+      <div class="legend" id="legend"></div>
+      <p class="chartlab">Oven programme: temperature against run time.</p>
+      <canvas class="gc" id="oven" aria-label="Oven temperature graph"></canvas>
+      <p class="chartlab">Van Deemter: plate height against carrier velocity for the chosen gas. The lowest point is the best flow.</p>
+      <canvas class="gc" id="vd" aria-label="Van Deemter graph"></canvas>
+    </section>
+
+    <section class="card wide" aria-label="Observations and pass or fail">
+      <h2>8. Observation table</h2>
+      <div class="tblwrap"><table class="tbl" id="otab"></table></div>
+      <h2>9. Pass or fail</h2>
+      <ul class="sst" id="sst"></ul>
+      <p class="verdict" id="verdict" role="status"></p>
+    </section>
+
+    <section class="card wide" aria-label="Result card">
+      <div id="result"></div>
+    </section>
+  </div>
+</section>
+
+<section class="box" aria-label="Model used">
+  <h2>Model used</h2>
+  <p>This is a teaching simulation. It uses simple retention and plate equations with constants chosen to show the trends. The boiling points and polarity indices are teaching values. The curves are not measured data from a real instrument.</p>
+  <p class="eq">Dead volume Vm = π × r² × L; dead time tM = Vm / F (F is the flow in mL per min)</p>
+  <p class="eq">Carrier velocity u = L / tM (cm per s)</p>
+  <p class="eq">ln k(T) = ln kref + (ΔH/R) × (1/T − 1/Tref); Tref = 523 K; ΔH/R ≈ 10.6 × Tb (Trouton rule, Tb in K); ln kref = −4, plus 0.3 × P on a polar phase</p>
+  <p class="eq">Temperature-programmed retention: the time tR satisfies ∫ from 0 to tR of dt / (1 + k(T(t))) = tM</p>
+  <p class="eq">H = (A + B/u + C × u) × (ID / 0.25), with A = 0.01 cm, B = 0.3 cm²/s, C = 0.0002 s; gas factors: helium (1, 1), hydrogen (1.5, 0.6), nitrogen (0.6, 2.0)</p>
+  <p class="eq">N = L / H; base peak width w = 4 × tR / √N; Rs = 2 × (tR2 − tR1) / (w1 + w2)</p>
+  <p class="eq">Tailing factor Tf = 1 + 0.05 × P/10 + 0.6 × activity × P/10 + 0.2 (injector below 200 °C and Tb above 200 °C) + 0.25 × overload</p>
+  <p class="note">Pass limits are lab choices: Rs of 1.5 or more, tailing of 1.5 or less, N of 20000 or more, and no column overload. Overload is set when the amount on the column is more than 1 µg for a 0.25 mm column. The plate number is taken from the column and flow, so it is the same for every component in this model. The FID response is taken as equal for all components.</p>
+</section>
+
+<section aria-label="Advantages, limitations and viva">
+  <div class="exam-two">
+    <div class="card"><b>Advantages</b><ul><li>Fast, with very high plate numbers from capillary columns.</li><li>The FID is sensitive and responds to most organic compounds.</li><li>Small sample sizes, and a temperature programme handles wide boiling ranges.</li></ul></div>
+    <div class="card"><b>Limitations</b><ul><li>Only volatile, thermally stable compounds can be analysed.</li><li>Non-volatile or heat-sensitive drugs need derivatisation or another method such as HPLC.</li><li>This simulation has no real detector noise, no film thickness and no sample matrix.</li></ul></div>
+    <div class="card"><b>Viva questions</b><ul><li>Why does the lower boiling compound usually come off first on a non-polar column?</li><li>What is the effect of a faster temperature ramp on the run and on resolution?</li><li>What does the lowest point of a Van Deemter curve tell you?</li><li>What does a split ratio of 1 : 50 do to the amount that reaches the column?</li></ul></div>
+  </div>
+</section>
+
+<section aria-label="Self-test">
+  <h2>Self-test</h2>
+  <div id="quiz"></div>
+  <p id="score" role="status"></p>
+</section>
+</main>
+<footer class="vl-foot">
+  <div class="vl-foot-in">
+    <a class="vl-id" href="index.html" aria-label="RxLife4 home"><img src="assets/img/logo-hd.webp" alt="RxLife4" width="141" height="40"></a>
+    <p class="vl-foot-name">RxLife4</p>
+    <ul class="vl-foot-links" aria-label="Footer links">
+      <li><a href="https://rxlife4withshaaz-glitch.github.io/rxlife4/">Website: rxlife4withshaaz-glitch.github.io/rxlife4</a></li>
+      <li><a href="https://www.instagram.com/rxlife4/" target="_blank" rel="noopener">Instagram @rxlife4</a></li>
+    </ul>
+    <p class="vl-foot-by">Prepared by RxLife4. For exam study only.</p>
+  </div>
+</footer>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+function clamp(v,a,b){return Math.min(b,Math.max(a,v))}
+function num(v,d){var n=parseFloat(v);return isFinite(n)?n:d}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function f2(v){return (Math.round(v*100)/100).toFixed(2)}
+function f1(v){return (Math.round(v*10)/10).toFixed(1)}
+function setMsg(id,t,k){var e=$(id);e.textContent=t;e.className='msg '+(k||'')}
+
+var TREF=523.15, TROUT=10.6, LNKREF=-4;
+var GAS={he:{b:1,c:1},h2:{b:1.5,c:0.6},n2:{b:0.6,c:2}};
+var ACT={clean:0,used:1};
+var BASE=[
+  {id:'apin',name:'α-Pinene',Tb:156,P:1,inp:'mApin',def:20},
+  {id:'lim',name:'Limonene',Tb:176,P:1,inp:'mLim',def:20},
+  {id:'lin',name:'Linalool',Tb:198,P:5,inp:'mLin',def:20},
+  {id:'men',name:'Menthol',Tb:212,P:6,inp:'mMen',def:20},
+  {id:'thy',name:'Thymol',Tb:232,P:6,inp:'mThy',def:20},
+  {id:'eug',name:'Eugenol',Tb:254,P:7,inp:'mEug',def:20},
+  {id:'caf',name:'Caffeine',Tb:178,P:4,inp:'mCaf',def:0}
+];
+var COL=['#0B7C6B','#B5562B','#5B4FC4','#A3261C','#8A6D00','#1F5AA6','#7A3E9D','#2E7D32'];
+var customs=[];
+var S={p:1,on:false,last:null,dur:8};
+var lastR=null,dirty=true;
+
+function colorOf(id){var ids=BASE.concat(customs).map(function(c){return c.id});return COL[ids.indexOf(id)%COL.length]}
+function allDrugs(){return BASE.concat(customs)}
+function comps(){
+  var out=[];
+  BASE.forEach(function(b){var v=Math.max(0,num($(b.inp).value,b.def));if(v>0)out.push({id:b.id,name:b.name,Tb:b.Tb,P:b.P,ug:v})});
+  customs.forEach(function(c){if(c.ug>0)out.push({id:c.id,name:c.name,Tb:c.Tb,P:c.P,ug:c.ug})});
+  return out;
+}
+function colCfg(){
+  var Lcm=num($('colL').value,30)*100,ID=num($('colID').value,0.25);
+  var r=ID/20;
+  var Vm=Math.PI*r*r*Lcm;
+  var F=num($('flow').value,1);
+  var tM=Vm/F;
+  return {Lcm:Lcm,ID:ID,F:F,tM:tM,tMs:tM*60,gas:GAS[$('gas').value],polar:$('phase').value==='polar',act:ACT[$('act').value]};
+}
+function progCfg(){
+  var T0=num($('T0').value,60),hold=num($('hold').value,1),ramp=num($('ramp').value,10);
+  var Tf=Math.max(T0,num($('Tf').value,250));
+  var run=hold+(ramp>0?(Tf-T0)/ramp:20)+3;
+  return {T0:T0,hold:hold,ramp:ramp,Tf:Tf,run:run};
+}
+function tempAt(P,t){
+  if(P.ramp<=0||t<=P.hold)return P.T0;
+  return Math.min(P.Tf,P.T0+P.ramp*(t-P.hold));
+}
+function kOf(c,col,Tc){
+  var TK=Tc+273.15;
+  var dH=TROUT*(c.Tb+273.15);
+  var ln=LNKREF+(col.polar?0.3*c.P:0)+dH*(1/TK-1/TREF);
+  return Math.exp(ln);
+}
+function retention(c,col,P){
+  var dt=0.01,I=0,t=0,tM=col.tM;
+  while(t<P.run){
+    var k=kOf(c,col,tempAt(P,t));
+    var inc=dt/(1+k);
+    if(I+inc>=tM)return t+dt*(tM-I)/inc;
+    I+=inc;t+=dt;
+  }
+  return Infinity;
+}
+function hAt(col,u){
+  var G=col.gas;
+  return (0.01+0.3*G.b/u+0.0002*G.c*u)*(col.ID/0.25);
+}
+function compute(){
+  var col=colCfg(),P=progCfg(),inj=num($('inj').value,250),split=num($('split').value,50);
+  var cs=comps();
+  var lim=Math.pow(col.ID/0.25,2);
+  var u=col.Lcm/col.tMs;
+  var Hc=hAt(col,u);
+  var N=col.Lcm/Hc;
+  cs.forEach(function(c){
+    c.mcol=c.ug/split;
+    c.over=c.mcol>lim;
+    c.tR=retention(c,col,P);
+    c.inCol=isFinite(c.tR);
+    c.w=c.inCol?4*c.tR/Math.sqrt(N):0;
+    var ov=Math.max(0,c.mcol/lim-1);
+    c.tf=1+0.05*(c.P/10)+0.6*col.act*(c.P/10)+((inj<200&&c.Tb>200)?0.2:0)+0.25*Math.min(4,ov);
+    c.rsT=null;
+  });
+  var tgt=null;
+  cs.forEach(function(c){if(c.id===$('target').value)tgt=c});
+  var tgtRs=null,tgtNb='';
+  if(tgt&&tgt.inCol){
+    cs.forEach(function(c){
+      if(c===tgt||!c.inCol)return;
+      var rs=2*Math.abs(c.tR-tgt.tR)/(c.w+tgt.w);
+      c.rsT=rs;
+      if(tgtRs===null||rs<tgtRs){tgtRs=rs;tgtNb=c.name}
+    });
+  }
+  var minRs=null,pair=null;
+  for(var i=0;i<cs.length;i++)for(var j=i+1;j<cs.length;j++){
+    var a=cs[i],b=cs[j];
+    if(!a.inCol||!b.inCol)continue;
+    var rs2=2*Math.abs(a.tR-b.tR)/(a.w+b.w);
+    if(minRs===null||rs2<minRs){minRs=rs2;pair=[a,b]}
+  }
+  return {col:col,P:P,inj:inj,split:split,lim:lim,u:u,Hc:Hc,N:N,cs:cs,tgt:tgt,tgtRs:tgtRs,tgtNb:tgtNb,minRs:minRs,pair:pair};
+}
+function checks(R){
+  var out=[];
+  if(!R.cs.length){out.push({app:true,ok:false,t:'No sample loaded. Enter an amount for at least one component.'});return out}
+  var tgt=R.tgt;
+  out.push({app:true,ok:!!tgt,t:tgt?('Target chosen: '+tgt.name+'.'):'The chosen target is not in the sample. Choose a component that has an amount.'});
+  var miss=R.cs.filter(function(c){return !c.inCol}).map(function(c){return c.name});
+  out.push({app:true,ok:miss.length===0,t:miss.length?(miss.join(', ')+' did not elute within the run. Raise the final temperature or use a faster ramp.'):'Every loaded component elutes inside the run.'});
+  var ov=R.cs.filter(function(c){return c.over}).map(function(c){return c.name});
+  out.push({app:true,ok:ov.length===0,t:ov.length?('Column overloaded for: '+ov.join(', ')+'. Use a higher split ratio or inject less.'):'No overload: every component is within the column capacity.'});
+  var rs=R.tgtRs;
+  out.push({app:rs!==null,ok:rs!==null&&rs>=1.5,t:rs===null?'No neighbour to resolve the target from.':(rs>=1.5?('Target resolved from its nearest neighbour ('+R.tgtNb+'): Rs '+f2(rs)+', at least 1.5.'):('Target overlaps '+R.tgtNb+': Rs '+f2(rs)+', below 1.5.'))});
+  var tf=(tgt&&tgt.inCol)?tgt.tf:null;
+  out.push({app:tf!==null,ok:tf!==null&&tf<=1.5,t:tf===null?'Tailing of the target cannot be judged: it does not elute.':('Tailing factor of '+tgt.name+' is '+f2(tf)+' (limit 1.5).')});
+  out.push({app:true,ok:R.N>=20000,t:'Plates N = '+Math.round(R.N)+' (lab target at least 20000).'});
+  var hi=R.cs.filter(function(c){return c.Tb>200}).map(function(c){return c.name});
+  var bad=R.inj<200&&hi.length>0;
+  out.push({app:true,ok:!bad,t:bad?('Injector at '+R.inj+' °C may not vaporise '+hi.join(', ')+'. Raise the injector to 200 °C or more.'):'Injector temperature is enough to vaporise every loaded component.'});
+  return out;
+}
+function verdictOf(R,C){
+  if(!R.cs.length)return {t:'Load at least one component to start.',ok:null};
+  var fails=C.filter(function(c){return c.app&&!c.ok});
+  if(!fails.length){
+    if(R.tgtRs===null)return {t:'Target elutes on its own: no neighbour to resolve. Tailing '+f2(R.tgt.tf)+'.',ok:true};
+    return {t:'Target resolved: Rs '+f2(R.tgtRs)+' from '+R.tgtNb+', tailing '+f2(R.tgt.tf)+', N '+Math.round(R.N)+'.',ok:true};
+  }
+  return {t:'Not passed: '+fails.length+' check'+(fails.length>1?'s':'')+' failed. See the list above.',ok:false};
+}
+function renderTargets(){
+  var sel=$('target'),cur=sel.value,all=allDrugs(),h='';
+  all.forEach(function(c){h+='<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>'});
+  sel.innerHTML=h;
+  sel.value=all.some(function(c){return c.id===cur})?cur:'lin';
+}
+function renderTables(R,C,V){
+  var h='<thead><tr><th>Component</th><th>Boiling point (°C)</th><th>Injected (µg)</th><th>On column (µg)</th><th>Retention time (min)</th><th>Peak width (min)</th><th>Rs to target</th><th>Tailing</th><th>Status</th></tr></thead><tbody>';
+  if(!R.cs.length)h+='<tr><td colspan="9">No sample loaded.</td></tr>';
+  R.cs.forEach(function(c){
+    var isT=R.tgt&&c===R.tgt;
+    h+='<tr><td>'+esc(c.name)+(isT?' (target)':'')+'</td><td class="num">'+c.Tb+'</td><td class="num">'+f1(c.ug)+'</td><td class="num">'+f2(c.mcol)+'</td><td class="num">'+(c.inCol?f2(c.tR):'not eluted')+'</td><td class="num">'+(c.inCol?f2(c.w):'-')+'</td><td class="num">'+(isT?'-':(c.rsT!==null?f2(c.rsT):'-'))+'</td><td class="num">'+(c.inCol?f2(c.tf):'-')+'</td><td>'+(c.over?'Overloaded':(c.inCol?'Eluted':'Still on column'))+'</td></tr>';
+  });
+  $('otab').innerHTML=h+'</tbody>';
+  var ul='';
+  C.forEach(function(c){ul+='<li class="'+(!c.app?'na':(c.ok?'pass':'fail'))+'">'+esc(c.t)+'</li>'});
+  $('sst').innerHTML=ul;
+  var col=V.ok===false?'var(--bad)':(V.ok?'var(--ok)':'var(--warn)');
+  $('verdict').textContent=V.t;
+  $('verdict').style.color=col;
+  var lg='';
+  R.cs.forEach(function(c){lg+='<span><i style="background:'+colorOf(c.id)+'"></i>'+esc(c.name)+'</span>'});
+  $('legend').innerHTML=lg;
+  var comp=R.cs.map(function(c){return c.name+' '+f1(c.ug)+' µg'}).join(', ');
+  var rc='<p class="eyebrow">Result card</p>';
+  rc+='<p><b>Column:</b> '+esc($('colL').options[$('colL').selectedIndex].text)+', '+esc($('colID').options[$('colID').selectedIndex].text)+', '+esc($('phase').options[$('phase').selectedIndex].text)+'.</p>';
+  rc+='<p><b>Gas and flow:</b> '+esc($('gas').options[$('gas').selectedIndex].text)+' at '+f1(R.col.F)+' mL/min.</p>';
+  rc+='<p><b>Oven:</b> '+R.P.T0+' °C, hold '+f1(R.P.hold)+' min, ramp '+(R.P.ramp>0?R.P.ramp+' °C/min to '+R.P.Tf+' °C':'none (isothermal)')+'.</p>';
+  rc+='<p><b>Sample:</b> '+esc(comp||'none')+'. <b>Target:</b> '+esc(R.tgt?R.tgt.name:'-')+'.</p>';
+  rc+='<p class="verdict" style="color:'+col+'">'+esc(V.t)+'</p>';
+  rc+='<p class="note">Teaching simulation. The values come from the model above, not from a real instrument.</p>';
+  $('result').innerHTML=rc;
+}
+function readouts(R,V){
+  var tc=S.p*R.P.run;
+  $('rdT').textContent=Math.round(tempAt(R.P,tc))+' °C';
+  $('rdTime').textContent=f1(tc)+' min';
+  $('rdU').textContent=f1(R.u)+' cm/s';
+  $('rdN').textContent=Math.round(R.N);
+  var tr=R.tgt&&R.tgt.inCol?R.tgt.tR:null;
+  $('rdTR').textContent=tr===null?'-':f2(tr)+' min';
+  $('rdRs').textContent=R.tgtRs===null?'-':f2(R.tgtRs);
+  $('rdLen').textContent=f1(R.P.run)+' min';
+  $('rdVerdict').textContent=V.ok===null?'Pending':(V.ok?'Pass':'Fail');
+  $('rdVerdict').style.color=V.ok?'var(--ok)':(V.ok===false?'var(--bad)':'var(--mut)');
+}
+function setText(){
+  $('oFlow').textContent=num($('flow').value,1).toFixed(1)+' mL/min';
+  $('oT0').textContent=num($('T0').value,60)+' °C';
+  $('oHold').textContent=num($('hold').value,1)+' min';
+  $('oRamp').textContent=num($('ramp').value,10)+' °C/min';
+  $('oTf').textContent=num($('Tf').value,250)+' °C';
+  $('oInj').textContent=num($('inj').value,250)+' °C';
+}
+function renderAll(){
+  setText();
+  renderTargets();
+  var R=compute();
+  var C=checks(R);
+  var V=verdictOf(R,C);
+  R.ok=V.ok;R.C=C;R.V=V;
+  lastR=R;
+  renderTables(R,C,V);
+  readouts(R,V);
+  dirty=true;
+}
+
+/* ---------- drawing ---------- */
+function fit(c){
+  var d=window.devicePixelRatio||1,w=c.clientWidth||300,h=c.clientHeight||260;
+  if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}
+  var g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);
+  return {g:g,w:w,h:h};
+}
+function cssVar(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()||'#888'}
+function drawChrom(R){
+  var c=$('chrom'),F=fit(c),g=F.g,W=F.w,H=F.h;
+  g.clearRect(0,0,W,H);
+  var L=40,Rr=10,T=12,B=28,pw=W-L-Rr,ph=H-T-B,run=R.P.run,tc=S.p*run;
+  var X=function(t){return L+t/run*pw};
+  var peaks=R.cs.filter(function(p){return p.inCol});
+  var NPT=500,arr=[],maxY=0;
+  for(var i=0;i<=NPT;i++){
+    var t=run*i/NPT,s=0;
+    peaks.forEach(function(p){var sg=p.w/4;s+=p.mcol/(sg*Math.sqrt(2*Math.PI))*Math.exp(-Math.pow(t-p.tR,2)/(2*sg*sg))});
+    arr.push(s);if(s>maxY)maxY=s;
+  }
+  maxY=Math.max(maxY*1.15,0.01);
+  var Y=function(y){return T+ph-(y/maxY)*ph};
+  g.strokeStyle=cssVar('--grid');g.lineWidth=1;g.beginPath();
+  for(var k=0;k<=4;k++){var yy=T+ph*k/4;g.moveTo(L,yy);g.lineTo(L+pw,yy)}
+  g.stroke();
+  g.fillStyle=cssVar('--mut');g.font='11px sans-serif';
+  for(var m=0;m<=4;m++){g.fillText((maxY*(4-m)/4).toFixed(1),2,T+ph*m/4+4)}
+  for(var r=0;r<=5;r++){var tv=run*r/5;g.fillText(f1(tv),X(tv)-8,H-8)}
+  g.fillText('min',L+pw-20,H-8);
+  g.strokeStyle=cssVar('--chart');g.lineWidth=1.8;g.beginPath();
+  for(var j=0;j<=NPT;j++){var tt=run*j/NPT;if(tt>tc)break;var x=X(tt),y=Y(arr[j]);j?g.lineTo(x,y):g.moveTo(x,y)}
+  g.stroke();g.lineWidth=1;
+  peaks.forEach(function(p){
+    if(p.tR>tc)return;
+    var sg=p.w/4,hp=p.mcol/(sg*Math.sqrt(2*Math.PI));
+    g.fillStyle=colorOf(p.id);
+    g.beginPath();g.moveTo(X(p.tR),Y(hp)-2);g.lineTo(X(p.tR)-4,Y(hp)-9);g.lineTo(X(p.tR)+4,Y(hp)-9);g.closePath();g.fill();
+    g.font='10px sans-serif';g.fillText(p.name.split(' ')[0],X(p.tR)-12,Y(hp)-12);
+  });
+  if(S.p<1){g.strokeStyle=cssVar('--mut');g.setLineDash([3,3]);g.beginPath();g.moveTo(X(tc),T);g.lineTo(X(tc),T+ph);g.stroke();g.setLineDash([])}
+}
+function drawOven(R){
+  var c=$('oven'),F=fit(c),g=F.g,W=F.w,H=F.h;
+  g.clearRect(0,0,W,H);
+  var L=40,Rr=10,T=10,B=24,pw=W-L-Rr,ph=H-T-B,run=R.P.run,tc=S.p*run;
+  var Tmax=Math.max(R.P.Tf,R.P.T0)+20,Tmin=Math.max(0,R.P.T0-20);
+  var X=function(t){return L+t/run*pw},Y=function(v){return T+ph-(v-Tmin)/(Tmax-Tmin)*ph};
+  g.strokeStyle=cssVar('--grid');g.beginPath();
+  for(var k=0;k<=2;k++){var yy=T+ph*k/2;g.moveTo(L,yy);g.lineTo(L+pw,yy)}
+  g.stroke();
+  g.fillStyle=cssVar('--mut');g.font='11px sans-serif';
+  g.fillText(Math.round(Tmax)+' °C',2,T+10);g.fillText(Math.round(Tmin)+' °C',2,T+ph);
+  g.fillText('0',L,H-8);g.fillText(f1(run)+' min',L+pw-44,H-8);
+  g.strokeStyle=cssVar('--accent');g.lineWidth=2;g.beginPath();
+  for(var i=0;i<=200;i++){var t=run*i/200,x=X(t),y=Y(tempAt(R.P,t));i?g.lineTo(x,y):g.moveTo(x,y)}
+  g.stroke();g.lineWidth=1;
+  if(S.p<1){g.strokeStyle=cssVar('--chart');g.setLineDash([3,3]);g.beginPath();g.moveTo(X(tc),T);g.lineTo(X(tc),T+ph);g.stroke();g.setLineDash([])}
+}
+function drawVD(R){
+  var c=$('vd'),F=fit(c),g=F.g,W=F.w,H=F.h;
+  g.clearRect(0,0,W,H);
+  var L=40,Rr=10,T=10,B=24,pw=W-L-Rr,ph=H-T-B;
+  var umax=80;
+  var Hat=function(u){return hAt(R.col,u)*10};
+  var ymax=Math.max(Hat(5)*1.1,0.5);
+  var X=function(u){return L+(u-5)/(umax-5)*pw},Y=function(h){return T+ph-(h/ymax)*ph};
+  g.strokeStyle=cssVar('--grid');g.beginPath();
+  for(var k=0;k<=2;k++){var yy=T+ph*k/2;g.moveTo(L,yy);g.lineTo(L+pw,yy)}
+  g.stroke();
+  g.fillStyle=cssVar('--mut');g.font='11px sans-serif';
+  g.fillText(f2(ymax)+' mm',2,T+10);g.fillText('0',L-10,T+ph);
+  g.fillText('5 cm/s',L,H-8);g.fillText(umax+' cm/s',L+pw-50,H-8);
+  g.strokeStyle=cssVar('--accent');g.lineWidth=2;g.beginPath();
+  for(var i=0;i<=150;i++){var u=5+(umax-5)*i/150,x=X(u),y=Y(Math.min(ymax,Hat(u)));i?g.lineTo(x,y):g.moveTo(x,y)}
+  g.stroke();g.lineWidth=1;
+  var uopt=Math.sqrt(0.3*GAS[$('gas').value].b/(0.0002*GAS[$('gas').value].c));
+  if(uopt>5&&uopt<umax){g.strokeStyle=cssVar('--mut');g.setLineDash([3,3]);g.beginPath();g.moveTo(X(uopt),T);g.lineTo(X(uopt),T+ph);g.stroke();g.setLineDash([]);g.fillText('best u',X(uopt)+3,T+12)}
+  var u0=Math.min(umax,Math.max(5,R.u));
+  g.fillStyle=cssVar('--chart');g.beginPath();g.arc(X(u0),Y(Math.min(ymax,Hat(u0))),4,0,Math.PI*2);g.fill();
+}
+function drawAll(){
+  if(!lastR)return;
+  drawChrom(lastR);drawOven(lastR);drawVD(lastR);
+}
+
+/* ---------- run ---------- */
+function frame(ts){
+  if(S.on){
+    if(S.last===null)S.last=ts;
+    var dt=(ts-S.last)/1000;S.last=ts;
+    S.p=Math.min(1,S.p+dt/S.dur);
+    if(S.p>=1){S.p=1;S.on=false;$('pause').textContent='Pause'}
+    dirty=true;
+    if(lastR){
+      var tc=S.p*lastR.P.run;
+      $('rdT').textContent=Math.round(tempAt(lastR.P,tc))+' °C';
+      $('rdTime').textContent=f1(tc)+' min';
+    }
+  }
+  if(dirty){drawAll();dirty=false}
+  requestAnimationFrame(frame);
+}
+function startRun(){
+  S.dur=num($('speed').value,8);S.p=0;S.on=true;S.last=null;
+  $('pause').textContent='Pause';dirty=true;
+}
+function resetRun(){S.on=false;S.p=1;$('pause').textContent='Pause';renderAll()}
+
+/* ---------- SFE carry-over ---------- */
+function loadSFE(){
+  var d=null;
+  try{d=JSON.parse(localStorage.getItem('rxlife4.scfExtract')||'null')}catch(e){d=null}
+  if(!d||d.v!==1||!(num(d.extractMg,0)>0)){
+    setMsg('scfinfo','No SFE result is saved on this browser yet. Run the SFE lab first, or type the amount above.','warn');return;
+  }
+  var mg=num(d.extractMg,0),caf=num(d.caffeineMg,-1);
+  if(caf<0||caf>mg){setMsg('scfinfo','The saved SFE result did not pass the check. Type the amount above.','bad');return}
+  var ug=Math.min(200,Math.round(caf*10)/10);
+  $('mCaf').value=ug;
+  $('target').value='caf';
+  setMsg('scfinfo','Loaded from the SFE lab'+(d.plant?': '+d.plant:'')+'. Caffeine '+f1(caf)+' mg taken as '+f1(ug)+' µg injected (teaching dilution 1 in 1000). Expect overload at a 1 : 50 split; try 1 : 100.','ok');
+  renderAll();
+}
+
+/* ---------- own compounds ---------- */
+function addCustom(){
+  var name=$('cName').value.replace(/^\s+|\s+$/g,'');
+  var Tb=num($('cTb').value,-1),P=num($('cP').value,-1),ug=num($('cUg').value,-1);
+  if(!name){setMsg('cmsg','Give the compound a name.','warn');return}
+  if(Tb<60||Tb>350){setMsg('cmsg','Boiling point must be between 60 and 350 °C.','warn');return}
+  if(P<0||P>10){setMsg('cmsg','Polarity index must be between 0 and 10.','warn');return}
+  if(!(ug>0)||ug>500){setMsg('cmsg','Amount must be more than 0 and at most 500 µg.','warn');return}
+  if(customs.length>=5){setMsg('cmsg','Only 5 own compounds at a time. Remove one first.','warn');return}
+  customs.push({id:'c'+(Date.now()%100000)+customs.length,name:name,Tb:Tb,P:P,ug:ug,custom:true});
+  $('cName').value='';
+  setMsg('cmsg','Added. It is now in the sample and on the graphs.','ok');
+  renderList();renderAll();
+}
+function renderList(){
+  var h='';
+  customs.forEach(function(c,i){h+='<li><span>'+esc(c.name)+' (bp '+c.Tb+' °C, P '+c.P.toFixed(1)+', '+f1(c.ug)+' µg)</span><button class="btn" type="button" data-i="'+i+'">Remove</button></li>'});
+  $('clist').innerHTML=h||'<li class="note">No own compounds yet.</li>';
+}
+
+/* ---------- self-test ---------- */
+var Q=[
+  {q:'On a non-polar column, which compound usually comes off first?',o:['The one with the lower boiling point','The one with the higher boiling point','The one that is more coloured'],a:0},
+  {q:'What does a faster temperature ramp usually do?',o:['Shortens the run but can reduce resolution','Always increases resolution','Changes nothing'],a:0},
+  {q:'What is the lowest point of a Van Deemter curve?',o:['The optimum linear velocity (best flow)','The dead volume','The split ratio'],a:0},
+  {q:'What does a tailing factor of 1.0 mean?',o:['The peak is symmetrical','The column is fully overloaded','The compound is not retained'],a:0}
+];
+function buildQuiz(){
+  var h='';
+  Q.forEach(function(q,i){
+    h+='<div class="q"><p><b>'+(i+1)+'. '+esc(q.q)+'</b></p>';
+    q.o.forEach(function(o,j){h+='<button class="opt" type="button" data-q="'+i+'" data-j="'+j+'">'+esc(o)+'</button>'});
+    h+='</div>';
+  });
+  $('quiz').innerHTML=h;
+  var got={};
+  $('quiz').addEventListener('click',function(e){
+    var b=e.target.closest('.opt');if(!b)return;
+    var qi=+b.getAttribute('data-q'),j=+b.getAttribute('data-j');
+    if(got[qi]!==undefined)return;
+    got[qi]=j===Q[qi].a;
+    $('quiz').querySelectorAll('.opt[data-q="'+qi+'"]').forEach(function(x){if(+x.getAttribute('data-j')===Q[qi].a)x.classList.add('right')});
+    if(!got[qi])b.classList.add('wrong');
+    var n=Object.keys(got).length,s=Object.keys(got).filter(function(k){return got[k]}).length;
+    $('score').textContent='Score: '+s+' of '+Q.length+(n===Q.length?' answered.':'');
+  });
+}
+
+/* ---------- modes and wiring ---------- */
+function setMode(m){
+  document.body.setAttribute('data-mode',m);
+  $('mx-explain').setAttribute('aria-pressed',m==='explain'?'true':'false');
+  $('mx-lab').setAttribute('aria-pressed',m==='lab'?'true':'false');
+  dirty=true;
+}
+function wire(){
+  $('mx-explain').onclick=function(){setMode('explain')};
+  $('mx-lab').onclick=function(){setMode('lab')};
+  ['colL','colID','phase','gas','flow','act','T0','hold','ramp','Tf','inj','split','mApin','mLim','mLin','mMen','mThy','mEug','mCaf','target'].forEach(function(id){
+    $(id).addEventListener('input',renderAll);$(id).addEventListener('change',renderAll);
+  });
+  $('start').onclick=startRun;
+  $('pause').onclick=function(){if(S.p>=1&&!S.on)return;S.on=!S.on;if(S.on)S.last=null;$('pause').textContent=S.on?'Pause':'Resume'};
+  $('reset').onclick=resetRun;
+  $('scfload').onclick=loadSFE;
+  $('cAdd').onclick=addCustom;
+  $('cClear').onclick=function(){customs=[];renderList();setMsg('cmsg','List cleared.','');renderAll()};
+  $('clist').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;customs.splice(+b.getAttribute('data-i'),1);renderList();renderAll()});
+  window.addEventListener('resize',function(){dirty=true});
+}
+function init(){
+  renderList();
+  wire();
+  buildQuiz();
+  renderAll();
+  setMode('explain');
+  requestAnimationFrame(frame);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+</body>
+</html>
