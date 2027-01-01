@@ -102,6 +102,23 @@ p{margin:.4rem 0}
 .chart .ref{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:6 5}
 .chart .refbad{stroke:var(--bad)}
 .chart .refwarn{stroke:var(--warn)}
+.chart .ghost{stroke:var(--acc);fill:none;stroke-width:3;stroke-dasharray:2 6;opacity:.45}
+.chart .cursor{stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 4}
+.chart .cdot{fill:var(--acc);stroke:var(--panel);stroke-width:2}
+.livebox{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:12px;display:grid;gap:10px}
+.liverow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.vessel{width:112px;height:auto;flex:0 0 auto;display:block}
+.vessel .outline{fill:none;stroke:var(--muted);stroke-width:3;stroke-linejoin:round}
+.vessel .liq{fill:var(--acc);opacity:.3}
+.vessel .bub{fill:var(--acc)}
+.vessel .glow{fill:var(--bad)}
+.livetxt{flex:1 1 180px;min-width:0}
+.livetxt p{margin:0 0 6px}
+.liveacts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.liveacts select{min-height:44px;padding:0 8px;border:1.5px solid var(--acc);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit}
+#prog{width:100%;height:16px;accent-color:var(--acc)}
+.livero{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:640px){.livero{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;margin-top:10px}
 .tbl-wrap th,.tbl-wrap td{white-space:nowrap}
 table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums}
@@ -282,7 +299,46 @@ details p{max-width:64ch}
 
 <section aria-labelledby="h-graphs">
   <h2 id="h-graphs">Live graphs</h2>
-  <p class="sub">The three graphs redraw each time you change a setting. Press Run to watch the curves draw from start to end.</p>
+  <p class="sub">The three graphs redraw each time you change a setting. Before a run, the faint dotted line shows the predicted curve. Press Run and the solid line draws live over about 11 seconds, with a moving dot.</p>
+  <div class="livebox" id="livebox">
+    <div class="liverow">
+      <svg class="vessel" id="vessel" viewBox="0 0 120 150" aria-hidden="true" focusable="false">
+        <defs><clipPath id="vclip"><circle cx="60" cy="100" r="38"/></clipPath></defs>
+        <circle class="glow" id="vGlow" cx="60" cy="100" r="50" opacity="0"/>
+        <g clip-path="url(#vclip)">
+          <rect class="liq" x="0" y="72" width="120" height="80"/>
+          <circle class="bub" id="b0" cx="44" cy="128" r="3.5" opacity="0"/>
+          <circle class="bub" id="b1" cx="54" cy="128" r="2.5" opacity="0"/>
+          <circle class="bub" id="b2" cx="62" cy="128" r="3" opacity="0"/>
+          <circle class="bub" id="b3" cx="70" cy="128" r="2" opacity="0"/>
+          <circle class="bub" id="b4" cx="78" cy="128" r="3.5" opacity="0"/>
+          <circle class="bub" id="b5" cx="58" cy="128" r="2.5" opacity="0"/>
+        </g>
+        <path class="outline" d="M52 12V50Q52 58 36 72A38 38 0 1 0 84 72Q68 58 68 50V12"/>
+        <path class="outline" d="M44 12H76"/>
+      </svg>
+      <div class="livetxt">
+        <p id="vesselTxt"></p>
+        <p class="sub" id="runStatus">Press Run the extraction to start the live draw.</p>
+      </div>
+    </div>
+    <div class="liveacts">
+      <button class="btn" type="button" id="pauseBtn" disabled>Pause</button>
+      <button class="btn" type="button" id="stopBtn" disabled>Stop</button>
+      <label for="speed">Speed</label>
+      <select id="speed"><option value="11000" selected>Normal (about 11 s)</option><option value="5000">Fast (about 5 s)</option></select>
+    </div>
+    <progress id="prog" max="100" value="0" aria-label="Run progress"></progress>
+    <p class="sub" id="progTxt">0% of the run</p>
+    <div class="livero">
+      <div class="ro"><b>Run time</b><span id="lv-t">0 min</span></div>
+      <div class="ro"><b>Temperature</b><span id="lv-T">22 °C</span></div>
+      <div class="ro"><b>Yield now</b><span id="lv-y">0.00%</span></div>
+      <div class="ro"><b>Intact compound</b><span id="lv-a">100%</span></div>
+      <div class="ro"><b>Cavitation now</b><span id="lv-ci">0</span></div>
+      <div class="ro"><b>Sound power</b><span id="lv-w">Ready</span></div>
+    </div>
+  </div>
   <div class="readouts" aria-live="polite">
     <div class="ro"><b>Yield now</b><span id="r-yield">-</span></div>
     <div class="ro"><b>Top temperature</b><span id="r-tmax">-</span></div>
@@ -295,7 +351,7 @@ details p{max-width:64ch}
   <svg class="chart" id="c2" viewBox="0 0 600 290" role="img" aria-label="Line graph of temperature against time"></svg>
   <p class="chartcap">3. Intact target compound against time (%)</p>
   <svg class="chart" id="c3" viewBox="0 0 600 290" role="img" aria-label="Line graph of intact compound against time"></svg>
-  <p class="sub">Solid blue line: this run. Grey dashed line: a reference value (the most that can be extracted, or the temperature set point). Red dashed line: the drug's safe temperature limit, or the 85% fail line on the intact-compound graph.</p>
+  <p class="sub">Faint dotted blue line: the predicted curve. Solid blue line: this run, drawn live. Grey dashed line: a reference value (the most that can be extracted, or the temperature set point). Red dashed line: the drug's safe temperature limit, or the 85% fail line on the intact-compound graph.</p>
   <div id="result"></div>
 </section>
 
@@ -427,6 +483,9 @@ const SOLV={
 };
 const S={drug:'coffee',solv:'ethanol',mode:'probe',pulsed:false,custom:null};
 let cur=null, runKey=null, runDone=false, token=0;
+/* Live run state. Normal motion uses animation frames; reduce-motion uses steps of FRAME_MS (no smooth motion). */
+const FRAME_MS=500;
+const LIVE={active:false,paused:false,durMs:11000,elapsed:0,last:0,h:null,my:0};
 
 const fmt=v=>String(Math.round(v*10)/10);
 const curDrug=()=>S.drug==='custom'&&S.custom?S.custom:DRUGS[S.drug];
@@ -460,7 +519,7 @@ function simulate(p){
   const pf=pfac(p.d), rf=rfac(p.V,p.m);
   const steps=Math.round(p.t/SAMPLE_STEP);
   let T=TAMB, Yf=0, A=1, tmax=TAMB, t90=null, ciSum=0, ciN=0;
-  const rows=[{t:0,T:T,Yf:0,A:1,yld:0,ci:0}];
+  const rows=[{t:0,T:T,Yf:0,A:1,yld:0,ci:0,W:0}];
   let ciLast=0;
   for(let i=1;i<=steps;i++){
     const t=i*SAMPLE_STEP, tSec=t*60;
@@ -478,7 +537,7 @@ function simulate(p){
     if(t90===null&&Yf>=0.9)t90=t;
     ciSum+=CI; ciN++;
     if(i%STORE_EVERY===0||i===steps){
-      rows.push({t:t,T:T,Yf:Yf,A:A,yld:Yf*d.ceil*A,ci:CI});
+      rows.push({t:t,T:T,Yf:Yf,A:A,yld:Yf*d.ceil*A,ci:CI,W:Win});
     }
   }
   const last=rows[rows.length-1];
@@ -524,16 +583,99 @@ function plot(id,series,o){
     }
   });
   g+='<line class="axis" x1="'+L+'" x2="'+L+'" y1="'+T0+'" y2="'+(Hh-B)+'"/><line class="axis" x1="'+L+'" x2="'+(W-R)+'" y1="'+(Hh-B)+'" y2="'+(Hh-B)+'"/>';
+  if(o.dot){const cx=sx(o.dot[0]).toFixed(1),cy=sy(o.dot[1]).toFixed(1);g+='<line class="cursor" x1="'+cx+'" x2="'+cx+'" y1="'+T0+'" y2="'+(Hh-B)+'"/><circle class="cdot" cx="'+cx+'" cy="'+cy+'" r="7"/>';}
   $(id).innerHTML=g;
 }
-function drawCharts(sim,upto){
-  const rows=sim.rows.slice(0,upto+1);
-  const tEnd=Math.max(1,sim.rows[sim.rows.length-1].t);
+const GET={y:r=>r.yld,T:r=>r.T,A:r=>r.A*100};
+/* Points of a curve up to fractional row index f; the last point is interpolated. */
+function curvePts(rows,f,g){
+  const n=rows.length, i=Math.max(0,Math.min(n-1,Math.floor(f)));
+  const pts=[];
+  for(let j=0;j<=i;j++)pts.push([rows[j].t,g(rows[j])]);
+  if(i<n-1&&f>i){
+    const a=rows[i], b=rows[i+1], q=f-i;
+    pts.push([a.t+(b.t-a.t)*q,g(a)+(g(b)-g(a))*q]);
+  }
+  return pts;
+}
+/* mode: 'preview' (no run yet), 'live' (run, paused or stopped at f), 'done' (finished, full curve) */
+function drawCharts(sim,f,mode){
+  const rows=sim.rows, n=rows.length;
+  const tEnd=Math.max(1,rows[n-1].t);
   const d=sim.d, p=cur.p;
-  plot('c1',[{pts:rows.map(r=>[r.t,r.yld]),cls:'s1'}],{x0:0,x1:tEnd,y0:0,y1:Math.max(d.ceil,0.5)*1.1,xl:'Time (min)',refs:[{v:d.ceil,label:'Most extractable: '+fmt(d.ceil)+'%'}]});
+  const ghost=mode!=='done';
+  const series=g=>{
+    const s=[];
+    if(ghost)s.push({pts:rows.map(r=>[r.t,g(r)]),cls:'ghost'});
+    if(f>=0)s.push({pts:curvePts(rows,f,g),cls:'s1'});
+    return s;
+  };
+  const dotFor=g=>mode==='live'&&f>=0?curvePts(rows,f,g).slice(-1)[0]:null;
+  plot('c1',series(GET.y),{x0:0,x1:tEnd,y0:0,y1:Math.max(d.ceil,0.5)*1.1,xl:'Time (min)',dot:dotFor(GET.y),refs:[{v:d.ceil,label:'Most extractable: '+fmt(d.ceil)+'%'}]});
   const refsT=[{v:p.Tset,label:'Set point '+p.Tset+' °C',cls:''},{v:d.tth,label:'Drug safe limit '+d.tth+' °C',cls:'refbad',dy:13}];
-  plot('c2',[{pts:rows.map(r=>[r.t,r.T]),cls:'s1'}],{x0:0,x1:tEnd,y0:0,y1:Math.max(100,Math.ceil((sim.tmax+10)/20)*20),xl:'Time (min)',refs:refsT});
-  plot('c3',[{pts:rows.map(r=>[r.t,r.A*100]),cls:'s1'}],{x0:0,x1:tEnd,y0:0,y1:100,xl:'Time (min)',refs:[{v:85,label:'Fail line 85%',cls:'refwarn'}]});
+  plot('c2',series(GET.T),{x0:0,x1:tEnd,y0:0,y1:Math.max(100,Math.ceil((sim.tmax+10)/20)*20),xl:'Time (min)',dot:dotFor(GET.T),refs:refsT});
+  plot('c3',series(GET.A),{x0:0,x1:tEnd,y0:0,y1:100,xl:'Time (min)',dot:dotFor(GET.A),refs:[{v:85,label:'Fail line 85%',cls:'refwarn'}]});
+}
+/* Live readouts. f<0 means no run yet. */
+function setLiveRO(sim,f){
+  const rows=sim.rows, n=rows.length;
+  const r=rows[Math.max(0,Math.min(n-1,Math.floor(f)))];
+  const tNow=Math.max(0,f)/(n-1)*rows[n-1].t;
+  $('lv-t').textContent=tNow.toFixed(1)+' min';
+  $('lv-T').textContent=fmt(r.T)+' °C';
+  $('lv-y').textContent=r.yld.toFixed(2)+'%';
+  $('lv-a').textContent=(r.A*100).toFixed(0)+'%';
+  $('lv-ci').textContent=r.ci.toFixed(0);
+  $('lv-w').textContent=f<0?'Ready':(r.W>0?r.W.toFixed(0)+' W':'0 W (pulse off)');
+}
+/* Gentle vessel: heat glow follows temperature, bubbles follow cavitation. tMs is the run clock. */
+function drawVessel(glowF,bubF,tMs){
+  $('vGlow').setAttribute('opacity',(glowF*0.5).toFixed(2));
+  const count=Math.round(bubF*6);
+  for(let i=0;i<6;i++){
+    const b=$('b'+i);
+    if(i<count){
+      const y=128-((tMs*0.012+i*17)%54);
+      b.setAttribute('cy',y.toFixed(1));
+      b.setAttribute('opacity','0.8');
+    }else b.setAttribute('opacity','0');
+  }
+}
+function vesselText(state,r){
+  if(state==='run')return r.W>0?'Sound on: cavitation bubbles form in the liquid. More bubbles mean more cavitation.':'Pulse off: no new bubbles this moment.';
+  if(state==='paused')return 'Paused. Press Resume to carry on.';
+  if(state==='stopped')return 'Stopped early. Press Run to start again.';
+  if(state==='done')return 'Run finished. Save the extract below if you like.';
+  return 'Nothing is heating yet. Press Run to start.';
+}
+/* One place that draws graphs, readouts, progress and vessel for every state.
+   state: 'idle' | 'run' | 'paused' | 'stopped' | 'done' */
+function renderRun(f,state){
+  const sim=cur.sim, rows=sim.rows, n=rows.length, p=cur.p;
+  drawCharts(sim,f,state==='done'?'done':(f<0?'preview':'live'));
+  setLiveRO(sim,f);
+  const pct=f<0?0:Math.round(Math.min(1,f/(n-1))*100);
+  $('prog').value=pct; $('progTxt').textContent=pct+'% of the run';
+  const r=rows[Math.max(0,Math.min(n-1,Math.floor(f)))];
+  const moving=state==='run'||state==='paused';
+  const tFrac=moving?Math.max(0,Math.min(1,(r.T-TAMB)/Math.max(1,p.Tset-TAMB))):0;
+  const cFrac=moving?Math.max(0,Math.min(1,r.ci/80)):0;
+  drawVessel(tFrac,cFrac,shownMs());
+  $('vesselTxt').textContent=vesselText(state,r);
+}
+function shownMs(){return reduce?Math.floor(LIVE.elapsed/FRAME_MS)*FRAME_MS:LIVE.elapsed}
+function fNow(){const n=cur.sim.rows.length;return Math.min(n-1,shownMs()/LIVE.durMs*(n-1))}
+function schedule(fn){return reduce?setTimeout(fn,FRAME_MS):requestAnimationFrame(fn)}
+function cancelLoop(){
+  if(LIVE.h!==null){if(reduce)clearTimeout(LIVE.h);else cancelAnimationFrame(LIVE.h);LIVE.h=null}
+}
+/* Stop any live run and reset the controls (not the graphs). */
+function liveIdle(){
+  cancelLoop();
+  LIVE.active=false; LIVE.paused=false; LIVE.elapsed=0; LIVE.last=0;
+  $('runBtn').disabled=false;
+  $('pauseBtn').disabled=true; $('pauseBtn').textContent='Pause';
+  $('stopBtn').disabled=true;
 }
 function renderReadouts(sim){
   $('r-yield').textContent=sim.last.yld.toFixed(2)+'% of drug';
@@ -616,37 +758,73 @@ function renderSave(){
 }
 function update(){
   token++;
+  liveIdle();
   const p=readP();
   setOut(); renderRatio(p);
   const sim=simulate(p);
   cur={p:p,sim:sim,key:JSON.stringify(p)+S.drug+(S.custom?S.custom.name+S.custom.ceil+S.custom.tth:'')};
   if(runKey!==cur.key)runDone=false;
-  drawCharts(sim,sim.rows.length-1);
+  const last=sim.rows.length-1;
+  renderRun(runDone?last:-1,runDone?'done':'idle');
+  $('runStatus').textContent=runDone?'Run finished.':'Press Run the extraction to start the live draw.';
   renderReadouts(sim); renderTable(sim); renderCompare(p,sim); renderAlerts(p,sim); renderResult(p,sim);
   renderSave();
 }
+/* Live run: the line draws from 0 to the end over LIVE.durMs, with a moving dot and readouts. */
+function tick(my){
+  LIVE.h=null;
+  if(my!==token||!LIVE.active||LIVE.paused)return;
+  const now=performance.now();
+  if(!LIVE.last)LIVE.last=now;
+  LIVE.elapsed=Math.min(LIVE.durMs,LIVE.elapsed+(now-LIVE.last));
+  LIVE.last=now;
+  renderRun(fNow(),'run');
+  if(LIVE.elapsed>=LIVE.durMs){finishRun();return}
+  LIVE.h=schedule(()=>tick(my));
+}
 function run(){
   if(!cur)return;
+  liveIdle();
   const my=++token;
-  const rows=cur.sim.rows, n=rows.length;
-  $('runBtn').disabled=true;
-  $('saveMsg').textContent='';delete $('saveMsg').dataset.done;
-  if(reduce){drawCharts(cur.sim,n-1);finish();return}
-  const start=performance.now(), dur=1600;
-  const step=now=>{
-    if(my!==token)return;
-    const f=Math.min(1,(now-start)/dur);
-    const idx=Math.max(1,Math.round(f*(n-1)));
-    drawCharts(cur.sim,idx);
-    if(f<1)requestAnimationFrame(step);else finish();
-  };
-  requestAnimationFrame(step);
-  function finish(){
-    runDone=true; runKey=cur.key;
-    $('runBtn').disabled=false;
-    renderSave();
-    $('saveMsg').textContent='Run finished. You can save the extract now.';
+  LIVE.my=my; LIVE.active=true; LIVE.durMs=+$('speed').value;
+  runDone=false; renderSave();
+  $('runBtn').disabled=true; $('pauseBtn').disabled=false; $('stopBtn').disabled=false;
+  $('saveMsg').textContent=''; delete $('saveMsg').dataset.done;
+  $('runStatus').textContent='Running: the line draws live.';
+  LIVE.h=schedule(()=>tick(my));
+}
+function togglePause(){
+  if(!LIVE.active)return;
+  if(!LIVE.paused){
+    LIVE.paused=true; cancelLoop();
+    $('pauseBtn').textContent='Resume'; $('runStatus').textContent='Paused.';
+    renderRun(fNow(),'paused');
+  }else{
+    LIVE.paused=false; LIVE.last=0;
+    $('pauseBtn').textContent='Pause'; $('runStatus').textContent='Running: the line draws live.';
+    const my=LIVE.my; LIVE.h=schedule(()=>tick(my));
   }
+}
+function stopRun(){
+  if(!LIVE.active)return;
+  const f=fNow();
+  liveIdle();
+  runDone=false;
+  renderRun(f,'stopped');
+  $('runStatus').textContent='Stopped.';
+  $('saveMsg').textContent='Run stopped early, so nothing is saved. Press Run for a full run.';
+  renderSave();
+}
+function finishRun(){
+  cancelLoop(); LIVE.active=false; LIVE.paused=false;
+  runDone=true; runKey=cur.key;
+  renderRun(cur.sim.rows.length-1,'done');
+  $('runBtn').disabled=false;
+  $('pauseBtn').disabled=true; $('pauseBtn').textContent='Pause';
+  $('stopBtn').disabled=true;
+  $('runStatus').textContent='Run finished.';
+  renderSave();
+  $('saveMsg').textContent='Run finished. You can save the extract now.';
 }
 function saveExtract(){
   if(!cur||!runDone||runKey!==cur.key){$('saveMsg').textContent='Press Run first, then save.';return}
@@ -710,6 +888,9 @@ $('cUse').addEventListener('click',()=>{
 });
 ['fq','pw','am','tm','tp','ms','vv','dp'].forEach(id=>$(id).addEventListener('input',update));
 $('runBtn').addEventListener('click',run);
+$('pauseBtn').addEventListener('click',togglePause);
+$('stopBtn').addEventListener('click',stopRun);
+$('speed').addEventListener('change',()=>{LIVE.durMs=+$('speed').value});
 $('saveBtn').addEventListener('click',saveExtract);
 document.querySelectorAll('.q').forEach(q=>{
   const right=+q.dataset.ans;
