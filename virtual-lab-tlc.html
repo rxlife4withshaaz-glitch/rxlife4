@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="hyv-type" content="tool">
+<meta name="hyv-layout" content="document">
+<meta name="hyv-look" content="own">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thin Layer Chromatography Virtual Lab | RxLife4</title>
+<meta name="description" content="RxLife4 TLC Virtual Lab: spot a plate, pick a solvent system, develop it in a saturated or unsaturated chamber, read Rf values under UV and spray, and identify caffeine in a crude extract.">
+<link rel="canonical" href="https://rxlife4withshaaz-glitch.github.io/rxlife4/virtual-lab-tlc.html">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/img/favicon-48.png?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png?v=3">
+<link rel="shortcut icon" href="favicon.ico?v=3">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=3">
+<meta name="theme-color" content="#0B1F4B">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RxLife4">
+<meta property="og:url" content="https://rxlife4withshaaz-glitch.github.io/rxlife4/virtual-lab-tlc.html">
+<meta property="og:title" content="TLC Virtual Lab | RxLife4">
+<meta property="og:description" content="Thin layer chromatography on a virtual plate: spotting, solvent system, chamber saturation, Rf values, UV and spray detection, and identifying caffeine in a crude extract.">
+<meta property="og:image" content="https://rxlife4withshaaz-glitch.github.io/rxlife4/assets/img/og-card.png?v=1">
+<meta property="og:image:alt" content="RxLife4 logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TLC Virtual Lab | RxLife4">
+<meta name="twitter:description" content="Thin layer chromatography on a virtual plate: spotting, solvent system, chamber saturation, Rf values, UV and spray detection, and identifying caffeine in a crude extract.">
+<meta name="twitter:image" content="https://rxlife4withshaaz-glitch.github.io/rxlife4/assets/img/og-card.png?v=1">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1F4B;--teal:#25E0C4;--cream:#F5EFE0;--line:#D7CFBA;--bg:#FBF8F0;--card:#FFFFFF;--ink:#0B1F4B;--mut:#4A5673;--grid:#E5DDC9;--chart:#0B1F4B;--warn:#8A4B00;--bad:#A3261C;--ok:#136B50;--soft:#EFE8D6;--accent:#0E7C6B}
+@media (prefers-color-scheme:dark){:root{--bg:#0D1830;--card:#14224A;--ink:#F5EFE0;--mut:#B9C2D9;--line:#2B3D6B;--grid:#2B3D6B;--chart:#F5EFE0;--warn:#FFB36B;--bad:#FF8A80;--ok:#6EE7B7;--soft:#1B2B57;--accent:#25E0C4}}
+:root[data-hyv-theme="dark"]{--bg:#0D1830;--card:#14224A;--ink:#F5EFE0;--mut:#B9C2D9;--line:#2B3D6B;--grid:#2B3D6B;--chart:#F5EFE0;--warn:#FFB36B;--bad:#FF8A80;--ok:#6EE7B7;--soft:#1B2B57;--accent:#25E0C4}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;-webkit-text-size-adjust:100%;overflow-x:hidden}
+img{max-width:100%;height:auto}
+main{max-width:1080px;margin:0 auto;padding:14px 14px 40px}
+h1{font-size:clamp(1.55rem,4.2vw,2.3rem);line-height:1.12;margin:.2em 0 .3em;overflow-wrap:anywhere}
+h2{font-size:clamp(1.2rem,3vw,1.5rem);margin:1.2em 0 .4em}
+h3{font-size:1.05rem;margin:.2em 0 .5em}
+p{margin:.45em 0}
+.eyebrow{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:.4em 0 0}
+.lead{font-size:1.02rem}
+.note{font-size:.9rem;color:var(--mut)}
+.vl-top{background:var(--navy);color:#fff}
+.vl-top-in{max-width:1080px;margin:0 auto;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.vl-id{display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:700}
+.vl-id img{height:30px;width:auto}
+.vl-back{color:var(--teal);text-decoration:none;font-size:.92rem}
+.vl-switch{max-width:1080px;margin:0 auto;padding:10px 14px 0;display:flex;flex-wrap:wrap;gap:6px}
+.vl-sw{font-size:.84rem;padding:5px 10px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;background:var(--card)}
+.vl-sw[aria-current="page"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.mode,.btn{font:inherit;font-size:.92rem;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:40px}
+.mode[aria-pressed="true"],.btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+:root[data-hyv-theme="dark"] .mode[aria-pressed="true"],:root[data-hyv-theme="dark"] .btn.primary{background:var(--teal);color:#0B1F4B;border-color:var(--teal)}
+@media (prefers-color-scheme:dark){:root:not([data-hyv-theme="light"]) .mode[aria-pressed="true"],:root:not([data-hyv-theme="light"]) .btn.primary{background:var(--teal);color:#0B1F4B;border-color:var(--teal)}}
+.btn:focus-visible,.mode:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+body[data-mode="explain"] .lab-only{display:none}
+body[data-mode="lab"] .explain-only{display:none}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:12px 0}
+.box h2{margin:.1em 0 .3em;font-size:1.1rem}
+.eq{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;background:var(--soft);border-radius:8px;padding:6px 9px;margin:.35em 0;overflow-wrap:anywhere}
+.lab-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0}
+.card h2{font-size:1.05rem;margin:0 0 6px}
+.card.wide{grid-column:1/-1}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.fld{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;margin:8px 0;font-size:.92rem}
+.fld label{grid-column:1/-1}
+.fld input[type=range]{width:100%;grid-column:1/-1}
+.fld output{font-variant-numeric:tabular-nums;color:var(--mut)}
+select,input[type=text],input[type=number]{font:inherit;font-size:.92rem;padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);max-width:100%;min-height:38px}
+input[type=number]{width:100px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.msg{font-size:.9rem;margin:6px 0;min-height:1.2em}
+.msg.warn{color:var(--warn)}.msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}
+.chartlab{font-size:.85rem;color:var(--mut);margin:4px 0}
+canvas{display:block;width:100%;height:260px;max-width:100%}
+canvas.plate{height:300px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.84rem;color:var(--mut);margin:4px 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.readouts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.readouts div{background:var(--soft);border-radius:10px;padding:7px 9px;min-width:0}
+.readouts b{display:block;font-size:.78rem;color:var(--mut);font-weight:500}
+.readouts span{font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;margin-top:8px}
+.tbl{width:100%;border-collapse:collapse;font-size:.86rem}
+.tbl th,.tbl td{padding:6px 8px;border-bottom:1px solid var(--grid);text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.tbl th{background:var(--soft);font-weight:600}
+.tbl td.num{font-variant-numeric:tabular-nums}
+.sst{list-style:none;padding:0;margin:6px 0}
+.sst li{padding:6px 8px 6px 30px;border-radius:8px;margin:4px 0;position:relative;background:var(--soft);font-size:.9rem;overflow-wrap:anywhere}
+.sst li::before{position:absolute;left:9px;top:5px;font-weight:700}
+.sst li.pass::before{content:"Pass";color:var(--ok);font-size:.72rem;top:8px;left:6px}
+.sst li.fail::before{content:"Fail";color:var(--bad);font-size:.72rem;top:8px;left:6px}
+.sst li.na::before{content:"n/a";color:var(--mut);font-size:.72rem;top:8px;left:6px}
+.sst li.pass{padding-left:44px}.sst li.fail{padding-left:44px}.sst li.na{padding-left:44px}
+.verdict{font-size:1.02rem;font-weight:700;margin:8px 0;overflow-wrap:anywhere}
+.clist{list-style:none;padding:0;margin:6px 0}
+.clist li{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--grid);font-size:.9rem;min-width:0}
+.clist li span{overflow-wrap:anywhere}
+.rev,.exam-two,.vtable{margin-top:8px}
+.rev ul,.exam-two ul{padding-left:1.2em}
+.exam-two{display:grid;grid-template-columns:1fr;gap:10px}
+.exam-two .card b{display:block;margin-bottom:4px}
+#quiz .q{margin:10px 0}
+#quiz .opt{display:block;width:100%;text-align:left;margin:4px 0;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:inherit;font-size:.92rem;cursor:pointer;min-height:40px}
+#quiz .opt.right{border-color:var(--ok);background:rgba(19,107,80,.15)}
+#quiz .opt.wrong{border-color:var(--bad);background:rgba(163,38,28,.12)}
+#score{font-weight:700;margin-top:6px}
+.vl-foot{border-top:1px solid var(--line);margin-top:28px;background:var(--card)}
+.vl-foot-in{max-width:1080px;margin:0 auto;padding:16px 14px;display:grid;gap:6px;justify-items:start}
+.vl-foot-name{margin:0;font-weight:700}
+.vl-foot-links{list-style:none;padding:0;margin:0;display:grid;gap:4px;font-size:.9rem}
+.vl-foot-by{margin:0;font-size:.84rem;color:var(--mut)}
+@media (min-width:519px){.readouts{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:700px){.exam-two{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:900px){.lab-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:380px){main{padding:10px 10px 32px}.fgrid{grid-template-columns:1fr}.readouts{grid-template-columns:1fr 1fr}.vl-sw{font-size:.8rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body data-mode="explain">
+<div class="vl-top">
+  <div class="vl-top-in">
+    <a class="vl-id" href="index.html" aria-label="RxLife4, go to home"><img src="assets/img/logo-hd.webp" alt="RxLife4" width="141" height="40"><span>RxLife4</span></a>
+    <a class="vl-back" href="virtual-lab.html">&larr; Back to Virtual Lab</a>
+  </div>
+</div>
+<nav class="vl-switch" aria-label="Virtual Lab sections">
+  <a class="vl-sw" href="virtual-lab-sfe.html">Supercritical Fluid Extraction</a>
+  <a class="vl-sw" href="virtual-lab-soxhlet.html">Soxhlet and Large Scale Extractors</a>
+  <a class="vl-sw" href="virtual-lab-hplc.html">HPLC</a>
+  <a class="vl-sw" href="virtual-lab-hptlc.html">HPTLC</a>
+  <a class="vl-sw" href="virtual-lab-tlc.html" aria-current="page">TLC</a>
+  <a class="vl-sw" href="virtual-lab-column.html">Column chromatography</a>
+  <a class="vl-sw" href="virtual-lab-gc.html">GC</a>
+</nav>
+<main>
+<header>
+  <p class="eyebrow">B.Pharm · BP504T Unit V · Chromatography</p>
+  <h1>Thin Layer Chromatography</h1>
+  <p class="lead">Spot a plate, choose a solvent, develop it, and read the Rf values under UV and spray. Then check whether caffeine from your crude extract really is caffeine, by running it beside a standard.</p>
+  <div class="modes" role="group" aria-label="Choose a mode">
+    <button class="mode" id="mx-explain" aria-pressed="true">Explain the steps</button>
+    <button class="mode" id="mx-lab" aria-pressed="false">Run it yourself</button>
+  </div>
+</header>
+
+<section class="box" aria-label="Aim and principle">
+  <h2>Aim</h2>
+  <p>To separate a mixture on a thin layer of adsorbent, read the Rf of each spot, and identify a drug by comparing its Rf and colour with a standard run on the same plate.</p>
+  <h2>Principle</h2>
+  <p>The plate is a thin layer of silica. The solvent climbs the plate by capillary action and carries each spot with it. A polar compound sticks to silica and moves less. A less polar compound moves further. The ratio Rf is the fixed distance each spot travels divided by the distance the solvent front travels.</p>
+</section>
+
+<section id="explain" class="explain-only" aria-label="Steps of a TLC run">
+  <h2>The steps, in order</h2>
+  <ol class="note">
+    <li>Draw a light pencil origin about 1 cm from the bottom of the plate and a front line about 8 cm up. Do not use ink.</li>
+    <li>Spot each sample as a small, tight dot on the origin. Keep the spots the same size and leave a gap between lanes.</li>
+    <li>Put the solvent in a chamber and line the walls with filter paper. Wait until the air is saturated with solvent vapour.</li>
+    <li>Stand the plate in the chamber with the origin above the solvent. Take it out when the front reaches the front line, and dry it.</li>
+    <li>Look under UV 254 nm (dark spots on a green fluorescent plate), under UV 366 nm (spots that glow), and after a spray (coloured spots).</li>
+    <li>Measure the distance of each spot from the origin and divide by the front distance. That is Rf.</li>
+  </ol>
+</section>
+
+<section class="lab-only" id="lab" aria-label="TLC bench">
+  <div class="lab-grid">
+
+    <div class="card">
+      <h2>1. Spotting set and amounts</h2>
+      <p class="note">Standards are pure drugs. The crude extract is the dried extract from the SFE lab, or values you type in.</p>
+      <div class="fld"><label for="pre">Spotting set</label>
+        <select id="pre" style="grid-column:1/-1">
+          <option value="std">Standards (3 drugs)</option>
+          <option value="ext" selected>Crude extract vs caffeine</option>
+          <option value="own">Only my own compounds</option>
+        </select></div>
+      <div class="fld"><label for="stdAmt">Standard spot (µg each)</label><input type="range" id="stdAmt" min="1" max="10" step="0.5" value="3"><output id="oStd" for="stdAmt">3 µg</output></div>
+      <div class="fld"><label for="extAmt">Extract spot (µg of extract)</label><input type="range" id="extAmt" min="5" max="100" step="1" value="40"><output id="oExt" for="extAmt">40 µg</output></div>
+      <div class="msg" id="pmsg" role="status"></div>
+    </div>
+
+    <div class="card">
+      <h2>2. Solvent and chamber</h2>
+      <div class="fld"><label for="sys">Solvent system (teaching values)</label>
+        <select id="sys" style="grid-column:1/-1">
+          <option value="a" selected>Toluene : ethyl acetate : formic acid</option>
+          <option value="b">Chloroform : methanol</option>
+          <option value="c">Ethyl acetate : methanol : water</option>
+        </select></div>
+      <div class="fld"><label for="phi">Polar share of the solvent (%)</label><input type="range" id="phi" min="5" max="95" step="1" value="35"><output id="oPhi" for="phi">35 %</output></div>
+      <div class="fld"><label for="zf">Front distance Zf (cm)</label><input type="range" id="zf" min="6" max="8.5" step="0.5" value="8"><output id="oZf" for="zf">8 cm</output></div>
+      <fieldset style="border:0;padding:0;margin:8px 0">
+        <legend class="note">Chamber saturated with solvent vapour?</legend>
+        <label><input type="radio" name="sat" value="yes" checked> Yes, lined with filter paper and closed</label><br>
+        <label><input type="radio" name="sat" value="no"> No, open chamber</label>
+      </fieldset>
+    </div>
+
+    <div class="card">
+      <h2>3. Visualise the plate</h2>
+      <div class="fld"><label for="spray">Spray reagent after UV</label>
+        <select id="spray" style="grid-column:1/-1">
+          <option value="iodine" selected>Iodine vapour (general, brown spots)</option>
+          <option value="dragendorff">Dragendorff (alkaloids, orange spots)</option>
+          <option value="none">No spray, UV only</option>
+        </select></div>
+      <p class="note">UV 254: a spot that absorbs shows dark on the green plate. UV 366: a spot that fluoresces glows. A spot shows only if it has at least 0.5 µg.</p>
+      <div class="row">
+        <button class="btn primary" id="start" type="button">Develop the plate</button>
+        <button class="btn" id="pause" type="button">Pause</button>
+        <button class="btn" id="reset" type="button">Show final plate</button>
+        <label class="note">Speed <select id="speed"><option value="8">Quick (8 s)</option><option value="25">Real time (25 s)</option></select></label>
+      </div>
+      <canvas id="plate" class="plate" role="img" aria-label="Virtual TLC plate with spots at their Rf positions"></canvas>
+      <div class="readouts">
+        <div><b>Front now</b><span id="rdFront">-</span></div>
+        <div><b>Key Rf</b><span id="rdRf">-</span></div>
+        <div><b>Closest pair ΔRf</b><span id="rdDelta">-</span></div>
+        <div><b>Verdict</b><span id="rdVerdict">-</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>4. Crude extract from the SFE lab</h2>
+      <p class="note">Load the last SFE result, or type the values. The extract amount must be more than the caffeine and theobromine together.</p>
+      <div class="row"><button class="btn" id="scfload" type="button">Load SFE extract</button></div>
+      <p class="msg" id="scfinfo" role="status"></p>
+      <div class="fgrid">
+        <div class="fld"><label for="extMg">Dry extract (mg)</label><input type="number" id="extMg" min="5" max="500" step="1" value="50"></div>
+        <div class="fld"><label for="extCaf">Caffeine (mg)</label><input type="number" id="extCaf" min="0" max="500" step="0.1" value="6"></div>
+        <div class="fld"><label for="extTheo">Theobromine (mg)</label><input type="number" id="extTheo" min="0" max="500" step="0.1" value="2"></div>
+      </div>
+      <div class="row"><button class="btn" id="scfuse" type="button">Use typed values</button></div>
+      <p class="msg" id="scfmsg" role="status"></p>
+    </div>
+
+    <div class="card">
+      <h2>5. Your own compounds</h2>
+      <p class="note">Add up to 5. Polarity index P runs from 0 (very nonpolar) to 10 (very polar). The Rf is calculated from P and the solvent.</p>
+      <div class="fgrid">
+        <div class="fld"><label for="cName">Name</label><input type="text" id="cName" maxlength="20" placeholder="e.g. Compound X"></div>
+        <div class="fld"><label for="cP">Polarity index P (0 to 10)</label><input type="number" id="cP" min="0" max="10" step="0.1" value="5"></div>
+        <div class="fld"><label for="cUv">Absorbs UV 254?</label><select id="cUv"><option value="yes">Yes</option><option value="no">No</option></select></div>
+        <div class="fld"><label for="cFl">Glows at UV 366?</label><select id="cFl"><option value="no">No</option><option value="yes">Yes</option></select></div>
+        <div class="fld"><label for="cAlk">Alkaloid (Dragendorff)?</label><select id="cAlk"><option value="no">No</option><option value="yes">Yes</option></select></div>
+      </div>
+      <div class="row"><button class="btn" id="cAdd" type="button">Add compound</button><button class="btn" id="cClear" type="button">Clear my list</button></div>
+      <div class="msg" id="cmsg" role="status"></div>
+      <ul class="clist" id="clist"></ul>
+    </div>
+
+    <div class="card wide">
+      <h2>6. Density trace and Rf against solvent</h2>
+      <p class="chartlab">Top: a densitogram of one lane, with spot height in absorbance units and width from the spot. Bottom: Rf of each compound as the polar share of solvent changes. The shaded band 0.20 to 0.80 is the reading window.</p>
+      <div class="row"><label class="note">Lane shown <select id="dl"></select></label></div>
+      <canvas id="chart" role="img" aria-label="Densitogram of the chosen lane"></canvas>
+      <div class="legend" id="legend"></div>
+      <canvas id="rfchart" role="img" aria-label="Rf against polar share of solvent" style="margin-top:10px"></canvas>
+    </div>
+
+    <div class="card wide">
+      <h2>7. Observation table</h2>
+      <div class="tblwrap"><table class="tbl" id="otab"></table></div>
+    </div>
+
+    <div class="card wide">
+      <h2>8. Pass or fail</h2>
+      <ul class="sst" id="sst"></ul>
+      <p class="verdict" id="verdict" role="status"></p>
+    </div>
+
+    <div class="card wide box" style="margin:0">
+      <h2>Model used</h2>
+      <p class="note">This is a teaching simulation. The values are not measured data for any real plate, and real Rf depends on the plate, the temperature, the humidity and how the chamber was set up.</p>
+      <p><b>Rf</b> is the spot distance divided by the front distance:</p>
+      <div class="eq">Rf = z / Zf, where z is the spot distance from the origin and Zf is the front distance</div>
+      <p>Rf and the retention factor k are linked by:</p>
+      <div class="eq">k = (1 − Rf) / Rf  and  Rf = 1 / (1 + k)</div>
+      <p>The teaching polarity model links k to the compound and the solvent:</p>
+      <div class="eq">log10 k = a − s · φ, with a = 0.22 · P + 0.10</div>
+      <p>φ is the polar share of the solvent (0 to 1), s is the solvent strength of the chosen system, and P is the polarity index. A more polar compound has a larger a, a higher k, and a lower Rf.</p>
+      <p>Two corrections apply. An unsaturated chamber adds 0.04 to Rf and widens the spot by 1.4 times. A heavy spot tails:</p>
+      <div class="eq">σ (cm) = 0.12 × (1.4 if unsaturated) × [1 + 0.12 × max(0, µg − 5)]</div>
+      <p>Two spots count as resolved when ΔRf = |Rf1 − Rf2| is at least 0.10 (teaching threshold). The identity check uses a window of ±0.03 between the extract spot and the standard spot.</p>
+    </div>
+
+    <div class="card wide">
+      <h2>Advantages and limitations</h2>
+      <div class="fgrid">
+        <div><b>Advantages</b><ul><li>Cheap and quick, with many samples on one plate.</li><li>Needs little solvent, and the plate can be re-read or sprayed.</li><li>Good for checking identity and purity against a standard.</li></ul></div>
+        <div><b>Limitations</b><ul><li>Rf is not very reproducible from plate to plate unless the chamber is saturated.</li><li>Lower resolution and sensitivity than HPTLC or HPLC.</li><li>Only qualitative unless scanned with a densitometer.</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="box" aria-label="Where it is used">
+  <h2>Where it is used</h2>
+  <p>Checking identity and purity of raw materials and tablets, following a reaction, screening a crude extract before HPLC, and choosing a solvent system for a column.</p>
+</section>
+
+<section class="rev" aria-label="Quick revision">
+  <h2>Quick revision</h2>
+  <ul>
+    <li>Rf is always between 0 and 1. Report it to two decimals.</li>
+    <li>Polar compound: low Rf on silica. Nonpolar compound: high Rf.</li>
+    <li>Saturate the chamber, or Rf drifts and the run cannot be compared.</li>
+    <li>Co-spot the extract with the standard. If the spot doubles, the two are not the same.</li>
+  </ul>
+</section>
+
+<section class="exam-two" aria-label="Viva and exam answers">
+  <div class="card"><b>2 marks</b><p>Define Rf. Give the formula and say what it depends on.</p></div>
+  <div class="card"><b>5 marks</b><p>Explain how a saturated chamber and a co-spot make a TLC identification reliable.</p></div>
+  <div class="card"><b>10 marks</b><p>Describe the steps of a TLC run, from plate preparation to Rf calculation. Name two detection methods and say when each is used.</p></div>
+</section>
+
+<section aria-label="Self-test">
+  <h2>Self-test</h2>
+  <div id="quiz"></div>
+  <p id="score" role="status"></p>
+</section>
+</main>
+<footer class="vl-foot">
+  <div class="vl-foot-in">
+    <a class="vl-id" href="index.html" aria-label="RxLife4 home"><img src="assets/img/logo-hd.webp" alt="RxLife4" width="141" height="40"></a>
+    <p class="vl-foot-name">RxLife4</p>
+    <ul class="vl-foot-links" aria-label="Footer links">
+      <li><a href="https://rxlife4withshaaz-glitch.github.io/rxlife4/">Website: rxlife4withshaaz-glitch.github.io/rxlife4</a></li>
+      <li><a href="https://www.instagram.com/rxlife4/" target="_blank" rel="noopener">Instagram @rxlife4</a></li>
+    </ul>
+    <p class="vl-foot-by">Prepared by RxLife4. For exam study only.</p>
+  </div>
+</footer>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+function clamp(v,a,b){return Math.min(b,Math.max(a,v))}
+function num(v,d){var n=parseFloat(v);return isFinite(n)?n:d}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function f2(v){return (Math.round(v*100)/100).toFixed(2)}
+function setMsg(id,t,k){var e=$(id);e.textContent=t;e.className='msg '+(k||'')}
+var SYS={a:{s:2.6},b:{s:3.2},c:{s:2.2}};
+var BASE=[
+  {id:'caf',name:'Caffeine',P:4.0,uv:true,fl:false,alk:true},
+  {id:'theo',name:'Theobromine',P:5.5,uv:true,fl:false,alk:true},
+  {id:'para',name:'Paracetamol',P:6.0,uv:true,fl:false,alk:false},
+  {id:'ibu',name:'Ibuprofen',P:3.0,uv:true,fl:false,alk:false}
+];
+var COL=['#0B7C6B','#B5562B','#5B4FC4','#A3261C','#8A6D00','#1F5AA6','#7A3E9D'];
+var customs=[];
+var S={p:1,on:false,last:null,dur:8};
+var dirty=true;
+
+function pool(id){
+  for(var i=0;i<BASE.length;i++)if(BASE[i].id===id)return BASE[i];
+  for(var j=0;j<customs.length;j++)if(customs[j].id===id)return customs[j];
+  return null;
+}
+function colorOf(id){
+  var ids=BASE.concat(customs).map(function(c){return c.id});
+  return COL[ids.indexOf(id)%COL.length];
+}
+function rfOf(c,phi,s,sat){
+  var a=0.22*c.P+0.10;
+  var k=Math.pow(10,a-s*phi);
+  var r=1/(1+k);
+  if(!sat)r+=0.04;
+  return clamp(r,0.02,0.98);
+}
+function fracs(){
+  var mg=Math.max(1,num($('extMg').value,50));
+  return {caf:clamp(num($('extCaf').value,0)/mg,0,1),theo:clamp(num($('extTheo').value,0)/mg,0,1)};
+}
+function lanesDef(pre){
+  var F=fracs(),L=[];
+  if(pre==='std'){
+    L.push({label:'Caffeine std',mix:[{c:'caf',f:1,k:'std'}]});
+    L.push({label:'Paracetamol std',mix:[{c:'para',f:1,k:'std'}]});
+    L.push({label:'Ibuprofen std',mix:[{c:'ibu',f:1,k:'std'}]});
+  } else if(pre==='ext'){
+    L.push({label:'Caffeine std',mix:[{c:'caf',f:1,k:'std'}]});
+    L.push({label:'Crude extract',mix:[{c:'caf',f:F.caf,k:'ext'},{c:'theo',f:F.theo,k:'ext'}]});
+    L.push({label:'Co-spot',mixed:true,mix:[{c:'caf',f:1,k:'std'},{c:'caf',f:F.caf,k:'ext'},{c:'theo',f:F.theo,k:'ext'}]});
+  }
+  customs.forEach(function(c){L.push({label:c.name,mix:[{c:c.id,f:1,k:'std'}]})});
+  return L;
+}
+function compute(){
+  var pre=$('pre').value,sys=$('sys').value,s=SYS[sys].s,phi=num($('phi').value,35)/100;
+  var sat=document.querySelector('input[name="sat"]:checked').value==='yes';
+  var zf=num($('zf').value,8),stdA=num($('stdAmt').value,3),extA=num($('extAmt').value,40);
+  var spray=$('spray').value;
+  var lanes=lanesDef(pre).map(function(ln){
+    var acc={};
+    ln.mix.forEach(function(m){
+      var c=pool(m.c);if(!c)return;
+      var ug=(m.k==='ext'?extA:stdA)*m.f;
+      if(!acc[c.id])acc[c.id]={c:c,ug:0};
+      acc[c.id].ug+=ug;
+    });
+    var spots=Object.keys(acc).map(function(k){
+      var o=acc[k],rf=rfOf(o.c,phi,s,sat),tail=1+0.12*Math.max(0,o.ug-5);
+      var sig=0.12*(sat?1:1.4)*tail;
+      var vis=o.ug>=0.5;
+      return {id:o.c.id,name:o.c.name,rf:rf,z:rf*zf,ug:o.ug,sig:sig,vis:vis,over:!ln.mixed&&o.ug>5,
+        uv:o.c.uv&&vis?'Dark spot':(vis?'No quench':'Not seen'),
+        fl:o.c.fl&&vis?'Glows':(vis?'No glow':'Not seen'),
+        sp:spray==='iodine'?(vis?'Brown':'Not seen'):(spray==='dragendorff'?(o.c.alk&&vis?'Orange':(vis?'No colour':'Not seen')):'Not sprayed')};
+    });
+    return {label:ln.label,mixed:!!ln.mixed,spots:spots};
+  });
+  return {pre:pre,sat:sat,phi:phi,s:s,zf:zf,lanes:lanes,stdA:stdA,extA:extA};
+}
+function findSpot(lane,id){for(var i=0;i<lane.spots.length;i++)if(lane.spots[i].id===id)return lane.spots[i];return null}
+function checks(R){
+  var out=[],L=R.lanes,all=[];
+  L.forEach(function(l){l.spots.forEach(function(sp){all.push(sp)})});
+  out.push({ok:R.sat,app:true,t:R.sat?'Chamber saturated, so the solvent front is even.':'Chamber not saturated. Rf drifts up and spots widen, so this run cannot be compared.'});
+  var vis=all.filter(function(sp){return sp.vis});
+  var badW=vis.filter(function(sp){return sp.rf<0.2||sp.rf>0.8});
+  out.push({ok:badW.length===0,app:vis.length>0,t:badW.length?('Outside the 0.20 to 0.80 window: '+badW.map(function(b){return b.name}).join(', ')+'. Change the solvent share.'):'Every visible spot sits in the 0.20 to 0.80 window.'});
+  if(R.pre==='ext'){
+    var cr=findSpot(L[1],'caf'),cs=findSpot(L[0],'caf');
+    var okId=!!(cr&&cs&&cr.vis&&Math.abs(cr.rf-cs.rf)<=0.03);
+    out.push({ok:okId,app:true,t:okId?('Extract spot runs at the caffeine standard Rf ('+f2(cr.rf)+' vs '+f2(cs.rf)+', limit 0.03).'):'Extract spot does not match the caffeine standard within 0.03, or caffeine is not seen in the extract.'});
+  } else out.push({app:false,ok:true,t:'Identity check applies to the crude extract set only.'});
+  var ids={},pairs=[];
+  all.forEach(function(sp){if(sp.vis&&!ids[sp.id])ids[sp.id]=sp});
+  var arr=Object.keys(ids).map(function(k){return ids[k]});
+  var minD=null;
+  for(var i=0;i<arr.length;i++)for(var j=i+1;j<arr.length;j++){var d=Math.abs(arr[i].rf-arr[j].rf);if(minD===null||d<minD)minD=d}
+  R.minD=minD;
+  out.push({ok:minD===null||minD>=0.10,app:minD!==null,t:minD===null?'Only one compound is visible, so no pair to check.':(minD>=0.10?'Closest pair is separated by ΔRf '+f2(minD)+' (at least 0.10).':'Closest pair is only ΔRf '+f2(minD)+'. Not resolved, so change the solvent.')});
+  var over=all.filter(function(sp){return sp.over});
+  out.push({ok:over.length===0,app:true,t:over.length?('Overloaded spot (more than 5 µg): '+over.map(function(o){return o.name}).join(', ')+'. Tailing. Spot less.'):'No spot is overloaded (5 µg or less per compound).'});
+  var lost=all.filter(function(sp){return !sp.vis});
+  R.lost=lost;
+  return out;
+}
+function verdictOf(R,C){
+  var app=C.filter(function(c){return c.app});
+  var fails=app.filter(function(c){return !c.ok});
+  R.ok=fails.length===0;
+  if(R.pre==='ext'&&R.ok)return 'Caffeine identified: the crude spot runs with the standard and the nearby spot is separated.';
+  if(R.ok)return 'Valid run: every check passes.';
+  return 'Not passed: '+fails.length+' check'+(fails.length>1?'s':'')+' failed. See the list above.';
+}
+
+var dlSel=null;
+function renderTables(R,C){
+  var h='<thead><tr><th>Lane</th><th>Compound</th><th>µg</th><th>z (cm)</th><th>Rf</th><th>UV 254</th><th>UV 366</th><th>Spray</th></tr></thead><tbody>';
+  var any=false;
+  R.lanes.forEach(function(l,i){
+    if(!l.spots.length){h+='<tr><td>'+(i+1)+'</td><td colspan="7">'+esc(l.label)+': nothing spotted</td></tr>';return}
+    l.spots.forEach(function(sp){any=true;
+      h+='<tr><td>'+(i+1)+' '+esc(l.label)+'</td><td>'+esc(sp.name)+(sp.over?' (overloaded)':'')+'</td><td class="num">'+f2(sp.ug)+'</td><td class="num">'+f2(sp.z)+'</td><td class="num">'+f2(sp.rf)+'</td><td>'+sp.uv+'</td><td>'+sp.fl+'</td><td>'+sp.sp+'</td></tr>';
+    });
+  });
+  h+='</tbody>';
+  $('otab').innerHTML=h;
+  var ul='';
+  C.forEach(function(c){ul+='<li class="'+(!c.app?'na':(c.ok?'pass':'fail'))+'">'+esc(c.t)+'</li>'});
+  $('sst').innerHTML=ul;
+  $('verdict').textContent=verdictOf(R,C);
+  $('verdict').className='verdict '+(R.ok?'':'');
+  $('verdict').style.color=R.ok?'var(--ok)':'var(--bad)';
+  var dl=$('dl'),n=R.lanes.length;
+  if(dl.options.length!==n){
+    dl.innerHTML='';
+    for(var i=0;i<n;i++){var o=document.createElement('option');o.value=i;o.textContent=(i+1)+'. '+R.lanes[i].label;dl.appendChild(o)}
+    if(R.pre==='ext')dl.value=1;
+  }
+  var legend='',seen={};
+  R.lanes.forEach(function(l){l.spots.forEach(function(sp){if(!seen[sp.id]){seen[sp.id]=1;legend+='<span><i style="background:'+colorOf(sp.id)+'"></i>'+esc(sp.name)+'</span>'}})});
+  $('legend').innerHTML=legend;
+}
+function readouts(R,C){
+  var cr=R.pre==='ext'?findSpot(R.lanes[1],'caf'):null;
+  var k=R.pre==='ext'?null:null;
+  var first=null;R.lanes.forEach(function(l){if(!first&&l.spots.length)first=l.spots[0]});
+  var key=cr||first;
+  $('rdFront').textContent=f2(R.zf*S.p)+' cm';
+  $('rdRf').textContent=key?(key.name+' '+f2(key.rf)):'-';
+  $('rdDelta').textContent=R.minD==null?'-':f2(R.minD);
+  $('rdVerdict').textContent=R.ok?'Pass':'Fail';
+  $('rdVerdict').style.color=R.ok?'var(--ok)':'var(--bad)';
+}
+function setText(){
+  var x=num($('phi').value,35);$('oPhi').textContent=x+' %';
+  $('oZf').textContent=num($('zf').value,8)+' cm';
+  $('oStd').textContent=num($('stdAmt').value,3)+' µg';
+  $('oExt').textContent=num($('extAmt').value,40)+' µg';
+}
+function renderAll(){
+  setText();
+  var R=compute(),C=checks(R);
+  renderTables(R,C);
+  readouts(R,C);
+  setMsg('pmsg',R.lanes.length?'':'Add a compound first.',R.lanes.length?'':'warn');
+  lastR=R;dirty=true;
+}
+var lastR=null;
+
+/* ---------- drawing ---------- */
+function fit(c){
+  var d=window.devicePixelRatio||1,w=c.clientWidth||300,h=c.clientHeight||260;
+  if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}
+  var g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);
+  return {g:g,w:w,h:h};
+}
+function cssVar(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()||'#888'}
+function drawPlate(R){
+  var c=$('plate'),F=fit(c),g=F.g,W=F.w,H=F.h;
+  g.clearRect(0,0,W,H);
+  var top=12,bot=H-12,scale=(bot-top)/10,y0=bot-1*scale;
+  var n=R.lanes.length||1,pw=Math.min(260,W*0.7),px=(W-pw)/2;
+  g.fillStyle='#E8F3EE';g.strokeStyle=cssVar('--line');g.lineWidth=1;
+  g.fillRect(px,top,pw,bot-top);g.strokeRect(px,top,pw,bot-top);
+  g.setLineDash([4,3]);g.strokeStyle=cssVar('--mut');
+  g.beginPath();g.moveTo(px,y0);g.lineTo(px+pw,y0);g.stroke();
+  var yF=y0-R.zf*S.p*scale;
+  g.strokeStyle=cssVar('--accent');g.beginPath();g.moveTo(px,yF);g.lineTo(px+pw,yF);g.stroke();
+  g.setLineDash([]);
+  g.fillStyle=cssVar('--mut');g.font='11px sans-serif';g.fillText('front',px+pw+4,yF+4);g.fillText('origin',px+pw+4,y0+4);
+  R.lanes.forEach(function(l,i){
+    var x=px+(i+0.5)*pw/n;
+    g.fillStyle=cssVar('--mut');g.textAlign='center';g.fillText(String(i+1),x,bot-2);
+    l.spots.forEach(function(sp){
+      var y=y0-sp.z*S.p*scale;
+      var r=Math.max(3,sp.sig*scale*1.2);
+      if(!sp.vis){g.globalAlpha=0.35}
+      g.fillStyle=R.sat?colorOf(sp.id):colorOf(sp.id);
+      g.beginPath();g.ellipse(x,y,Math.min(pw/n/2-2,r*1.6),r,0,0,Math.PI*2);g.fill();
+      g.globalAlpha=1;
+    });
+  });
+  g.textAlign='start';
+}
+function gauss(x,mu,s){var d=(x-mu)/s;return Math.exp(-0.5*d*d)}
+function drawChart(R){
+  var c=$('chart'),F=fit(c),g=F.g,W=F.w,H=F.h;
+  g.clearRect(0,0,W,H);
+  var L=40,Rr=12,T=12,B=28,pw=W-L-Rr,ph=H-T-B;
+  var idx=clamp(parseInt($('dl').value||'0',10),0,R.lanes.length-1);
+  var lane=R.lanes[idx]||{spots:[]};
+  var curves=[],maxY=0.5,tot=[];
+  for(var i=0;i<=200;i++)tot.push(0);
+  lane.spots.forEach(function(sp){
+    if(!sp.vis)return;
+    var s=sp.sig/R.zf,h=sp.ug*0.08,arr=[];
+    for(var j=0;j<=200;j++){var x=j/200,v=h*gauss(x,sp.rf,s);arr.push(v);tot[j]+=v}
+    curves.push({col:colorOf(sp.id),arr:arr});
+  });
+  tot.forEach(function(v){if(v>maxY)maxY=v});
+  maxY=Math.ceil(maxY*10)/10+0.1;
+  var X=function(x){return L+x*pw},Y=function(y){return T+ph-(y/maxY)*ph};
+  g.fillStyle=cssVar('--mut');g.strokeStyle=cssVar('--grid');g.font='11px sans-serif';
+  g.fillStyle=cssVar('--soft');g.fillRect(X(0.2),T,X(0.8)-X(0.2),ph);
+  g.strokeStyle=cssVar('--grid');g.beginPath();
+  for(var k=0;k<=4;k++){var yy=T+ph*k/4;g.moveTo(L,yy);g.lineTo(L+pw,yy)}
+  for(var q=0;q<=10;q++){var xx=X(q/10);g.moveTo(xx,T);g.lineTo(xx,T+ph)}
+  g.stroke();
+  g.fillStyle=cssVar('--mut');
+  for(var m=0;m<=4;m++){g.fillText((maxY*(4-m)/4).toFixed(1),4,T+ph*m/4+4)}
+  for(var r=0;r<=10;r+=2){g.fillText((r/10).toFixed(1),X(r/10)-8,H-8)}
+  g.fillText('Rf',L+pw-14,H-8);g.fillText('AU',4,T+10);
+  curves.forEach(function(cv){
+    g.strokeStyle=cv.col;g.lineWidth=2;g.beginPath();
+    cv.arr.forEach(function(v,j){var x=X(j/200),y=Y(v*S.p);j?g.lineTo(x,y):g.moveTo(x,y)});g.stroke();
+  });
+  g.strokeStyle=cssVar('--chart');g.lineWidth=2.2;g.beginPath();
+  tot.forEach(function(v,j){var x=X(j/200),y=Y(v*S.p);j?g.lineTo(x,y):g.moveTo(x,y)});g.stroke();
+  g.lineWidth=1;
+  g.fillStyle=cssVar('--ink');g.fillText('Lane '+(idx+1)+': '+lane.label+(lane.mixed?' (co-spot)':''),L+4,T+14);
+}
+function drawRf(R){
+  var c=$('rfchart'),F=fit(c),g=F.g,W=F.w,H=F.h;
+  g.clearRect(0,0,W,H);
+  var L=40,Rr=12,T=12,B=26,pw=W-L-Rr,ph=H-T-B;
+  var X=function(x){return L+x*pw},Y=function(y){return T+ph-y*ph};
+  g.fillStyle=cssVar('--soft');g.fillRect(X(0),Y(0.8),pw,Y(0.2)-Y(0.8));
+  g.strokeStyle=cssVar('--grid');g.beginPath();
+  for(var k=0;k<=4;k++){var yy=T+ph*k/4;g.moveTo(L,yy);g.lineTo(L+pw,yy)}g.stroke();
+  g.fillStyle=cssVar('--mut');g.font='11px sans-serif';
+  for(var m=0;m<=4;m++){g.fillText((m/4).toFixed(2),4,T+ph-ph*m/4+4)}
+  for(var q=0;q<=4;q++){g.fillText((q*25)+'%',X(q/4)-10,H-8)}
+  g.fillText('polar share',L+pw-60,H-8);
+  var ids={};R.lanes.forEach(function(l){l.spots.forEach(function(sp){ids[sp.id]=sp})});
+  Object.keys(ids).forEach(function(id){
+    var c0=pool(id);g.strokeStyle=colorOf(id);g.lineWidth=2;g.beginPath();
+    for(var i=0;i<=100;i++){var p=i/100,rf=rfOf(c0,p,R.s,R.sat),x=X(p),y=Y(rf);i?g.lineTo(x,y):g.moveTo(x,y)}
+    g.stroke();
+    g.fillStyle=colorOf(id);g.beginPath();g.arc(X(R.phi),Y(rfOf(c0,R.phi,R.s,R.sat)),4,0,Math.PI*2);g.fill();
+  });
+  g.strokeStyle=cssVar('--chart');g.setLineDash([3,3]);g.beginPath();g.moveTo(X(R.phi),T);g.lineTo(X(R.phi),T+ph);g.stroke();g.setLineDash([]);
+}
+function drawAll(){
+  if(!lastR)return;
+  drawPlate(lastR);drawChart(lastR);drawRf(lastR);
+}
+
+/* ---------- run ---------- */
+function frame(ts){
+  if(S.on){
+    if(S.last===null)S.last=ts;
+    var dt=(ts-S.last)/1000;S.last=ts;
+    S.p=Math.min(1,S.p+dt/S.dur);
+    if(S.p>=1){S.p=1;S.on=false;$('pause').textContent='Pause';}
+    dirty=true;
+    if(lastR)$('rdFront').textContent=f2(lastR.zf*S.p)+' cm';
+  }
+  if(dirty){drawAll();dirty=false}
+  requestAnimationFrame(frame);
+}
+function startRun(){
+  S.dur=num($('speed').value,8);S.p=0;S.on=true;S.last=null;
+  $('pause').textContent='Pause';dirty=true;
+}
+function resetRun(){S.on=false;S.p=1;$('pause').textContent='Pause';dirty=true;if(lastR)readouts(lastR,checks(lastR))}
+
+/* ---------- SFE carry-over ---------- */
+function loadSFE(){
+  var d=null;
+  try{d=JSON.parse(localStorage.getItem('rxlife4.scfExtract')||'null')}catch(e){d=null}
+  if(!d||d.v!==1||!(num(d.extractMg,0)>0)){
+    setMsg('scfinfo','No SFE result is saved on this browser yet. Run the SFE lab first, or type the values below.','warn');return;
+  }
+  var mg=num(d.extractMg,0),caf=num(d.caffeineMg,-1);
+  var theo=0;
+  (d.components||[]).forEach(function(c){if(c&&/theobromine/i.test(c.name))theo=num(c.mg,0)});
+  if(caf<0||caf>mg||theo<0||caf+theo>mg){setMsg('scfinfo','The saved SFE result did not pass the check. Type the values below.','bad');return}
+  $('extMg').value=mg;$('extCaf').value=+caf.toFixed(2);$('extTheo').value=+theo.toFixed(2);
+  setMsg('scfinfo','Loaded from the SFE lab'+(d.plant?': '+d.plant:'')+'. Extract '+mg+' mg, caffeine '+caf.toFixed(2)+' mg.','ok');
+  renderAll();
+}
+function useTyped(){
+  var mg=num($('extMg').value,0),caf=num($('extCaf').value,-1),theo=num($('extTheo').value,-1);
+  if(!(mg>0)||caf<0||theo<0||caf+theo>mg){setMsg('scfmsg','Check the values: extract more than 0 mg, caffeine and theobromine not negative, and together not more than the extract.','bad');return}
+  setMsg('scfmsg','Typed values used.','ok');renderAll();
+}
+
+/* ---------- custom compounds ---------- */
+function addCustom(){
+  var name=$('cName').value.replace(/^\s+|\s+$/g,'');
+  var P=num($('cP').value,-1);
+  if(!name){setMsg('cmsg','Give the compound a name.','warn');return}
+  if(P<0||P>10){setMsg('cmsg','Polarity index must be between 0 and 10.','warn');return}
+  if(customs.length>=5){setMsg('cmsg','Only 5 own compounds at a time. Remove one first.','warn');return}
+  customs.push({id:'c'+Date.now()%100000+customs.length,name:name,P:P,uv:$('cUv').value==='yes',fl:$('cFl').value==='yes',alk:$('cAlk').value==='yes',custom:true});
+  $('cName').value='';
+  setMsg('cmsg','Added. It is now on the plate as its own lane.','ok');
+  renderList();renderAll();
+}
+function renderList(){
+  var h='';
+  customs.forEach(function(c,i){h+='<li><span>'+esc(c.name)+' (P '+c.P.toFixed(1)+')</span><button class="btn" type="button" data-i="'+i+'">Remove</button></li>'});
+  $('clist').innerHTML=h||'<li class="note">No own compounds yet.</li>';
+}
+
+/* ---------- self-test ---------- */
+var Q=[
+  {q:'Rf is defined as:',o:['Front distance divided by spot distance','Spot distance divided by front distance','Spot distance times front distance'],a:1},
+  {q:'Which compound moves further on silica with a nonpolar solvent?',o:['A polar compound','A nonpolar compound','Both move the same'],a:1},
+  {q:'Why saturate the chamber?',o:['To make the plate cheaper','To keep the solvent front even and Rf reproducible','To speed the run up only'],a:1},
+  {q:'A co-spot of an extract and a standard shows two spots. What does it mean?',o:['The standard is the same as the extract','The compound is not the same as the standard','The plate is faulty'],a:1}
+];
+function buildQuiz(){
+  var h='';
+  Q.forEach(function(q,i){
+    h+='<div class="q"><p><b>'+(i+1)+'. '+esc(q.q)+'</b></p>';
+    q.o.forEach(function(o,j){h+='<button class="opt" type="button" data-q="'+i+'" data-j="'+j+'">'+esc(o)+'</button>'});
+    h+='</div>';
+  });
+  $('quiz').innerHTML=h;
+  var got={};
+  $('quiz').addEventListener('click',function(e){
+    var b=e.target.closest('.opt');if(!b)return;
+    var qi=+b.getAttribute('data-q'),j=+b.getAttribute('data-j');
+    if(got[qi]!==undefined)return;
+    got[qi]=j===Q[qi].a;
+    var btns=$('quiz').querySelectorAll('.opt[data-q="'+qi+'"]');
+    btns.forEach(function(x){if(+x.getAttribute('data-j')===Q[qi].a)x.classList.add('right')});
+    if(!got[qi])b.classList.add('wrong');
+    var n=Object.keys(got).length,s=Object.keys(got).filter(function(k){return got[k]}).length;
+    $('score').textContent='Score: '+s+' of '+Q.length+(n===Q.length?' answered.':'');
+  });
+}
+
+/* ---------- modes and wiring ---------- */
+function setMode(m){
+  document.body.setAttribute('data-mode',m);
+  $('mx-explain').setAttribute('aria-pressed',m==='explain'?'true':'false');
+  $('mx-lab').setAttribute('aria-pressed',m==='lab'?'true':'false');
+  dirty=true;
+}
+function wire(){
+  $('mx-explain').onclick=function(){setMode('explain')};
+  $('mx-lab').onclick=function(){setMode('lab')};
+  ['pre','sys','phi','zf','stdAmt','extAmt','spray','dl','extMg','extCaf','extTheo'].forEach(function(id){
+    $(id).addEventListener('input',renderAll);$(id).addEventListener('change',renderAll);
+  });
+  document.querySelectorAll('input[name="sat"]').forEach(function(r){r.addEventListener('change',renderAll)});
+  $('start').onclick=startRun;
+  $('pause').onclick=function(){if(S.p>=1&&!S.on)return;S.on=!S.on;if(S.on)S.last=null;$('pause').textContent=S.on?'Pause':'Resume'};
+  $('reset').onclick=resetRun;
+  $('scfload').onclick=loadSFE;
+  $('scfuse').onclick=useTyped;
+  $('cAdd').onclick=addCustom;
+  $('cClear').onclick=function(){customs=[];renderList();setMsg('cmsg','List cleared.','');renderAll()};
+  $('clist').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;customs.splice(+b.getAttribute('data-i'),1);renderList();renderAll()});
+  window.addEventListener('resize',function(){dirty=true});
+}
+function init(){
+  renderList();
+  wire();
+  buildQuiz();
+  renderAll();
+  setMode('explain');
+  requestAnimationFrame(frame);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+</body>
+</html>
