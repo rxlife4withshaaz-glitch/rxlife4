@@ -120,7 +120,61 @@ canvas.plate{height:300px}
 @media (min-width:700px){.exam-two{grid-template-columns:repeat(3,1fr)}}
 @media (min-width:900px){.lab-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:380px){main{padding:10px 10px 32px}.fgrid{grid-template-columns:1fr}.readouts{grid-template-columns:1fr 1fr}.vl-sw{font-size:.8rem}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* TLC bench: apparatus, switches, gauges and guided steps */
+#rig{display:block;width:100%;max-width:560px;height:auto;margin:4px auto 0}
+#rig text{font:600 10.5px/1 "Bricolage Grotesque",system-ui,sans-serif;fill:var(--mut)}
+#rig .r-bench{fill:var(--line)}
+#rig .r-box{fill:var(--soft);stroke:var(--mut);stroke-width:1.2}
+#rig .r-glass{fill:rgba(14,124,107,.07);stroke:var(--mut);stroke-width:1.6}
+#rig .r-lid{fill:var(--mut)}
+#rig .r-ruler{fill:var(--card);stroke:var(--mut)}
+#rig .r-tick{stroke:var(--mut);stroke-width:.8;fill:none}
+#rig .r-cap{stroke:var(--mut);stroke-width:2.5;stroke-linecap:round}
+#rig .r-solv{fill:rgba(14,124,107,.35)}
+#rig .r-liq{fill:rgba(14,124,107,.45)}
+#rig .r-paper{fill:none;stroke:var(--mut);stroke-width:1;stroke-dasharray:4 3}
+#rig .r-plate{fill:#EEF6F1;stroke:var(--mut);stroke-width:1.2}
+#rig .r-wet{fill:rgba(14,124,107,.16)}
+#rig .r-pencil{stroke:#5b6475;stroke-width:1.4;stroke-dasharray:5 3}
+#rig .r-front{stroke:var(--accent);stroke-width:2}
+#rig .r-mark{stroke:#5b6475;stroke-width:1.6}
+#rig .part{cursor:pointer}
+#rig .part:focus{outline:none}
+#rig .part:focus-visible *{stroke:var(--accent)!important;stroke-width:2.5px!important}
+#rigpanel{margin-top:10px}
+.togs{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));margin-top:10px}
+.tog{min-height:56px;padding:6px 12px;border:1.5px solid var(--accent);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;cursor:pointer;text-align:left;min-width:0}
+.tog .tn{font-weight:700}
+.tog .ts{font-size:.85rem;color:var(--mut)}
+.tog[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
+.tog[aria-pressed="true"] .ts{color:var(--bg)}
+.tog:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.tog:disabled{opacity:.55;cursor:default}
+.gauges{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin-top:10px}
+.gauge{min-width:0}
+.gl{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.9rem;color:var(--mut)}
+.gl output{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;font-size:1.05rem}
+.track{position:relative;height:14px;border-radius:7px;background:var(--line);margin-top:6px}
+.track i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:7px;background:var(--accent)}
+.track em{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);transform:translateX(-1px)}
+.proc{list-style:none;display:grid;gap:4px;padding:0;margin:8px 0}
+.proc li{display:grid;grid-template-columns:1.9rem minmax(0,1fr);gap:10px;align-items:start;padding:4px 0;color:var(--mut)}
+.proc li.done{color:var(--ink)}
+.proc li.now{color:var(--ink);font-weight:700}
+.proc .tk{width:1.9rem;height:1.9rem;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:.85rem;font-weight:700;font-variant-numeric:tabular-nums}
+.proc li.done .tk{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.proc li.now .tk{border-color:var(--accent);color:var(--accent)}
+.hintbox{border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--soft);min-width:0;margin:8px 0}
+.hintbox b{display:block;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.hintbox p{margin:2px 0 0}
+.gact{display:grid;gap:8px;margin:8px 0;justify-items:start}
+.gact .btn{max-width:100%}
+.gact select{margin-left:6px}
+.gans{border:0;padding:0;margin:0;display:grid;gap:4px}
+.gans label{font-size:.92rem}
+.card h3{margin:0 0 6px}
+#gResult[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .vl-foot .vl-id{background:#0B1F4B;padding:8px 14px;border-radius:12px}.vl-foot .vl-id img{height:34px;width:auto}
 </style>
 </head>
@@ -151,6 +205,16 @@ canvas.plate{height:300px}
   </div>
 </header>
 
+<section class="box" aria-label="How to read this lab">
+  <h2>How to read this lab</h2>
+  <ul class="note">
+    <li>The picture is the TLC bench. Tap a part to read what it is. The lid and the UV lamp switches change the bench.</li>
+    <li>Run it yourself takes you through 8 steps in order. Each step unlocks only after the one before it.</li>
+    <li>The gauges show chamber saturation and the solvent front. The plate goes in only after saturation reaches the line.</li>
+    <li>The quick bench and the graphs, table, pass or fail and quiz use the same numbers as the guided run.</li>
+  </ul>
+</section>
+
 <section class="box" aria-label="Aim and principle">
   <h2>Aim</h2>
   <p>To separate a mixture on a thin layer of adsorbent, read the Rf of each spot, and identify a drug by comparing its Rf and colour with a standard run on the same plate.</p>
@@ -172,6 +236,83 @@ canvas.plate{height:300px}
 
 <section class="lab-only" id="lab" aria-label="TLC bench">
   <div class="lab-grid">
+
+    <div class="card wide" id="bench">
+      <h2>The TLC bench</h2>
+      <p class="note">Tap a part to read what it does. The switches and gauges change as you work. Dimensions are drawn to scale: 1 cm on the plate is 20 units here.</p>
+      <svg id="rig" viewBox="0 0 360 300" role="img" aria-label="TLC bench: chamber with lid, silica plate, capillary spotter, measuring cylinder of mobile phase, UV cabinet, spray bottle, hot plate and ruler">
+        <rect class="r-bench" x="6" y="286" width="348" height="8" rx="3"/>
+        <g class="part" data-m="ruler" tabindex="0" role="button" aria-label="Ruler">
+          <rect class="r-ruler" x="8" y="100" width="10" height="184"/>
+          <path class="r-tick" d="M8 112h5M8 132h3M8 152h5M8 172h3M8 192h5M8 212h3M8 232h5M8 252h3M8 272h5"/>
+          <text x="2" y="92">ruler</text>
+        </g>
+        <g class="part" data-m="spotter" tabindex="0" role="button" aria-label="Capillary spotter">
+          <line class="r-cap" x1="30" y1="60" x2="50" y2="124"/>
+          <text x="16" y="52">spotter</text>
+        </g>
+        <g class="part" data-m="spray" tabindex="0" role="button" aria-label="Spray reagent bottle">
+          <rect class="r-box" x="28" y="214" width="26" height="70" rx="6"/>
+          <rect class="r-box" x="38" y="202" width="6" height="14"/>
+          <text x="24" y="298">spray</text>
+        </g>
+        <g class="part" data-m="chamber" tabindex="0" role="button" aria-label="Developing chamber">
+          <rect class="r-glass" x="96" y="66" width="120" height="218" rx="4"/>
+          <rect id="chSolv" class="r-solv" x="98" y="284" width="116" height="0"/>
+          <rect id="chLiner" class="r-paper" x="100" y="70" width="112" height="210" opacity="0"/>
+        </g>
+        <g id="plGrp" class="part" data-m="plate" tabindex="0" role="button" aria-label="Silica plate">
+          <rect id="plBg" class="r-plate" x="130" y="84" width="56" height="200"/>
+          <rect id="plWet" class="r-wet" x="130" y="264" width="56" height="0"/>
+          <g id="plSpots"></g>
+          <line id="plOrg" class="r-pencil" x1="126" y1="264" x2="190" y2="264"/>
+          <line id="plFront" class="r-front" x1="130" y1="264" x2="186" y2="264" opacity="0"/>
+          <line id="plFmark" class="r-mark" x1="126" y1="104" x2="190" y2="104" opacity="0"/>
+          <text x="192" y="268">origin</text>
+          <text x="192" y="108">front</text>
+        </g>
+        <g id="lidG" class="part" data-m="lid" tabindex="0" role="button" aria-label="Chamber lid">
+          <rect class="r-lid" x="90" y="54" width="132" height="12" rx="3"/>
+        </g>
+        <g class="part" data-m="solvent" tabindex="0" role="button" aria-label="Measuring cylinder with mobile phase">
+          <rect class="r-glass" x="226" y="170" width="26" height="112" rx="3"/>
+          <rect class="r-liq" x="227" y="236" width="24" height="45"/>
+          <path class="r-tick" d="M226 190h6M226 210h6M226 230h6M226 250h6M226 270h6"/>
+          <text x="214" y="164">solvent</text>
+        </g>
+        <g class="part" data-m="uv" tabindex="0" role="button" aria-label="UV cabinet and lamp switch">
+          <rect class="r-box" x="262" y="14" width="88" height="104" rx="8"/>
+          <rect id="uvWin" x="272" y="26" width="68" height="36" rx="5" fill="#2a3640"/>
+          <text id="uvTxt" x="306" y="48" text-anchor="middle" style="fill:#fff">lamp off</text>
+          <text x="268" y="108">UV cabinet</text>
+        </g>
+        <g class="part" data-m="heat" tabindex="0" role="button" aria-label="Hot plate">
+          <rect class="r-box" x="262" y="262" width="88" height="24" rx="5"/>
+          <circle class="r-tick" cx="330" cy="274" r="6"/>
+          <text x="268" y="256">hot plate</text>
+        </g>
+      </svg>
+      <div id="rigpanel" class="hintbox"><b>Tapped part</b><p id="rigtext">Tap the lid, chamber, plate, spotter, solvent, ruler, UV cabinet, spray or hot plate.</p></div>
+      <div class="togs">
+        <button class="tog" id="tLid" type="button" aria-pressed="false"><span class="tn">Chamber lid</span><span class="ts" id="tLidS">Open</span></button>
+        <button class="tog" id="tUV" type="button" aria-pressed="false"><span class="tn">UV lamp</span><span class="ts" id="tUVS">Off</span></button>
+      </div>
+      <div class="gauges">
+        <div class="gauge"><div class="gl"><span>Chamber saturation (line at 95 %)</span><output id="gSatV">0 %</output></div><div class="track"><i id="gSatBar"></i><em style="left:95%"></em></div></div>
+        <div class="gauge"><div class="gl"><span>Solvent front (scale 0 to 10 cm)</span><output id="gFrontV">0 cm</output></div><div class="track"><i id="gFrontBar"></i><em id="gFrontTrip" style="left:80%"></em></div></div>
+      </div>
+    </div>
+
+    <div class="card wide" id="guide">
+      <h2>Run it yourself: 8 steps in order</h2>
+      <p class="note">Each step unlocks only after the one before it. Only the controls for the current step are shown. Once the plate is in the chamber, the settings in cards 1 to 3 below are locked.</p>
+      <ol class="proc" id="gproc"></ol>
+      <div class="hintbox"><b>Now</b><p id="gtitle"></p></div>
+      <div class="gact" id="gact"></div>
+      <p class="msg" id="gfb" role="status"></p>
+      <div class="row"><button class="btn" id="greset" type="button">Start the guided run again</button></div>
+      <div class="card" id="gResult" hidden></div>
+    </div>
 
     <div class="card">
       <h2>1. Spotting set and amounts</h2>
@@ -508,6 +649,7 @@ function renderAll(){
   readouts(R,C);
   setMsg('pmsg',R.lanes.length?'':'Add a compound first.',R.lanes.length?'':'warn');
   lastR=R;dirty=true;
+  renderResult();
 }
 var lastR=null;
 
@@ -620,6 +762,7 @@ function frame(ts){
     if(lastR)$('rdFront').textContent=f2(lastR.zf*S.p)+' cm';
   }
   if(dirty){drawAll();dirty=false}
+  tickGuide(ts);
   requestAnimationFrame(frame);
 }
 function startRun(){
@@ -665,6 +808,7 @@ function renderList(){
   var h='';
   customs.forEach(function(c,i){h+='<li><span>'+esc(c.name)+' (P '+c.P.toFixed(1)+')</span><button class="btn" type="button" data-i="'+i+'">Remove</button></li>'});
   $('clist').innerHTML=h||'<li class="note">No own compounds yet.</li>';
+  if(typeof G!=='undefined'&&G.spotted)document.querySelectorAll('#clist button').forEach(function(b){b.disabled=true});
 }
 
 /* ---------- self-test ---------- */
@@ -696,6 +840,302 @@ function buildQuiz(){
   });
 }
 
+/* ---------- TLC bench and guided run ---------- */
+var NS='http://www.w3.org/2000/svg';
+var ORG=264,PX=130,PW=56,CM=20,FLOOR=284;
+function freshG(){return {i:1,pick:'0.5',pencil:false,liner:false,poured:false,depth:0,sat:0,spotted:false,dried:false,placed:false,started:false,runSeen:false,out:false,frontMarked:false,markF:0,dryTop:false,uv254:false,uv366:false,sprayed:false,heated:false,measured:false,answered:false}}
+var G=freshG();
+var RIG={lid:false,lidY:-30,uv:'off'};
+var RG={built:null,els:[]};
+var gLast=null;
+var STEP_NAMES=['Draw the start line','Line and fill the chamber','Spot and dry','Develop the plate','Take out and mark the front','View under UV','Spray and heat','Measure and decide'];
+var STEPS=[
+  'Draw a start line in pencil, about 1 cm above the bottom of the plate. The spots will go on this line. Pencil only, never ink.',
+  'Line the chamber with filter paper, pour the mobile phase 0.5 cm deep, and close the lid. Wait until the saturation gauge reaches the 95 % line.',
+  'Spot the standard, the extract and the co-spot on the pencil line. Too much gives a wide spot. Then dry the spots.',
+  'Stand the plate in the chamber with the spots at the bottom, keep the lid closed, and press Start. Watch the solvent front rise.',
+  'When the front is near the top, take the plate out and mark the solvent front in pencil right away, before it dries. Then dry the plate.',
+  'View the dry plate under UV. First 254 nm (dark spots on the green plate), then 366 nm (some spots glow). Use the UV lamp switch.',
+  'Spray with a reagent (iodine or Dragendorff) in a fume hood, then heat the plate on the hot plate until the spots show.',
+  'Measure from the origin to each spot centre and to the front, in cm. Rf = spot distance / front distance. Compare with the standard, then decide if the unknown is the same compound.'
+];
+var PARTS={
+  lid:'Chamber lid. Closed, it lets the air inside the chamber fill with solvent vapour (saturation). Tap it, or use the Chamber lid switch above.',
+  chamber:'Developing chamber. Line it with filter paper, pour the mobile phase 0.5 cm deep, close the lid, and wait for the saturation gauge.',
+  plate:'Silica plate. The pencil origin line is 1 cm from the bottom. Spots go on the origin. The solvent front rises up the plate.',
+  spotter:'Capillary spotter. It puts the standard, the extract and the co-spot on the origin line. Too much gives a wide spot.',
+  solvent:'Measuring cylinder with the mobile phase (the solvent). Its depth is set in step 2.',
+  ruler:'Ruler. Measure from the origin to the spot centre and to the front, in cm.',
+  uv:'UV cabinet. 254 nm shows absorbing spots as dark spots. 366 nm makes some spots glow.',
+  spray:'Spray bottle. The reagent (iodine or Dragendorff) makes the spots visible. Spray in a fume hood.',
+  heat:'Hot plate. Heat the sprayed plate until the spots show colour.'
+};
+function say(t,k){setMsg('gfb',t,k||'')}
+function at(n){
+  if(G.i===n)return true;
+  say(G.i<n?'Not yet: finish step '+G.i+' first.':'That step is already done.','warn');
+  return false;
+}
+function advance(n){G.i=n;renderGuide();renderResult()}
+function setDis(id,on){var e=$(id);if(e)e.disabled=!!on}
+
+var ACT={
+  pencil:function(){
+    if(!at(1))return;
+    G.pencil=true;advance(2);say('Start line drawn in pencil on the plate.','ok');
+  },
+  liner:function(){
+    if(!at(2))return;
+    if(G.liner){say('The chamber is already lined.');return}
+    G.liner=true;say('Filter paper is in. It helps the chamber fill with solvent vapour.','ok');
+  },
+  pour:function(){
+    if(!at(2))return;
+    if(!G.liner){say('Line the chamber with filter paper first.','warn');return}
+    if(G.poured){say('Mobile phase is already in.');return}
+    var d=num(G.pick,0.5);
+    if(d<0.4){say('Too shallow. The plate would not stand in the solvent properly. Use 0.5 cm.','bad');return}
+    if(d>0.6){say('Too deep. The solvent would cover the origin line. Use 0.5 cm.','bad');return}
+    G.poured=true;G.depth=d;say('Mobile phase poured to 0.5 cm. Close the lid and wait for the saturation gauge.','ok');
+  },
+  spot:function(){
+    if(!at(3))return;
+    if(G.spotted){say('Spots are already on the plate.');return}
+    if(!lastR||!lastR.lanes.length){say('Add a compound first (card 1).','warn');return}
+    G.spotted=true;
+    var over=false;
+    lastR.lanes.forEach(function(l){l.spots.forEach(function(sp){if(sp.over)over=true})});
+    if(over)say('Spotted. But one spot is too big: it runs wide and the Rf reading blurs. Spot less, 5 µg or under per compound.','warn');
+    else say('Standard, extract and co-spot are on the origin line (faint dots). Now dry them.','ok');
+  },
+  dry:function(){
+    if(!at(3))return;
+    if(!G.spotted){say('Spot the plate before you dry it.','warn');return}
+    G.dried=true;advance(4);say('Spots are dry. Now place the plate in the chamber.','ok');
+  },
+  place:function(){
+    if(!at(4))return;
+    G.placed=true;renderGuide();say('Plate is in the chamber. Keep the lid closed, then press Start.','ok');
+  },
+  start:function(){
+    if(!at(4))return;
+    if(!G.placed){say('Place the plate in the chamber first.','warn');return}
+    if(!RIG.lid){say('Close the lid first. The air must be saturated before the solvent runs.','warn');return}
+    if(G.sat<95){say('Not yet saturated. Wait for the gauge to reach the line.','warn');return}
+    G.started=true;G.runSeen=false;
+    S.dur=num($('speed').value,8);S.p=0;S.on=true;S.last=null;
+    $('pause').textContent='Pause';
+    var r=document.querySelector('input[name="sat"][value="yes"]');if(r)r.checked=true;
+    renderAll();
+    say('Run started. The solvent front rises. Wait for it to reach the top.','ok');
+  },
+  out:function(){
+    if(!at(5))return;
+    G.out=true;S.on=false;$('pause').textContent='Resume';say('Plate is out of the chamber. Mark the solvent front in pencil now, before it dries.','ok');
+  },
+  mark:function(){
+    if(!at(5))return;
+    if(!G.out){say('Take the plate out first.','warn');return}
+    if(G.frontMarked){say('Front is already marked.');return}
+    G.frontMarked=true;G.markF=S.p;say('Front marked in pencil. Now dry the plate.','ok');
+  },
+  dryplate:function(){
+    if(!at(5))return;
+    if(!G.frontMarked){say('Mark the front first, then dry the plate.','warn');return}
+    G.dryTop=true;advance(6);say('Plate is dry. Now look at it under UV: 254 nm first, then 366 nm.','ok');
+  },
+  uv:function(){tapUV()},
+  spray:function(v){
+    if(!at(7))return;
+    G.sprayed=true;$('spray').value=v==='dragendorff'?'dragendorff':'iodine';
+    renderAll();say('Sprayed. Now heat the plate on the hot plate.','ok');
+  },
+  heat:function(){
+    if(!at(7))return;
+    if(!G.sprayed){say('Spray the plate first.','warn');return}
+    G.heated=true;advance(8);say('Heated. Now measure the distances.','ok');
+  },
+  measure:function(){
+    if(!at(8))return;
+    G.measured=true;renderGuide();renderResult();say('Distances measured. The table is below. Work out Rf and decide the identity.','ok');
+  },
+  check:function(){
+    if(!at(8))return;
+    if(!G.measured){say('Measure the distances first.','warn');return}
+    if(lastR.pre!=='ext'){G.answered=true;advance(9);say('This set has no unknown, so there is nothing to identify. Run complete.','ok');return}
+    var v=document.querySelector('input[name="gAns"]:checked');
+    if(!v){say('Pick Yes or No first.','warn');return}
+    var C=checks(lastR);
+    if((v.value==='yes')!==C[2].ok){say('Not quite. Compare the extract spot Rf with the caffeine standard Rf, within 0.03, and try again.','bad');return}
+    G.answered=true;advance(9);say('Correct. '+C[2].t,'ok');
+  }
+};
+
+function tapUV(){
+  if(G.i<6){
+    RIG.uv='off';renderTogs();
+    say('The UV lamp is used at step 6, after the plate is out and marked.','warn');
+    return;
+  }
+  var cur=RIG.uv,nxt;
+  if(G.i!==6)nxt={off:'254','254':'366','366':'off'}[cur];
+  else nxt={off:'254','254':'366','366':'off'}[cur];
+  RIG.uv=nxt;renderTogs();
+  if(G.i===6){
+    if(nxt==='254'){G.uv254=true;say('Under 254 nm the spots that absorb UV show as dark spots. Now switch to 366 nm.','ok')}
+    else if(nxt==='366'){G.uv366=true;say('Under 366 nm some spots glow. Both UV views are done.','ok');advance(7)}
+    else say('Lamp off. Switch to 254 nm, then 366 nm.');
+  }
+  renderGuide();
+}
+function toggleLid(){
+  if(G.started&&!G.out){say('The lid stays closed while the plate is in the chamber.','warn');return}
+  RIG.lid=!RIG.lid;renderTogs();
+  say(RIG.lid?'Lid closed. Solvent vapour now fills and saturates the chamber air.':'Lid open.','');
+}
+function rigTap(m){
+  if(!m)return;
+  $('rigtext').textContent=PARTS[m]||'';
+  if(m==='lid')toggleLid();
+  else if(m==='uv')tapUV();
+}
+function renderTogs(){
+  $('tLid').setAttribute('aria-pressed',RIG.lid?'true':'false');
+  $('tLidS').textContent=RIG.lid?'Closed':'Open';
+  $('tUV').setAttribute('aria-pressed',RIG.uv==='off'?'false':'true');
+  $('tUVS').textContent=RIG.uv==='off'?'Off':RIG.uv+' nm';
+}
+function buildSpots(R){
+  var g=$('plSpots');g.innerHTML='';RG.els=[];
+  var n=R.lanes.length||1;
+  R.lanes.forEach(function(l,i){
+    var x=PX+(i+0.5)*PW/n;
+    l.spots.forEach(function(sp){
+      if(!sp.vis)return;
+      var el=document.createElementNS(NS,'ellipse');
+      g.appendChild(el);
+      RG.els.push({el:el,sp:sp,x:x,half:PW/n/2-1});
+    });
+  });
+  RG.built=R;
+}
+function sprayFill(sp){
+  if(sp.sp==='Brown')return '#8a5a2b';
+  if(sp.sp==='Orange')return '#e0742b';
+  return null;
+}
+function drawRig(){
+  if(!lastR)return;
+  if(RG.built!==lastR)buildSpots(lastR);
+  var F=G.started?S.p:0,zf=lastR.zf;
+  var frontY=ORG-F*zf*CM;
+  var wet=$('plWet'),fr=$('plFront');
+  wet.setAttribute('y',F>0?frontY:ORG);wet.setAttribute('height',F>0?ORG-frontY:0);
+  fr.setAttribute('y1',frontY);fr.setAttribute('y2',frontY);fr.style.opacity=F>0?1:0;
+  var mY=ORG-G.markF*zf*CM,fm=$('plFmark');
+  fm.setAttribute('y1',mY);fm.setAttribute('y2',mY);fm.style.opacity=G.frontMarked?1:0;
+  var h=G.poured?G.depth*CM:0,so=$('chSolv');
+  so.setAttribute('y',FLOOR-h);so.setAttribute('height',h);
+  $('chLiner').style.opacity=G.liner?1:0;
+  $('lidG').setAttribute('transform','translate(0 '+RIG.lidY.toFixed(2)+')');
+  $('plBg').style.fill=RIG.uv==='254'?'#1f6b58':(RIG.uv==='366'?'#0b1a24':'#EEF6F1');
+  $('uvWin').style.fill=RIG.uv==='254'?'#5b3fd0':(RIG.uv==='366'?'#7c4dff':'#2a3640');
+  $('uvTxt').textContent=RIG.uv==='off'?'lamp off':RIG.uv+' nm';
+  RG.els.forEach(function(o){
+    var sp=o.sp,rad=Math.max(3,sp.sig*CM*2.2),cy=ORG-F*sp.z*CM;
+    var fill='#7d9488',op=G.spotted?0.25:0;
+    if(RIG.uv==='254'){if(sp.uv==='Dark spot'){fill='#0a1210';op=G.spotted?0.9:0}else op=0}
+    else if(RIG.uv==='366'){if(sp.fl==='Glows'){fill='#e6ff7a';op=G.spotted?1:0}else op=0}
+    else if(G.sprayed){var sf=sprayFill(sp);if(sf){fill=sf;op=1}else op=0}
+    o.el.setAttribute('cx',o.x);o.el.setAttribute('cy',cy);
+    o.el.setAttribute('rx',Math.min(o.half,rad*1.4));o.el.setAttribute('ry',rad);
+    o.el.style.fill=fill;o.el.style.opacity=op;
+  });
+}
+function tickGuide(ts){
+  var dt=gLast===null?0:Math.min(0.25,(ts-gLast)/1000);gLast=ts;
+  if(G.poured&&G.liner){
+    if(RIG.lid)G.sat=Math.min(100,G.sat+dt*100/12);
+    else G.sat=Math.max(0,G.sat-dt*100/20);
+  }
+  if(G.started&&S.on)G.runSeen=true;
+  var tgt=RIG.lid?0:-30;
+  if(RIG.lidY!==tgt){
+    var step=dt*60,diff=tgt-RIG.lidY;
+    RIG.lidY=Math.abs(diff)<=step?tgt:RIG.lidY+(diff>0?step:-step);
+  }
+  if(G.i===2&&G.sat>=95){advance(3);say('Chamber is saturated. Now spot the plate.','ok')}
+  if(G.i===4&&G.started&&G.runSeen&&!S.on&&S.p>=1){advance(5);say('Solvent reached the top. Take the plate out and mark the front.','ok')}
+  var F=G.started?S.p:0,zf=lastR?lastR.zf:num($('zf').value,8);
+  $('gSatBar').style.width=G.sat.toFixed(1)+'%';
+  $('gSatV').textContent=Math.round(G.sat)+' %';
+  $('gFrontBar').style.width=(F*zf*10).toFixed(1)+'%';
+  $('gFrontV').textContent=f2(F*zf)+' cm';
+  drawRig();
+}
+function btn(act,label,done){return '<button class="btn" type="button" data-act="'+act+'"'+(done?' disabled':'')+'>'+esc(label)+(done?' (done)':'')+'</button> '}
+function actHTML(){
+  var h='';
+  if(G.i===1)h=btn('pencil','Draw the start line in pencil',G.pencil);
+  else if(G.i===2){
+    var opts=[['0.2','0.2 cm'],['0.5','0.5 cm'],['1.0','1.0 cm']],sel='';
+    opts.forEach(function(o){sel+='<option value="'+o[0]+'"'+(o[0]===G.pick?' selected':'')+'>'+o[1]+'</option>'});
+    h=btn('liner','Line the chamber with filter paper',G.liner)+'<label class="note">Solvent depth <select id="gDepth">'+sel+'</select></label> '+btn('pour','Pour in the mobile phase',G.poured)+'<p class="note">Then close the lid (Chamber lid switch, above). The gauge fills while the chamber saturates.</p>';
+  }
+  else if(G.i===3)h=btn('spot','Spot standard, extract and co-spot',G.spotted)+btn('dry','Dry the spots',G.dried);
+  else if(G.i===4)h=btn('place','Place the plate in the chamber',G.placed)+btn('start','Start the run',G.started)+'<p class="note">The lid must be closed and the gauge at the line.</p>';
+  else if(G.i===5)h=btn('out','Take the plate out',G.out)+btn('mark','Mark the solvent front in pencil',G.frontMarked)+btn('dryplate','Dry the plate',G.dryTop);
+  else if(G.i===6)h='<button class="btn" type="button" data-act="uv">UV lamp: '+(RIG.uv==='off'?'off (tap to switch on)':RIG.uv+' nm (tap to change)')+'</button>';
+  else if(G.i===7){
+    h='<button class="btn" type="button" data-act="spray" data-v="iodine"'+(G.sprayed?' disabled':'')+'>Spray with iodine</button> <button class="btn" type="button" data-act="spray" data-v="dragendorff"'+(G.sprayed?' disabled':'')+'>Spray with Dragendorff</button> '+btn('heat','Heat on the hot plate',G.heated);
+  }
+  else if(G.i===8){
+    h=btn('measure','Measure the distances',G.measured);
+    if(G.measured){
+      if(lastR&&lastR.pre==='ext')h+='<p class="note">Is the spot in the extract caffeine (same Rf as the standard)?</p><label><input type="radio" name="gAns" value="yes"> Yes</label> <label><input type="radio" name="gAns" value="no"> No</label> <button class="btn primary" type="button" data-act="check">Check my answer</button>';
+      else h+=btn('check','Finish this run',false);
+    }
+  }
+  return h;
+}
+function renderGuide(){
+  var keep=document.querySelector('input[name="gAns"]:checked');keep=keep?keep.value:null;
+  var ol='';
+  for(var k=1;k<=8;k++)ol+='<li class="'+(G.i>k?'done':(G.i===k?'now':''))+'"><span class="tk">'+k+'</span>'+esc(STEP_NAMES[k-1])+'</li>';
+  $('gproc').innerHTML=ol;
+  $('gtitle').textContent=G.i<=8?STEPS[G.i-1]:'All 8 steps are done. Your measurements are in the box below.';
+  $('gact').innerHTML=actHTML();
+  if(keep){var r=document.querySelector('input[name="gAns"][value="'+keep+'"]');if(r)r.checked=true}
+  var sp=G.spotted,pl=G.placed;
+  ['pre','stdAmt','extAmt','extMg','extCaf','extTheo','scfload','scfuse','cName','cP','cUv','cFl','cAlk','cAdd','cClear'].forEach(function(id){setDis(id,sp)});
+  document.querySelectorAll('#clist button').forEach(function(b){b.disabled=sp});
+  ['sys','phi','zf'].forEach(function(id){setDis(id,pl)});
+  document.querySelectorAll('input[name="sat"]').forEach(function(r){r.disabled=pl});
+  setDis('spray',G.sprayed);
+  renderTogs();
+}
+function renderResult(){
+  var box=$('gResult');
+  if(!G.measured||!lastR){box.hidden=true;box.innerHTML='';return}
+  var C=checks(lastR),rows='';
+  lastR.lanes.forEach(function(l,i){
+    l.spots.forEach(function(sp){
+      if(!sp.vis)return;
+      rows+='<tr><td>'+(i+1)+'</td><td>'+esc(sp.name)+'</td><td class="num">'+f2(sp.z)+'</td><td class="num">'+f2(sp.z/lastR.zf)+'</td></tr>';
+    });
+  });
+  box.innerHTML='<h3>Your measurements</h3><p class="note">Front distance: '+f2(lastR.zf)+' cm. Rf = spot distance / front distance.</p>'+
+    (rows?'<table><thead><tr><th>Lane</th><th>Compound</th><th>Spot (cm)</th><th>Rf</th></tr></thead><tbody>'+rows+'</tbody></table>':'<p class="note">No spot is visible, so there is nothing to measure.</p>')+
+    '<p><b>'+esc(verdictOf(lastR,C))+'</b></p>';
+  box.hidden=false;
+}
+function resetGuide(){
+  G=freshG();RIG.lid=false;RIG.lidY=-30;RIG.uv='off';
+  S.on=false;S.p=1;$('pause').textContent='Pause';
+  renderTogs();renderGuide();renderAll();
+  setMsg('gfb','Guided run reset. Start again at step 1.','ok');
+}
+
 /* ---------- modes and wiring ---------- */
 function setMode(m){
   document.body.setAttribute('data-mode',m);
@@ -719,6 +1159,24 @@ function wire(){
   $('cClear').onclick=function(){customs=[];renderList();setMsg('cmsg','List cleared.','');renderAll()};
   $('clist').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;customs.splice(+b.getAttribute('data-i'),1);renderList();renderAll()});
   window.addEventListener('resize',function(){dirty=true});
+  $('tLid').onclick=toggleLid;
+  $('tUV').onclick=tapUV;
+  $('rig').addEventListener('click',function(e){var p=e.target.closest('.part');if(p)rigTap(p.getAttribute('data-m'))});
+  $('rig').addEventListener('keydown',function(e){
+    if(e.key!=='Enter'&&e.key!==' ')return;
+    var p=e.target.closest('.part');if(!p)return;
+    e.preventDefault();rigTap(p.getAttribute('data-m'));
+  });
+  $('gact').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-act]');if(!b||b.disabled)return;
+    var a=b.getAttribute('data-act');
+    if(ACT[a])ACT[a](b.getAttribute('data-v'));
+    renderGuide();renderResult();
+  });
+  $('gact').addEventListener('change',function(e){
+    if(e.target&&e.target.id==='gDepth'){G.pick=e.target.value;say('Solvent depth set to '+e.target.value+' cm.','')}
+  });
+  $('greset').onclick=resetGuide;
 }
 function init(){
   renderList();
@@ -726,6 +1184,7 @@ function init(){
   buildQuiz();
   renderAll();
   setMode('explain');
+  renderTogs();renderGuide();
   requestAnimationFrame(frame);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
