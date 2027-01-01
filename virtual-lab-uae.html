@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Teaching simulation of ultrasound-assisted extraction. Plain drawing and a simple model, no 3D, no outside scripts. */
+/* Teaching simulation of ultrasound-assisted extraction. Drawn rig (SVG, no 3D) and a simple model, no outside scripts. */
 :root{
   color-scheme:light;
   --bg:#f2f0e9;--panel:#fbfaf5;--ink:#1c2a2d;--muted:#55666a;--line:#c8cec5;
@@ -164,7 +164,46 @@ details p{max-width:64ch}
   h1{font-size:2.3rem}
   .cards,.pros{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* Instrument rig and guided steps. Motion is drawn step by step by the script, so it also runs with reduced motion (no flashing). */
+[hidden]{display:none!important}
+#rig{display:block;width:100%;max-width:520px;height:auto;margin:6px auto 0}
+#rig text{font-family:var(--font);font-size:13px;fill:var(--muted);pointer-events:none}
+#rig text.ink,#rig .disp{fill:var(--ink);font-weight:700}
+#rig .panel,#rig .gen,#rig .tank{fill:var(--panel);stroke:var(--muted);stroke-width:2}
+#rig .disp-box{fill:var(--bg);stroke:var(--line);stroke-width:1}
+#rig .encl{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:6 5}
+#rig .water{fill:var(--acc);opacity:.3}
+#rig .liq{fill:var(--acc);opacity:.25}
+#rig .beaker{fill:none;stroke:var(--muted);stroke-width:2.5}
+#rig .line{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:5 4}
+#rig .coil{fill:none;stroke:var(--bad);stroke-width:2.5;stroke-linejoin:round}
+#rig .rack,#rig .tx{fill:var(--line);stroke:var(--muted);stroke-width:1}
+#rig .horn,#rig .rod{fill:var(--line);stroke:var(--muted);stroke-width:1.5}
+#rig .cable{fill:none;stroke:var(--muted);stroke-width:3}
+#rig .tub{fill:var(--bg);stroke:var(--muted);stroke-width:2}
+#rig .ice{fill:#cfe9f3;stroke:var(--acc);stroke-width:1}
+#rig .dial{fill:var(--bg);stroke:var(--muted);stroke-width:2}
+#rig .needle{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+#rig .bub{fill:var(--acc)}
+#rig .sw{fill:var(--bg);stroke:var(--ink);stroke-width:1.5;cursor:pointer}
+#rig .sw:focus{outline:none;stroke:var(--acc);stroke-width:3}
+#rig .led{fill:var(--line)}
+#rig .led.on{fill:var(--ok)}
+#rig .frame{fill:transparent;stroke:var(--line);stroke-width:1.5;stroke-dasharray:4 4;cursor:pointer}
+#rig .frame:hover{stroke:var(--acc)}
+#rig .frame.sel{stroke:var(--acc);stroke-dasharray:none;stroke-width:2.5}
+#rig .frame:focus{outline:none;stroke:var(--ink);stroke-dasharray:none;stroke-width:2.5}
+.hintbox.warn{border-color:var(--warn)}
+.rigstate{font-weight:700;margin-top:6px}
+.stepline{color:var(--muted);font-weight:400}
+.proc{list-style:none;display:grid;gap:0;padding:0;margin:12px 0 0}
+.proc li{display:grid;grid-template-columns:1.9rem minmax(0,1fr);gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--line);color:var(--muted)}
+.proc li.done{color:var(--ink)}
+.proc li.now{color:var(--ink);font-weight:700}
+.proc li>div{min-width:0}
+.proc .tk{width:1.9rem;height:1.9rem;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:.85rem;font-weight:700;font-variant-numeric:tabular-nums}
+.proc li.done .tk{background:var(--ok);border-color:var(--ok);color:var(--on)}
+.proc li.now .tk{border-color:var(--acc);color:var(--acc)}
 /* Brand bar, switch and footer, same as the other virtual lab pages */
 .vl-top{margin:0 -16px;background:#0B1F4B;border-bottom:3px solid #25E0C4;color:#F5EFE0}
 .vl-top-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:8px 16px;min-height:60px}
@@ -208,6 +247,16 @@ details p{max-width:64ch}
   <span class="sim">Teaching simulation. The numbers are model values, not lab data.</span>
 </header>
 
+<div class="hintbox" id="howto">
+  <b>How to read this lab</b>
+  <ul>
+    <li>The drawing is the machine. Two kinds are drawn: the ultrasonic bath and the probe sonicator. Pick one in "How the sound is applied", and tap any part to read what it does.</li>
+    <li>"Run it yourself" is the guided route. Do the seven steps in order. A wrong step gives a short message, and the hint box says what to do next.</li>
+    <li>The graphs, the readouts and the result card come from a simple model. Change the sliders to see how the yield and the heat damage change. They are not lab data.</li>
+    <li>The live run takes about 11 seconds. Pause and Stop work during the run. A stopped run is not saved.</li>
+  </ul>
+</div>
+
 <section aria-labelledby="h-aim">
   <h2 id="h-aim">Aim and principle</h2>
   <div class="card">
@@ -217,9 +266,157 @@ details p{max-width:64ch}
   </div>
 </section>
 
+<section aria-labelledby="h-rig">
+  <h2 id="h-rig">The instrument</h2>
+  <p class="sub">This is the ultrasonic extractor. The drawing shows the bath or the probe, whichever you pick in "How the sound is applied" below. Tap a dashed part to read what it does. The machine only runs through the steps in "Run it yourself".</p>
+  <div class="card">
+    <svg id="rig" viewBox="0 0 360 326" role="img" aria-labelledby="rigT">
+      <title id="rigT">Drawing of an ultrasonic extractor: a generator, and either a water bath or a probe over a beaker</title>
+      <rect class="panel" x="12" y="10" width="140" height="150" rx="8"/>
+      <rect class="frame" data-m="gen" tabindex="0" role="button" aria-label="Generator" x="12" y="10" width="140" height="150" rx="8"/>
+      <text class="lbl" x="20" y="26">Generator</text>
+      <rect class="disp-box" x="22" y="32" width="120" height="26" rx="4"/>
+      <text id="gF" class="disp" x="30" y="49">25 kHz</text>
+      <text id="gT" class="disp" x="134" y="49" text-anchor="end">22 °C</text>
+      <text id="gTm" class="lbl" x="30" y="76">Time 0 min</text>
+      <g id="swBtn" class="sw" role="button" tabindex="0" aria-label="Power switch" data-m="sw">
+        <rect class="swr" x="22" y="86" width="62" height="22" rx="4"/>
+        <text id="swTxt" class="disp" x="53" y="101" text-anchor="middle">OFF</text>
+      </g>
+      <circle id="led" class="led" cx="96" cy="97" r="6"/>
+      <text class="lbl" x="106" y="101">Power</text>
+      <g id="gProbe">
+        <circle class="dial" cx="44" cy="132" r="13"/>
+        <line id="needle" class="needle" x1="44" y1="132" x2="44" y2="121"/>
+        <text class="lbl" x="66" y="126">Amp.</text>
+        <text id="amT" class="disp" x="66" y="142">60 %</text>
+        <circle class="frame" data-m="dial" tabindex="0" role="button" aria-label="Amplitude dial" cx="44" cy="132" r="16"/>
+      </g>
+      <circle id="pLed" class="led" cx="118" cy="132" r="6"/>
+      <text class="lbl" x="118" y="150" text-anchor="middle">Pulse</text>
+      <path id="cab" class="cable" d="M152 60 Q196 60 250 110" hidden="hidden"/>
+      <g id="rigBath">
+        <rect class="tank" x="30" y="180" width="300" height="120" rx="8"/>
+        <rect id="bWater" class="liq" x="34" y="216" width="292" height="84"/>
+        <line class="line" x1="34" y1="216" x2="326" y2="216"/>
+        <text class="lbl" x="326" y="210" text-anchor="end">Fill line</text>
+        <path id="coil" class="coil" d=""/>
+        <rect class="tx" x="60" y="300" width="36" height="8" rx="2"/>
+        <rect class="tx" x="130" y="300" width="36" height="8" rx="2"/>
+        <rect class="tx" x="200" y="300" width="36" height="8" rx="2"/>
+        <rect class="tx" x="270" y="300" width="36" height="8" rx="2"/>
+        <rect class="rack" x="140" y="284" width="80" height="6" rx="2"/>
+        <rect class="beaker" x="150" y="200" width="60" height="84" rx="3"/>
+        <rect class="liq" x="152" y="222" width="56" height="60"/>
+        <rect id="hotB" class="hot" x="150" y="200" width="60" height="84" opacity="0"/>
+        <rect class="frame" data-m="tank" tabindex="0" role="button" aria-label="Bath tank" x="30" y="180" width="300" height="120"/>
+        <rect class="frame" data-m="heat" tabindex="0" role="button" aria-label="Heater coil" x="34" y="288" width="292" height="12"/>
+        <rect class="frame" data-m="beaker" tabindex="0" role="button" aria-label="Beaker" x="150" y="200" width="60" height="84"/>
+      </g>
+      <g id="rigProbe" hidden="hidden">
+        <rect id="ice" class="ice" x="180" y="292" width="140" height="22" rx="6" hidden="hidden"/>
+        <rect class="beaker" x="190" y="170" width="120" height="130" rx="3"/>
+        <rect class="liq" x="192" y="200" width="116" height="94"/>
+        <rect id="hotP" class="hot" x="190" y="170" width="120" height="130" opacity="0"/>
+        <g id="horn">
+          <rect class="horn" x="238" y="110" width="24" height="8" rx="2"/>
+          <rect class="horn" x="244" y="118" width="12" height="32" rx="3"/>
+          <rect class="rod" x="246" y="150" width="8" height="90"/>
+          <rect class="frame" data-m="horn" tabindex="0" role="button" aria-label="Probe tip" x="236" y="108" width="28" height="134"/>
+        </g>
+        <rect class="frame" data-m="beaker" tabindex="0" role="button" aria-label="Beaker" x="190" y="170" width="120" height="130"/>
+        <rect class="frame" data-m="ice" tabindex="0" role="button" aria-label="Ice bath" x="180" y="292" width="140" height="22"/>
+      </g>
+      <circle class="bub" id="rb0" cx="180" cy="260" r="2.5" opacity="0"/>
+      <circle class="bub" id="rb1" cx="180" cy="260" r="2" opacity="0"/>
+      <circle class="bub" id="rb2" cx="180" cy="260" r="3" opacity="0"/>
+      <circle class="bub" id="rb3" cx="180" cy="260" r="2" opacity="0"/>
+      <circle class="bub" id="rb4" cx="180" cy="260" r="2.5" opacity="0"/>
+      <circle class="bub" id="rb5" cx="180" cy="260" r="2" opacity="0"/>
+      <circle class="bub" id="rb6" cx="180" cy="260" r="2.5" opacity="0"/>
+      <circle class="bub" id="rb7" cx="180" cy="260" r="2" opacity="0"/>
+    </svg>
+    <p class="rigstate" id="rigState" role="status" aria-live="polite"></p>
+    <p class="sub rigpanel" id="rigPanel">Tap a dashed part of the drawing to read what it does.</p>
+  </div>
+</section>
+
+<section aria-labelledby="h-guide">
+  <h2 id="h-guide">Run it yourself</h2>
+  <p class="sub">Do the seven steps in order. Each step checks the one before it, and nothing starts until the machine is switched on. The hint box says what to do next.</p>
+  <ol class="proc" id="proc">
+    <li data-step="1"><span class="tk">1</span>
+      <div>
+        <b>Weigh the plant powder</b>
+        <p class="sub">Set the sample mass in "Set up the run" (below), then weigh it here.</p>
+        <div class="row"><button class="btn" type="button" id="wBtn">Weigh the powder</button></div>
+      </div>
+    </li>
+    <li data-step="2"><span class="tk">2</span>
+      <div>
+        <b>Add the solvent in the right ratio</b>
+        <p class="sub">Set the solvent volume below. Use 10 to 20 mL of solvent for each gram of sample (a teaching range).</p>
+        <div class="row"><button class="btn" type="button" id="sBtn">Add the solvent</button></div>
+      </div>
+    </li>
+    <li data-step="3"><span class="tk">3</span>
+      <div>
+        <b>Put the sample in the machine</b>
+        <div id="s3bath" hidden="hidden">
+          <p class="sub">Bath: fill the tank to the line. Running an empty bath damages it.</p>
+          <div class="row"><button class="btn" type="button" id="fillBtn">Fill the bath to the line</button></div>
+        </div>
+        <div id="s3probe" hidden="hidden">
+          <p class="sub">Probe: choose where the tip goes. Only one place is right.</p>
+          <div class="choices" role="radiogroup" aria-label="Probe tip position" id="tips">
+            <button class="choice" type="button" role="radio" aria-checked="false" data-tip="shallow">Tip above the liquid<small>Sound goes into the air</small></button>
+            <button class="choice" type="button" role="radio" aria-checked="false" data-tip="right">Tip in the liquid, clear of the walls<small>Sound goes into the sample</small></button>
+            <button class="choice" type="button" role="radio" aria-checked="false" data-tip="wall">Tip touching the side wall<small>Sound goes into the glass</small></button>
+          </div>
+        </div>
+      </div>
+    </li>
+    <li data-step="4"><span class="tk">4</span>
+      <div>
+        <b>Check the settings</b>
+        <p class="sub">The temperature set point must not go above the safe limit of your drug.</p>
+        <div class="row"><button class="btn" type="button" id="setBtn">Check the settings</button></div>
+      </div>
+    </li>
+    <li data-step="5"><span class="tk">5</span>
+      <div>
+        <b>Switch on and run</b>
+        <p class="sub">Switch the machine on here, then press "Run the extraction" in "Set up the run". The graphs, the vessel and the readouts move live. The probe heats the sample fast, so use an ice bath with it.</p>
+        <div class="row"><button class="btn" type="button" id="pwrBtn" aria-pressed="false">Switch the machine on</button></div>
+      </div>
+    </li>
+    <li data-step="6"><span class="tk">6</span>
+      <div>
+        <b>Switch off, cool and filter</b>
+        <p class="sub">Choose how to cool the sample, then filter the extract.</p>
+        <div class="choices" role="radiogroup" aria-label="Cooling" id="cools">
+          <button class="choice" type="button" role="radio" aria-checked="false" data-cool="ice">Ice bath<small>Cools fast</small></button>
+          <button class="choice" type="button" role="radio" aria-checked="false" data-cool="bench">Bench<small>Cools slowly</small></button>
+        </div>
+        <div class="row"><button class="btn" type="button" id="filtBtn">Filter the extract</button></div>
+      </div>
+    </li>
+    <li data-step="7"><span class="tk">7</span>
+      <div>
+        <b>Evaporate the solvent and weigh the yield</b>
+        <p class="sub">The result card below shows heat damage and compares this run with maceration.</p>
+        <div class="row"><button class="btn" type="button" id="yBtn">Evaporate and weigh</button></div>
+      </div>
+    </li>
+  </ol>
+  <p class="fb" id="guideFb" role="status" aria-live="polite"></p>
+  <div class="hintbox" id="guideHint" role="note"></div>
+  <div class="row"><button class="btn" type="button" id="guideReset">Start the steps again</button></div>
+</section>
+
 <section aria-labelledby="h-set">
   <h2 id="h-set">Set up the run</h2>
-  <p class="sub">Pick a drug, a solvent and a way to apply the sound, then set the sliders. The graphs and the result card update as you move them. Press Run to play the run, and then you can save the extract.</p>
+  <p class="sub">Pick a drug, a solvent and a way to apply the sound, then set the sliders. The graphs and the result card update as you move them. The Run button works only after the machine is switched on in "Run it yourself".</p>
 
   <div class="group">
     <span class="glab" id="l-drug">Drug</span>
@@ -483,6 +680,8 @@ const SOLV={
 };
 const S={drug:'coffee',solv:'ethanol',mode:'probe',pulsed:false,custom:null};
 let cur=null, runKey=null, runDone=false, token=0;
+/* Guided steps: done = number of steps finished in order (0 to 7). */
+const G={done:0,level:false,tip:null,cool:null,power:false};
 /* Live run state. Normal motion uses animation frames; reduce-motion uses steps of FRAME_MS (no smooth motion). */
 const FRAME_MS=500;
 const LIVE={active:false,paused:false,durMs:11000,elapsed:0,last:0,h:null,my:0};
@@ -662,6 +861,7 @@ function renderRun(f,state){
   const cFrac=moving?Math.max(0,Math.min(1,r.ci/80)):0;
   drawVessel(tFrac,cFrac,shownMs());
   $('vesselTxt').textContent=vesselText(state,r);
+  drawRig(state,r,shownMs());
 }
 function shownMs(){return reduce?Math.floor(LIVE.elapsed/FRAME_MS)*FRAME_MS:LIVE.elapsed}
 function fNow(){const n=cur.sim.rows.length;return Math.min(n-1,shownMs()/LIVE.durMs*(n-1))}
@@ -769,6 +969,211 @@ function update(){
   $('runStatus').textContent=runDone?'Run finished.':'Press Run the extraction to start the live draw.';
   renderReadouts(sim); renderTable(sim); renderCompare(p,sim); renderAlerts(p,sim); renderResult(p,sim);
   renderSave();
+  guideRender();
+}
+/* ---------- Instrument drawing ---------- */
+function setHid(el,v){if(v)el.setAttribute('hidden','hidden');else el.removeAttribute('hidden')}
+/* Draws the rig for one moment. state: 'idle' | 'run' | 'paused' | 'done'. r is the row at that moment. */
+function drawRig(state,r,tMs){
+  const p=cur.p, bath=p.mode==='bath';
+  const moving=state==='run'||state==='paused';
+  setHid($('rigBath'),!bath); setHid($('rigProbe'),bath);
+  setHid($('gProbe'),bath); setHid($('cab'),bath);
+  $('gF').textContent=p.f+' kHz';
+  $('gT').textContent=fmt(r.T)+' °C';
+  $('gTm').textContent='Time '+minText(r.t);
+  $('swTxt').textContent=G.power?'ON':'OFF';
+  $('led').classList.toggle('on',G.power);
+  $('pLed').classList.toggle('on',G.power&&p.pulsed);
+  $('needle').setAttribute('transform','rotate('+(-135+p.am/100*270)+' 44 132)');
+  $('amT').textContent=p.am+' %';
+  const wet=G.level?216:300;
+  $('bWater').setAttribute('y',wet); $('bWater').setAttribute('height',300-wet);
+  const heat=moving?Math.max(0,Math.min(1,(r.T-TAMB)/Math.max(1,p.Tset-TAMB)))*0.45:0;
+  $('hotB').setAttribute('opacity',(bath?heat:0).toFixed(2));
+  $('hotP').setAttribute('opacity',(bath?0:heat).toFixed(2));
+  const tip=G.tip||'shallow';
+  const off={right:[0,-20],wall:[-56,-20],shallow:[0,-50]}[tip];
+  const dx=off[0], dy=off[1];
+  $('horn').setAttribute('transform','translate('+dx+' '+dy+')');
+  $('cab').setAttribute('d','M152 60 Q196 60 '+(250+dx)+' '+(110+dy));
+  setHid($('ice'),G.cool!=='ice');
+  const count=moving&&r.W>0?Math.round(r.ci/100*8):0;
+  const baseX=bath?180:250+dx, baseY=bath?282:240+dy;
+  const offs=[-10,-4,2,8,-7,5,-1,11];
+  for(let i=0;i<8;i++){
+    const b=$('rb'+i);
+    if(i<count){
+      const y=baseY-((tMs*0.02+i*23)%50);
+      const x=Math.max(bath?152:192,Math.min(bath?208:308,baseX+offs[i]));
+      b.setAttribute('cx',x.toFixed(1)); b.setAttribute('cy',y.toFixed(1)); b.setAttribute('opacity','0.8');
+    }else b.setAttribute('opacity','0');
+  }
+  let msg;
+  if(state==='run')msg='Machine on and running. Watch the graphs and the vessel.';
+  else if(state==='paused')msg='Paused. The machine is still on.';
+  else if(G.power)msg='Machine on, not running. Press Run the extraction in Set up the run.';
+  else if(state==='done')msg='Run finished. Machine off.';
+  else msg='Machine off.';
+  $('rigState').textContent=msg;
+}
+/* Redraws only the rig, from the live run or the finished run, after a guided step. */
+function drawRigFromState(){
+  if(!cur)return;
+  const rows=cur.sim.rows, n=rows.length;
+  if(LIVE.active){
+    const f=fNow();
+    drawRig(LIVE.paused?'paused':'run',rows[Math.max(0,Math.min(n-1,Math.floor(f)))],shownMs());
+  }else if(runDone)drawRig('done',rows[n-1],0);
+  else drawRig('idle',rows[0],0);
+}
+/* ---------- Guided steps (order is enforced) ---------- */
+const HINT=[
+  'Next: step 1. Weigh the plant powder.',
+  'Next: step 2. Add the solvent. Aim for 10 to 20 mL per gram of sample.',
+  null,
+  'Next: step 4. Check the temperature set point against the safe limit.',
+  'Next: step 5. Switch the machine on, then press Run the extraction in Set up the run.',
+  'Next: step 6. Switch the machine off, choose how to cool the sample, then filter.',
+  'Next: step 7. Evaporate the solvent and weigh the extract.',
+  'All seven steps are done. Save the extract in Set up the run, or start again.'
+];
+const INFO={
+  gen:'The generator makes the high-frequency signal. Frequency and power come from the sliders in Set up the run. Baths commonly run at 35 to 40 kHz.',
+  dial:'The amplitude dial sets how far the probe tip moves. It only works with the probe.',
+  sw:'The power switch. Tap it to switch the machine on or off. Switch on after steps 1 to 4.',
+  tank:'The bath tank. Fill it to the line. Running an empty bath can damage it.',
+  heat:'The heater keeps the bath near the set point.',
+  horn:'The probe tip. Put it in the middle of the liquid and keep it off the glass.',
+  beaker:'The beaker holds the sample and the solvent.',
+  ice:'The ice bath cools the sample fast. Use it with the probe.'
+};
+function guideSay(msg,cls){const f=$('guideFb');f.className='fb '+cls;f.textContent=msg}
+function notYet(k){guideSay('Not yet: finish step '+k+' first.','bad');guideRender()}
+/* Drops the progress back to n steps when a setting that an earlier step depends on is changed. */
+function setBack(n){
+  if(G.done>n)G.done=n;
+  if(G.done<4&&G.power){G.power=false;if(LIVE.active)stopRun()}
+}
+function guideChanged(keep){
+  if(LIVE.active)stopRun();
+  if(G.done>keep){
+    G.done=keep;
+    guideSay('You changed a setting, so step '+(keep+1)+' needs doing again.','bad');
+  }
+  if(G.done<4)G.power=false;
+}
+function guideRender(){
+  const d=G.done, bath=S.mode==='bath';
+  document.querySelectorAll('#proc li').forEach(li=>{
+    const k=+li.dataset.step-1;
+    li.classList.toggle('done',k<d);
+    li.classList.toggle('now',k===d);
+  });
+  setHid($('s3bath'),!bath); setHid($('s3probe'),bath);
+  $('fillBtn').textContent=G.level?'Bath filled to the line':'Fill the bath to the line';
+  $('tips').querySelectorAll('[role="radio"]').forEach(b=>b.setAttribute('aria-checked',b.dataset.tip===G.tip?'true':'false'));
+  $('cools').querySelectorAll('[role="radio"]').forEach(b=>b.setAttribute('aria-checked',b.dataset.cool===G.cool?'true':'false'));
+  $('pwrBtn').textContent=G.power?'Switch the machine off':'Switch the machine on';
+  $('pwrBtn').setAttribute('aria-pressed',G.power?'true':'false');
+  let hint=HINT[d];
+  if(d===2)hint=bath?'Next: step 3. Fill the bath to the line.':'Next: step 3. Put the probe tip in the middle of the liquid.';
+  $('guideHint').textContent=hint;
+  drawRigFromState();
+}
+function stepWeigh(){
+  G.done=Math.max(G.done,1);
+  guideSay('Sample weighed: '+cur.p.m+' g. Next: add the solvent (step 2).','ok');
+  guideRender();
+}
+function stepSolvent(){
+  if(G.done<1)return notYet(1);
+  const p=cur.p, ratio=p.V/p.m;
+  if(ratio<10||ratio>20){
+    guideSay('The ratio is '+ratio.toFixed(1)+' mL per gram. Aim for 10 to 20 mL per gram. Change the solvent volume or the sample mass in Set up the run.','bad');
+    return guideRender();
+  }
+  G.done=Math.max(G.done,2);
+  guideSay('Solvent added: '+Math.round(p.V)+' mL for '+p.m+' g, which is '+ratio.toFixed(1)+' mL per gram. Next: step 3.','ok');
+  guideRender();
+}
+function stepFill(){
+  if(G.done<2)return notYet(2);
+  G.level=true; G.done=Math.max(G.done,3);
+  guideSay('Bath filled to the line. Next: check the settings (step 4).','ok');
+  guideRender();
+}
+function pickTip(t){
+  if(G.done<2)return notYet(2);
+  G.tip=t;
+  if(t==='right'){
+    G.done=Math.max(G.done,3);
+    guideSay('Right. The tip is in the liquid and clear of the walls, so the sound goes into the sample. Next: check the settings (step 4).','ok');
+  }else{
+    setBack(2);
+    guideSay(t==='wall'?'Not here. A tip touching the glass sends the sound into the glass and can crack the beaker. Move the tip into the middle of the liquid.':'Not here. The tip is above the liquid, so the sound goes into the air. Lower the tip into the liquid.','bad');
+  }
+  guideRender();
+}
+function stepSettings(){
+  if(G.done<3)return notYet(3);
+  const p=cur.p, lim=cur.sim.d.tth;
+  if(p.Tset>lim){
+    guideSay('The set point is '+p.Tset+' °C, above the safe limit for this drug ('+lim+' °C). Lower the set point in Set up the run, then check again.','bad');
+    return guideRender();
+  }
+  G.done=Math.max(G.done,4);
+  guideSay('Settings are safe: set point '+p.Tset+' °C, and the safe limit is '+lim+' °C. Next: switch the machine on (step 5).','ok');
+  guideRender();
+}
+function togglePower(){
+  if(G.power){
+    G.power=false;
+    if(LIVE.active)stopRun();
+    guideSay('Machine switched off.','ok');
+    return guideRender();
+  }
+  if(G.done<4)return notYet(4);
+  if(S.mode==='bath'&&!G.level){
+    guideSay('The bath is empty. Fill the bath to the line first (step 3). An empty bath can be damaged.','bad');
+    return guideRender();
+  }
+  if(S.mode==='probe'&&G.tip!=='right'){
+    guideSay('The probe tip is not in the right place yet. Put it in the middle of the liquid, clear of the walls (step 3).','bad');
+    return guideRender();
+  }
+  G.power=true;
+  guideSay('Machine on. Now press Run the extraction in Set up the run.','ok');
+  guideRender();
+}
+function pickCool(v){
+  if(G.done<5)return notYet(5);
+  G.cool=v;
+  if(v==='bench'&&S.mode==='probe')guideSay('With the probe the sample heats up fast, so use the ice bath.','bad');
+  else guideSay(v==='ice'?'Ice bath chosen. The sample cools fast.':'Bench chosen. The sample cools slowly, so wait before you filter.','ok');
+  guideRender();
+}
+function stepFilter(){
+  if(G.done<5)return notYet(5);
+  if(G.power){guideSay('Switch the machine off first (step 6).','bad');return guideRender()}
+  if(!G.cool){guideSay('Choose how to cool the sample first: ice bath or bench.','bad');return guideRender()}
+  if(S.mode==='probe'&&G.cool!=='ice'){guideSay('With the probe, cool the sample in the ice bath first. The probe heats it fast.','bad');return guideRender()}
+  G.done=Math.max(G.done,6);
+  guideSay('Extract filtered. Next: evaporate the solvent and weigh the yield (step 7).','ok');
+  guideRender();
+}
+function stepYield(){
+  if(G.done<6)return notYet(6);
+  const p=cur.p, mg=p.m*1000*cur.sim.last.yld/100, macMg=p.m*1000*maceration(p).yld/100;
+  G.done=7;
+  guideSay('Extract weighed: about '+Math.round(mg)+' mg from '+Math.round(p.m*1000)+' mg of sample. Maceration, the slow old method, gives about '+Math.round(macMg)+' mg from the same sample. The result card below explains the difference.','ok');
+  guideRender();
+}
+function guideReset(){
+  if(LIVE.active)stopRun();
+  Object.assign(G,{done:0,level:false,tip:null,cool:null,power:false});
+  guideSay('Steps started again. Begin with step 1: weigh the powder.','ok');
+  guideRender();
 }
 /* Live run: the line draws from 0 to the end over LIVE.durMs, with a moving dot and readouts. */
 function tick(my){
@@ -784,6 +1189,8 @@ function tick(my){
 }
 function run(){
   if(!cur)return;
+  if(!G.power){guideSay('Switch the machine on first (step 5).','bad');guideRender();return}
+  if(G.done<4)return notYet(4);
   liveIdle();
   const my=++token;
   LIVE.my=my; LIVE.active=true; LIVE.durMs=+$('speed').value;
@@ -814,10 +1221,12 @@ function stopRun(){
   $('runStatus').textContent='Stopped.';
   $('saveMsg').textContent='Run stopped early, so nothing is saved. Press Run for a full run.';
   renderSave();
+  guideRender();
 }
 function finishRun(){
   cancelLoop(); LIVE.active=false; LIVE.paused=false;
   runDone=true; runKey=cur.key;
+  G.done=Math.max(G.done,5);
   renderRun(cur.sim.rows.length-1,'done');
   $('runBtn').disabled=false;
   $('pauseBtn').disabled=true; $('pauseBtn').textContent='Pause';
@@ -825,6 +1234,7 @@ function finishRun(){
   $('runStatus').textContent='Run finished.';
   renderSave();
   $('saveMsg').textContent='Run finished. You can save the extract now.';
+  guideRender();
 }
 function saveExtract(){
   if(!cur||!runDone||runKey!==cur.key){$('saveMsg').textContent='Press Run first, then save.';return}
@@ -854,21 +1264,24 @@ function setChoice(group,attr,val){
 $('drugs').addEventListener('click',e=>{
   const b=e.target.closest('[data-drug]'); if(!b||b.disabled)return;
   S.drug=b.dataset.drug; setChoice($('drugs'),'data-drug',S.drug);
-  $('saveMsg').textContent=''; update();
+  $('saveMsg').textContent=''; guideChanged(3); update();
 });
 $('solvs').addEventListener('click',e=>{
   const b=e.target.closest('[data-solv]'); if(!b)return;
-  S.solv=b.dataset.solv; setChoice($('solvs'),'data-solv',S.solv); update();
+  S.solv=b.dataset.solv; setChoice($('solvs'),'data-solv',S.solv); guideChanged(3); update();
 });
 $('modes').addEventListener('click',e=>{
   const b=e.target.closest('[data-mode]'); if(!b)return;
-  S.mode=b.dataset.mode; setChoice($('modes'),'data-mode',S.mode); update();
+  const was=S.mode;
+  S.mode=b.dataset.mode; setChoice($('modes'),'data-mode',S.mode);
+  if(was!==S.mode)guideChanged(2);
+  update();
 });
 $('pulseBtn').addEventListener('click',()=>{
   S.pulsed=!S.pulsed;
   $('pulseBtn').setAttribute('aria-pressed',S.pulsed?'true':'false');
   $('pulseNote').textContent=S.pulsed?'On: sound is on for half of each 10 s cycle':'Off: continuous sound';
-  update();
+  guideChanged(3); update();
 });
 $('cUse').addEventListener('click',()=>{
   const name=$('cName').value.trim().slice(0,40);
@@ -884,14 +1297,35 @@ $('cUse').addEventListener('click',()=>{
   cc.firstChild.textContent=name+' ';
   setChoice($('drugs'),'data-drug','custom');
   fb.className='fb ok';fb.textContent='Using your drug: '+name+'. Your numbers are guesses for this simulation, not measured data.';
-  update();
+  guideChanged(3); update();
 });
-['fq','pw','am','tm','tp','ms','vv','dp'].forEach(id=>$(id).addEventListener('input',update));
+/* Each setting is tied to the step that checks it. keep = how many steps stay done after a change. */
+const KEEP={fq:3,pw:3,am:3,tm:3,tp:3,dp:3,ms:0,vv:1};
+Object.keys(KEEP).forEach(id=>$(id).addEventListener('input',()=>{guideChanged(KEEP[id]);update()}));
 $('runBtn').addEventListener('click',run);
 $('pauseBtn').addEventListener('click',togglePause);
 $('stopBtn').addEventListener('click',stopRun);
 $('speed').addEventListener('change',()=>{LIVE.durMs=+$('speed').value});
 $('saveBtn').addEventListener('click',saveExtract);
+/* Guided steps and the instrument */
+$('wBtn').addEventListener('click',stepWeigh);
+$('sBtn').addEventListener('click',stepSolvent);
+$('fillBtn').addEventListener('click',stepFill);
+$('tips').addEventListener('click',e=>{const b=e.target.closest('[data-tip]');if(b)pickTip(b.dataset.tip)});
+$('setBtn').addEventListener('click',stepSettings);
+$('pwrBtn').addEventListener('click',togglePower);
+$('cools').addEventListener('click',e=>{const b=e.target.closest('[data-cool]');if(b)pickCool(b.dataset.cool)});
+$('filtBtn').addEventListener('click',stepFilter);
+$('yBtn').addEventListener('click',stepYield);
+$('guideReset').addEventListener('click',guideReset);
+document.querySelectorAll('#rig [data-m]').forEach(el=>{
+  const act=()=>{
+    $('rigPanel').textContent=INFO[el.dataset.m];
+    if(el.dataset.m==='sw')togglePower();
+  };
+  el.addEventListener('click',act);
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}});
+});
 document.querySelectorAll('.q').forEach(q=>{
   const right=+q.dataset.ans;
   const fb=q.querySelector('.fb');
@@ -907,6 +1341,8 @@ document.querySelectorAll('.q').forEach(q=>{
     });
   });
 });
+/* Heater coil drawn as a zigzag across the bath */
+(function(){let d='M40 294';for(let x=50;x<=320;x+=10)d+=' L'+x+' '+((x/10)%2?290:298);$('coil').setAttribute('d',d)})();
 update();
 })();
 </script>
