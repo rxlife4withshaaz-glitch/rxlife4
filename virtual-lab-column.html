@@ -1,0 +1,849 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="hyv-type" content="tool">
+<meta name="hyv-layout" content="document">
+<meta name="hyv-look" content="own">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Column Chromatography Virtual Lab | RxLife4</title>
+<meta name="description" content="RxLife4 Column Chromatography Virtual Lab: pack a silica column, load a sample, run a gradient, collect fractions, check them by TLC and pool the pure ones, with live elution profile and recovery.">
+<link rel="canonical" href="https://rxlife4withshaaz-glitch.github.io/rxlife4/virtual-lab-column.html">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/img/favicon-48.png?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png?v=3">
+<link rel="shortcut icon" href="favicon.ico?v=3">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=3">
+<meta name="theme-color" content="#0B1F4B">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RxLife4">
+<meta property="og:url" content="https://rxlife4withshaaz-glitch.github.io/rxlife4/virtual-lab-column.html">
+<meta property="og:title" content="Column Chromatography Virtual Lab | RxLife4">
+<meta property="og:description" content="Column chromatography on a virtual silica column: packing, loading, gradient elution, fraction collection, TLC check of fractions, and purity and recovery of the pooled fractions.">
+<meta property="og:image" content="https://rxlife4withshaaz-glitch.github.io/rxlife4/assets/img/og-card.png?v=1">
+<meta property="og:image:alt" content="RxLife4 logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Column Chromatography Virtual Lab | RxLife4">
+<meta name="twitter:description" content="Column chromatography on a virtual silica column: packing, loading, gradient elution, fraction collection, TLC check of fractions, and purity and recovery of the pooled fractions.">
+<meta name="twitter:image" content="https://rxlife4withshaaz-glitch.github.io/rxlife4/assets/img/og-card.png?v=1">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1F4B;--teal:#25E0C4;--cream:#F5EFE0;--line:#D7CFBA;--bg:#FBF8F0;--card:#FFFFFF;--ink:#0B1F4B;--mut:#4A5673;--grid:#E5DDC9;--chart:#0B1F4B;--warn:#8A4B00;--bad:#A3261C;--ok:#136B50;--soft:#EFE8D6;--accent:#0E7C6B}
+@media (prefers-color-scheme:dark){:root{--bg:#0D1830;--card:#14224A;--ink:#F5EFE0;--mut:#B9C2D9;--line:#2B3D6B;--grid:#2B3D6B;--chart:#F5EFE0;--warn:#FFB36B;--bad:#FF8A80;--ok:#6EE7B7;--soft:#1B2B57;--accent:#25E0C4}}
+:root[data-hyv-theme="dark"]{--bg:#0D1830;--card:#14224A;--ink:#F5EFE0;--mut:#B9C2D9;--line:#2B3D6B;--grid:#2B3D6B;--chart:#F5EFE0;--warn:#FFB36B;--bad:#FF8A80;--ok:#6EE7B7;--soft:#1B2B57;--accent:#25E0C4}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;-webkit-text-size-adjust:100%;overflow-x:hidden}
+img{max-width:100%;height:auto}
+main{max-width:1080px;margin:0 auto;padding:14px 14px 40px}
+h1{font-size:clamp(1.55rem,4.2vw,2.3rem);line-height:1.12;margin:.2em 0 .3em;overflow-wrap:anywhere}
+h2{font-size:clamp(1.2rem,3vw,1.5rem);margin:1.2em 0 .4em}
+h3{font-size:1.05rem;margin:.2em 0 .5em}
+p{margin:.45em 0}
+.eyebrow{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:.4em 0 0}
+.lead{font-size:1.02rem}
+.note{font-size:.9rem;color:var(--mut)}
+.vl-top{background:var(--navy);color:#fff}
+.vl-top-in{max-width:1080px;margin:0 auto;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.vl-id{display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:700}
+.vl-id img{height:30px;width:auto}
+.vl-back{color:var(--teal);text-decoration:none;font-size:.92rem}
+.vl-switch{max-width:1080px;margin:0 auto;padding:10px 14px 0;display:flex;flex-wrap:wrap;gap:6px}
+.vl-sw{font-size:.84rem;padding:5px 10px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;background:var(--card)}
+.vl-sw[aria-current="page"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.mode,.btn{font:inherit;font-size:.92rem;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:40px}
+.mode[aria-pressed="true"],.btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+:root[data-hyv-theme="dark"] .mode[aria-pressed="true"],:root[data-hyv-theme="dark"] .btn.primary{background:var(--teal);color:#0B1F4B;border-color:var(--teal)}
+@media (prefers-color-scheme:dark){:root:not([data-hyv-theme="light"]) .mode[aria-pressed="true"],:root:not([data-hyv-theme="light"]) .btn.primary{background:var(--teal);color:#0B1F4B;border-color:var(--teal)}}
+.btn:focus-visible,.mode:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+body[data-mode="explain"] .lab-only{display:none}
+body[data-mode="lab"] .explain-only{display:none}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:12px 0}
+.box h2{margin:.1em 0 .3em;font-size:1.1rem}
+.eq{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;background:var(--soft);border-radius:8px;padding:6px 9px;margin:.35em 0;overflow-wrap:anywhere}
+.lab-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0}
+.card h2{font-size:1.05rem;margin:0 0 6px}
+.card.wide{grid-column:1/-1}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.fld{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;margin:8px 0;font-size:.92rem}
+.fld label{grid-column:1/-1}
+.fld input[type=range]{width:100%;grid-column:1/-1}
+.fld output{font-variant-numeric:tabular-nums;color:var(--mut)}
+select,input[type=text],input[type=number]{font:inherit;font-size:.92rem;padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);max-width:100%;min-height:38px}
+input[type=number]{width:100px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.msg{font-size:.9rem;margin:6px 0;min-height:1.2em}
+.msg.warn{color:var(--warn)}.msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}
+.chartlab{font-size:.85rem;color:var(--mut);margin:4px 0}
+canvas{display:block;width:100%;height:260px;max-width:100%}
+canvas.plate{height:300px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.84rem;color:var(--mut);margin:4px 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.readouts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.readouts div{background:var(--soft);border-radius:10px;padding:7px 9px;min-width:0}
+.readouts b{display:block;font-size:.78rem;color:var(--mut);font-weight:500}
+.readouts span{font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;margin-top:8px}
+.tbl{width:100%;border-collapse:collapse;font-size:.86rem}
+.tbl th,.tbl td{padding:6px 8px;border-bottom:1px solid var(--grid);text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.tbl th{background:var(--soft);font-weight:600}
+.tbl td.num{font-variant-numeric:tabular-nums}
+.sst{list-style:none;padding:0;margin:6px 0}
+.sst li{padding:6px 8px 6px 30px;border-radius:8px;margin:4px 0;position:relative;background:var(--soft);font-size:.9rem;overflow-wrap:anywhere}
+.sst li::before{position:absolute;left:9px;top:5px;font-weight:700}
+.sst li.pass::before{content:"Pass";color:var(--ok);font-size:.72rem;top:8px;left:6px}
+.sst li.fail::before{content:"Fail";color:var(--bad);font-size:.72rem;top:8px;left:6px}
+.sst li.na::before{content:"n/a";color:var(--mut);font-size:.72rem;top:8px;left:6px}
+.sst li.pass{padding-left:44px}.sst li.fail{padding-left:44px}.sst li.na{padding-left:44px}
+.verdict{font-size:1.02rem;font-weight:700;margin:8px 0;overflow-wrap:anywhere}
+.clist{list-style:none;padding:0;margin:6px 0}
+.clist li{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--grid);font-size:.9rem;min-width:0}
+.clist li span{overflow-wrap:anywhere}
+.rev,.exam-two,.vtable{margin-top:8px}
+.rev ul,.exam-two ul{padding-left:1.2em}
+.exam-two{display:grid;grid-template-columns:1fr;gap:10px}
+.exam-two .card b{display:block;margin-bottom:4px}
+#quiz .q{margin:10px 0}
+#quiz .opt{display:block;width:100%;text-align:left;margin:4px 0;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:inherit;font-size:.92rem;cursor:pointer;min-height:40px}
+#quiz .opt.right{border-color:var(--ok);background:rgba(19,107,80,.15)}
+#quiz .opt.wrong{border-color:var(--bad);background:rgba(163,38,28,.12)}
+#score{font-weight:700;margin-top:6px}
+.vl-foot{border-top:1px solid var(--line);margin-top:28px;background:var(--card)}
+.vl-foot-in{max-width:1080px;margin:0 auto;padding:16px 14px;display:grid;gap:6px;justify-items:start}
+.vl-foot-name{margin:0;font-weight:700}
+.vl-foot-links{list-style:none;padding:0;margin:0;display:grid;gap:4px;font-size:.9rem}
+.vl-foot-by{margin:0;font-size:.84rem;color:var(--mut)}
+@media (min-width:519px){.readouts{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:700px){.exam-two{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:900px){.lab-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:380px){main{padding:10px 10px 32px}.fgrid{grid-template-columns:1fr}.readouts{grid-template-columns:1fr 1fr}.vl-sw{font-size:.8rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body data-mode="explain">
+<div class="vl-top">
+  <div class="vl-top-in">
+    <a class="vl-id" href="index.html" aria-label="RxLife4, go to home"><img src="assets/img/logo-hd.webp" alt="RxLife4" width="141" height="40"><span>RxLife4</span></a>
+    <a class="vl-back" href="virtual-lab.html">&larr; Back to Virtual Lab</a>
+  </div>
+</div>
+<nav class="vl-switch" aria-label="Virtual Lab sections">
+  <a class="vl-sw" href="virtual-lab-sfe.html">Supercritical Fluid Extraction</a>
+  <a class="vl-sw" href="virtual-lab-soxhlet.html">Soxhlet and Large Scale Extractors</a>
+  <a class="vl-sw" href="virtual-lab-hplc.html">HPLC</a>
+  <a class="vl-sw" href="virtual-lab-hptlc.html">HPTLC</a>
+  <a class="vl-sw" href="virtual-lab-tlc.html">TLC</a>
+  <a class="vl-sw" href="virtual-lab-column.html" aria-current="page">Column chromatography</a>
+  <a class="vl-sw" href="virtual-lab-gc.html">GC</a>
+</nav>
+<main>
+<header>
+  <p class="eyebrow">B.Pharm · BP504T Unit V · Chromatography</p>
+  <h1>Column Chromatography</h1>
+  <p class="lead">Pack a silica column, load a mixture, run a solvent gradient, collect fractions, check each fraction by TLC, and pool only the pure ones. The elution profile and the recovery update as you change the settings.</p>
+  <div class="modes" role="group" aria-label="Choose a mode">
+    <button class="mode" id="mx-explain" aria-pressed="true">Explain the steps</button>
+    <button class="mode" id="mx-lab" aria-pressed="false">Run it yourself</button>
+  </div>
+</header>
+
+<section class="box" aria-label="Aim and principle">
+  <h2>Aim</h2>
+  <p>To separate a mixture of drugs on a silica column by gradient elution, collect fractions, confirm them by TLC, and pool the fractions that hold the target drug in pure form.</p>
+  <h2>Principle</h2>
+  <p>The column is a tube packed with a polar adsorbent, silica. The sample sits at the top. The eluent is a mix of a weak solvent and a stronger polar solvent. As the polar share rises, everything moves faster. A polar compound sticks to silica longer and comes off later. A less polar compound comes off first. Fractions are collected in equal volumes, and only the pure ones are pooled.</p>
+</section>
+
+<section id="explain" class="explain-only" aria-label="Steps of a column run">
+  <h2>The steps, in order</h2>
+  <ol class="note">
+    <li>Make a slurry of silica in the weakest eluent, pour it into the column, and tap the column so it packs evenly. Never let the top run dry.</li>
+    <li>Load the sample. Dissolve it in a little eluent (wet load) or adsorb it on a little silica and add it to the top (dry load).</li>
+    <li>Elute with the weakest solvent first, then raise the polar share slowly. This is the gradient.</li>
+    <li>Collect equal fractions in order, in tubes or vials.</li>
+    <li>Spot every few fractions on a TLC plate beside the standards. A fraction with one spot is a candidate for pure.</li>
+    <li>Pool only the pure fractions and evaporate. Purity is the target in the pool divided by all material in the pool. Recovery is the target in the pool divided by the target loaded.</li>
+  </ol>
+</section>
+
+<section id="lab" class="lab-only" aria-label="Run the column">
+  <h2>Run it yourself</h2>
+  <p class="note">Change any setting. The graphs, the fraction check and the pass or fail list update at once. Press Start to watch the run.</p>
+  <div class="lab-grid">
+
+    <section class="card" aria-label="Pack and load">
+      <h2>1. Pack and load</h2>
+      <div class="fld"><label for="pack">Packing</label>
+        <select id="pack">
+          <option value="tap">Wet slurry, tapped well</option>
+          <option value="notap">Wet slurry, not tapped</option>
+          <option value="dry">Dry packed, then wetted</option>
+        </select>
+      </div>
+      <div class="fld"><label for="load">Sample loading</label>
+        <select id="load">
+          <option value="dry">Dry load (adsorbed on a little silica)</option>
+          <option value="wet">Wet load (dissolved in a little eluent)</option>
+          <option value="wide">Wet load in too much solvent</option>
+        </select>
+      </div>
+      <div class="fld"><label for="silica">Silica in the column (g)</label>
+        <input type="range" id="silica" min="10" max="40" step="1" value="25"><output id="oSil">25 g</output>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Sample mixture">
+      <h2>2. Sample mixture (mg)</h2>
+      <p class="note">Set a drug to 0 to leave it out. The base drugs are the same as in the TLC lab.</p>
+      <div class="fgrid">
+        <div class="fld"><label for="mCaf">Caffeine</label><input type="number" id="mCaf" min="0" max="500" step="1" value="100"></div>
+        <div class="fld"><label for="mTheo">Theobromine</label><input type="number" id="mTheo" min="0" max="500" step="1" value="0"></div>
+        <div class="fld"><label for="mPara">Paracetamol</label><input type="number" id="mPara" min="0" max="500" step="1" value="100"></div>
+        <div class="fld"><label for="mIbu">Ibuprofen</label><input type="number" id="mIbu" min="0" max="500" step="1" value="100"></div>
+      </div>
+      <div class="fld"><label for="target">Target to isolate</label>
+        <select id="target"></select>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Eluent and gradient">
+      <h2>3. Eluent and gradient</h2>
+      <div class="fld"><label for="sys">Eluent pair</label>
+        <select id="sys">
+          <option value="a">Hexane : ethyl acetate (weak to moderate)</option>
+          <option value="b">Chloroform : methanol (strong)</option>
+          <option value="c">Dichloromethane : ethyl acetate (moderate)</option>
+        </select>
+      </div>
+      <div class="fld"><label for="adsorb">Adsorbent</label>
+        <select id="adsorb">
+          <option value="silica">Silica gel</option>
+          <option value="alumina">Alumina (more active)</option>
+        </select>
+      </div>
+      <div class="fld"><label for="grad">Elution mode</label>
+        <select id="grad">
+          <option value="grad">Linear gradient</option>
+          <option value="step">Two steps</option>
+          <option value="iso">Isocratic (one fixed eluent)</option>
+        </select>
+      </div>
+      <div class="fld"><label for="phi0">Starting polar share</label>
+        <input type="range" id="phi0" min="0" max="50" step="1" value="5"><output id="oPhi0">5 %</output>
+      </div>
+      <div class="fld"><label for="phi1">Final polar share (gradient and steps)</label>
+        <input type="range" id="phi1" min="10" max="100" step="1" value="60"><output id="oPhi1">60 %</output>
+      </div>
+      <div class="fld"><label for="vg">Gradient ends at (mL)</label>
+        <input type="range" id="vg" min="60" max="300" step="5" value="180"><output id="oVg">180 mL</output>
+      </div>
+      <div class="fld"><label for="flow">Flow rate (mL per min)</label>
+        <input type="range" id="flow" min="1" max="10" step="0.5" value="4"><output id="oFlow">4 mL/min</output>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Collect and run">
+      <h2>4. Collect and run</h2>
+      <div class="fld"><label for="vtot">Total eluent to run (mL)</label>
+        <input type="range" id="vtot" min="150" max="500" step="10" value="300"><output id="oVt">300 mL</output>
+      </div>
+      <div class="fld"><label for="fs">Fraction size (mL)</label>
+        <input type="range" id="fs" min="5" max="40" step="1" value="10"><output id="oFs">10 mL</output>
+      </div>
+      <div class="row">
+        <label for="speed">Animation length</label>
+        <select id="speed"><option value="8">Quick (8 s)</option><option value="25">Slow (25 s)</option></select>
+      </div>
+      <div class="row">
+        <button class="btn primary" id="start" type="button">Start run</button>
+        <button class="btn" id="pause" type="button">Pause</button>
+        <button class="btn" id="reset" type="button">Show final profile</button>
+      </div>
+      <div class="readouts">
+        <div><b>Eluted so far</b><span id="rdVol">-</span></div>
+        <div><b>Polar solvent now</b><span id="rdPhi">-</span></div>
+        <div><b>Collecting fraction</b><span id="rdFrac">-</span></div>
+        <div><b>Run time</b><span id="rdTime">-</span></div>
+        <div><b>Plates (N)</b><span id="rdPlates">-</span></div>
+        <div><b>Closest Rs</b><span id="rdRs">-</span></div>
+        <div><b>Purity / recovery</b><span id="rdPool">-</span></div>
+        <div><b>Result</b><span id="rdVerdict">-</span></div>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Sample from the SFE lab">
+      <h2>5. Sample from the SFE lab</h2>
+      <p class="note">Loads the caffeine and theobromine of the last SFE run saved on this browser. Other extract material is not modelled.</p>
+      <div class="row"><button class="btn" id="scfload" type="button">Load SFE extract as sample</button></div>
+      <p id="scfinfo" class="msg" role="status"></p>
+    </section>
+
+    <section class="card" aria-label="Own compounds">
+      <h2>6. Own compounds (up to 5)</h2>
+      <p class="note">Give a name, a polarity index from 0 (nonpolar) to 10 (very polar), and a mass. Each own compound joins the mixture.</p>
+      <div class="fgrid">
+        <div class="fld"><label for="cName">Name</label><input type="text" id="cName" maxlength="24" placeholder="e.g. Compound X"></div>
+        <div class="fld"><label for="cP">Polarity index (0 to 10)</label><input type="number" id="cP" min="0" max="10" step="0.5" value="5"></div>
+        <div class="fld"><label for="cMg">Mass (mg)</label><input type="number" id="cMg" min="0" max="500" step="1" value="100"></div>
+      </div>
+      <div class="row">
+        <button class="btn primary" id="cAdd" type="button">Add to mixture</button>
+        <button class="btn" id="cClear" type="button">Clear own list</button>
+      </div>
+      <p id="cmsg" class="msg" role="status"></p>
+      <ul class="clist" id="clist"></ul>
+    </section>
+
+    <section class="card wide" aria-label="Fractions and pool">
+      <h2>7. Check fractions by TLC and pool</h2>
+      <p class="note">Each fraction is read as a TLC spot: one spot of the target means pure. Choose the fractions to pool, or press Suggest to use the pure fractions.</p>
+      <div class="fgrid">
+        <div class="fld"><label for="pFrom">Pool from fraction</label><input type="number" id="pFrom" min="1" step="1" value="1"></div>
+        <div class="fld"><label for="pTo">Pool to fraction</label><input type="number" id="pTo" min="1" step="1" value="1"></div>
+      </div>
+      <div class="row"><button class="btn" id="suggest" type="button">Suggest pure fractions</button></div>
+      <p id="pmsg" class="msg" role="status"></p>
+      <div class="tblwrap"><table class="tbl" id="ftab"></table></div>
+    </section>
+
+    <section class="card wide" aria-label="Graphs">
+      <h2>8. Live graphs</h2>
+      <p class="chartlab">Elution profile: concentration of each drug in the collected eluent (mg per mL). Shaded band = fractions in the pool.</p>
+      <canvas id="chart" aria-label="Elution profile graph"></canvas>
+      <div class="legend" id="legend"></div>
+      <p class="chartlab">Gradient: polar share against eluent volume.</p>
+      <canvas class="gc" id="gchart" aria-label="Gradient graph"></canvas>
+      <p class="chartlab">Column: the band of each drug moves down as the eluent runs, and leaves the bottom when it elutes.</p>
+      <canvas class="col" id="col" aria-label="Column drawing"></canvas>
+    </section>
+
+    <section class="card wide" aria-label="Observations and pass or fail">
+      <h2>9. Observation table</h2>
+      <div class="tblwrap"><table class="tbl" id="otab"></table></div>
+      <h2>10. Pass or fail</h2>
+      <ul class="sst" id="sst"></ul>
+      <p class="verdict" id="verdict" role="status"></p>
+    </section>
+
+    <section class="card wide" aria-label="Result card">
+      <div id="result"></div>
+    </section>
+  </div>
+</section>
+
+<section class="box" aria-label="Model used">
+  <h2>Model used</h2>
+  <p>This is a teaching simulation. It uses a simple polarity model and the standard plate theory. The constants are chosen to show the trends. They are not measured data for these drugs or this column.</p>
+  <p class="eq">a = 0.22 × P + 0.10 (P is the polarity index; alumina adds 0.25)</p>
+  <p class="eq">k′ = 10^(a − s × φ), where φ is the polar share and s is the eluent strength (2.6, 3.2 or 2.2)</p>
+  <p class="eq">∫ from 0 to Ve of dV / (1 + k′(φ(V))) = V0, with V0 = 0.4 × π × r² × L = 14.1 mL</p>
+  <p>In an isocratic run this gives Ve = V0 × (1 + k′). In a gradient φ changes with the volume V, so the integral is solved in small steps.</p>
+  <p class="eq">u = F / (0.4 × π × r²), and H = A + B/u + C × u with A = 0.006 cm, B = 0.004 cm²/min, C = 0.0025 min</p>
+  <p class="eq">N = (L / H) × packing factor</p>
+  <p class="eq">σ = (Ve / √N) × loading factor × mode factor × overload factor</p>
+  <p class="eq">Rs = (Ve2 − Ve1) / (2 × (σ1 + σ2)); Rs of 1.5 or more means baseline separation</p>
+  <p class="eq">Mass in a fraction = m × [Φ((b − Ve)/σ) − Φ((a − Ve)/σ)], where Φ is the normal distribution and a, b are the fraction limits</p>
+  <p class="eq">Purity = target in pool / all material in pool; Recovery = target in pool / target loaded</p>
+  <p class="note">Factors used: packing 1, 0.85 or 0.7; loading 1, 1.2 or 1.6; mode 0.85 (gradient), 0.9 (steps), 1 (isocratic); overload when the silica is less than 20 times the sample by mass. Pass limits are lab choices: Rs 1.5 or more, purity 95 % or more, recovery 70 % or more.</p>
+</section>
+
+<section aria-label="Advantages, limitations and viva">
+  <div class="exam-two">
+    <div class="card"><b>Advantages</b><ul><li>Cheap, and it scales from milligrams to kilograms.</li><li>Needs no high pressure pump.</li><li>Works on crude mixtures, such as a plant extract.</li></ul></div>
+    <div class="card"><b>Limitations</b><ul><li>Slow and hand-operated, with many solvent fractions.</li><li>Fractions must be checked by TLC or UV before pooling.</li><li>Silica can hold acidic or basic drugs too strongly, or break them down.</li><li>This simulation has no real detector, no particle size spread and no solubility limits.</li></ul></div>
+    <div class="card"><b>Viva questions</b><ul><li>Why does the least polar compound come off first on silica?</li><li>What does a gradient do that an isocratic run cannot?</li><li>Why is the sample kept small compared with the silica?</li><li>Why is a TLC check needed before pooling?</li></ul></div>
+  </div>
+</section>
+
+<section aria-label="Self-test">
+  <h2>Self-test</h2>
+  <div id="quiz"></div>
+  <p id="score" role="status"></p>
+</section>
+</main>
+<footer class="vl-foot">
+  <div class="vl-foot-in">
+    <a class="vl-id" href="index.html" aria-label="RxLife4 home"><img src="assets/img/logo-hd.webp" alt="RxLife4" width="141" height="40"></a>
+    <p class="vl-foot-name">RxLife4</p>
+    <ul class="vl-foot-links" aria-label="Footer links">
+      <li><a href="https://rxlife4withshaaz-glitch.github.io/rxlife4/">Website: rxlife4withshaaz-glitch.github.io/rxlife4</a></li>
+      <li><a href="https://www.instagram.com/rxlife4/" target="_blank" rel="noopener">Instagram @rxlife4</a></li>
+    </ul>
+    <p class="vl-foot-by">Prepared by RxLife4. For exam study only.</p>
+  </div>
+</footer>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+function clamp(v,a,b){return Math.min(b,Math.max(a,v))}
+function num(v,d){var n=parseFloat(v);return isFinite(n)?n:d}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function f2(v){return (Math.round(v*100)/100).toFixed(2)}
+function f1(v){return (Math.round(v*10)/10).toFixed(1)}
+function pct(v){return (Math.round(v*1000)/10).toFixed(1)+' %'}
+function setMsg(id,t,k){var e=$(id);e.textContent=t;e.className='msg '+(k||'')}
+function erf(x){var s=x<0?-1:1;x=Math.abs(x);var t=1/(1+0.3275911*x);var y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);return s*y}
+function Phi(z){return 0.5*(1+erf(z/Math.SQRT2))}
+
+var SYS={a:{s:2.6},b:{s:3.2},c:{s:2.2}};
+var PACK={tap:1,notap:0.85,dry:0.7};
+var LOADF={dry:1,wet:1.2,wide:1.6};
+var GRADF={grad:0.85,step:0.9,iso:1};
+var GEO={r:0.75,L:20,por:0.4};
+var V0=GEO.por*Math.PI*GEO.r*GEO.r*GEO.L;
+var VD={A:0.006,B:0.004,C:0.0025};
+var BASE=[
+  {id:'caf',name:'Caffeine',P:4.0,inp:'mCaf',def:100},
+  {id:'theo',name:'Theobromine',P:5.5,inp:'mTheo',def:0},
+  {id:'para',name:'Paracetamol',P:6.0,inp:'mPara',def:100},
+  {id:'ibu',name:'Ibuprofen',P:3.0,inp:'mIbu',def:100}
+];
+var COL=['#0B7C6B','#B5562B','#5B4FC4','#A3261C','#8A6D00','#1F5AA6','#7A3E9D','#2E7D32'];
+var customs=[];
+var S={p:1,on:false,last:null,dur:8};
+var lastR=null,dirty=true;
+
+function colorOf(id){var ids=BASE.concat(customs).map(function(c){return c.id});return COL[ids.indexOf(id)%COL.length]}
+function allDrugs(){return BASE.concat(customs)}
+function comps(){
+  var out=[];
+  BASE.forEach(function(b){out.push({id:b.id,name:b.name,P:b.P,mg:Math.max(0,num($(b.inp).value,b.def))})});
+  customs.forEach(function(c){out.push({id:c.id,name:c.name,P:c.P,mg:c.mg})});
+  return out.filter(function(c){return c.mg>0});
+}
+function phiAt(cfg,V){
+  if(cfg.mode==='iso')return cfg.phi0;
+  if(cfg.mode==='step')return V<cfg.vg?cfg.phi0:cfg.phi1;
+  return cfg.phi0+(cfg.phi1-cfg.phi0)*clamp(V/cfg.vg,0,1);
+}
+function kAt(P,cfg,phi){
+  var a=0.22*P+0.10+(cfg.adsorb==='alumina'?0.25:0);
+  return Math.pow(10,a-cfg.s*phi);
+}
+function solveVe(P,cfg){
+  var acc=0,V=0,dv=0.05;
+  while(acc<V0){
+    acc+=dv/(1+kAt(P,cfg,phiAt(cfg,V)));
+    V+=dv;
+    if(V>3000)return Infinity;
+  }
+  return V;
+}
+function geom(cfg){
+  var u=cfg.flow/(GEO.por*Math.PI*GEO.r*GEO.r);
+  var H=VD.A+VD.B/u+VD.C*u;
+  return {u:u,H:H,N:GEO.L/H*cfg.packF};
+}
+function compute(){
+  var cfg={
+    mode:$('grad').value,
+    phi0:clamp(num($('phi0').value,5),0,100)/100,
+    phi1:clamp(num($('phi1').value,60),0,100)/100,
+    vg:num($('vg').value,180),
+    adsorb:$('adsorb').value,
+    s:SYS[$('sys').value].s,
+    flow:num($('flow').value,4),
+    packF:PACK[$('pack').value],
+    loadF:LOADF[$('load').value],
+    gradF:GRADF[$('grad').value]
+  };
+  var G=geom(cfg);
+  var vt=num($('vtot').value,300),fs=num($('fs').value,10),silica=num($('silica').value,25);
+  var cs=comps();
+  var total=cs.reduce(function(a,c){return a+c.mg},0);
+  var x=total>0?silica*1000/total:Infinity;
+  var overF=x>=20?1:1+(20-x)/10;
+  cs.forEach(function(c){
+    c.ve=solveVe(c.P,cfg);
+    var fin=isFinite(c.ve);
+    c.inCol=fin&&c.ve<=vt;
+    c.kp=fin?kAt(c.P,cfg,phiAt(cfg,c.ve)):null;
+    c.sig=fin?Math.max(0.3,c.ve/Math.sqrt(G.N)*cfg.loadF*cfg.gradF*overF):0;
+  });
+  var minRs=null,pair=null;
+  for(var i=0;i<cs.length;i++)for(var j=i+1;j<cs.length;j++){
+    var a=cs[i],b=cs[j];
+    if(!isFinite(a.ve)||!isFinite(b.ve))continue;
+    var rs=Math.abs(a.ve-b.ve)/(2*(a.sig+b.sig));
+    if(minRs===null||rs<minRs){minRs=rs;pair=[a,b]}
+  }
+  var n=Math.ceil(vt/fs),fr=[];
+  for(var k=0;k<n;k++){
+    var A=k*fs,B=Math.min(vt,(k+1)*fs),m={},tot=0;
+    cs.forEach(function(c){
+      if(!c.inCol){m[c.id]=0;return}
+      var v=c.mg*(Phi((B-c.ve)/c.sig)-Phi((A-c.ve)/c.sig));
+      m[c.id]=v;tot+=v;
+    });
+    fr.push({j:k+1,a:A,b:B,m:m,tot:tot});
+  }
+  var want=$('target').value;
+  var tgt=cs.filter(function(c){return c.id===want})[0]||cs[0]||null;
+  var tgtMissing=cs.length>0&&!cs.some(function(c){return c.id===want});
+  fr.forEach(function(f){
+    f.tgt=tgt?(f.m[tgt.id]||0):0;
+    f.share=f.tot>0?f.tgt/f.tot:0;
+  });
+  return {cfg:cfg,G:G,vt:vt,fs:fs,silica:silica,x:x,overF:overF,cs:cs,n:n,fr:fr,tgt:tgt,tgtMissing:tgtMissing,minRs:minRs,pair:pair};
+}
+function poolStats(R){
+  var from=Math.floor(num($('pFrom').value,0)),to=Math.floor(num($('pTo').value,0));
+  if(!R.tgt||!(from>=1)||to<from||to>R.n)return null;
+  var pt=0,pa=0;
+  for(var j=from-1;j<to;j++){pt+=R.fr[j].tgt;pa+=R.fr[j].tot}
+  var loaded=R.tgt.mg;
+  return {from:from,to:to,pt:pt,pa:pa,purity:pa>0?pt/pa:0,recovery:loaded>0?pt/loaded:0};
+}
+function checks(R,P){
+  var out=[];
+  if(!R.cs.length){
+    out.push({app:true,ok:false,t:'No sample loaded. Enter a mass for at least one drug.'});
+    return out;
+  }
+  if(R.tgtMissing)out.push({app:true,ok:false,t:'The chosen target has no mass in the sample. Choose a drug that is loaded.'});
+  out.push({app:true,ok:R.cfg.packF>=0.85,t:R.cfg.packF>=0.85?'Column packed evenly, so the bands stay tight.':'Packing is uneven (air gaps or channels). Bands spread and the column loses plates. Repack as a tapped wet slurry.'});
+  out.push({app:true,ok:R.x>=20,t:R.x>=20?'Sample load is light enough: 1 part sample to '+f1(R.x)+' parts silica.':'Column overloaded: 1 part sample to '+f1(R.x)+' parts silica (limit 1 to 20 here). Bands smear. Use more silica or less sample.'});
+  var notIn=R.cs.filter(function(c){return !c.inCol}).map(function(c){return c.name});
+  out.push({app:true,ok:notIn.length===0,t:notIn.length?('Still on the column after '+R.vt+' mL: '+notIn.join(', ')+'. Run more eluent or use a steeper gradient.'):'Every loaded drug comes off within the eluent run.'});
+  var rs=R.minRs,pn=R.pair?R.pair[0].name+' and '+R.pair[1].name:'';
+  out.push({app:rs!==null,ok:rs!==null&&rs>=1.5,t:rs===null?'Only one drug is loaded, so there is no pair to resolve.':(rs>=1.5?'Closest pair ('+pn+') has Rs '+f2(rs)+', at least 1.5.':'Closest pair ('+pn+') has Rs '+f2(rs)+', below 1.5. Their bands overlap.')});
+  out.push({app:!!P,ok:!!P&&P.purity>=0.95,t:P?('Purity of the pooled fractions is '+pct(P.purity)+' (needs 95 % or more).'):'Choose the fractions to pool, or press Suggest.'});
+  out.push({app:!!P,ok:!!P&&P.recovery>=0.70,t:P?('Recovery of the target in the pool is '+pct(P.recovery)+' (needs 70 % or more).'):'Recovery is judged once fractions are pooled.'});
+  return out;
+}
+function verdictOf(R,C,P){
+  if(!R.cs.length)return {t:'Load at least one drug to start.',ok:null};
+  if(!P)return {t:'Pool the fractions to judge the run.',ok:null};
+  var fails=C.filter(function(c){return c.app&&!c.ok});
+  if(!fails.length)return {t:'Target isolated: purity '+pct(P.purity)+', recovery '+pct(P.recovery)+'.',ok:true};
+  return {t:'Not passed: '+fails.length+' check'+(fails.length>1?'s':'')+' failed. See the list above.',ok:false};
+}
+function renderTargets(){
+  var sel=$('target'),cur=sel.value,all=allDrugs(),h='';
+  all.forEach(function(c){h+='<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>'});
+  sel.innerHTML=h;
+  sel.value=all.some(function(c){return c.id===cur})?cur:'caf';
+}
+function renderTables(R,C,V,P){
+  var h='<thead><tr><th>Drug</th><th>Loaded (mg)</th><th>Elutes at (mL)</th><th>k′ at elution</th><th>Band σ (mL)</th><th>Status</th></tr></thead><tbody>';
+  if(!R.cs.length)h+='<tr><td colspan="6">No sample loaded.</td></tr>';
+  R.cs.forEach(function(c){
+    var fin=isFinite(c.ve);
+    h+='<tr><td>'+esc(c.name)+'</td><td class="num">'+f1(c.mg)+'</td><td class="num">'+(fin?f1(c.ve):'over 3000')+'</td><td class="num">'+(c.kp!==null?f2(c.kp):'-')+'</td><td class="num">'+(fin?f2(c.sig):'-')+'</td><td>'+(c.inCol?'Collected':'Still on column')+'</td></tr>';
+  });
+  $('otab').innerHTML=h+'</tbody>';
+  var fh='<thead><tr><th>Fraction</th><th>Volume (mL)</th><th>Target (mg)</th><th>Others (mg)</th><th>Target share</th><th>TLC spot check</th><th>Pool</th></tr></thead><tbody>';
+  R.fr.forEach(function(f){
+    var others=Math.max(0,f.tot-f.tgt),inPool=!!(P&&f.j>=P.from&&f.j<=P.to);
+    var spot=f.tot<0.05?'Empty':(f.share>=0.95?'Target only':(f.share<0.05?'Other drugs only':'Mixed: target and others'));
+    fh+='<tr><td>'+f.j+'</td><td class="num">'+f1(f.a)+' to '+f1(f.b)+'</td><td class="num">'+f2(f.tgt)+'</td><td class="num">'+f2(others)+'</td><td class="num">'+(f.tot<0.05?'-':pct(f.share))+'</td><td>'+spot+'</td><td>'+(inPool?'Yes':'')+'</td></tr>';
+  });
+  $('ftab').innerHTML=fh+'</tbody>';
+  var ul='';
+  C.forEach(function(c){ul+='<li class="'+(!c.app?'na':(c.ok?'pass':'fail'))+'">'+esc(c.t)+'</li>'});
+  $('sst').innerHTML=ul;
+  $('verdict').textContent=V.t;
+  $('verdict').style.color=V.ok===false?'var(--bad)':(V.ok?'var(--ok)':'var(--warn)');
+  var lg='';
+  R.cs.forEach(function(c){lg+='<span><i style="background:'+colorOf(c.id)+'"></i>'+esc(c.name)+'</span>'});
+  $('legend').innerHTML=lg;
+  var sample=R.cs.map(function(c){return c.name+' '+f1(c.mg)+' mg'}).join(', ');
+  var rc='<p class="eyebrow">Result card</p>';
+  rc+='<p><b>Column:</b> '+esc($('silica').value)+' g '+esc($('adsorb').options[$('adsorb').selectedIndex].text)+', '+esc($('pack').options[$('pack').selectedIndex].text)+'.</p>';
+  rc+='<p><b>Eluent:</b> '+esc($('sys').options[$('sys').selectedIndex].text)+', '+esc($('grad').options[$('grad').selectedIndex].text)+'.</p>';
+  rc+='<p><b>Sample:</b> '+esc(sample||'none')+'. <b>Target:</b> '+esc(R.tgt?R.tgt.name:'-')+'.</p>';
+  if(P)rc+='<p><b>Pooled fractions '+P.from+' to '+P.to+':</b> purity '+pct(P.purity)+', recovery '+pct(P.recovery)+'.</p>';
+  rc+='<p class="verdict" style="color:'+(V.ok===false?'var(--bad)':(V.ok?'var(--ok)':'var(--warn)'))+'">'+esc(V.t)+'</p>';
+  rc+='<p class="note">Teaching simulation. The values come from the model above, not from a real run.</p>';
+  $('result').innerHTML=rc;
+}
+function readouts(R,P,V){
+  var Vc=S.p*R.vt;
+  $('rdVol').textContent=f1(Vc)+' mL';
+  $('rdPhi').textContent=Math.round(phiAt(R.cfg,Vc)*100)+' %';
+  $('rdFrac').textContent=R.n?Math.min(R.n,Math.floor(Vc/R.fs)+1):'-';
+  $('rdTime').textContent=f1(R.vt/R.cfg.flow)+' min';
+  $('rdPlates').textContent=Math.round(R.G.N);
+  $('rdRs').textContent=R.minRs===null?'-':f2(R.minRs);
+  $('rdPool').textContent=P?(pct(P.purity)+' / '+pct(P.recovery)):'-';
+  $('rdVerdict').textContent=V.ok===null?'Pending':(V.ok?'Pass':'Fail');
+  $('rdVerdict').style.color=V.ok?'var(--ok)':(V.ok===false?'var(--bad)':'var(--mut)');
+}
+function setText(){
+  $('oSil').textContent=num($('silica').value,25)+' g';
+  $('oPhi0').textContent=num($('phi0').value,5)+' %';
+  $('oPhi1').textContent=num($('phi1').value,60)+' %';
+  $('oVg').textContent=num($('vg').value,180)+' mL';
+  $('oFlow').textContent=num($('flow').value,4)+' mL/min';
+  $('oVt').textContent=num($('vtot').value,300)+' mL';
+  $('oFs').textContent=num($('fs').value,10)+' mL';
+}
+var lastPool=null;
+function renderAll(){
+  setText();
+  renderTargets();
+  var R=compute();
+  var P=poolStats(R);
+  var C=checks(R,P);
+  var V=verdictOf(R,C,P);
+  R.ok=V.ok;R.P=P;
+  lastR=R;
+  $('pTo').max=R.n;
+  renderTables(R,C,V,P);
+  readouts(R,P,V);
+  if(!R.cs.length)setMsg('pmsg','Add a drug to the mixture first.','warn');
+  else if(!P)setMsg('pmsg','Choose the fractions to pool, or press Suggest.','warn');
+  else setMsg('pmsg','Pooling fractions '+P.from+' to '+P.to+'.','ok');
+  dirty=true;
+}
+function pureFractions(R){
+  var out=[];
+  R.fr.forEach(function(f){if(f.tot>=0.05&&f.tgt>=0.05&&f.share>=0.95)out.push(f.j)});
+  return out;
+}
+function suggest(){
+  if(!lastR||!lastR.tgt){setMsg('pmsg','Add a drug to the mixture first.','warn');return}
+  var pure=pureFractions(lastR);
+  if(!pure.length){setMsg('pmsg','No fraction is pure enough to suggest. Change the gradient or the eluent, then try again.','warn');return}
+  $('pFrom').value=Math.min.apply(null,pure);
+  $('pTo').value=Math.max.apply(null,pure);
+  renderAll();
+}
+
+/* ---------- drawing ---------- */
+function fit(c){
+  var d=window.devicePixelRatio||1,w=c.clientWidth||300,h=c.clientHeight||260;
+  if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}
+  var g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);
+  return {g:g,w:w,h:h};
+}
+function cssVar(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()||'#888'}
+var NP=300;
+function drawChart(R){
+  var c=$('chart'),F=fit(c),g=F.g,W=F.w,H=F.h;
+  g.clearRect(0,0,W,H);
+  var L=44,Rr=10,T=12,B=28,pw=W-L-Rr,ph=H-T-B,vt=R.vt,Vc=S.p*vt;
+  var X=function(v){return L+v/vt*pw};
+  var curves=R.cs.filter(function(cp){return cp.inCol}).map(function(cp){
+    var arr=[];
+    for(var i=0;i<=NP;i++){
+      var v=vt*i/NP;
+      arr.push(cp.mg/(cp.sig*Math.sqrt(2*Math.PI))*Math.exp(-Math.pow(v-cp.ve,2)/(2*cp.sig*cp.sig)));
+    }
+    return {cp:cp,arr:arr};
+  });
+  var tot=[],maxY=0;
+  for(var i=0;i<=NP;i++){
+    var s=0;
+    curves.forEach(function(cv){s+=cv.arr[i]});
+    tot.push(s);
+    if(s>maxY)maxY=s;
+  }
+  maxY=Math.max(maxY*1.15,0.05);
+  var Y=function(y){return T+ph-(y/maxY)*ph};
+  if(R.P){
+    var x0=X(clamp((R.P.from-1)*R.fs,0,vt)),x1=X(clamp(R.P.to*R.fs,0,vt));
+    g.fillStyle='rgba(37,224,196,0.18)';g.fillRect(x0,T,x1-x0,ph);
+  }
+  g.strokeStyle=cssVar('--grid');g.lineWidth=1;g.beginPath();
+  for(var k=0;k<=4;k++){var yy=T+ph*k/4;g.moveTo(L,yy);g.lineTo(L+pw,yy)}
+  for(var q=0;q<=5;q++){var xx=L+pw*q/5;g.moveTo(xx,T);g.lineTo(xx,T+ph)}
+  g.stroke();
+  g.fillStyle=cssVar('--mut');g.font='11px sans-serif';
+  for(var m=0;m<=4;m++){g.fillText((maxY*(4-m)/4).toFixed(2),4,T+ph*m/4+4)}
+  for(var r=0;r<=5;r+=1){g.fillText(f1(vt*r/5),X(vt*r/5)-10,H-8)}
+  g.fillText('mL',L+pw-16,H-8);
+  curves.forEach(function(cv){
+    g.strokeStyle=colorOf(cv.cp.id);g.lineWidth=2;g.beginPath();
+    for(var i=0;i<=NP;i++){
+      var v=vt*i/NP;if(v>Vc)break;
+      var x=X(v),y=Y(cv.arr[i]);i?g.lineTo(x,y):g.moveTo(x,y);
+    }
+    g.stroke();
+  });
+  g.strokeStyle=cssVar('--chart');g.lineWidth=2.2;g.beginPath();
+  for(var j=0;j<=NP;j++){var vv=vt*j/NP;if(vv>Vc)break;var xj=X(vv),yj=Y(tot[j]);j?g.lineTo(xj,yj):g.moveTo(xj,yj)}
+  g.stroke();g.lineWidth=1;
+  if(S.p<1){g.strokeStyle=cssVar('--mut');g.setLineDash([3,3]);g.beginPath();g.moveTo(X(Vc),T);g.lineTo(X(Vc),T+ph);g.stroke();g.setLineDash([])}
+  g.fillStyle=cssVar('--ink');g.fillText('mg per mL',L+4,T+12);
+}
+function drawGrad(R){
+  var c=$('gchart'),F=fit(c),g=F.g,W=F.w,H=F.h;
+  g.clearRect(0,0,W,H);
+  var L=40,Rr=10,T=10,B=24,pw=W-L-Rr,ph=H-T-B,vt=R.vt,Vc=S.p*vt;
+  var X=function(v){return L+v/vt*pw},Y=function(p){return T+ph-p*ph};
+  g.strokeStyle=cssVar('--grid');g.beginPath();
+  for(var k=0;k<=2;k++){var yy=T+ph*k/2;g.moveTo(L,yy);g.lineTo(L+pw,yy)}
+  g.stroke();
+  g.fillStyle=cssVar('--mut');g.font='11px sans-serif';
+  g.fillText('100 %',2,T+10);g.fillText('0 %',8,T+ph);
+  g.fillText('0',L,H-8);g.fillText(f1(vt)+' mL',L+pw-40,H-8);
+  g.strokeStyle=cssVar('--accent');g.lineWidth=2;g.beginPath();
+  for(var i=0;i<=200;i++){var v=vt*i/200,x=X(v),y=Y(phiAt(R.cfg,v));i?g.lineTo(x,y):g.moveTo(x,y)}
+  g.stroke();g.lineWidth=1;
+  if(S.p<1){g.strokeStyle=cssVar('--chart');g.setLineDash([3,3]);g.beginPath();g.moveTo(X(Vc),T);g.lineTo(X(Vc),T+ph);g.stroke();g.setLineDash([])}
+}
+function drawCol(R){
+  var c=$('col'),F=fit(c),g=F.g,W=F.w,H=F.h;
+  g.clearRect(0,0,W,H);
+  var tw=Math.min(64,W*0.2),cx=Math.max(tw/2+12,W*0.3),top=10,bot=H-16,Vc=S.p*R.vt;
+  g.fillStyle=cssVar('--soft');g.strokeStyle=cssVar('--line');g.lineWidth=2;
+  g.fillRect(cx-tw/2,top,tw,bot-top);g.strokeRect(cx-tw/2,top,tw,bot-top);
+  g.fillStyle=cssVar('--mut');g.font='11px sans-serif';g.textAlign='left';
+  g.fillText('Polar '+Math.round(phiAt(R.cfg,Vc)*100)+' %',cx+tw/2+8,top+12);
+  g.fillText('Eluent down',cx+tw/2+8,top+26);
+  g.fillText('Collected below',cx+tw/2+8,bot+10);
+  var eluted=0;
+  R.cs.forEach(function(cp){
+    if(!cp.inCol)return;
+    var col=colorOf(cp.id);
+    if(Vc<cp.ve){
+      var z=clamp(Vc/cp.ve,0,1),y=top+6+z*(bot-top-12);
+      g.globalAlpha=0.85;g.fillStyle=col;g.beginPath();g.ellipse(cx,y,tw/2-6,5,0,0,Math.PI*2);g.fill();g.globalAlpha=1;
+      g.fillStyle=col;g.fillText(cp.name,cx+tw/2+8,y+4);
+    } else {
+      g.fillStyle=col;g.beginPath();g.arc(cx-22+eluted*14,bot+4,4.5,0,Math.PI*2);g.fill();
+      eluted++;
+    }
+  });
+  g.textAlign='start';
+}
+function drawAll(){
+  if(!lastR)return;
+  drawChart(lastR);drawGrad(lastR);drawCol(lastR);
+}
+
+/* ---------- run ---------- */
+function frame(ts){
+  if(S.on){
+    if(S.last===null)S.last=ts;
+    var dt=(ts-S.last)/1000;S.last=ts;
+    S.p=Math.min(1,S.p+dt/S.dur);
+    if(S.p>=1){S.p=1;S.on=false;$('pause').textContent='Pause'}
+    dirty=true;
+    if(lastR){
+      var Vc=S.p*lastR.vt;
+      $('rdVol').textContent=f1(Vc)+' mL';
+      $('rdPhi').textContent=Math.round(phiAt(lastR.cfg,Vc)*100)+' %';
+      $('rdFrac').textContent=Math.min(lastR.n,Math.floor(Vc/lastR.fs)+1);
+    }
+  }
+  if(dirty){drawAll();dirty=false}
+  requestAnimationFrame(frame);
+}
+function startRun(){
+  S.dur=num($('speed').value,8);S.p=0;S.on=true;S.last=null;
+  $('pause').textContent='Pause';dirty=true;
+}
+function resetRun(){S.on=false;S.p=1;$('pause').textContent='Pause';renderAll()}
+
+/* ---------- SFE carry-over ---------- */
+function loadSFE(){
+  var d=null;
+  try{d=JSON.parse(localStorage.getItem('rxlife4.scfExtract')||'null')}catch(e){d=null}
+  if(!d||d.v!==1||!(num(d.extractMg,0)>0)){
+    setMsg('scfinfo','No SFE result is saved on this browser yet. Run the SFE lab first, or type the masses above.','warn');return;
+  }
+  var mg=num(d.extractMg,0),caf=num(d.caffeineMg,-1),theo=0;
+  (d.components||[]).forEach(function(c){if(c&&/theobromine/i.test(c.name))theo=num(c.mg,0)});
+  if(caf<0||caf>mg||theo<0||caf+theo>mg){setMsg('scfinfo','The saved SFE result did not pass the check. Type the masses above.','bad');return}
+  $('mCaf').value=+caf.toFixed(2);$('mTheo').value=+theo.toFixed(2);$('mPara').value=0;$('mIbu').value=0;
+  $('target').value='caf';
+  setMsg('scfinfo','Loaded from the SFE lab'+(d.plant?': '+d.plant:'')+'. Caffeine '+caf.toFixed(2)+' mg, theobromine '+theo.toFixed(2)+' mg. Paracetamol and ibuprofen set to 0.','ok');
+  renderAll();
+}
+
+/* ---------- custom compounds ---------- */
+function addCustom(){
+  var name=$('cName').value.replace(/^\s+|\s+$/g,'');
+  var P=num($('cP').value,-1),mg=num($('cMg').value,-1);
+  if(!name){setMsg('cmsg','Give the compound a name.','warn');return}
+  if(P<0||P>10){setMsg('cmsg','Polarity index must be between 0 and 10.','warn');return}
+  if(!(mg>0)||mg>500){setMsg('cmsg','Mass must be more than 0 and at most 500 mg.','warn');return}
+  if(customs.length>=5){setMsg('cmsg','Only 5 own compounds at a time. Remove one first.','warn');return}
+  customs.push({id:'c'+(Date.now()%100000)+customs.length,name:name,P:P,mg:mg,custom:true});
+  $('cName').value='';
+  setMsg('cmsg','Added. It is now in the mixture and on the graphs.','ok');
+  renderList();renderAll();
+}
+function renderList(){
+  var h='';
+  customs.forEach(function(c,i){h+='<li><span>'+esc(c.name)+' (P '+c.P.toFixed(1)+', '+f1(c.mg)+' mg)</span><button class="btn" type="button" data-i="'+i+'">Remove</button></li>'});
+  $('clist').innerHTML=h||'<li class="note">No own compounds yet.</li>';
+}
+
+/* ---------- self-test ---------- */
+var Q=[
+  {q:'On silica, which compound comes off the column first?',o:['The most polar compound','The least polar compound','Both come off together'],a:1},
+  {q:'Why is the sample kept small compared with the silica?',o:['To keep the bands narrow so the fractions separate','To make the column cheaper only','To speed up the TLC check'],a:0},
+  {q:'What does a resolution Rs of 1.5 or more mean?',o:['The two bands are separated to baseline','The column has 1.5 times more plates','The front has moved 1.5 cm'],a:0},
+  {q:'Why are fractions checked by TLC before pooling?',o:['To confirm that only the pure target goes into the pool','To colour the fractions','To measure the column length'],a:0}
+];
+function buildQuiz(){
+  var h='';
+  Q.forEach(function(q,i){
+    h+='<div class="q"><p><b>'+(i+1)+'. '+esc(q.q)+'</b></p>';
+    q.o.forEach(function(o,j){h+='<button class="opt" type="button" data-q="'+i+'" data-j="'+j+'">'+esc(o)+'</button>'});
+    h+='</div>';
+  });
+  $('quiz').innerHTML=h;
+  var got={};
+  $('quiz').addEventListener('click',function(e){
+    var b=e.target.closest('.opt');if(!b)return;
+    var qi=+b.getAttribute('data-q'),j=+b.getAttribute('data-j');
+    if(got[qi]!==undefined)return;
+    got[qi]=j===Q[qi].a;
+    $('quiz').querySelectorAll('.opt[data-q="'+qi+'"]').forEach(function(x){if(+x.getAttribute('data-j')===Q[qi].a)x.classList.add('right')});
+    if(!got[qi])b.classList.add('wrong');
+    var n=Object.keys(got).length,s=Object.keys(got).filter(function(k){return got[k]}).length;
+    $('score').textContent='Score: '+s+' of '+Q.length+(n===Q.length?' answered.':'');
+  });
+}
+
+/* ---------- modes and wiring ---------- */
+function setMode(m){
+  document.body.setAttribute('data-mode',m);
+  $('mx-explain').setAttribute('aria-pressed',m==='explain'?'true':'false');
+  $('mx-lab').setAttribute('aria-pressed',m==='lab'?'true':'false');
+  dirty=true;
+}
+function wire(){
+  $('mx-explain').onclick=function(){setMode('explain')};
+  $('mx-lab').onclick=function(){setMode('lab')};
+  ['pack','load','silica','mCaf','mTheo','mPara','mIbu','target','sys','adsorb','grad','phi0','phi1','vg','flow','vtot','fs','pFrom','pTo'].forEach(function(id){
+    $(id).addEventListener('input',renderAll);$(id).addEventListener('change',renderAll);
+  });
+  $('start').onclick=startRun;
+  $('pause').onclick=function(){if(S.p>=1&&!S.on)return;S.on=!S.on;if(S.on)S.last=null;$('pause').textContent=S.on?'Pause':'Resume'};
+  $('reset').onclick=resetRun;
+  $('scfload').onclick=loadSFE;
+  $('suggest').onclick=suggest;
+  $('cAdd').onclick=addCustom;
+  $('cClear').onclick=function(){customs=[];renderList();setMsg('cmsg','List cleared.','');renderAll()};
+  $('clist').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;customs.splice(+b.getAttribute('data-i'),1);renderList();renderAll()});
+  window.addEventListener('resize',function(){dirty=true});
+}
+function init(){
+  renderList();
+  wire();
+  buildQuiz();
+  renderAll();
+  var R=lastR,pure=R?pureFractions(R):[];
+  if(pure.length){
+    $('pFrom').value=Math.min.apply(null,pure);
+    $('pTo').value=Math.max.apply(null,pure);
+    renderAll();
+    setMsg('pmsg','Starting pool filled from the fraction check. Change the numbers, or press Suggest after you change the settings.','ok');
+  }
+  setMode('explain');
+  requestAnimationFrame(frame);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+</body>
+</html>
