@@ -164,7 +164,7 @@ details p{max-width:64ch}
   h1{font-size:2.3rem}
   .cards,.pros{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 /* Brand bar, switch and footer, same as the other virtual lab pages */
 .vl-top{margin:0 -16px;background:#0B1F4B;border-bottom:3px solid #25E0C4;color:#F5EFE0}
 .vl-top-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:8px 16px;min-height:60px}
@@ -187,6 +187,40 @@ details p{max-width:64ch}
 .vl-foot-by{color:#D7CFBA}
 .vl-foot-src{font-size:.85rem;color:#D7CFBA}
 .vl-foot .vl-id{background:#0B1F4B;padding:8px 14px;border-radius:12px}.vl-foot .vl-id img{height:34px;width:auto}
+/* Instrument: 3D picture, switches, gauges, guided steps */
+.hide{display:none!important}
+.rig{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden;min-width:0}
+.stage{position:relative;height:420px;min-height:300px;background:radial-gradient(ellipse at 50% 35%,var(--panel),var(--bg));touch-action:pan-y;overflow:hidden}
+.stage canvas{display:block;width:100%;height:100%;cursor:pointer}
+.stagehint{position:absolute;left:10px;bottom:8px;font-size:.8rem;color:var(--muted);background:var(--panel);border-radius:6px;padding:2px 8px;pointer-events:none}
+.rlab{position:absolute;transform:translate(-50%,-50%);pointer-events:none;font-size:.74rem;font-weight:700;line-height:1.2;white-space:nowrap;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:1px 6px;opacity:.95}
+.rlab.on{border-color:var(--acc);color:var(--acc)}
+.stage.narrow .rlab.minor{display:none}
+.no3d .stage{display:none}
+#nogl{display:none;padding:12px 14px 0}
+.no3d #nogl{display:block}
+.partlist{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));list-style:none;padding:0;margin:8px 0 0}
+.partbtn{width:100%;min-height:44px;text-align:left;padding:6px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.mpanel{margin:10px 12px 0;border-left:4px solid var(--acc);background:var(--bg);border-radius:8px;padding:10px 12px;min-height:3.2em;font-size:.95rem}
+.mpanel b{font-family:var(--display)}
+.sw{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px 0}
+.tog{min-height:44px;min-width:44px;padding:0 14px;border:1.5px solid var(--acc);border-radius:8px;background:none;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.tog.on{background:var(--acc);color:var(--on)}
+.gauges{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));padding:10px 12px 12px}
+.gauge{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);min-width:0}
+.gauge b{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
+.gauge output{display:block;font-family:var(--display);font-size:1.2rem;font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.proc{list-style:none;display:grid;gap:0;padding:0;margin:10px 0 0}
+.proc li{display:grid;grid-template-columns:1.9rem minmax(0,1fr);gap:10px;align-items:start;padding:8px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+.proc li.done{color:var(--ink)}
+.proc li.now{color:var(--ink);font-weight:700}
+.proc .tk{width:1.9rem;height:1.9rem;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:.85rem;font-weight:700;font-variant-numeric:tabular-nums}
+.proc li.done .tk{background:var(--ok);border-color:var(--ok);color:var(--on)}
+.proc li.now .tk{border-color:var(--acc);color:var(--acc)}
+.proc .gt{display:block}
+.proc .gb{display:block;margin-top:6px}
+.howto ul{margin:.3rem 0 0;padding-left:1.2rem}
+.howto li{margin:.25rem 0}
 </style>
 </head>
 <body>
@@ -274,6 +308,49 @@ details p{max-width:64ch}
     <button class="btn" type="button" id="saveBtn" disabled>Save extract to this browser</button>
   </div>
   <p class="fb" id="saveMsg" role="status" aria-live="polite"></p>
+</section>
+
+<section aria-labelledby="h-rig">
+  <h2 id="h-rig">The instrument</h2>
+  <p class="sub">This is the microwave extraction rig. Tap a part to learn what it does. Use the switches the way a real lab would: the magnetron only runs when the door is shut and the power is on.</p>
+  <div class="hintbox howto">
+    <b>How to read this lab</b>
+    <ul>
+      <li>The picture shows the microwave, the vessel, and the filter and flask. Tap any part to read about it, or press its name in the list under the picture.</li>
+      <li>Switches and the door show their state. Green or dark means on or shut. Red means open or a warning.</li>
+      <li>The gauges show the temperature, the pressure, and whether the magnetron is heating right now.</li>
+      <li>Explore lets you change anything. Run it yourself walks you through the steps in order, and each step tells you what to try next.</li>
+      <li>The graphs further down show what the numbers do over time. This is a teaching simulation, not lab data.</li>
+    </ul>
+  </div>
+  <div class="row" role="group" aria-label="Mode">
+    <button class="btn primary" type="button" id="mExp" aria-pressed="true">Explore the instrument</button>
+    <button class="btn" type="button" id="mGuide" aria-pressed="false">Run it yourself (step by step)</button>
+  </div>
+  <div class="rig" id="rig">
+    <div class="stage" id="stage"><div class="stagehint">Tap a part to learn about it</div></div>
+    <div id="nogl" role="note"><p class="sub">The 3D picture could not load on this device, so the parts are listed below instead. Every switch, gauge and step still works.</p></div>
+    <div class="mpanel" id="mpanel" aria-live="polite">Tap a part in the picture, or press a name in the list, to learn what it does.</div>
+    <ul class="partlist" id="partlist" aria-label="Parts of the rig"></ul>
+    <div class="sw" role="group" aria-label="Switches and valves">
+      <button class="tog" type="button" id="swPower" aria-pressed="false">Power switch: OFF</button>
+      <button class="tog" type="button" id="swDoor" aria-pressed="false">Door: OPEN</button>
+      <button class="tog" type="button" id="swValve" aria-pressed="false">Drain valve: SHUT</button>
+      <button class="tog" type="button" id="coolBtn">Start cooling</button>
+    </div>
+    <div class="gauges" aria-live="off">
+      <div class="gauge"><b>Temperature</b><output id="gT">22 &deg;C</output></div>
+      <div class="gauge"><b>Pressure</b><output id="gP">1.0 bar</output></div>
+      <div class="gauge"><b>Magnetron</b><output id="gW">Off</output></div>
+      <div class="gauge"><b>Door</b><output id="gD">Open</output></div>
+      <div class="gauge"><b>Drain valve</b><output id="gV">Shut</output></div>
+    </div>
+    <div class="guide-wrap" id="guide" hidden>
+      <div class="hintbox" style="margin:0 12px"><b>Next step</b> <span id="ltext"></span></div>
+      <ol class="proc" id="proc" style="margin:0 12px 12px"></ol>
+    </div>
+    <p class="fb" id="rigFb" role="status" aria-live="polite" style="margin:0 12px 12px"></p>
+  </div>
 </section>
 
 <section aria-labelledby="h-model">
@@ -454,6 +531,7 @@ details p{max-width:64ch}
   </div>
 </footer>
 </main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (function(){
 'use strict';
@@ -648,6 +726,7 @@ function renderRun(f,state){
   const frac=moving?Math.max(0,Math.min(1,(r.T-TAMB)/Math.max(1,p.Tl-TAMB))):0;
   drawVessel(frac,frac,shownMs());
   $('vesselTxt').textContent=vesselText(state,r);
+  rigFromRun(state,r);
 }
 function shownMs(){return reduce?Math.floor(LIVE.elapsed/FRAME_MS)*FRAME_MS:LIVE.elapsed}
 function fNow(){const n=cur.sim.rows.length;return Math.min(n-1,shownMs()/LIVE.durMs*(n-1))}
@@ -744,6 +823,7 @@ function update(){
   token++;
   liveIdle();
   const p=readP();
+  rigOnParams(p);
   setOut(); renderRatio(p);
   const sim=simulate(p);
   cur={p:p,sim:sim,key:JSON.stringify(p)};
@@ -768,6 +848,7 @@ function tick(my){
 }
 function run(){
   if(!cur)return;
+  if(!rigGate())return;
   liveIdle();
   const my=++token;
   LIVE.my=my; LIVE.active=true; LIVE.durMs=+$('speed').value;
@@ -887,6 +968,486 @@ document.querySelectorAll('.q').forEach(q=>{
     });
   });
 });
+/* ===== Instrument: 3D rig (three.js, with a plain fallback), switches and interlocks, cooling, filtering, guided steps ===== */
+const DOOR_OPEN=-1.6;
+const RG={T:TAMB,on:false,spin:false,cooled:false,powerSw:false,doorOpen:true,valve:false,doorA:DOOR_OPEN,doorFrom:DOOR_OPEN,doorTo:DOOR_OPEN,doorT0:null,spinA:0,stirA:0};
+const COOL={on:false,T0:0,t0:0};
+const G={mode:'explore',ok:[false,false,false,false,false,false,false,false,false],prev:null,filt:0,filtOn:false,filtT0:0,evap:0,evapOn:false,evapT0:0,sig:''};
+let RIG=null,rigLast=null,rigH=null,SZ={w:600,h:420};
+const PICK=[],LABELS=[];
+const PART_ORDER=['cavity','door','magnetron','power','timer','vessel','sensor','pressure','cap','condenser','stirrer','jacket','turntable','valve','filter','flask'];
+const PARTS={
+  cavity:{n:'Microwave cavity',t:'The metal box where the microwaves bounce around. The sample sits inside, on the turntable.'},
+  door:{n:'Door and interlock',t:'The door has a window. The magnetron will not run unless the door is shut. Opening the door during a run stops the run.'},
+  magnetron:{n:'Magnetron',t:'Makes the microwaves. It is on only while the power switch is on, and it switches on and off to keep the vessel near the temperature limit.'},
+  power:{n:'Power dial and switch',t:'The dial sets the power in watts. The switch turns the magnetron on or off. Nothing heats while the switch is off.'},
+  timer:{n:'Timer dial',t:'Sets the extraction time in minutes.'},
+  vessel:{n:'Extraction vessel',t:'Made of PTFE or quartz, so the microwaves pass through it and heat only the contents. It holds the plant powder and the solvent.'},
+  sensor:{n:'Temperature sensor',t:'A fibre-optic probe. Metal probes would spark in a microwave, so this one is made of glass.'},
+  pressure:{n:'Pressure sensor',t:'Shows the pressure in a closed vessel. It rises when the solvent is hotter than its boiling point.'},
+  cap:{n:'Safety cap',t:'Seals a closed vessel. The relief valve lets pressure out if it gets too high. Never open a hot, pressurised vessel.'},
+  condenser:{n:'Reflux condenser',t:'Used with an open vessel. Cold water turns the solvent vapour back into liquid, so the solvent does not boil away.'},
+  stirrer:{n:'Stirrer',t:'Mixes the solvent so that the heat and the powder spread evenly.'},
+  jacket:{n:'Protective jacket',t:'A shell around the vessel. It protects the vessel and holds it steady.'},
+  turntable:{n:'Turntable',t:'Turns the vessel so that the microwaves heat it more evenly.'},
+  valve:{n:'Drain valve',t:'Lets the liquid out at the bottom of the vessel. Open it only after the vessel has cooled below 40 °C.'},
+  filter:{n:'Filter funnel with filter paper',t:'Separates the liquid extract from the solid plant leftovers.'},
+  flask:{n:'Collection flask',t:'Collects the filtered extract. The solvent is then removed to leave a dry extract.'}
+};
+const STEPS=[null,
+  {t:'Weigh the plant material and choose the particle size.',b:'Weigh the sample',h:'Set the sample mass and the particle size with the sliders, then press Weigh the sample.'},
+  {t:'Add the solvent in the right ratio.',b:'Add the solvent',h:'Aim for 6 to 30 mL of solvent for each gram of sample. Tan δ shows how well the solvent takes up microwaves.'},
+  {t:'',b:'',h:'A closed vessel keeps the solvent hot under pressure. An open vessel needs the condenser so that the solvent does not boil away.'},
+  {t:'Set the power, the temperature limit and the time.',b:'Confirm the settings',h:'Keep the temperature limit at 120 °C or lower, then confirm the settings.'},
+  {t:'Close the door, switch the power on, and press Start.',b:'Start the extraction',h:'The magnetron will not run with the door open or the power switch off.'},
+  {t:'Let the vessel cool below 40 °C.',b:'Start cooling',h:'The vessel is hot and under pressure. Let it cool before you open it.'},
+  {t:'Open the door, open the drain valve, and filter the extract.',b:'Filter the extract',h:'Take the vessel out and filter only after it has cooled below 40 °C.'},
+  {t:'Evaporate the solvent and weigh the dry extract.',b:'Evaporate and weigh',h:'Removing the solvent leaves the dry extract. Weigh it to find the yield.'}
+];
+function stepTitle(k){
+  if(k===3)return S.vessel==='closed'?'Seal the vessel and put it on the turntable.':'Fit the reflux condenser and put the vessel on the turntable.';
+  return STEPS[k].t;
+}
+function stepBtn(k){
+  if(k===3)return S.vessel==='closed'?'Seal the vessel and place it':'Fit the condenser and place it';
+  return STEPS[k].b;
+}
+function rigSay(t,bad){const f=$('rigFb');f.className='fb '+(bad?'bad':'ok');f.textContent=t}
+function rigDeny(t){rigSay(t,true);$('runStatus').textContent=t;return false}
+function rigNext(){for(let k=1;k<=8;k++)if(!G.ok[k])return k;return 0}
+/* In guided mode, a step needs every step before it. Explore mode has no order. */
+function rigOrder(k){
+  if(G.mode!=='guided')return true;
+  for(let j=1;j<k;j++)if(!G.ok[j]){rigSay('Not yet. Do step '+j+' first. '+STEPS[j].t,true);return false}
+  return true;
+}
+function rigPressure(){
+  const p=cur?cur.p:null;
+  if(!p||p.vessel==='open')return 1;
+  return 1+0.08*Math.max(0,RG.T-SOLV[p.solv].tb);
+}
+function clockQ(){const n=performance.now();return reduce?Math.floor(n/FRAME_MS)*FRAME_MS:n}
+function rigOnParams(p){
+  const old=G.prev; G.prev=p;
+  if(!old)return;
+  if(old.drug!==p.drug||old.solv!==p.solv||old.vessel!==p.vessel||old.m!==p.m)rigReset(1);
+  else if(old.V!==p.V)rigReset(2);
+  else if(old.P!==p.P||old.t!==p.t||old.Tl!==p.Tl)rigReset(4);
+}
+function rigReset(k){
+  for(let j=k;j<=8;j++)G.ok[j]=false;
+  G.filtOn=false; G.filt=0; G.evapOn=false; G.evap=0; COOL.on=false;
+}
+/* Called from renderRun: the vessel follows the run, the magnetron follows the stored power state. */
+function rigFromRun(state,r){
+  if(state==='done'){
+    /* A redraw after the run must not undo cooling in progress or a vessel already cooled. */
+    if(!COOL.on&&!RG.cooled)RG.T=cur.sim.last.T;
+    RG.on=false; RG.spin=false; return;
+  }
+  COOL.on=false; RG.cooled=false;
+  if(state==='run'){RG.T=r.T; RG.on=!!r.on; RG.spin=true}
+  else{RG.T=state==='idle'?TAMB:r.T; RG.on=false; RG.spin=false}
+}
+/* Gate for Run: guided order, door interlock, power switch, and a hot vessel after a run. */
+function rigGate(){
+  if(G.mode==='guided'){
+    for(let j=1;j<=4;j++)if(!G.ok[j])return rigDeny('Not yet. Do step '+j+' first. '+STEPS[j].t);
+  }
+  if(RG.doorOpen)return rigDeny('The door is open. Close the door first. The magnetron will not start with the door open.');
+  if(!RG.powerSw)return rigDeny('The power switch is off. Switch the power on first.');
+  if(runDone&&RG.T>40)return rigDeny('The vessel is still at '+Math.round(RG.T)+' °C. Let it cool below 40 °C before you run it again.');
+  G.ok[5]=true;
+  return true;
+}
+
+/* Actions for the guided steps (also reached from the switches where they apply) */
+function doWeigh(){
+  if(!rigOrder(1))return;
+  const p=cur.p; G.ok[1]=true;
+  rigSay('Sample weighed: '+p.m+' g, particle size setting '+p.d+'. Next, add the solvent.',false);
+}
+function doSolvent(){
+  if(!rigOrder(2))return;
+  const p=cur.p, ratio=p.V/p.m, sv=SOLV[p.solv];
+  if(ratio<6||ratio>30){rigSay('The ratio is '+Math.round(ratio)+' mL per gram. Aim for 6 to 30 mL per gram. Change the solvent volume or the sample mass.',true);return}
+  G.ok[2]=true;
+  const how=sv.tand>=0.5?'very well':(sv.tand>=0.1?'well':'poorly');
+  rigSay(sv.name+' added at '+Math.round(ratio)+' mL per gram. Its tan δ is '+sv.tand.toFixed(2)+', so it takes up microwaves '+how+'. Next, seal the vessel.',false);
+}
+function doSeal(){
+  if(!rigOrder(3))return;
+  G.ok[3]=true;
+  rigSay(S.vessel==='closed'?'The vessel is sealed with the safety cap and is on the turntable. Next, set the power, the limit and the time.':'The condenser is fitted and the vessel is on the turntable. Next, set the power, the limit and the time.',false);
+}
+function doConfirm(){
+  if(!rigOrder(4))return;
+  const p=cur.p, drug=curDrug();
+  if(p.Tl>120){rigSay('The temperature limit is '+p.Tl+' °C. Lower it to 120 °C or less for this vessel.',true);return}
+  G.ok[4]=true;
+  const note=p.Tl>drug.tth?' Note: the limit is above the safe limit of '+drug.tth+' °C for this drug, so the drug may break down.':'';
+  rigSay('Settings confirmed: '+p.P+' W, limit '+p.Tl+' °C, '+p.t+' min.'+note+' Next, close the door and switch the power on.',false);
+}
+function doCool(){
+  if(!cur)return;
+  if(!rigOrder(6))return;
+  if(!runDone){rigSay('Run the extraction first. Then cool the vessel.',true);return}
+  if(RG.T<=40){RG.cooled=true;G.ok[6]=true;rigSay('The vessel is already cool, at '+Math.round(RG.T)+' °C.',false);return}
+  COOL.on=true; COOL.T0=RG.T; COOL.t0=clockQ();
+  rigSay('Cooling. The vessel is at '+Math.round(RG.T)+' °C and under pressure. Wait until it is below 40 °C.',false);
+}
+function doFilter(){
+  if(!rigOrder(7))return;
+  if(G.filtOn){rigSay('Filtering is already under way.',false);return}
+  if(RG.T>40)return rigSay('Not yet. The vessel is still at '+Math.round(RG.T)+' °C and under pressure. Opening it now is unsafe. Wait until it is below 40 °C.',true);
+  if(!RG.doorOpen)return rigSay('Open the door first, then take the vessel out.',true);
+  if(!RG.valve)return rigSay('Open the drain valve first, so that the extract can run out.',true);
+  G.filtOn=true; G.filtT0=clockQ(); G.filt=0;
+  rigSay('Filtering the extract through the paper into the flask.',false);
+}
+function doEvap(){
+  if(!rigOrder(8))return;
+  if(G.evapOn)return;
+  G.evapOn=true; G.evapT0=clockQ(); G.evap=0;
+  rigSay('Evaporating the solvent. The dry extract stays in the flask.',false);
+}
+const ACT={1:doWeigh,2:doSolvent,3:doSeal,4:doConfirm,5:()=>run(),6:doCool,7:doFilter,8:doEvap};
+
+/* Switches */
+function togglePower(){
+  RG.powerSw=!RG.powerSw;
+  if(!RG.powerSw){
+    if(LIVE.active){stopRun();rigSay('Power switched off. The run stopped, so nothing is saved. Switch the power on and press Start again.',true)}
+    else rigSay('Power switch off. Nothing heats now.',false);
+  }else rigSay('Power switch on. The magnetron can run once the door is shut and you press Start.',false);
+}
+function toggleDoor(){
+  RG.doorOpen=!RG.doorOpen;
+  RG.doorFrom=RG.doorA; RG.doorTo=RG.doorOpen?DOOR_OPEN:0; RG.doorT0=clockQ();
+  if(RG.doorOpen&&LIVE.active){stopRun();rigSay('The door was opened during the run, so the magnetron stopped. The run was not saved.',true)}
+  else if(RG.doorOpen)rigSay('Door open. The magnetron cannot run until the door is shut.',false);
+  else rigSay('Door shut. The magnetron can now run when the power is on.',false);
+}
+function toggleValve(){
+  if(!RG.valve&&RG.T>40)return rigSay('Not yet. The vessel is at '+Math.round(RG.T)+' °C and under pressure. Open the drain valve only after it has cooled below 40 °C.',true);
+  RG.valve=!RG.valve;
+  rigSay(RG.valve?'Drain valve open.':'Drain valve shut.',false);
+}
+function setRigMode(m){
+  G.mode=m;
+  const e=$('mExp'),g=$('mGuide');
+  e.setAttribute('aria-pressed',String(m==='explore')); e.className='btn'+(m==='explore'?' primary':'');
+  g.setAttribute('aria-pressed',String(m==='guided')); g.className='btn'+(m==='guided'?' primary':'');
+  $('guide').hidden=m!=='guided';
+  document.body.dataset.mode=m;
+  renderGuide();
+  rigSay(m==='guided'?'Step by step mode. Start with step 1.':'Explore mode. Change anything and watch the picture.',false);
+}
+function renderGuide(){
+  const ol=$('proc'); ol.textContent='';
+  const nxt=rigNext();
+  for(let k=1;k<=8;k++){
+    const li=document.createElement('li');
+    li.className=G.ok[k]?'done':(k===nxt?'now':'');
+    const tk=document.createElement('span'); tk.className='tk'; tk.textContent=String(k);
+    const body=document.createElement('span');
+    const gt=document.createElement('span'); gt.className='gt'; gt.textContent=(G.ok[k]?'Done. ':'')+stepTitle(k);
+    const gb=document.createElement('button'); gb.type='button'; gb.className='btn gb'; gb.dataset.k=String(k); gb.textContent=stepBtn(k);
+    body.append(gt,gb); li.append(tk,body); ol.appendChild(li);
+  }
+  $('ltext').textContent=nxt?STEPS[nxt].h:'All eight steps are done. Compare this run with maceration and Soxhlet below.';
+  G.sig=sig();
+}
+function sig(){return G.mode+G.ok.join('')+S.vessel}
+function setTxt(el,t){if(el.textContent!==t)el.textContent=t}
+function rigGauges(){
+  const p=cur?cur.p:null, P=rigPressure();
+  setTxt($('gT'),Math.round(RG.T)+' °C');
+  setTxt($('gP'),P.toFixed(1)+' bar'+(P>5?' (high: relief valve open)':''));
+  let w='Off';
+  if(RG.on&&p)w='On, heating at '+p.P+' W';
+  else if(LIVE.active&&LIVE.paused)w='Paused';
+  else if(LIVE.active)w='Off for now, at the limit';
+  else if(RG.powerSw)w='On, waiting for Start';
+  setTxt($('gW'),w);
+  setTxt($('gD'),RG.doorOpen?'Open (magnetron locked)':'Shut');
+  setTxt($('gV'),RG.valve?'Open':'Shut');
+  setTxt($('swPower'),'Power switch: '+(RG.powerSw?'ON':'OFF'));
+  $('swPower').setAttribute('aria-pressed',String(RG.powerSw)); $('swPower').classList.toggle('on',RG.powerSw);
+  setTxt($('swDoor'),'Door: '+(RG.doorOpen?'OPEN':'SHUT'));
+  $('swDoor').setAttribute('aria-pressed',String(!RG.doorOpen)); $('swDoor').classList.toggle('on',!RG.doorOpen);
+  setTxt($('swValve'),'Drain valve: '+(RG.valve?'OPEN':'SHUT'));
+  $('swValve').setAttribute('aria-pressed',String(RG.valve)); $('swValve').classList.toggle('on',RG.valve);
+  setTxt($('coolBtn'),COOL.on?'Cooling... '+Math.round(RG.T)+' °C':'Start cooling');
+}
+/* Time-driven steps. Under reduced motion the clock moves in FRAME_MS steps, so nothing is skipped. */
+function stepDoor(tq){
+  if(RG.doorT0===null)return;
+  const u=Math.min(1,(tq-RG.doorT0)/600), e=u*u*(3-2*u);
+  RG.doorA=RG.doorFrom+(RG.doorTo-RG.doorFrom)*e;
+  if(u>=1)RG.doorT0=null;
+}
+function stepCool(tq){
+  if(!COOL.on)return;
+  RG.T=TAMB+(COOL.T0-TAMB)*Math.exp(-(tq-COOL.t0)/2500);
+  if(RG.T<=40){
+    RG.T=40; COOL.on=false; RG.cooled=true; G.ok[6]=true;
+    rigSay('Cooled to 40 °C. The vessel is safe to open now. Open the door and take it out in the next step.',false);
+  }
+}
+function stepFilt(tq){
+  if(!G.filtOn)return;
+  G.filt=Math.min(1,(tq-G.filtT0)/3000);
+  if(G.filt>=1){G.filtOn=false; G.ok[7]=true; rigSay('Filtered. The extract is in the flask. Next, evaporate the solvent and weigh the dry extract.',false)}
+}
+function stepEvap(tq){
+  if(!G.evapOn)return;
+  G.evap=Math.min(1,(tq-G.evapT0)/3000);
+  if(G.evap>=1){
+    G.evapOn=false; G.ok[8]=true;
+    const s=cur.sim, p=cur.p;
+    const dry=Math.round(s.last.yld/100*p.m*1000*10)/10;
+    const mac=maceration(p);
+    G.dry=dry;
+    rigSay('Dry extract weighed: '+dry+' mg, which is '+s.last.yld.toFixed(2)+'% of the drug. Maceration of the same sample gives '+mac.yld.toFixed(2)+'%. See the result card below.',false);
+  }
+}
+function visibleChain(o){for(let x=o;x;x=x.parent)if(!x.visible)return false;return true}
+function explain(key){
+  const P=PARTS[key]; if(!P)return;
+  const mp=$('mpanel'); mp.textContent='';
+  const b=document.createElement('b'); b.textContent=P.n+'. ';
+  mp.append(b,document.createTextNode(P.t));
+  LABELS.forEach(L=>L.el.classList.toggle('on',L.key===key));
+  document.querySelectorAll('#partlist button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.key===key)));
+}
+function buildPartList(){
+  const ul=$('partlist'); ul.textContent='';
+  PART_ORDER.forEach(key=>{
+    const li=document.createElement('li'), b=document.createElement('button');
+    b.type='button'; b.className='partbtn'; b.dataset.key=key; b.textContent=PARTS[key].n;
+    b.addEventListener('click',()=>explain(key));
+    li.appendChild(b); ul.appendChild(li);
+  });
+}
+function placeLabels(){
+  const w=SZ.w, h=SZ.h, v=new THREE.Vector3();
+  LABELS.forEach(L=>{
+    const show=L.vis();
+    L.el.style.display=show?'':'none';
+    if(!show)return;
+    v.copy(L.p).project(RIG.camera);
+    L.el.style.left=((v.x+1)/2*w)+'px';
+    L.el.style.top=((1-v.y)/2*h)+'px';
+  });
+}
+function rigPaint(dt){
+  const k=RIG, p=cur?cur.p:null;
+  k.doorP.rotation.y=RG.doorA;
+  if(RG.spin){RG.spinA+=dt*1.2; RG.stirA+=dt*8}
+  k.tt.rotation.y=RG.spinA; k.stir.rotation.y=RG.stirA;
+  const Tl=p?p.Tl:100, f=Math.max(0,Math.min(1,(RG.T-TAMB)/Math.max(10,Tl-TAMB)));
+  k.liqM.color.lerpColors(k.COLD,k.HOT,f);
+  k.magM.emissiveIntensity=RG.on?0.9:0;
+  k.lever.position.y=RG.powerSw?0.05:-0.05;
+  k.ledD.emissive.set(RG.doorOpen?0xd03030:0x2f9e44); k.ledD.color.copy(k.ledD.emissive);
+  k.ledP.emissive.set(0xf0a030); k.ledP.emissiveIntensity=RG.powerSw?0.9:0; k.ledP.color.set(RG.powerSw?0xf0a030:0x444444);
+  k.pdial.rotation.z=-2.4+((p?p.P:500)-100)/700*4.8;
+  k.tdial.rotation.z=-2.4+((p?p.t:10)-1)/29*4.8;
+  k.vh.rotation.z=RG.valve?0:Math.PI/2;
+  k.valveM.color.set(RG.valve?0x2f6b3f:0xa23b2a);
+  const closed=S.vessel==='closed';
+  k.cap.visible=closed; k.cond.visible=!closed;
+  k.relM.color.set(rigPressure()>5?0xa23b2a:0x5f8f5f);
+  k.fliq.visible=G.filtOn;
+  const fr=0.7*G.filt*(1-0.8*G.evap);
+  k.flq.visible=fr>0.002; k.flq.scale.y=Math.max(0.002,fr); k.flq.position.y=0.03+0.25*Math.max(0.002,fr);
+  k.flqM.color.lerpColors(k.AMB,k.DARKC,G.evap);
+}
+function rigFrame(){
+  rigH=null;
+  const tq=clockQ();
+  const dt=rigLast===null?0:Math.min(2000,Math.max(0,tq-rigLast))/1000;
+  rigLast=tq;
+  stepDoor(tq); stepCool(tq); stepFilt(tq); stepEvap(tq);
+  if(RIG){rigPaint(dt); RIG.renderer.render(RIG.scene,RIG.camera); placeLabels()}
+  rigGauges();
+  if(G.sig!==sig())renderGuide();
+  rigH=schedule(rigFrame);
+}
+function build3D(){
+  const T=THREE, stage=$('stage');
+  const renderer=new T.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  const cv=renderer.domElement;
+  cv.setAttribute('role','img');
+  cv.setAttribute('aria-label','Picture of the microwave extraction rig. Tap a part to read about it, or use the list below.');
+  stage.insertBefore(cv,stage.firstChild);
+  const scene=new T.Scene();
+  const camera=new T.PerspectiveCamera(32,1,0.1,100);
+  scene.add(new T.AmbientLight(0xffffff,0.8));
+  const sun=new T.DirectionalLight(0xffffff,0.6); sun.position.set(3,6,5); scene.add(sun);
+  const rig=new T.Group(); scene.add(rig);
+  const M=(c,o)=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:0.55,metalness:0.1},o||{}));
+  const mesh=(geo,mat,x,y,z,parent,key)=>{
+    const m=new T.Mesh(geo,mat); m.position.set(x,y,z); (parent||rig).add(m);
+    if(key){m.userData.part=key; PICK.push(m)}
+    return m;
+  };
+  const label=(key,text,x,y,z,minor,vis)=>{
+    const el=document.createElement('span');
+    el.className='rlab'+(minor?' minor':''); el.textContent=text; el.dataset.key=key;
+    stage.appendChild(el);
+    LABELS.push({key:key,el:el,p:new T.Vector3(x,y,z),vis:vis||(()=>true)});
+  };
+  /* bench and cavity */
+  mesh(new T.BoxGeometry(9,0.12,4.2),M(0xd8d0bd),0,-0.06,0);
+  const wall=M(0xdde2e6,{side:T.DoubleSide}), dark=M(0x3d4950,{side:T.DoubleSide});
+  mesh(new T.PlaneGeometry(3.2,2.2),dark,0,1.3,-1.2,null,'cavity');
+  mesh(new T.PlaneGeometry(3.2,2.4),wall,0,2.4,0,null,'cavity').rotation.x=Math.PI/2;
+  mesh(new T.PlaneGeometry(3.2,2.4),wall,0,0.2,0,null,'cavity').rotation.x=Math.PI/2;
+  mesh(new T.PlaneGeometry(2.4,2.2),wall,-1.6,1.3,0,null,'cavity').rotation.y=Math.PI/2;
+  mesh(new T.PlaneGeometry(2.4,2.2),wall,1.6,1.3,0,null,'cavity').rotation.y=Math.PI/2;
+  /* door on a hinge at the left */
+  const doorP=new T.Group(); doorP.position.set(-1.6,0.2,1.2); rig.add(doorP);
+  mesh(new T.BoxGeometry(3.2,2.2,0.1),M(0xb9c1c7),1.6,1.1,0.05,doorP,'door');
+  mesh(new T.BoxGeometry(2.2,1.2,0.03),M(0x6d8794,{transparent:true,opacity:0.45,roughness:0.2}),1.5,1.1,0.08,doorP,'door');
+  mesh(new T.BoxGeometry(0.07,1.0,0.07),M(0x5f676d),2.9,1.1,0.16,doorP,'door');
+  /* magnetron and control panel */
+  const magM=M(0x6f6a62,{emissive:0xff7a2a,emissiveIntensity:0});
+  mesh(new T.CylinderGeometry(0.3,0.3,0.7,24),magM,0.9,2.75,0,null,'magnetron');
+  mesh(new T.BoxGeometry(0.5,0.3,0.5),M(0x8a9298),0.9,2.5,0);
+  mesh(new T.BoxGeometry(1.3,2.4,2.4),M(0xcfd5da),2.25,1.2,0);
+  const dial=(y,key)=>{
+    const g=new T.Group(); g.position.set(2.25,y,1.27); rig.add(g);
+    const c=new T.Mesh(new T.CylinderGeometry(0.2,0.2,0.1,32),M(0x30383e)); c.rotation.x=Math.PI/2;
+    c.userData.part=key; PICK.push(c); g.add(c);
+    const p=new T.Mesh(new T.BoxGeometry(0.035,0.16,0.02),M(0xf4f4f4)); p.position.set(0,0.12,0.07); g.add(p);
+    return g;
+  };
+  const pdial=dial(1.95,'power'), tdial=dial(1.2,'timer');
+  const swG=new T.Group(); swG.position.set(2.25,0.62,1.27); rig.add(swG);
+  const swBase=new T.Mesh(new T.BoxGeometry(0.34,0.5,0.04),M(0x2a3238)); swBase.userData.part='power'; PICK.push(swBase); swG.add(swBase);
+  const lever=new T.Mesh(new T.BoxGeometry(0.16,0.2,0.06),M(0xa9b2b8)); lever.position.set(0,0,0.05); lever.userData.part='power'; PICK.push(lever); swG.add(lever);
+  const ledD=M(0x2f9e44,{emissive:0x2f9e44,emissiveIntensity:0.9});
+  mesh(new T.SphereGeometry(0.06,16,12),ledD,2.05,0.3,1.27);
+  const ledP=M(0x444444,{emissive:0xf0a030,emissiveIntensity:0});
+  mesh(new T.SphereGeometry(0.06,16,12),ledP,2.45,0.3,1.27);
+  /* turntable */
+  const tt=new T.Group(); tt.position.set(0,0.3,0); rig.add(tt);
+  mesh(new T.CylinderGeometry(0.85,0.85,0.06,48),M(0x4a5258),0,0,0,tt,'turntable');
+  mesh(new T.BoxGeometry(0.16,0.05,0.16),M(0xf0c040),0.6,0.04,0,tt);
+  /* vessel, jacket, stirrer, probe, pressure sensor, cap, valve, condenser */
+  const vs=new T.Group(); vs.position.set(0,0.33,0); rig.add(vs);
+  const liqM=M(0x4f9fc9,{roughness:0.2});
+  mesh(new T.CylinderGeometry(0.46,0.46,0.9,40),liqM,0,0.5,0,vs,'vessel');
+  mesh(new T.CylinderGeometry(0.5,0.5,1.1,40),M(0xcfe9f2,{transparent:true,opacity:0.28,roughness:0.1}),0,0.55,0,vs,'vessel');
+  mesh(new T.CylinderGeometry(0.64,0.64,1.2,40,1,true),M(0x8fa3ad,{transparent:true,opacity:0.16,side:T.DoubleSide}),0,0.55,0,vs,'jacket');
+  const stir=new T.Group(); stir.position.set(0,0.55,0); vs.add(stir);
+  mesh(new T.CylinderGeometry(0.025,0.025,1.0,12),M(0xb8bec4),0,0,0,stir,'stirrer');
+  mesh(new T.BoxGeometry(0.6,0.03,0.05),M(0xb8bec4),0,-0.35,0,stir,'stirrer');
+  mesh(new T.BoxGeometry(0.05,0.03,0.6),M(0xb8bec4),0,-0.35,0,stir,'stirrer');
+  mesh(new T.CylinderGeometry(0.025,0.025,1.0,12),M(0xdfe6ea),0.2,1.1,0.1,vs,'sensor');
+  mesh(new T.SphereGeometry(0.05,12,10),M(0xffffff),0.2,0.6,0.1,vs,'sensor');
+  mesh(new T.BoxGeometry(0.16,0.3,0.12),M(0x5b6670),0.56,0.75,0,vs,'pressure');
+  const cap=mesh(new T.CylinderGeometry(0.52,0.52,0.2,40),M(0x3c4a50),0,1.2,0,vs,'cap');
+  const relM=M(0x5f8f5f);
+  mesh(new T.CylinderGeometry(0.06,0.06,0.18,16),relM,0.3,1.38,0,vs,'cap');
+  const valveM=M(0x2f6b3f);
+  mesh(new T.CylinderGeometry(0.07,0.07,0.16,16),M(0x8c6b3d),0.52,0.08,0,vs,'valve').rotation.z=Math.PI/2;
+  const vh=new T.Group(); vh.position.set(0.6,0.08,0); vs.add(vh);
+  mesh(new T.BoxGeometry(0.22,0.04,0.04),valveM,0,0,0,vh,'valve');
+  const cond=new T.Group(); cond.position.set(0,1.1,0); vs.add(cond);
+  for(let i=0;i<5;i++)mesh(new T.TorusGeometry(0.42,0.035,8,32),M(0x3f7fb5),0,0.2+i*0.14,0,cond,'condenser').rotation.x=Math.PI/2;
+  mesh(new T.CylinderGeometry(0.03,0.03,0.8,10),M(0x3f7fb5),0.72,0.45,0,cond,'condenser');
+  /* filtration unit and collection flask */
+  mesh(new T.CylinderGeometry(0.03,0.03,2.0,10),M(0x7d868c),-3.5,1.0,0);
+  mesh(new T.BoxGeometry(0.62,0.04,0.04),M(0x7d868c),-3.2,1.3,0);
+  mesh(new T.CylinderGeometry(0.5,0.1,0.55,32,1,true),M(0xe6e9ec,{transparent:true,opacity:0.5,side:T.DoubleSide}),-2.9,1.4,0,null,'filter');
+  mesh(new T.CylinderGeometry(0.46,0.08,0.5,32,1,true),M(0xf4efe0,{side:T.DoubleSide}),-2.9,1.4,0,null,'filter');
+  const fliq=mesh(new T.CylinderGeometry(0.05,0.05,0.57,12),M(0xc98a3a),-2.9,0.84,0);
+  mesh(new T.CylinderGeometry(0.32,0.32,0.55,32),M(0xcfe9f2,{transparent:true,opacity:0.35}),-2.9,0.275,0,null,'flask');
+  const flqM=M(0xc98a3a);
+  const flq=mesh(new T.CylinderGeometry(0.3,0.3,0.5,32),flqM,-2.9,0.03,0);
+  flq.visible=false;
+  /* labels (HTML, placed over the picture) */
+  label('cavity','Microwave cavity',-1.0,2.7,0.5,false);
+  label('door','Door and interlock',-1.0,-0.25,1.6,false);
+  label('magnetron','Magnetron',0.9,3.3,0,false);
+  label('power','Power dial and switch',2.25,2.7,0.9,false);
+  label('timer','Timer',2.9,1.2,1.9,true);
+  label('vessel','Extraction vessel',-0.9,1.6,1.0,false);
+  label('sensor','Temperature sensor',0.95,1.9,0.2,true);
+  label('pressure','Pressure sensor',1.05,0.95,0.6,true);
+  label('cap','Safety cap',-0.9,1.45,0.3,true,()=>S.vessel==='closed');
+  label('condenser','Reflux condenser',-0.95,2.0,0.4,false,()=>S.vessel==='open');
+  label('stirrer','Stirrer',-0.55,0.75,-0.7,true);
+  label('jacket','Protective jacket',-0.95,0.15,-0.7,true);
+  label('turntable','Turntable',0.95,0.3,-0.9,true);
+  label('valve','Drain valve',1.0,0.3,0.7,true);
+  label('filter','Filter funnel',-2.9,2.2,0,false);
+  label('flask','Collection flask',-2.9,0.05,0.9,false);
+  /* camera and size: keep the whole rig in view on narrow screens */
+  const size=()=>{
+    const w=stage.clientWidth||600, h=stage.clientHeight||420;
+    renderer.setSize(w,h,false);
+    camera.aspect=w/h;
+    const hv=Math.tan(T.MathUtils.degToRad(camera.fov/2));
+    const dist=Math.max(9.4,4.1/(hv*camera.aspect));
+    camera.position.set(0.4,1.25+dist*0.24,dist);
+    camera.lookAt(-0.3,1.25,0);
+    camera.updateProjectionMatrix();
+    stage.classList.toggle('narrow',w<560);
+    SZ={w:w,h:h};
+  };
+  /* tap to explain: a short tap picks the part, a drag does nothing */
+  const ray=new T.Raycaster(), ptr=new T.Vector2(); let down=null;
+  cv.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY}});
+  cv.addEventListener('pointerleave',()=>{down=null});
+  cv.addEventListener('pointerup',e=>{
+    if(!down)return;
+    const moved=Math.hypot(e.clientX-down.x,e.clientY-down.y); down=null;
+    if(moved>6)return;
+    const r=cv.getBoundingClientRect();
+    ptr.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);
+    ray.setFromCamera(ptr,camera);
+    const hit=ray.intersectObjects(PICK,false).find(h=>visibleChain(h.object));
+    if(hit)explain(hit.object.userData.part);
+  });
+  window.addEventListener('resize',size);
+  if(window.ResizeObserver)new ResizeObserver(size).observe(stage);
+  size();
+  RIG={renderer:renderer,scene:scene,camera:camera,rig:rig,doorP:doorP,tt:tt,stir:stir,vs:vs,liqM:liqM,magM:magM,lever:lever,ledD:ledD,ledP:ledP,pdial:pdial,tdial:tdial,vh:vh,valveM:valveM,cap:cap,relM:relM,cond:cond,fliq:fliq,flq:flq,flqM:flqM,COLD:new T.Color(0x4f9fc9),HOT:new T.Color(0xd9542c),AMB:new T.Color(0xc98a3a),DARKC:new T.Color(0x5e4020)};
+  renderer.render(scene,camera);
+}
+function rigInit(){
+  buildPartList();
+  const stage=$('stage');
+  let ok3=typeof THREE!=='undefined';
+  if(ok3){
+    try{build3D()}
+    catch(e){
+      ok3=false; RIG=null; PICK.length=0; LABELS.length=0;
+      stage.querySelectorAll('canvas,.rlab').forEach(n=>n.remove());
+    }
+  }
+  if(!ok3)$('rig').classList.add('no3d');
+  $('proc').addEventListener('click',e=>{
+    const b=e.target.closest('button[data-k]'); if(!b)return;
+    const f=ACT[+b.dataset.k]; if(f)f();
+  });
+  $('mExp').addEventListener('click',()=>setRigMode('explore'));
+  $('mGuide').addEventListener('click',()=>setRigMode('guided'));
+  $('swPower').addEventListener('click',togglePower);
+  $('swDoor').addEventListener('click',toggleDoor);
+  $('swValve').addEventListener('click',toggleValve);
+  $('coolBtn').addEventListener('click',doCool);
+  RG.doorA=DOOR_OPEN;
+  setRigMode('explore');
+  rigFrame();
+}
+rigInit();
+
 update();
 })();
 </script>
