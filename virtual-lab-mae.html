@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Microwave-Assisted Extraction | Virtual Lab | RxLife4</title>
+<meta name="description" content="RxLife4 Virtual Lab: microwave-assisted extraction (MAE) as a teaching simulation. Change power, time, solvent and temperature, watch live graphs, and compare with maceration and Soxhlet.">
+<link rel="canonical" href="https://rxlife4withshaaz-glitch.github.io/rxlife4/virtual-lab-mae.html">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/img/favicon-48.png?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png?v=3">
+<link rel="shortcut icon" href="favicon.ico?v=3">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=3">
+<meta name="theme-color" content="#0B1F4B">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RxLife4">
+<meta property="og:url" content="https://rxlife4withshaaz-glitch.github.io/rxlife4/virtual-lab-mae.html">
+<meta property="og:title" content="Microwave-Assisted Extraction | Virtual Lab | RxLife4">
+<meta property="og:description" content="Microwave-assisted extraction as a teaching simulation: change the settings, watch live graphs, and compare with maceration and Soxhlet.">
+<meta property="og:image" content="https://rxlife4withshaaz-glitch.github.io/rxlife4/assets/img/og-card.png?v=1">
+<meta property="og:image:alt" content="RxLife4 Virtual Lab card">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Microwave-Assisted Extraction | Virtual Lab | RxLife4">
+<meta name="twitter:description" content="Microwave-assisted extraction as a teaching simulation with live graphs, comparison and a result card.">
+<meta name="twitter:image" content="https://rxlife4withshaaz-glitch.github.io/rxlife4/assets/img/og-card.png?v=1">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Teaching simulation of microwave-assisted extraction. Plain drawing and a simple model, no 3D, no outside scripts. */
+:root{
+  color-scheme:light;
+  --bg:#f2f0e9;--panel:#fbfaf5;--ink:#1c2a2d;--muted:#55666a;--line:#c8cec5;
+  --acc:#1f6f8b;--on:#ffffff;--ok:#2f6b3f;--bad:#a23b2a;--warn:#8a5a14;
+  --font:'IBM Plex Sans',system-ui,sans-serif;--display:'Sora',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-hyv-theme="light"]){
+    color-scheme:dark;
+    --bg:#101b1d;--panel:#172528;--ink:#e4efec;--muted:#9db3ae;--line:#36504f;
+    --acc:#5cb8d0;--on:#06201e;--ok:#7fd49a;--bad:#ff9a7a;--warn:#f0c46a;
+  }
+}
+:root[data-hyv-theme="dark"]{
+  color-scheme:dark;
+  --bg:#101b1d;--panel:#172528;--ink:#e4efec;--muted:#9db3ae;--line:#36504f;
+  --acc:#5cb8d0;--on:#06201e;--ok:#7fd49a;--bad:#ff9a7a;--warn:#f0c46a;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 var(--font);padding:env(safe-area-inset-top,0) 16px env(safe-area-inset-bottom,0);overflow-wrap:break-word}
+main{max-width:100%;min-width:0}
+section{padding:24px 0;border-top:1px solid var(--line);min-width:0}
+header{padding:20px 0 4px}
+.eyebrow{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500;margin:0}
+h1{font-family:var(--display);font-size:1.9rem;line-height:1.15;text-wrap:balance;margin:.3rem 0 .6rem;font-weight:700}
+h2{font-family:var(--display);font-size:1.25rem;line-height:1.2;text-wrap:balance;margin:0 0 .5rem;font-weight:600}
+h3{font-size:1rem;margin:.9rem 0 .3rem;font-weight:700}
+p{margin:.4rem 0}
+.lead{color:var(--muted);max-width:68ch}
+.sim{display:inline-block;margin:.4rem 0 0;padding:4px 10px;border:1px solid var(--warn);border-radius:8px;color:var(--warn);font-size:.85rem;font-weight:600;line-height:1.3}
+.sub{color:var(--muted);font-size:.95rem;max-width:68ch}
+.exam{font-size:.95rem;color:var(--muted);margin:.5rem 0 0}
+.btn{min-height:44px;min-width:44px;padding:0 16px;border:1.5px solid var(--acc);border-radius:8px;background:none;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.btn.primary{background:var(--acc);color:var(--on)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn:focus-visible,.choice:focus-visible,.tog:focus-visible,.opt:focus-visible,.vl-sw:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.group{margin-top:14px;min-width:0}
+.group>.glab{font-weight:700;margin-bottom:6px;display:block}
+.choices{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.choice{min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit;font-weight:500;text-align:left;cursor:pointer;min-width:0;overflow-wrap:anywhere}
+.choice[aria-checked="true"]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);font-weight:700}
+.choice small{display:block;font-size:.85rem;color:var(--muted);font-weight:400}
+.slider{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:6px 0;min-width:0}
+.slider label{font-weight:500;min-width:0}
+.slider output{font-weight:700;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.slider input{grid-column:1/-1;width:100%;min-width:0;margin:4px 0;accent-color:var(--acc);min-height:32px}
+.hintbox{border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--panel);min-width:0}
+.hintbox b{display:block;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.hintbox ol,.hintbox ul{margin:.4rem 0 0;padding-left:1.2rem}
+.hintbox li{margin:.35rem 0}
+.eq{font-family:var(--font);font-variant-numeric:tabular-nums;background:var(--bg);border-radius:6px;padding:1px 5px;white-space:normal}
+.cards{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);margin-top:12px}
+.card{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:14px 16px;min-width:0}
+.card p{max-width:60ch}
+.card ul{margin:.3rem 0 0;padding-left:1.2rem}
+.card li{margin:.25rem 0}
+.alert{border-left:4px solid var(--warn);background:var(--panel);border-radius:8px;padding:8px 12px;margin-top:10px;font-size:.95rem}
+.alert.bad{border-left-color:var(--bad)}
+.readouts{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px}
+.ro{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:10px 12px;min-width:0}
+.ro b{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+.ro span{font-family:var(--display);font-size:1.2rem;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.chartcap{font-weight:700;margin:16px 0 4px}
+.chart{width:100%;height:auto;display:block;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.chart .axis{stroke:var(--muted);stroke-width:1.2}
+.chart text{fill:var(--muted);font-family:var(--font);font-size:20px}
+.chart .reft{font-size:18px}
+.chart .s1{stroke:var(--acc);fill:none;stroke-width:3;stroke-linejoin:round}
+.chart .s2{stroke:var(--ok);fill:none;stroke-width:2.5;stroke-dasharray:8 6}
+.chart .ref{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:6 5}
+.chart .refbad{stroke:var(--bad)}
+.chart .refwarn{stroke:var(--warn)}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;margin-top:10px}
+.tbl-wrap th,.tbl-wrap td{white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;overflow-wrap:anywhere}
+th{font-size:.82rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:0}
+.tbl-cap{font-size:.9rem;color:var(--muted);margin:8px 0 0}
+.rev{border:1.5px solid var(--line);border-left:6px solid var(--acc);border-radius:12px;background:var(--panel);padding:14px 16px;margin-top:12px;min-width:0}
+.rev.ok{border-left-color:var(--ok)}
+.rev.warn{border-left-color:var(--warn)}
+.rev.bad{border-left-color:var(--bad)}
+.rev h3{margin:0 0 .3rem;font-family:var(--display);font-size:1.1rem}
+.rev.ok h3{color:var(--ok)}
+.rev.warn h3{color:var(--warn)}
+.rev.bad h3{color:var(--bad)}
+.custom{border:1px dashed var(--acc);border-radius:10px;padding:12px;margin-top:12px;background:var(--panel)}
+.fld{display:grid;gap:4px;margin-top:8px;min-width:0}
+.fld label{font-weight:500}
+.fld input{font:inherit;min-height:44px;padding:6px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;min-width:0}
+.fb{min-height:1.5em;margin-top:6px;font-size:.95rem}
+.fb.ok{color:var(--ok)}
+.fb.bad{color:var(--bad)}
+.q{padding:14px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.q p{font-weight:700;margin-bottom:8px}
+.opts{display:grid;gap:8px}
+.opt{min-height:44px;text-align:left;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit;cursor:pointer}
+.opt:disabled{cursor:default}
+.opt.right{border:2px solid var(--ok);color:var(--ok);font-weight:700}
+.opt.wrong{border:2px solid var(--bad);color:var(--bad);font-weight:700}
+details{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:10px 14px;margin-top:8px}
+summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center}
+details p{max-width:64ch}
+.pros{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);margin-top:12px}
+@media (min-width:640px){
+  .slider{grid-template-columns:8rem minmax(0,1fr) 6.5rem;gap:10px}
+  .slider input{grid-column:auto;margin:0}
+  .cards,.pros{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .readouts{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .fld{grid-template-columns:1fr 1fr;align-items:center}
+}
+@media (min-width:900px){
+  h1{font-size:2.3rem}
+  .cards,.pros{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* Brand bar, switch and footer, same as the other virtual lab pages */
+.vl-top{margin:0 -16px;background:#0B1F4B;border-bottom:3px solid #25E0C4;color:#F5EFE0}
+.vl-top-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:8px 16px;min-height:60px}
+.vl-id{display:flex;flex-direction:column;align-items:flex-start;gap:2px;color:#F5EFE0;text-decoration:none;min-width:0}
+.vl-id img{display:block;height:36px;width:auto}
+.vl-id span{font-size:.85rem;font-weight:600;line-height:1.2}
+.vl-back{display:inline-flex;align-items:center;min-height:44px;font-size:.9rem;font-weight:700;color:#25E0C4;text-decoration:none;white-space:nowrap}
+.vl-back:hover,.vl-id:hover span{text-decoration:underline;text-underline-offset:3px}
+.vl-switch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:12px 0 0}
+.vl-sw{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:6px 10px;border:1.5px solid var(--acc);border-radius:10px;background:var(--panel);color:var(--ink);font-size:.9rem;font-weight:700;line-height:1.2;text-decoration:none;overflow-wrap:anywhere}
+.vl-sw:hover{text-decoration:underline;text-underline-offset:3px}
+.vl-sw[aria-current="page"]{background:var(--acc);color:var(--on)}
+.vl-foot{margin:28px -16px 0;padding:22px 16px 28px;background:#0B1F4B;border-top:3px solid #25E0C4;color:#F5EFE0;font-size:.9rem;line-height:1.5}
+.vl-foot-in{display:grid;gap:12px;max-width:68ch;justify-items:start}
+.vl-foot img{display:block;height:30px;width:auto}
+.vl-foot-name{font-size:1rem;font-weight:700;margin:0}
+.vl-foot-links{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;padding:0;margin:0}
+.vl-foot a{color:#25E0C4;font-weight:600;display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
+.vl-foot p{margin:0}
+.vl-foot-by{color:#D7CFBA}
+.vl-foot-src{font-size:.85rem;color:#D7CFBA}
+</style>
+</head>
+<body>
+<div class="vl-top">
+  <div class="vl-top-in">
+    <a class="vl-id" href="index.html" aria-label="RxLife4, go to home"><img src="assets/img/logo-hd.webp" alt="RxLife4" width="141" height="40"><span>RxLife4</span></a>
+    <a class="vl-back" href="virtual-lab.html">&larr; Back to Virtual Lab</a>
+  </div>
+</div>
+<nav class="vl-switch" aria-label="Virtual Lab sections">
+  <a class="vl-sw" href="virtual-lab-mae.html" aria-current="page">Microwave-Assisted Extraction</a>
+  <a class="vl-sw" href="virtual-lab-uae.html">Ultrasound-Assisted Extraction</a>
+</nav>
+<main>
+<header>
+  <p class="eyebrow">B.Pharm · BP504T · Unit V · Extraction methods</p>
+  <h1>Microwave-assisted extraction (MAE)</h1>
+  <p class="lead">Microwaves heat the solvent and the plant material from inside. Change the power, time, solvent and vessel, and watch the yield and the heat damage change on the graphs. The numbers come from a simple teaching model.</p>
+  <span class="sim">Teaching simulation. The numbers are model values, not lab data.</span>
+</header>
+
+<section aria-labelledby="h-aim">
+  <h2 id="h-aim">Aim and principle</h2>
+  <div class="card">
+    <p><b>Aim.</b> To see how microwave power, time, solvent, temperature limit and vessel type change the yield and the heat stability of a drug, and to compare MAE with maceration and Soxhlet extraction.</p>
+    <p><b>Principle.</b> Polar solvent molecules try to follow the changing electric field of the microwave, so they heat up quickly, and the heat spreads into the sample. How well a solvent absorbs microwaves depends on its dielectric loss, written tan &delta;. Water, ethanol and methanol absorb well. Hexane hardly absorbs at all.</p>
+    <p class="exam"><b>Exam words:</b> dielectric heating, loss tangent (tan &delta;), closed vessel, superheating, thermolabile drug.</p>
+  </div>
+</section>
+
+<section aria-labelledby="h-set">
+  <h2 id="h-set">Set up the run</h2>
+  <p class="sub">Pick a drug, a solvent and a vessel, then set the sliders. The graphs and the result card update as you move them. Press Run to play the run, and then you can save the extract.</p>
+
+  <div class="group">
+    <span class="glab" id="l-drug">Drug</span>
+    <div class="choices" role="radiogroup" aria-labelledby="l-drug" id="drugs">
+      <button class="choice" type="button" role="radio" aria-checked="true" data-drug="coffee">Coffee beans (caffeine)<small>Heat-stable in this model</small></button>
+      <button class="choice" type="button" role="radio" aria-checked="false" data-drug="chamomile">Chamomile flowers<small>Heat-sensitive in this model</small></button>
+      <button class="choice" type="button" role="radio" aria-checked="false" data-drug="valerian">Valerian root<small>Very heat-sensitive in this model</small></button>
+      <button class="choice" type="button" role="radio" aria-checked="false" data-drug="custom" id="customChoice" disabled>Custom drug<small>Set it below</small></button>
+    </div>
+    <div class="custom" id="customCard">
+      <h3>Your own drug (custom entry)</h3>
+      <p class="sub">Type a name and two guesses. The numbers are used only in this simulation, not as measured data.</p>
+      <div class="fld"><label for="cName">Name of the drug</label><input id="cName" type="text" maxlength="40" placeholder="for example, Neem leaves"></div>
+      <div class="fld"><label for="cCeil">Most that can be extracted (% of drug weight)</label><input id="cCeil" type="number" min="0.1" max="10" step="0.1" value="2.0" inputmode="decimal"></div>
+      <div class="fld"><label for="cTth">Safe temperature limit for the drug (&deg;C)</label><input id="cTth" type="number" min="40" max="160" step="1" value="90" inputmode="numeric"></div>
+      <div class="row"><button class="btn" type="button" id="cUse">Use this drug</button></div>
+      <p class="fb" id="cFb" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <div class="group">
+    <span class="glab" id="l-solv">Solvent</span>
+    <div class="choices" role="radiogroup" aria-labelledby="l-solv" id="solvs">
+      <button class="choice" type="button" role="radio" aria-checked="false" data-solv="water">Water<small>Absorbs well, boils at 100 &deg;C</small></button>
+      <button class="choice" type="button" role="radio" aria-checked="true" data-solv="ethanol">Ethanol<small>Absorbs very well, boils at 78 &deg;C</small></button>
+      <button class="choice" type="button" role="radio" aria-checked="false" data-solv="methanol">Methanol<small>Absorbs well, boils at 65 &deg;C</small></button>
+      <button class="choice" type="button" role="radio" aria-checked="false" data-solv="hexane">Hexane<small>Barely absorbs microwaves</small></button>
+    </div>
+  </div>
+
+  <div class="group">
+    <span class="glab" id="l-vessel">Vessel</span>
+    <div class="choices" role="radiogroup" aria-labelledby="l-vessel" id="vessels">
+      <button class="choice" type="button" role="radio" aria-checked="true" data-vessel="closed">Closed vessel<small>Solvent can go above its boiling point</small></button>
+      <button class="choice" type="button" role="radio" aria-checked="false" data-vessel="open">Open vessel<small>Solvent cannot go above its boiling point</small></button>
+    </div>
+  </div>
+
+  <div class="group">
+    <span class="glab">Settings</span>
+    <div class="slider"><label for="pw">Microwave power</label><output id="pw-o" for="pw"></output><input type="range" id="pw" min="100" max="800" step="50" value="500"></div>
+    <div class="slider"><label for="tm">Extraction time</label><output id="tm-o" for="tm"></output><input type="range" id="tm" min="1" max="30" step="1" value="10"></div>
+    <div class="slider"><label for="ms">Sample mass</label><output id="ms-o" for="ms"></output><input type="range" id="ms" min="1" max="20" step="1" value="5"></div>
+    <div class="slider"><label for="vv">Solvent volume</label><output id="vv-o" for="vv"></output><input type="range" id="vv" min="20" max="200" step="5" value="50"></div>
+    <div class="slider"><label for="dp">Particle size (smaller is finer)</label><output id="dp-o" for="dp"></output><input type="range" id="dp" min="0.2" max="2" step="0.1" value="0.5"></div>
+    <div class="slider"><label for="tl">Temperature limit (controller)</label><output id="tl-o" for="tl"></output><input type="range" id="tl" min="40" max="150" step="5" value="80"></div>
+    <p class="sub" id="ratio"></p>
+  </div>
+  <div id="alerts"></div>
+  <div class="row">
+    <button class="btn primary" type="button" id="runBtn">Run the extraction</button>
+    <button class="btn" type="button" id="saveBtn" disabled>Save extract to this browser</button>
+  </div>
+  <p class="fb" id="saveMsg" role="status" aria-live="polite"></p>
+</section>
+
+<section aria-labelledby="h-model">
+  <h2 id="h-model">Model used</h2>
+  <div class="hintbox">
+    <b>Equations in this simulation</b>
+    <ol>
+      <li><b>Heating.</b> <span class="eq">C &middot; dT/dt = &eta; &middot; P &middot; f(tan &delta;) &minus; h (T &minus; T<sub>amb</sub>)</span>, where <span class="eq">f(tan &delta;) = tan &delta; / (tan &delta; + 0.15)</span>, &eta; = 0.6 (coupling), h = 2 W/K, T<sub>amb</sub> = 22 &deg;C. The power switches off at the temperature limit and on again 3 &deg;C lower.</li>
+      <li><b>Open vessel.</b> T cannot pass the solvent boiling point. Extra power boils the solvent off, using a latent heat of 2260 J/g.</li>
+      <li><b>Extraction (first order).</b> <span class="eq">dY/dt = k (1 &minus; Y)</span>, with <span class="eq">k = k<sub>0</sub> &middot; 2<sup>(T&minus;60)/15</sup> &middot; (0.5/d)<sup>0.6</sup> &middot; s &middot; (1 &minus; 0.5 e<sup>&minus;(V/m)/5</sup>)</span>, k<sub>0</sub> = 0.12 min<sup>&minus;1</sup>, d = particle size in mm, s = solvent factor, V/m = mL of solvent per g of sample.</li>
+      <li><b>Heat damage (first order, above the drug's safe limit T<sub>th</sub>).</b> <span class="eq">dA/dt = &minus;k<sub>d</sub> A</span>, with <span class="eq">k<sub>d</sub> = 0.01 &middot; 2<sup>(T&minus;T<sub>th</sub>)/8</sup></span> min<sup>&minus;1</sup>.</li>
+      <li><b>Yield.</b> Yield (% of drug) = Y &middot; Y<sub>max</sub> &middot; A. Y<sub>max</sub> is the drug's most extractable share (example ceilings for learning only).</li>
+    </ol>
+    <p class="sub">The constants are chosen so the curves look like a real run. They are not measured values from a lab.</p>
+  </div>
+</section>
+
+<section aria-labelledby="h-graphs">
+  <h2 id="h-graphs">Live graphs</h2>
+  <p class="sub">The three graphs redraw each time you change a setting. Press Run to watch the curves draw from start to end.</p>
+  <div class="readouts" aria-live="polite">
+    <div class="ro"><b>Yield now</b><span id="r-yield">-</span></div>
+    <div class="ro"><b>Top temperature</b><span id="r-tmax">-</span></div>
+    <div class="ro"><b>Intact compound</b><span id="r-intact">-</span></div>
+    <div class="ro"><b>90% of max reached</b><span id="r-t90">-</span></div>
+  </div>
+  <p class="chartcap">1. Yield against time (% of drug)</p>
+  <svg class="chart" id="c1" viewBox="0 0 600 290" role="img" aria-label="Line graph of yield against time"></svg>
+  <p class="chartcap">2. Temperature against time (&deg;C)</p>
+  <svg class="chart" id="c2" viewBox="0 0 600 290" role="img" aria-label="Line graph of temperature against time"></svg>
+  <p class="chartcap">3. Intact target compound against time (%)</p>
+  <svg class="chart" id="c3" viewBox="0 0 600 290" role="img" aria-label="Line graph of intact compound against time"></svg>
+  <p class="sub">Solid blue line: this run. Grey dashed line: a reference value (the most that can be extracted, or the temperature limit). Red dashed line: the drug's safe temperature limit, or the 85% fail line on the intact-compound graph.</p>
+  <div id="result"></div>
+</section>
+
+<section aria-labelledby="h-obs">
+  <h2 id="h-obs">Observation table</h2>
+  <p class="sub">Write these down in your record. The table follows the current settings.</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th scope="col">Min</th><th scope="col">Temp (&deg;C)</th><th scope="col">Extracted %</th><th scope="col">Yield %</th><th scope="col">Intact %</th><th scope="col">Solvent lost %</th></tr></thead>
+      <tbody id="obsBody"></tbody>
+    </table>
+  </div>
+  <p class="tbl-cap" id="obsCap"></p>
+</section>
+
+<section aria-labelledby="h-cmp">
+  <h2 id="h-cmp">Compare with maceration and Soxhlet</h2>
+  <p class="sub">Maceration and Soxhlet use the same sample and the same model. Their times and solvent volumes are typical teaching values for comparison, not literature data.</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th scope="col">Method</th><th scope="col">Time</th><th scope="col">Solvent (mL)</th><th scope="col">Yield (% of drug)</th><th scope="col">Intact (%)</th></tr></thead>
+      <tbody id="cmpBody"></tbody>
+    </table>
+  </div>
+  <div class="cards">
+    <div class="card"><h3>Time saved</h3><p id="cmpTime"></p></div>
+    <div class="card"><h3>Solvent saved</h3><p id="cmpSolv"></p></div>
+  </div>
+</section>
+
+<section aria-labelledby="h-pros">
+  <h2 id="h-pros">Advantages and limitations</h2>
+  <div class="pros">
+    <div class="card">
+      <h3>Advantages</h3>
+      <ul>
+        <li>Much shorter time than maceration, often minutes instead of a day.</li>
+        <li>Less solvent is needed for the same sample.</li>
+        <li>Heating is fast and even from inside the sample.</li>
+        <li>In a closed vessel the solvent can run hotter than its boiling point, which speeds up extraction.</li>
+        <li>Easy to control the power and the temperature limit.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Limitations</h3>
+      <ul>
+        <li>Needs a polar solvent or an absorber. Hexane alone heats poorly.</li>
+        <li>Heat-sensitive compounds can break down if the run gets too hot.</li>
+        <li>Closed vessels build pressure. Use only vessels made for it.</li>
+        <li>Uneven hot spots can happen in a large or thick sample.</li>
+        <li>Equipment costs more than a simple maceration set-up. Batch size is limited.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-viva">
+  <h2 id="h-viva">Viva and exam questions</h2>
+  <div class="q" data-ans="1">
+    <p>1. Which property of a solvent decides how well it heats in a microwave?</p>
+    <div class="opts">
+      <button class="opt" type="button" data-i="0">Its colour</button>
+      <button class="opt" type="button" data-i="1">Its dielectric loss (tan &delta;)</button>
+      <button class="opt" type="button" data-i="2">Its refractive index</button>
+    </div>
+    <p class="fb" role="status"></p>
+  </div>
+  <div class="q" data-ans="2">
+    <p>2. Why is a closed vessel used for MAE at high temperature?</p>
+    <div class="opts">
+      <button class="opt" type="button" data-i="0">It makes the microwaves stronger</button>
+      <button class="opt" type="button" data-i="1">It stops the sample from being heated</button>
+      <button class="opt" type="button" data-i="2">It lets the solvent go above its boiling point without losing it</button>
+    </div>
+    <p class="fb" role="status"></p>
+  </div>
+  <div class="q" data-ans="0">
+    <p>3. A heat-sensitive drug is run at too high a temperature in MAE. What is the main risk?</p>
+    <div class="opts">
+      <button class="opt" type="button" data-i="0">The compound breaks down, so the usable yield falls</button>
+      <button class="opt" type="button" data-i="1">The extract becomes more sterile</button>
+      <button class="opt" type="button" data-i="2">The sample stops absorbing any solvent</button>
+    </div>
+    <p class="fb" role="status"></p>
+  </div>
+  <details>
+    <summary>Short viva answers</summary>
+    <p><b>What is MAE?</b> Extraction where microwave energy heats the solvent and the sample directly, so the run is faster.</p>
+    <p><b>Why use a polar solvent?</b> Polar molecules absorb microwaves well, so they heat fast. Hexane needs a polar additive.</p>
+    <p><b>What is superheating?</b> Heating a solvent above its normal boiling point in a closed vessel, with no boiling away.</p>
+    <p><b>Why control the temperature?</b> Heat speeds up extraction, but above a safe point it breaks down thermolabile compounds.</p>
+    <p><b>What do you compare MAE against?</b> Maceration (long, at room temperature) and Soxhlet (continuous, at the solvent boiling point), for time, solvent and yield.</p>
+  </details>
+</section>
+
+<footer class="vl-foot">
+  <div class="vl-foot-in">
+    <a class="vl-id" href="index.html" aria-label="RxLife4 home"><img src="assets/img/logo-hd.webp" alt="RxLife4" width="141" height="40"></a>
+    <p class="vl-foot-name">RxLife4</p>
+    <ul class="vl-foot-links" aria-label="Footer links">
+      <li><a href="https://rxlife4withshaaz-glitch.github.io/rxlife4/">Website: rxlife4withshaaz-glitch.github.io/rxlife4</a></li>
+      <li><a href="https://www.instagram.com/rxlife4/" target="_blank" rel="noopener">Instagram @rxlife4</a></li>
+    </ul>
+    <p class="vl-foot-by">Prepared by RxLife4. For exam study only.</p>
+    <p class="vl-foot-src">This is a teaching simulation. The equations and numbers are simple model values, not measured lab data. Check the exact method in your own syllabus and book.</p>
+  </div>
+</footer>
+</main>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SAMPLE_STEP=0.05; // minutes per calculation step (3 s)
+const STORE_EVERY=5;    // keep one point every 0.25 min for the graphs
+const TAMB=22, H_LOSS=2, COUPLING=0.6, LATENT=2260;
+/* Example values for learning, not measured data. */
+const DRUGS={
+  coffee:{name:'Coffee beans (caffeine)',ceil:3.0,tth:140,marker:'Caffeine',stable:true},
+  chamomile:{name:'Chamomile flowers',ceil:1.2,tth:75,marker:'Target marker (simulated)'},
+  valerian:{name:'Valerian root',ceil:0.8,tth:65,marker:'Target marker (simulated)'}
+};
+const SOLV={
+  water:{name:'Water',tand:0.12,tb:100,ext:0.8,cp:4.18},
+  ethanol:{name:'Ethanol',tand:0.94,tb:78,ext:1.0,cp:2.4},
+  methanol:{name:'Methanol',tand:0.66,tb:65,ext:0.95,cp:2.5},
+  hexane:{name:'Hexane',tand:0.02,tb:69,ext:0.3,cp:2.3}
+};
+const S={drug:'coffee',solv:'ethanol',vessel:'closed',custom:null};
+let cur=null, runKey=null, runDone=false, token=0;
+
+const fmt=v=>String(Math.round(v*10)/10);
+const curDrug=()=>S.drug==='custom'&&S.custom?S.custom:DRUGS[S.drug];
+function readP(){
+  return{P:+$('pw').value,t:+$('tm').value,m:+$('ms').value,V:+$('vv').value,d:+$('dp').value,Tl:+$('tl').value,solv:S.solv,vessel:S.vessel,drug:S.drug};
+}
+function minText(t){
+  t=Math.round(t);
+  if(t<60)return t+' min';
+  const h=Math.floor(t/60), m=t%60;
+  return h+' h'+(m?' '+m+' min':'');
+}
+/* Shared kinetics pieces */
+function pfac(d){return Math.pow(0.5/d,0.6)}
+function rfac(V,m){return 1-0.5*Math.exp(-(V/m)/5)}
+
+function simulate(p){
+  const d=curDrug(), sv=SOLV[p.solv];
+  const C=p.V*0.95*sv.cp+p.m*1.3; // heat capacity, J/K
+  const diel=sv.tand/(sv.tand+0.15);
+  const Pon=p.P*COUPLING*diel;    // absorbed power when the magnetron is on, W
+  const pf=pfac(p.d), rf=rfac(p.V,p.m);
+  const tbLimit=p.vessel==='open'?sv.tb:Infinity;
+  const steps=Math.round(p.t/SAMPLE_STEP);
+  let T=TAMB, on=true, Yf=0, A=1, lostMl=0, tmax=TAMB, t90=null;
+  const rows=[{t:0,T:T,Yf:0,A:1,yld:0,lost:0}];
+  for(let i=1;i<=steps;i++){
+    const t=i*SAMPLE_STEP;
+    if(T>=p.Tl)on=false; else if(T<p.Tl-3)on=true;
+    const Pin=on?Pon:0;
+    let Tn=T+(Pin-H_LOSS*(T-TAMB))/C*60*SAMPLE_STEP;
+    if(Tn>=tbLimit){
+      const excessJ=Math.max(0,Pin-H_LOSS*(tbLimit-TAMB))*60*SAMPLE_STEP;
+      lostMl+=excessJ/LATENT/0.8;
+      Tn=tbLimit;
+    }
+    T=Tn; if(T>tmax)tmax=T;
+    const k=0.12*Math.pow(2,(T-60)/15)*pf*sv.ext*rf;
+    Yf+=k*(1-Yf)*SAMPLE_STEP;
+    if(T>d.tth)A*=Math.exp(-0.01*Math.pow(2,(T-d.tth)/8)*SAMPLE_STEP);
+    if(t90===null&&Yf>=0.9)t90=t;
+    if(i%STORE_EVERY===0||i===steps){
+      rows.push({t:t,T:T,Yf:Yf,A:A,yld:Yf*d.ceil*A,lost:Math.min(100,lostMl/p.V*100)});
+    }
+  }
+  const last=rows[rows.length-1];
+  return{rows,last,tmax,t90,lostPct:last.lost,d,sv,pf,rf};
+}
+/* Maceration and Soxhlet reference runs with the same model */
+function maceration(p){
+  const d=curDrug(), sv=SOLV[p.solv], V=p.m*10;
+  const k=0.0012*pfac(p.d)*sv.ext*rfac(V,p.m);
+  const Yf=1-Math.exp(-k*1440);
+  return{t:1440,V:V,yld:Yf*d.ceil,A:1,label:'Maceration (24 h, 25 °C)'};
+}
+function soxhlet(p){
+  const d=curDrug(), sv=SOLV[p.solv], V=p.m*15;
+  const k=0.12*Math.pow(2,(sv.tb-60)/15)*pfac(p.d)*sv.ext*rfac(V,p.m);
+  const Yf=1-Math.exp(-k*360);
+  const kd=sv.tb>d.tth?0.01*Math.pow(2,(sv.tb-d.tth)/8):0;
+  const A=Math.exp(-kd*360);
+  return{t:360,V:V,yld:Yf*d.ceil*A,A:A,label:'Soxhlet (6 h, at the solvent boiling point)'};
+}
+function plot(id,series,o){
+  const W=600,Hh=290,L=56,R=14,T0=16,B=56;
+  const sx=x=>L+(x-o.x0)/((o.x1-o.x0)||1)*(W-L-R);
+  const sy=y=>Hh-B-(y-o.y0)/((o.y1-o.y0)||1)*(Hh-B-T0);
+  let g='';
+  for(let i=0;i<=4;i++){
+    const v=o.y0+(o.y1-o.y0)*i/4, y=sy(v);
+    g+='<line class="grid" x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'"/><text x="'+(L-6)+'" y="'+(y+5)+'" text-anchor="end">'+fmt(v)+'</text>';
+  }
+  for(let i=0;i<=4;i++){
+    const v=o.x0+(o.x1-o.x0)*i/4, x=sx(v);
+    g+='<text x="'+x+'" y="'+(Hh-B+24)+'" text-anchor="middle">'+fmt(v)+'</text>';
+  }
+  g+='<text x="'+((L+W-R)/2)+'" y="'+(Hh-6)+'" text-anchor="middle">'+o.xl+'</text>';
+  (o.refs||[]).forEach(r=>{
+    const y=sy(r.v);
+    g+='<line class="ref '+(r.cls||'')+'" x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'"/><text class="reft" x="'+(W-R-4)+'" y="'+(y+(r.dy||-5))+'" text-anchor="end">'+r.label+'</text>';
+  });
+  series.forEach(s=>{
+    if(s.pts.length>1){
+      const dd=s.pts.map((q,i)=>(i?'L':'M')+sx(q[0]).toFixed(1)+' '+sy(q[1]).toFixed(1)).join(' ');
+      g+='<path class="'+s.cls+'" d="'+dd+'"/>';
+    }
+  });
+  g+='<line class="axis" x1="'+L+'" x2="'+L+'" y1="'+T0+'" y2="'+(Hh-B)+'"/><line class="axis" x1="'+L+'" x2="'+(W-R)+'" y1="'+(Hh-B)+'" y2="'+(Hh-B)+'"/>';
+  $(id).innerHTML=g;
+}
+function drawCharts(sim,upto){
+  const rows=sim.rows.slice(0,upto+1);
+  const tEnd=Math.max(1,sim.rows[sim.rows.length-1].t);
+  const d=sim.d, p=cur.p;
+  const ptsY=rows.map(r=>[r.t,r.yld]);
+  const ptsT=rows.map(r=>[r.t,r.T]);
+  const ptsA=rows.map(r=>[r.t,r.A*100]);
+  const yMax=Math.max(d.ceil, 0.5);
+  plot('c1',[{pts:ptsY,cls:'s1'}],{x0:0,x1:tEnd,y0:0,y1:yMax*1.1,xl:'Time (min)',refs:[{v:d.ceil,label:'Most extractable: '+fmt(d.ceil)+'%'}]});
+  const refsT=[{v:p.Tl,label:'Limit '+p.Tl+' °C',cls:''}];
+  if(p.vessel==='open')refsT.push({v:SOLV[p.solv].tb,label:'Boiling point '+SOLV[p.solv].tb+' °C',cls:''});
+  refsT.push({v:d.tth,label:'Drug safe limit '+d.tth+' °C',cls:'refbad',dy:13});
+  plot('c2',[{pts:ptsT,cls:'s1'}],{x0:0,x1:tEnd,y0:0,y1:Math.max(160,Math.ceil((sim.tmax+10)/20)*20),xl:'Time (min)',refs:refsT});
+  plot('c3',[{pts:ptsA,cls:'s1'}],{x0:0,x1:tEnd,y0:0,y1:100,xl:'Time (min)',refs:[{v:85,label:'Fail line 85%',cls:'refwarn'}]});
+}
+function renderReadouts(sim){
+  const d=sim.d;
+  $('r-yield').textContent=sim.last.yld.toFixed(2)+'% of drug';
+  $('r-tmax').textContent=fmt(sim.tmax)+' °C';
+  $('r-intact').textContent=(sim.last.A*100).toFixed(0)+'%';
+  $('r-t90').textContent=sim.t90===null?'Not reached':minText(sim.t90);
+}
+function renderTable(sim){
+  const rows=sim.rows, n=rows.length;
+  const pick=[0,Math.round((n-1)*0.2),Math.round((n-1)*0.4),Math.round((n-1)*0.6),Math.round((n-1)*0.8),n-1];
+  const uniq=[...new Set(pick)];
+  $('obsBody').innerHTML=uniq.map(i=>{
+    const r=rows[i];
+    return '<tr><td>'+fmt(r.t)+'</td><td>'+fmt(r.T)+'</td><td>'+(r.Yf*100).toFixed(1)+'</td><td>'+r.yld.toFixed(2)+'</td><td>'+(r.A*100).toFixed(0)+'</td><td>'+r.lost.toFixed(1)+'</td></tr>';
+  }).join('');
+  $('obsCap').textContent='Rows are taken at 0, 20, 40, 60, 80 and 100% of the run time.';
+}
+function renderCompare(p,sim){
+  const mac=maceration(p), sox=soxhlet(p);
+  const rowsHtml=[
+    ['Maceration',mac.t,mac.V,mac.yld,100],
+    ['Soxhlet',sox.t,sox.V,sox.yld,sox.A*100],
+    ['This MAE run',p.t,p.V,sim.last.yld,sim.last.A*100]
+  ].map(r=>'<tr><td>'+r[0]+'</td><td>'+minText(r[1])+'</td><td>'+Math.round(r[2])+'</td><td>'+r[3].toFixed(2)+'</td><td>'+r[4].toFixed(0)+'</td></tr>').join('');
+  $('cmpBody').innerHTML=rowsHtml;
+  const saveT=mac.t-p.t, pctT=Math.round(saveT/mac.t*100);
+  $('cmpTime').textContent='This run takes '+minText(p.t)+' against '+minText(mac.t)+' for maceration. That is '+minText(saveT)+' saved ('+pctT+'% less). Soxhlet takes '+minText(sox.t)+'.';
+  const saveS=mac.V-p.V, pctS=Math.round(saveS/mac.V*100);
+  $('cmpSolv').textContent=saveS>=0?'This run uses '+Math.round(p.V)+' mL. Maceration uses '+Math.round(mac.V)+' mL, so '+Math.round(saveS)+' mL ('+pctS+'%) is saved. Soxhlet uses '+Math.round(sox.V)+' mL.':'This run uses '+Math.round(p.V)+' mL, which is more than maceration ('+Math.round(mac.V)+' mL) for this sample. Lower the solvent volume to save solvent.';
+}
+function renderAlerts(p,sim){
+  const sv=SOLV[p.solv];
+  const parts=[];
+  if(p.vessel==='closed'&&p.Tl>sv.tb+20)parts.push('<div class="alert bad" role="note">Closed vessel above the solvent boiling point: pressure builds up inside. Only a vessel made for this should be used.</div>');
+  if(p.vessel==='open'&&p.Tl>sv.tb)parts.push('<div class="alert" role="note">Open vessel: the solvent cannot go above '+sv.tb+' °C, so the limit of '+p.Tl+' °C is never reached.</div>');
+  if(p.solv==='hexane')parts.push('<div class="alert" role="note">Hexane barely absorbs microwaves, so heating is weak in this model. Add a polar solvent to heat it better.</div>');
+  if(sim.tmax>sim.d.tth+0.5&&sim.last.A<0.85)parts.push('<div class="alert bad" role="note">The run went above the drug’s safe limit for too long.</div>');
+  $('alerts').innerHTML=parts.join('');
+}
+function renderResult(p,sim){
+  const A=sim.last.A, Y=sim.last.Yf;
+  let cls, title, text;
+  if(A<0.85){
+    cls='bad';title='Overheated: the heat-sensitive compound broke down';
+    text='The run went above the safe temperature for this drug for too long. The compound is partly destroyed, so the usable yield is lower than it should be. Lower the temperature limit or the power, or shorten the time.';
+  }else if(Y<0.6){
+    cls='warn';title='Too little extraction: the run is too short or too cool';
+    text='Most of the extractable compound is still in the plant material. Raise the power or the temperature limit, or run a little longer.';
+  }else if(p.vessel==='open'&&sim.lostPct>20){
+    cls='warn';title='Good extraction, but a lot of solvent boiled off';
+    text='The open vessel lost about '+Math.round(sim.lostPct)+'% of the solvent. Use a closed vessel, or a lower power, to keep the volume.';
+  }else if(Y>=0.9){
+    cls='ok';title='Good run: extract collected';
+    text='Most of the extractable compound came out, and the compound is still intact. You can save this extract below.';
+  }else{
+    cls='ok';title='Fair run: almost complete';
+    text='Extraction is close to done. A little more time would give a higher yield.';
+  }
+  $('result').innerHTML='<div class="rev '+cls+'" role="status"><h3>Result card: '+title+'</h3><p>'+text+'</p><p class="sub">Yield '+sim.last.yld.toFixed(2)+'% of drug, intact '+(A*100).toFixed(0)+'%. Model values only.</p></div>';
+}
+function renderRatio(p){
+  $('ratio').textContent='Ratio: '+p.m+' g of sample in '+Math.round(p.V)+' mL of solvent, about 1 g in '+(p.V/p.m).toFixed(1)+' mL.';
+}
+function setOut(){
+  const p=readP();
+  $('pw-o').textContent=p.P+' W';
+  $('tm-o').textContent=p.t+' min';
+  $('ms-o').textContent=p.m+' g';
+  $('vv-o').textContent=p.V+' mL';
+  $('dp-o').textContent=p.d.toFixed(1)+' mm';
+  $('tl-o').textContent=p.Tl+' °C';
+}
+function renderSave(){
+  const ok=!!cur&&runDone&&runKey===cur.key;
+  $('saveBtn').disabled=!ok;
+  if(!ok&&!$('saveMsg').dataset.done)$('saveMsg').textContent='';
+}
+function update(){
+  token++;
+  const p=readP();
+  setOut(); renderRatio(p);
+  const sim=simulate(p);
+  cur={p:p,sim:sim,key:JSON.stringify(p)};
+  if(runKey!==cur.key)runDone=false;
+  drawCharts(sim,sim.rows.length-1);
+  renderReadouts(sim); renderTable(sim); renderCompare(p,sim); renderAlerts(p,sim); renderResult(p,sim);
+  renderSave();
+}
+function run(){
+  if(!cur)return;
+  const my=++token;
+  const rows=cur.sim.rows, n=rows.length;
+  $('runBtn').disabled=true;
+  $('saveMsg').textContent='';delete $('saveMsg').dataset.done;
+  if(reduce){drawCharts(cur.sim,n-1);finish();return}
+  const start=performance.now(), dur=1600;
+  const step=now=>{
+    if(my!==token)return;
+    const f=Math.min(1,(now-start)/dur);
+    const idx=Math.max(1,Math.round(f*(n-1)));
+    drawCharts(cur.sim,idx);
+    if(f<1)requestAnimationFrame(step);else finish();
+  };
+  requestAnimationFrame(step);
+  function finish(){
+    runDone=true; runKey=cur.key;
+    $('runBtn').disabled=false;
+    renderSave();
+    $('saveMsg').textContent='Run finished. You can save the extract now.';
+  }
+}
+function saveExtract(){
+  if(!cur||!runDone||runKey!==cur.key){$('saveMsg').textContent='Press Run first, then save.';return}
+  const p=cur.p, s=cur.sim, d=s.d;
+  const sampleMg=p.m*1000;
+  const extractMg=Math.round(s.last.yld/100*sampleMg*10)/10;
+  const isCoffee=p.drug==='coffee';
+  const caffeineMg=isCoffee?Math.round(extractMg*0.25*10)/10:0;
+  const comps=[{name:d.marker||d.name,mg:extractMg,uvMax:null,role:'target'}];
+  if(isCoffee)comps[0]={name:'Caffeine',mg:caffeineMg,uvMax:273,role:'target'};
+  const contract={v:1,savedAt:Date.now(),source:'MAE',method:'Microwave-assisted extraction (simulation)',plant:d.name,extractMg:extractMg,yieldPctOfExpected:Math.round(s.last.yld/d.ceil*100),caffeineMg:caffeineMg,components:comps,note:'Simulated extract from a teaching model. Not measured data.',sampleMg:sampleMg};
+  try{
+    localStorage.setItem('rxlife4.vlExtract',JSON.stringify(contract));
+    $('saveMsg').dataset.done='1';
+    $('saveMsg').className='fb ok';
+    $('saveMsg').textContent='Saved in this browser as a MAE extract (simulation). The HPLC and HPTLC pages read only the SFE extract for now.';
+  }catch(e){
+    $('saveMsg').className='fb bad';
+    $('saveMsg').textContent='Could not save in this browser. Check that storage is allowed, then try again.';
+  }
+}
+/* Drug choice and custom drug */
+function setChoice(group,attr,val){
+  group.querySelectorAll('[role="radio"]').forEach(b=>{
+    b.setAttribute('aria-checked',b.getAttribute(attr)===val?'true':'false');
+  });
+}
+$('drugs').addEventListener('click',e=>{
+  const b=e.target.closest('[data-drug]'); if(!b||b.disabled)return;
+  S.drug=b.dataset.drug; setChoice($('drugs'),'data-drug',S.drug);
+  $('saveMsg').textContent=''; update();
+});
+$('solvs').addEventListener('click',e=>{
+  const b=e.target.closest('[data-solv]'); if(!b)return;
+  S.solv=b.dataset.solv; setChoice($('solvs'),'data-solv',S.solv); update();
+});
+$('vessels').addEventListener('click',e=>{
+  const b=e.target.closest('[data-vessel]'); if(!b)return;
+  S.vessel=b.dataset.vessel; setChoice($('vessels'),'data-vessel',S.vessel); update();
+});
+$('cUse').addEventListener('click',()=>{
+  const name=$('cName').value.trim().slice(0,40);
+  const ceil=parseFloat($('cCeil').value), tth=parseFloat($('cTth').value);
+  const fb=$('cFb');
+  if(!name){fb.className='fb bad';fb.textContent='Type a name for the drug.';return}
+  if(!(ceil>=0.1&&ceil<=10)){fb.className='fb bad';fb.textContent='The most that can be extracted must be between 0.1 and 10 percent.';return}
+  if(!(tth>=40&&tth<=160)){fb.className='fb bad';fb.textContent='The safe temperature must be between 40 and 160 degrees.';return}
+  S.custom={name:name,ceil:ceil,tth:tth,marker:'Target marker (simulated)'};
+  S.drug='custom';
+  const cc=$('customChoice');
+  cc.disabled=false;
+  cc.firstChild.textContent=name+' ';
+  setChoice($('drugs'),'data-drug','custom');
+  fb.className='fb ok';fb.textContent='Using your drug: '+name+'. Your numbers are guesses for this simulation, not measured data.';
+  update();
+});
+['pw','tm','ms','vv','dp','tl'].forEach(id=>$(id).addEventListener('input',update));
+$('runBtn').addEventListener('click',run);
+$('saveBtn').addEventListener('click',saveExtract);
+/* Viva check */
+document.querySelectorAll('.q').forEach(q=>{
+  const right=+q.dataset.ans;
+  const fb=q.querySelector('.fb');
+  q.querySelectorAll('.opt').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const i=+btn.dataset.i;
+      q.querySelectorAll('.opt').forEach(o=>{
+        o.disabled=true;
+        if(+o.dataset.i===right)o.classList.add('right');
+      });
+      if(i===right){fb.className='fb ok';fb.textContent='Correct.'}
+      else{btn.classList.add('wrong');fb.className='fb bad';fb.textContent='Not quite. The right answer is highlighted.'}
+    });
+  });
+});
+update();
+})();
+</script>
+</body>
+</html>
