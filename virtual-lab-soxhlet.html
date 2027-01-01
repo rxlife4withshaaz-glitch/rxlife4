@@ -77,7 +77,7 @@ ul.plain li{margin-top:.3rem}
 
 /* 3D bench */
 #fsbox{position:relative;margin-top:16px}
-#stage{position:relative;height:420px;overflow:hidden;border-radius:12px;touch-action:none;cursor:grab;user-select:none;background:radial-gradient(ellipse at 50% 70%,var(--stage-a),var(--stage-b) 78%)}
+#stage{position:relative;height:420px;overflow:hidden;border-radius:12px;touch-action:pan-y;cursor:grab;user-select:none;background:radial-gradient(ellipse at 50% 70%,var(--stage-a),var(--stage-b) 78%)}
 #stage:active{cursor:grabbing}
 #stage canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
 #nogl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;color:var(--stage-ink)}
@@ -197,6 +197,13 @@ footer{border-top:1px solid var(--line);padding:18px 0 28px;font-size:.9rem;colo
 .vl-sw[aria-current="page"]{background:var(--acc);color:var(--on)}
 .vl-foot-src{margin:0;font-size:.85rem;color:#D7CFBA}
 .vl-foot .vl-id{background:#0B1F4B;padding:8px 14px;border-radius:12px}.vl-foot .vl-id img{height:34px;width:auto}
+.chartbox{min-width:0;margin-top:12px}
+.chartbox .cap{font-size:.9rem;color:var(--muted);margin:0 0 4px}
+.chartbox svg{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.chartbox .ax{stroke:var(--line);stroke-width:1}
+.chartbox .ln{fill:none;stroke:var(--ext);stroke-width:2.2;stroke-linejoin:round}
+.chartbox .dt{fill:var(--acc)}
+.chartbox text{fill:var(--muted);font-size:9px;font-family:var(--font)}
 </style>
 </head>
 <body data-view="explain" data-m="sox">
@@ -292,6 +299,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 28px;font-size:.9rem;colo
         <div class="ro"><div class="rl"><span>Liquid level in the extractor</span><output id="s-lvlv">0 %</output></div><div class="track"><i id="s-lvl"></i></div></div>
         <div class="ro"><div class="rl"><span>Extract in the flask (model)</span><output id="s-concv">0 %</output></div><div class="track"><i class="ext" id="s-conc"></i></div></div>
       </div>
+      <div class="chartbox"><p class="cap">Extract in the flask against cycles (model)</p><svg id="s-chart" viewBox="0 0 300 112" role="img" aria-label="Graph of extract in the flask against cycles"></svg></div>
       <div class="result" id="s-result" hidden>
         <h3>Run complete</h3>
         <p id="s-resulttext"></p>
@@ -325,6 +333,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 28px;font-size:.9rem;colo
         <div class="ro"><div class="rl"><span>Extract in the lower chamber</span><output id="l-extv">0 %</output></div><div class="track"><i class="ext" id="l-ext"></i></div></div>
         <div class="ro"><div class="rl"><span>Extract drained out</span><output id="l-colv">0 %</output></div><div class="track"><i class="ext" id="l-col"></i></div></div>
       </div>
+      <div class="chartbox"><p class="cap">Extract drained out against time (model seconds)</p><svg id="l-chart" viewBox="0 0 300 112" role="img" aria-label="Graph of extract drained out against time"></svg></div>
       <div class="result" id="l-result" hidden>
         <h3>Run complete</h3>
         <p id="l-resulttext"></p>
@@ -374,7 +383,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 28px;font-size:.9rem;colo
 <section id="time" aria-labelledby="timeh">
   <h2 id="timeh">How long does it take in real life?</h2>
   <div class="card">
-    <p>Your book pages do not give a duration for either machine. The time depends on the drug, the solvent, the scale and the heating. We could not open a source with a timing figure in this session, so this page gives no number. Ask your teacher or check your standard textbook for a figure.</p>
+    <p>Your book does not give a time for either machine. The time depends on the drug, the solvent, the scale and the heating, so this page does not give a number. Ask your teacher, or check your standard textbook for a figure.</p>
   </div>
 </section>
 </main>
@@ -399,8 +408,9 @@ footer{border-top:1px solid var(--line);padding:18px 0 28px;font-size:.9rem;colo
 const $=id=>document.getElementById(id);
 const body=document.body;
 const stage=$('stage');
-const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+/* If the 3D library does not load, the steps, lab and cards still work; only the model is missing */
+const HAS3D=typeof THREE!=='undefined';
+const V=(x,y,z)=>HAS3D?new THREE.Vector3(x,y,z):{x,y,z,clone(){return V(this.x,this.y,this.z)},copy(t){this.x=t.x;this.y=t.y;this.z=t.z;return this},lerp(t,a){this.x+=(t.x-this.x)*a;this.y+=(t.y-this.y)*a;this.z+=(t.z-this.z)*a;return this}};
 const setT=(el,t)=>{if(el.textContent!==t)el.textContent=t};
 const setW=(el,w)=>{const s=w+'%';if(el.style.width!==s)el.style.width=s};
 
@@ -414,7 +424,7 @@ const CARDS={
     flask:{t:'Distillation flask',p:'Holds the solvent. It is heated, so the solvent boils and its vapour goes up the side tube. Porcelain pieces in the flask stop bumping (book, p 243).',e:'The solvent is not changed during the cycles. The same solvent goes round again and again (book, p 243).'},
     extr:{t:'Extractor with thimble',p:'The crude drug powder is packed in the extractor directly, or in a thimble of filter paper or fine muslin. The thimble is as wide as the inside of the extractor (book, p 243, Fig 5.3).',e:'The condensed liquid drips in and slowly raises the level in the extractor.'},
     siph:{t:'Siphon tube (solution return tube)',p:'When the liquid reaches the top of the siphon, the whole contents of the extraction chamber are transferred to the flask (book, p 243). Fig 5.3 labels this tube the solution return tube.',e:'The book calls the whole process "nothing but a series of short macerations".'},
-    cond:{t:'Condenser',p:'Solvent vapour is condensed here, and the liquid goes back to the drug. The condenser is fixed to the extractor by standard joints (book, p 243). Water runs through it.',e:'This is why the same solvent can be used for many cycles (book, p 243).'},
+    cond:{t:'Condenser',p:'Solvent vapour is condensed here, and the liquid goes back to the drug. The condenser is fixed to the extractor by standard joints (book, p 243). Water runs through it. In this model the water enters at the bottom of the jacket and leaves at the top.',e:'This is why the same solvent can be used for many cycles (book, p 243).'},
     vap:{t:'Vapour tube (side tube)',p:'Solvent vapour from the flask goes up this side tube to the condenser (book, p 243, Fig 5.3).',e:'The vapour tube and the solution return tube are the two tubes that carry the solvent.'}
   },
   large:{
@@ -432,7 +442,7 @@ const STEPS={
     ['What it is','Soxhlet extraction is a continuous extraction. The same solvent is circulated through the drug several times, and the solvent is then evaporated (book, p 243).',null],
     ['Load the drug','Pack the crude drug powder in the apparatus, directly or in a thimble of filter paper or fine muslin. The thimble is as wide as the inside of the extractor (book, p 243, Fig 5.3).','extr'],
     ['Connect the parts','Fix the condenser to the top of the extractor, and the distillation flask to the bottom, through standard joints (book, p 243).','cond'],
-    ['Start the solvent','Let the solvent siphon once before heating. Add fresh porcelain pieces to the flask to prevent bumping (book, p 243).','flask'],
+    ['Fill the flask','Fill the flask with the solvent, and add fresh porcelain pieces to prevent bumping (book, p 243).','flask'],
     ['Vapour goes up','Heat the flask. Vapour passes through the side tube to the condenser, and the condensed liquid drips onto the drug (book, p 243).','vap'],
     ['Siphon back','The liquid level in the extractor rises. When it reaches the top of the siphon, the whole chamber empties into the flask. Each emptying is one cycle (book, p 243).','siph'],
     ['Many cycles','The cycle of evaporation and siphoning can go on as many times as needed, without changing the solvent (book, p 243).',null],
@@ -456,7 +466,7 @@ const MAT=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness
 const glassM=()=>MAT(COL.glass,{transparent:true,opacity:.2,roughness:.1,depthWrite:false,side:THREE.DoubleSide});
 const steelM=o=>MAT(COL.steel,Object.assign({metalness:.6,roughness:.35},o||{}));
 
-function newMachine(view){
+function makeScene(){
   const sc=new THREE.Scene();
   sc.add(new THREE.HemisphereLight(0xdff3f8,0x123034,.9));
   const k=new THREE.DirectionalLight(0xffffff,.85);k.position.set(4,8,6);sc.add(k);
@@ -464,7 +474,10 @@ function newMachine(view){
   const fl=new THREE.Mesh(new THREE.CircleGeometry(6,48),MAT(0x1a3336,{roughness:1}));
   fl.rotation.x=-Math.PI/2;fl.position.y=-3.3;sc.add(fl);
   const grid=new THREE.GridHelper(10,20,0x3d6266,0x2a4649);grid.position.y=-3.29;sc.add(grid);
-  return {sc,parts:{},pick:[],flows:[],view:Object.assign({ay:.35,ax:.3,dist:1,tgt:V(0,.6,0),goalT:V(0,.6,0),goalD:1},view||{}),sync:null,state:null,steps:null,step:0,clock:0,playing:false,card:null};
+  return sc;
+}
+function newMachine(view){
+  return {sc:HAS3D?makeScene():null,parts:{},pick:[],flows:[],view:Object.assign({ay:.35,ax:.3,dist:1,tgt:V(0,.6,0),goalT:V(0,.6,0),goalD:1},view||{}),sync:()=>{},state:null,steps:null,step:0,clock:0,playing:false,card:null};
 }
 function put(M,key,mesh){
   mesh.userData.part=key;
@@ -488,9 +501,8 @@ function flow(M,curve,n,color,speed){
   const f={curve,ps,speed,on:false};M.flows.push(f);return f;
 }
 function updFlows(M,dt){
-  const k=reduce?.25:1;
   M.flows.forEach(f=>f.ps.forEach(p=>{
-    if(f.on){p.t=(p.t+dt*f.speed*k)%1;p.m.position.copy(f.curve.getPointAt(p.t));p.m.visible=true}
+    if(f.on){p.t=(p.t+dt*f.speed)%1;p.m.position.copy(f.curve.getPointAt(p.t));p.m.visible=true}
     else p.m.visible=false;
   }));
 }
@@ -513,13 +525,13 @@ function buildSox(M){
   /* Stand: base, rod and clamp arm, so it reads as a lab set-up */
   const base=new THREE.Mesh(new THREE.CylinderGeometry(.95,1,.14,40),MAT(0x2b3538,{metalness:.5,roughness:.5}));
   base.position.set(0,-3.25,0);base.userData.noHl=true;M.sc.add(base);
-  const rod=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,7.4,16),steel);rod.position.set(-1.45,1.1,0);rod.userData.noHl=true;M.sc.add(rod);
+  const rod=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,8,16),steel);rod.position.set(-1.45,.8,0);rod.userData.noHl=true;M.sc.add(rod);
   const arm=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,.9,12),steel);arm.rotation.z=Math.PI/2;arm.position.set(-1.0,1.45,0);arm.userData.noHl=true;M.sc.add(arm);
 
   /* Heater mantle under the flask (book Fig 5.3: heater below the flask) */
   const mantleM=MAT(0x2c3538,{metalness:.5,roughness:.5});
   const mantle=put(M,'flask',new THREE.Mesh(new THREE.CylinderGeometry(1.02,1.12,.6,40),mantleM));
-  mantle.position.set(0,-2.35,0);M.heater=mantleM;
+  mantle.position.set(0,-2.2,0);M.heater=mantleM;
   /* Round-bottom flask: glass with a neck */
   const fp=[[0,-1.9],[.55,-1.85],[.85,-1.6],[.92,-1.2],[.75,-.85],[.3,-.6],[.22,-.4],[.22,-.02]].map(p=>new THREE.Vector2(p[0],p[1]));
   put(M,'flask',edges(new THREE.Mesh(new THREE.LatheGeometry(fp,40),glassM())));
@@ -639,41 +651,52 @@ function hl(M,key){
 }
 
 /* ---------- Lab state ---------- */
-const freshSox=()=>({heat:false,solv:'low',power:'high',thimble:false,run:false,speed:1,phase:'fill',level:0,cycles:0,conc:0,done:false});
-const freshLarge=()=>({heat:false,cool:false,loaded:false,drain:false,run:false,speed:1,prog:0,ext:0,col:0,done:false});
+/* Short messages shown in the hint box when a button cannot act yet (they fade after 4.5 s) */
+const NOTE={s:{t:'',until:0},l:{t:'',until:0}};
+function note(w,t){NOTE[w]={t,until:performance.now()+4500};syncLabUI()}
+function noteOn(w){return NOTE[w].t&&performance.now()<NOTE[w].until?NOTE[w].t:''}
+const freshSox=()=>({heat:false,solv:'low',power:'high',thimble:false,run:false,speed:1,phase:'fill',level:0,cycles:0,conc:0,done:false,hist:[[0,0]]});
+const freshLarge=()=>({heat:false,cool:false,loaded:false,drain:false,run:false,speed:1,prog:0,ext:0,col:0,done:false,tm:0,lastT:0,hist:[[0,0]]});
 function tickSox(S,dt){
-  if(!S.run||!S.thimble||!S.heat)return;
+  if(S.done||!S.run||!S.thimble||!S.heat)return;
   const k=dt*S.speed;
   if(S.phase==='fill'){
     S.level+=k*.14*(S.solv==='low'?1:.6)*(S.power==='high'?1.5:.8);
     if(S.level>=1){S.level=1;S.phase='siphon'}
   }else{
-    S.level-=k*1.4;
+    /* Siphon drains the extractor in about 2 s at normal speed, slow enough to see */
+    S.level-=k*.45;
     if(S.level<=0){
-      S.level=0;S.phase='fill';S.cycles++;S.conc=Math.min(1,S.cycles/6);
+      S.level=0;S.phase='fill';S.cycles++;S.conc=Math.min(1,S.cycles/6);S.hist.push([S.cycles,S.conc]);
       if(S.cycles>=6){S.run=false;S.done=true}
     }
   }
 }
 function tickLarge(S,dt){
+  if(S.done)return;
   const k=dt*S.speed;
-  if(S.run&&S.prog<1&&S.heat&&S.cool&&S.loaded){S.prog=Math.min(1,S.prog+k*.02);S.ext=Math.min(1,S.ext+k*.025)}
-  if(S.drain&&S.ext>0){const d=Math.min(S.ext,k*.08);S.ext-=d;S.col=Math.min(1,S.col+d)}
+  const spraying=S.run&&S.prog<1&&S.heat&&S.cool&&S.loaded;
+  if(spraying){S.prog=Math.min(1,S.prog+k*.02);S.ext=Math.min(1,S.ext+k*.025)}
+  const draining=S.drain&&S.ext>0;
+  if(draining){const d=Math.min(S.ext,k*.08);S.ext-=d;S.col=Math.min(1,S.col+d)}
   if(S.prog>=1)S.run=false;
-  if(S.prog>=1&&S.ext<=.002&&S.col>0)S.done=true;
+  /* Model clock only runs while something is happening; the graph samples it every 2 s */
+  if(spraying||draining)S.tm+=k;
+  if(S.tm-S.lastT>=2){S.lastT=S.tm;S.hist.push([S.tm,S.col])}
+  if(S.prog>=1&&S.ext<=.002&&S.col>0){S.done=true;S.hist.push([S.tm,S.col])}
 }
 
 /* ---------- Scene, camera, renderer ---------- */
-const cam=new THREE.PerspectiveCamera(40,1,.1,100);
+const cam=HAS3D?new THREE.PerspectiveCamera(40,1,.1,100):null;
 let ren=null,M=null,MS={};
-try{
+if(HAS3D)try{
   ren=new THREE.WebGLRenderer({antialias:true,alpha:true});
   ren.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
   stage.insertBefore(ren.domElement,$('callout'));
 }catch(err){ren=null}
 if(!ren){$('nogl').hidden=false;$('hint').hidden=true}
-MS.sox=newMachine({ay:.35,ax:.3,dist:1,tgt:V(0,.6,0),goalT:V(0,.6,0),goalD:1});buildSox(MS.sox);MS.sox.state=freshSox();
-MS.large=newMachine({ay:.35,ax:.25,dist:1.25,tgt:V(0,.9,0),goalT:V(0,.9,0),goalD:1.25});buildLarge(MS.large);MS.large.state=freshLarge();
+MS.sox=newMachine({ay:.35,ax:.3,dist:1,tgt:V(0,.6,0),goalT:V(0,.6,0),goalD:1});if(ren)buildSox(MS.sox);MS.sox.state=freshSox();
+MS.large=newMachine({ay:.35,ax:.25,dist:1.25,tgt:V(0,.9,0),goalT:V(0,.9,0),goalD:1.25});if(ren)buildLarge(MS.large);MS.large.state=freshLarge();
 MS.sox.view.tgt0=V(0,.6,0);MS.large.view.tgt0=V(0,.9,0);
 M=MS.sox;
 
@@ -712,7 +735,7 @@ function openCard(k){
   $('mp-txt').append(p1,p2);
   $('mpanel').hidden=false;
   $('hint').style.display='none';
-  M.view.goalT=M.parts[k].c.clone();M.view.goalD=.7;
+  if(M.parts[k]){M.view.goalT=M.parts[k].c.clone();M.view.goalD=.7}
   hl(M,k);
   [...pchips.children].forEach(ch=>ch.setAttribute('aria-pressed',ch.dataset.k===k?'true':'false'));
 }
@@ -745,7 +768,7 @@ function show(n){
   setW($('bar'),(M.step+1)/list.length*100);
   [...schips.children].forEach((c,i)=>{if(i===M.step)c.setAttribute('aria-current','step');else c.removeAttribute('aria-current')});
   if(s[2]){
-    M.view.goalT=M.parts[s[2]].c.clone();M.view.goalD=.8;hl(M,s[2]);
+    if(M.parts[s[2]])M.view.goalT=M.parts[s[2]].c.clone();M.view.goalD=.8;hl(M,s[2]);
   }else{
     M.view.goalT=M.view.tgt0.clone();M.view.goalD=1;hl(M,null);
   }
@@ -824,7 +847,7 @@ stage.addEventListener('pointermove',e=>{
   drag.lx=e.clientX;drag.ly=e.clientY;
 });
 function endDrag(e){
-  if(drag&&!drag.moved&&performance.now()-drag.t<450&&e.type==='pointerup'){
+  if(ren&&drag&&!drag.moved&&performance.now()-drag.t<450&&e.type==='pointerup'){
     const r=stage.getBoundingClientRect();
     const ndc=new THREE.Vector2(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);
     const ray=new THREE.Raycaster();ray.setFromCamera(ndc,cam);
@@ -846,22 +869,60 @@ $('s-solv-low').onclick=()=>{MS.sox.state.solv='low';syncLabUI()};
 $('s-solv-high').onclick=()=>{MS.sox.state.solv='high';syncLabUI()};
 $('s-pow-low').onclick=()=>{MS.sox.state.power='low';syncLabUI()};
 $('s-pow-high').onclick=()=>{MS.sox.state.power='high';syncLabUI()};
-$('s-thim').onclick=()=>{const S=MS.sox.state;if(S.cycles>0||S.run)return;S.thimble=!S.thimble;syncLabUI()};
+$('s-thim').onclick=()=>{const S=MS.sox.state;
+  if(S.run){note('s','Pause the run before you change the thimble.');return}
+  if(S.cycles>0){note('s','Press Reset to load a new thimble.');return}
+  S.thimble=!S.thimble;syncLabUI()};
 $('s-heat').onclick=()=>{MS.sox.state.heat=!MS.sox.state.heat;syncLabUI()};
-$('s-start').onclick=()=>{const S=MS.sox.state;if(S.done)Object.assign(S,freshSox(),{solv:S.solv,power:S.power});S.speed=1;S.run=true;syncLabUI()};
+function soxGo(S,speed){
+  if(S.done){note('s','Six cycles are done. Press Reset to run it again.');return}
+  if(!S.thimble){note('s','Load the drug into the thimble first, then press Start.');return}
+  if(!S.heat){note('s','Switch on the heater first. Nothing rises without heat.');return}
+  S.speed=speed;S.run=true;syncLabUI()
+}
+$('s-start').onclick=()=>soxGo(MS.sox.state,1);
 $('s-pause').onclick=()=>{MS.sox.state.run=false;syncLabUI()};
-$('s-quick').onclick=()=>{const S=MS.sox.state;if(S.done||S.cycles>=6)Object.assign(S,freshSox(),{solv:S.solv,power:S.power});S.speed=6;S.run=true;syncLabUI()};
+$('s-quick').onclick=()=>soxGo(MS.sox.state,6);
 $('s-reset').onclick=()=>{const S=MS.sox.state;Object.assign(S,freshSox(),{solv:S.solv,power:S.power});syncLabUI()};
-$('l-load').onclick=()=>{const S=MS.large.state;if(S.prog>0)return;S.loaded=!S.loaded;syncLabUI()};
+$('l-load').onclick=()=>{const S=MS.large.state;
+  if(S.prog>0){note('l','The bed is already in use. Press Reset to load a new one.');return}
+  S.loaded=!S.loaded;syncLabUI()};
 $('l-heat').onclick=()=>{MS.large.state.heat=!MS.large.state.heat;syncLabUI()};
 $('l-cool').onclick=()=>{MS.large.state.cool=!MS.large.state.cool;syncLabUI()};
 $('l-drain').onclick=()=>{MS.large.state.drain=!MS.large.state.drain;syncLabUI()};
-$('l-start').onclick=()=>{const S=MS.large.state;if(S.done)Object.assign(S,freshLarge(),{loaded:S.loaded});S.speed=1;S.run=true;syncLabUI()};
+function largeGo(S,speed){
+  if(S.done){note('l','The bed is used up. Press Reset to run again.');return}
+  if(S.prog>=1){note('l','The bed is used up. Open the extract outlet to drain the lower chamber.');return}
+  if(!S.loaded){note('l','Load the drug into the upper chamber first.');return}
+  if(!S.heat){note('l','Switch on the heating coil first.');return}
+  if(!S.cool){note('l','Switch on the condenser water first.');return}
+  S.speed=speed;S.run=true;syncLabUI()
+}
+$('l-start').onclick=()=>largeGo(MS.large.state,1);
 $('l-pause').onclick=()=>{MS.large.state.run=false;syncLabUI()};
-$('l-quick').onclick=()=>{const S=MS.large.state;if(S.done)Object.assign(S,freshLarge(),{loaded:S.loaded});S.speed=6;S.run=true;syncLabUI()};
+$('l-quick').onclick=()=>largeGo(MS.large.state,6);
 $('l-reset').onclick=()=>{const S=MS.large.state;Object.assign(S,freshLarge());syncLabUI()};
 
+/* Live graph: plots [x,y] points into an SVG; redraws only when the data changes */
+const CH={};
+function drawChart(id,pts,xMax,xEnd){
+  const svg=$(id);if(!svg)return;
+  const key=pts.length+':'+pts[pts.length-1].join(',')+':'+xMax;
+  if(CH[id]===key)return;CH[id]=key;
+  const L=34,R=292,T=8,B=94;
+  const X=x=>L+(R-L)*Math.min(1,x/xMax),Y=y=>B-(B-T)*Math.max(0,Math.min(1,y));
+  const NS='http://www.w3.org/2000/svg';
+  const el=(n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e};
+  const t1=el('text',{x:L-4,y:T+4,'text-anchor':'end'});t1.textContent='100 %';
+  const t0=el('text',{x:L-4,y:B,'text-anchor':'end'});t0.textContent='0 %';
+  const tx=el('text',{x:R,y:107,'text-anchor':'end'});tx.textContent=xEnd;
+  svg.replaceChildren(el('line',{class:'ax',x1:L,y1:B,x2:R,y2:B}),el('line',{class:'ax',x1:L,y1:T,x2:L,y2:B}),t1,t0,tx);
+  svg.append(el('polyline',{class:'ln',points:pts.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ')}));
+  pts.forEach(p=>svg.append(el('circle',{class:'dt',cx:X(p[0]).toFixed(1),cy:Y(p[1]).toFixed(1),r:2.2})));
+}
+
 function soxStatus(S){
+  const n=noteOn('s');if(n)return n;
   if(S.done)return 'Six cycles are done in this model. Press Reset to run it again.';
   if(!S.thimble)return 'Load the drug into the thimble first. Nothing starts without it.';
   if(!S.heat)return 'Switch on the heater. Vapour only rises when the flask is heated.';
@@ -870,6 +931,7 @@ function soxStatus(S){
   return 'Siphon: the extractor empties back into the flask. That is one cycle.';
 }
 function largeStatus(S){
+  const n=noteOn('l');if(n)return n;
   if(S.done)return 'The bed is used up in this model, and the extract has been drained. Press Reset to run again.';
   if(!S.loaded)return 'Load the drug into the upper chamber first.';
   if(!S.heat)return 'Switch on the heating coil. The lower chamber must boil to make vapour.';
@@ -885,8 +947,8 @@ function syncLabUI(){
   tog('s-thim',S.thimble);tog('s-heat',S.heat);
   $('s-thim').querySelector('.ts').textContent=S.thimble?'Loaded':'Not loaded';
   $('s-heat').querySelector('.ts').textContent=S.heat?'On':'Off';
-  $('s-status').textContent=soxStatus(S);
-  $('s-cyc').textContent=String(S.cycles);
+  setT($('s-status'),soxStatus(S));
+  setT($('s-cyc'),String(S.cycles));
   const lv=Math.round(S.level*100);setT($('s-lvlv'),lv+' %');setW($('s-lvl'),lv);
   const cv=Math.round(S.conc*100);setT($('s-concv'),cv+' %');setW($('s-conc'),cv);
   $('s-result').hidden=!S.done;
@@ -896,11 +958,13 @@ function syncLabUI(){
   $('l-heat').querySelector('.ts').textContent=L.heat?'On':'Off';
   $('l-cool').querySelector('.ts').textContent=L.cool?'On':'Off';
   $('l-drain').querySelector('.ts').textContent=L.drain?'Open':'Closed';
-  $('l-status').textContent=largeStatus(L);
+  setT($('l-status'),largeStatus(L));
   const pg=Math.round(L.prog*100);setT($('l-progv'),pg+' %');setW($('l-prog'),pg);
   const ex=Math.round(L.ext*100);setT($('l-extv'),ex+' %');setW($('l-ext'),ex);
   const co=Math.round(L.col*100);setT($('l-colv'),co+' %');setW($('l-col'),co);
   $('l-result').hidden=!L.done;
+  drawChart('s-chart',S.hist,6,'6 cycles');
+  const xm=Math.ceil(Math.max(60,L.tm)/10)*10;drawChart('l-chart',L.hist,xm,xm+' s');
   if(L.done)$('l-resulttext').textContent='The bed is used up in this model, and the extract has been drained through the outlet on the lower side (book, p 244).';
   $('l-pause').disabled=!L.run;$('s-pause').disabled=!S.run;
 }
