@@ -120,11 +120,83 @@ canvas.plate{height:300px}
 @media (min-width:700px){.exam-two{grid-template-columns:repeat(3,1fr)}}
 @media (min-width:900px){.lab-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:380px){main{padding:10px 10px 32px}.fgrid{grid-template-columns:1fr}.readouts{grid-template-columns:1fr 1fr}.vl-sw{font-size:.8rem}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* Reduced motion stops CSS transitions only. The instrument and the run move by time in script, so they still run. */
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.gsplit{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);min-width:0}
+@media (min-width:900px){.gsplit{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.gl{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.88rem;color:var(--mut);margin-top:8px}
+.gl output{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
+.track{position:relative;height:12px;border-radius:6px;background:var(--line);margin-top:4px}
+.track i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:6px;background:var(--accent)}
+.track em{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);transform:translateX(-1px)}
+.track em.trip{background:var(--bad)}
+.togs{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));margin-top:4px}
+.tog{min-height:52px;padding:6px 10px;border:1.5px solid var(--accent);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;cursor:pointer;text-align:left;min-width:0}
+.tog .tn{font-weight:700;overflow-wrap:anywhere}
+.tog .ts{font-size:.85rem;color:var(--mut)}
+.tog[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tog[aria-pressed="true"] .ts{color:#fff}
+:root[data-hyv-theme="dark"] .tog[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#0B1F4B}
+:root[data-hyv-theme="dark"] .tog[aria-pressed="true"] .ts{color:#0B1F4B}
+@media (prefers-color-scheme:dark){:root:not([data-hyv-theme="light"]) .tog[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#0B1F4B}:root:not([data-hyv-theme="light"]) .tog[aria-pressed="true"] .ts{color:#0B1F4B}}
+.hintbox{border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--card);min-width:0;margin:10px 0}
+.hintbox.warn{border-color:var(--bad)}
+.hintbox b{display:block;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.hintbox.warn b{color:var(--bad)}
+.hintbox p{margin:2px 0 0;overflow-wrap:anywhere}
+.proc{list-style:none;display:grid;gap:2px;padding:0;margin:8px 0}
+.proc li{display:grid;grid-template-columns:1.8rem minmax(0,1fr);gap:8px;align-items:start;padding:4px 0;color:var(--mut);font-size:.92rem}
+.proc li.done{color:var(--ink)}
+.proc li.now{color:var(--ink);font-weight:700}
+.proc .tk{width:1.8rem;height:1.8rem;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:.8rem;font-weight:700;font-variant-numeric:tabular-nums}
+.proc li.done .tk{background:var(--ok);border-color:var(--ok);color:var(--card)}
+.proc li.now .tk{border-color:var(--accent);color:var(--accent)}
+.gslide{display:grid;grid-template-columns:minmax(0,8.5rem) minmax(0,1fr) minmax(0,6.5rem);gap:8px;align-items:center;margin:6px 0;font-size:.92rem}
+.gslide input[type=range]{width:100%;min-width:0;min-height:40px;accent-color:var(--accent)}
+.gslide select{width:100%;min-width:0}
+.gslide output{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.gslide.sel{grid-template-columns:minmax(0,8.5rem) minmax(0,1fr)}
+body[data-sub="guided"] .qcard{display:none}
+body[data-sub="quick"] .gcard{display:none}
+#rig{display:block;width:100%;max-width:520px;height:auto;margin:4px auto 0}
+#rig text{font-size:10.5px;fill:var(--mut)}
+#rig text.ink{fill:var(--ink);font-weight:700}
+#rig text.lcd{fill:#7CF5E0;font-weight:700}
+#rig .pipe{fill:none;stroke:#9AA6B8;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+#rig .pipe.on{stroke:var(--accent)}
+#rig .cable{fill:none;stroke:#9AA6B8;stroke-width:2;stroke-dasharray:3 3}
+#rig .valve{fill:var(--card);stroke:var(--mut);stroke-width:2}
+#rig .valve.open{fill:var(--ok);stroke:var(--ok)}
+#rig .box,#rig .fid{fill:var(--soft);stroke:var(--mut);stroke-width:1.5}
+#rig .box.heat,#rig .fid.heat,#rig .oven.heat{stroke:var(--warn);stroke-width:3}
+#rig .oven{fill:url(#gOven);stroke:var(--mut);stroke-width:1.5}
+#rig .col{fill:none;stroke:#7A8797;stroke-width:2.2;stroke-linejoin:round}
+#rig .col.warm{stroke:var(--warn)}
+#rig .septum{fill:#5b6570}
+#rig .liner{fill:none;stroke:#7A8797;stroke-width:1.5}
+#rig .syr{fill:#e6edf3;stroke:#7A8797;stroke-width:1.2}
+#rig .plunger{fill:#34414c}
+#rig .sneedle{stroke:#5b6570;stroke-width:1.5}
+#rig .gauge{fill:var(--card);stroke:var(--mut);stroke-width:1.5}
+#rig .needle{stroke:var(--bad);stroke-width:2;stroke-linecap:round}
+#rig .flame{fill:#FF8C2B;opacity:0}
+#rig .flame.on{opacity:1}
+#rig .spark{fill:#FFE066;opacity:0}
+#rig .spark.on{opacity:1}
+#rig .lamp{fill:#B8C2CE}
+#rig .lamp.on{fill:#2ECC71}
+#rig .scr{fill:#0B1F4B}
+#rig .trace{fill:none;stroke:#25E0C4;stroke-width:1.6;stroke-linejoin:round}
+#rig .frame{fill:transparent;stroke:var(--line);stroke-width:1.2;stroke-dasharray:4 4;cursor:pointer}
+#rig .frame.on{stroke:var(--accent);stroke-dasharray:none;stroke-width:2.5}
+#rig .frame:focus{outline:none;stroke:var(--ink);stroke-dasharray:none;stroke-width:2.5}
+#rigpanel{margin-top:10px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px 12px}
+#rigpanel h3{margin:0 0 4px}
+#rigpanel p{margin:4px 0}
 .vl-foot .vl-id{background:#0B1F4B;padding:8px 14px;border-radius:12px}.vl-foot .vl-id img{height:34px;width:auto}
 </style>
 </head>
-<body data-mode="explain">
+<body data-mode="explain" data-sub="guided">
 <div class="vl-top">
   <div class="vl-top-in">
     <a class="vl-id" href="index.html" aria-label="RxLife4, go to home"><img src="assets/img/logo-hd.webp" alt="RxLife4" width="141" height="40"><span>RxLife4</span></a>
@@ -158,6 +230,83 @@ canvas.plate{height:300px}
   <p>The sample is injected into a hot injector, where it vaporises and is swept onto the column by an inert carrier gas. The column is a long, thin tube coated with a stationary liquid. Each component partitions between the gas and the liquid. Compounds with a lower boiling point stay in the gas more and come off first. A polar phase also holds polar compounds longer. A flame ionisation detector (FID) responds to the carbon in each compound as it leaves the column.</p>
 </section>
 
+<section class="box" aria-label="How to read this lab">
+  <h2>How to read this lab</h2>
+  <p>The drawing is the instrument, from the gas cylinder on the left to the data screen on the right. Tap any part to see what it does. Under Run it yourself, choose Step by step to operate the instrument in order, or Quick settings to change the numbers and see the result at once.</p>
+  <p>The chromatogram has one peak for each compound. Its position on the time axis is the retention time, which tells you which compound it is. Its height relates to the amount. Two peaks are separate when the resolution is 1.5 or more. The tailing factor shows whether a peak is symmetrical: 1.0 is ideal and 1.5 is the limit used here.</p>
+  <p class="note">This is a teaching simulation. The numbers come from the model below, not from a real instrument. The ignition and shutdown order follows common practice: always check your instrument manual.</p>
+</section>
+
+<section class="box" aria-label="The instrument">
+  <h2>The instrument</h2>
+  <p class="note">Tap a part to see what it does. The drawing follows the switches you set in Run it yourself.</p>
+  <svg id="rig" viewBox="0 0 360 350" role="group" aria-label="Drawing of a gas chromatograph. Tap a part to learn what it does.">
+    <defs><linearGradient id="gOven" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6edf4"/><stop offset="1" stop-color="#c3cfdb"/></linearGradient></defs>
+    <path id="pA" class="pipe" d="M32 150V137"/>
+    <path id="pB" class="pipe" d="M49 120H74"/>
+    <path id="pC" class="pipe" d="M108 120H112"/>
+    <path id="pD" class="pipe" d="M150 120H162"/>
+    <rect class="box" x="12" y="160" width="40" height="130" rx="8"/>
+    <circle id="vHe" class="valve" cx="32" cy="156" r="6"/>
+    <circle class="gauge" cx="32" cy="120" r="17"/>
+    <line id="needle" class="needle" x1="32" y1="120" x2="32" y2="107"/>
+    <text x="32" y="80" text-anchor="middle">Regulator</text>
+    <text class="ink" x="32" y="226" text-anchor="middle">He</text>
+    <text id="rigPT" x="32" y="306" text-anchor="middle">0.0 bar</text>
+    <rect class="box" x="74" y="104" width="34" height="32" rx="4"/>
+    <text class="ink" x="91" y="124" text-anchor="middle">Filter</text>
+    <rect class="box" x="112" y="104" width="38" height="32" rx="4"/>
+    <text class="ink" x="131" y="124" text-anchor="middle">Flow</text>
+    <rect id="injBox" class="box" x="162" y="100" width="60" height="40" rx="4"/>
+    <text x="228" y="124">Injector</text>
+    <rect class="septum" x="180" y="95" width="24" height="6" rx="2"/>
+    <rect class="liner" x="186" y="104" width="12" height="30"/>
+    <rect class="syr" x="186" y="34" width="12" height="60" rx="2"/>
+    <rect id="plunger" class="plunger" x="190" y="14" width="4" height="20"/>
+    <line class="sneedle" x1="192" y1="94" x2="192" y2="104"/>
+    <text x="206" y="50">Syringe</text>
+    <rect id="ovBox" class="oven" x="150" y="176" width="84" height="80" rx="6"/>
+    <text class="ink" x="156" y="190">Oven</text>
+    <rect class="scr" x="156" y="262" width="72" height="16" rx="3"/>
+    <text id="rigOvT" class="lcd" x="192" y="274" text-anchor="middle">25 °C</text>
+    <path id="col" class="col" d="M192 140V178Q180 184 192 190Q204 196 192 202Q180 208 192 214Q204 220 192 226Q198 230 210 228L262 224"/>
+    <rect id="detBox" class="fid" x="262" y="204" width="60" height="40" rx="4"/>
+    <text class="ink" x="292" y="229" text-anchor="middle">FID</text>
+    <text x="292" y="258" text-anchor="middle">Detector</text>
+    <path id="flame" class="flame" d="M292 204Q283 190 292 174Q301 190 292 204Z"/>
+    <ellipse id="spark" class="spark" cx="276" cy="196" rx="5" ry="3"/>
+    <path id="pH2" class="pipe" d="M271 259V244"/>
+    <path id="pAir" class="pipe" d="M301 259V244"/>
+    <rect class="box" x="262" y="268" width="18" height="46" rx="4"/>
+    <circle id="vH2" class="valve" cx="271" cy="264" r="5"/>
+    <text x="271" y="330" text-anchor="middle">H2</text>
+    <rect class="box" x="292" y="268" width="18" height="46" rx="4"/>
+    <circle id="vAir" class="valve" cx="301" cy="264" r="5"/>
+    <text x="301" y="330" text-anchor="middle">Air</text>
+    <path class="cable" d="M318 204V78"/>
+    <rect class="box" x="262" y="20" width="84" height="58" rx="6"/>
+    <rect class="scr" x="269" y="28" width="70" height="30" rx="3"/>
+    <polyline id="trace" class="trace" points=""/>
+    <text x="304" y="74" text-anchor="middle">Amplifier</text>
+    <circle id="lamp" class="lamp" cx="336" cy="196" r="5"/>
+    <text x="331" y="224" text-anchor="start">Flame</text>
+    <rect id="fCyl" class="frame" data-part="cyl" x="6" y="88" width="52" height="206" rx="6"/>
+    <rect id="fFilter" class="frame" data-part="filter" x="72" y="100" width="38" height="40" rx="4"/>
+    <rect id="fFlow" class="frame" data-part="flow" x="110" y="100" width="42" height="40" rx="4"/>
+    <rect id="fSyr" class="frame" data-part="syr" x="180" y="8" width="24" height="90" rx="4"/>
+    <rect id="fInj" class="frame" data-part="inj" x="158" y="94" width="66" height="50" rx="4"/>
+    <rect id="fOven" class="frame" data-part="oven" x="146" y="172" width="92" height="108" rx="6"/>
+    <rect id="fFid" class="frame" data-part="fid" x="258" y="170" width="68" height="76" rx="4"/>
+    <rect id="fH2" class="frame" data-part="h2" x="258" y="258" width="28" height="76" rx="4"/>
+    <rect id="fAir" class="frame" data-part="air" x="288" y="258" width="28" height="76" rx="4"/>
+    <rect id="fAmp" class="frame" data-part="amp" x="258" y="16" width="92" height="66" rx="6"/>
+  </svg>
+  <div id="rigpanel" aria-live="polite">
+    <h3 id="rigTitle">Tap a part</h3>
+    <p id="rigText">Tap any part of the drawing to see what it does and what to set.</p>
+  </div>
+</section>
+
 <section id="explain" class="explain-only" aria-label="Steps of a GC run">
   <h2>The steps, in order</h2>
   <ol class="note">
@@ -172,10 +321,70 @@ canvas.plate{height:300px}
 
 <section id="lab" class="lab-only" aria-label="Run the GC">
   <h2>Run it yourself</h2>
-  <p class="note">Change any setting. The chromatogram, the oven graph, the Van Deemter graph and the pass or fail list update at once. Press Start to watch the run.</p>
+  <div class="modes" role="group" aria-label="Choose the run style">
+    <button class="mode" id="sub-guided" aria-pressed="true">Step by step (guided)</button>
+    <button class="mode" id="sub-quick" aria-pressed="false">Quick settings</button>
+  </div>
+  <p class="note qcard">Change any setting. The chromatogram, the oven graph, the Van Deemter graph and the pass or fail list update at once. Press Start to watch the run.</p>
   <div class="lab-grid">
 
-    <section class="card" aria-label="Column and carrier gas">
+    <section class="card wide gcard" aria-label="Step by step run">
+      <h2>Step by step: run the instrument</h2>
+      <p class="note">Do the nine steps in order. Each switch and button works like the real part. If a step is not allowed yet, the box says why. The settings here are the same as in Quick settings.</p>
+      <div class="gsplit">
+        <div>
+          <h3>Gauges</h3>
+          <div class="gl"><span>Carrier pressure at the regulator</span><output id="gPress">0.0 bar</output></div>
+          <div class="track" aria-hidden="true"><i id="gPressBar"></i></div>
+          <div class="gl"><span>Carrier flow at the column</span><output id="gFlow">0.00 mL/min</output></div>
+          <div class="track" aria-hidden="true"><i id="gFlowBar"></i></div>
+          <div class="gl"><span>Oven temperature (marker = set)</span><output id="gOvT">-</output></div>
+          <div class="track" aria-hidden="true"><i id="gOvBar"></i><em id="gOvSet"></em></div>
+          <div class="gl"><span>Injector temperature (marker = set)</span><output id="gInT">-</output></div>
+          <div class="track" aria-hidden="true"><i id="gInBar"></i><em id="gInSet"></em></div>
+          <div class="gl"><span>Detector temperature (marker = set)</span><output id="gDtT">-</output></div>
+          <div class="track" aria-hidden="true"><i id="gDtBar"></i><em id="gDtSet"></em></div>
+          <div class="gl"><span>Baseline drift (stable below the marker)</span><output id="gDrift">no flame</output></div>
+          <div class="track" aria-hidden="true"><i id="gDriftBar"></i><em style="left:10%"></em></div>
+
+          <h3>Settings</h3>
+          <div class="gslide"><label for="gRegP">Regulator pressure</label><input type="range" id="gRegP" min="0.5" max="4" step="0.1" value="2"><output id="gRegPo">2.0 bar</output></div>
+          <div class="gslide"><label for="gFlowS">Flow setting</label><input type="range" id="gFlowS" min="0.6" max="3" step="0.1" value="1"><output id="gFlowSo">1.0 mL/min</output></div>
+          <div class="gslide sel"><label for="gGas">Carrier gas</label><select id="gGas"><option value="he">Helium</option><option value="h2">Hydrogen</option><option value="n2">Nitrogen</option></select></div>
+          <div class="gslide"><label for="gT0">Oven start (°C)</label><input type="range" id="gT0" min="40" max="120" step="1" value="60"><output id="gT0o">60 °C</output></div>
+          <div class="gslide"><label for="gHold">Hold at start (min)</label><input type="range" id="gHold" min="0" max="10" step="0.5" value="1"><output id="gHoldo">1 min</output></div>
+          <div class="gslide"><label for="gRamp">Ramp (°C per min)</label><input type="range" id="gRamp" min="0" max="30" step="1" value="10"><output id="gRampo">10 °C/min</output></div>
+          <div class="gslide"><label for="gTf">Final oven (°C)</label><input type="range" id="gTf" min="150" max="300" step="5" value="250"><output id="gTfo">250 °C</output></div>
+          <div class="gslide"><label for="gInj">Injector (°C)</label><input type="range" id="gInj" min="150" max="280" step="5" value="250"><output id="gInjo">250 °C</output></div>
+          <div class="gslide"><label for="gDet">Detector (°C)</label><input type="range" id="gDet" min="200" max="320" step="5" value="280"><output id="gDetO">280 °C</output></div>
+          <div class="gslide sel"><label for="gSplit">Split ratio</label><select id="gSplit"><option value="10">1 : 10</option><option value="50" selected>1 : 50</option><option value="100">1 : 100</option></select></div>
+          <div class="gslide sel"><label for="gTarget">Target to judge</label><select id="gTarget"></select></div>
+        </div>
+        <div>
+          <h3>Switches and buttons</h3>
+          <div class="togs">
+            <button class="tog" id="tValve" type="button" aria-pressed="false"><span class="tn">Cylinder valve</span><span class="ts">Closed</span></button>
+            <button class="tog" id="tOven" type="button" aria-pressed="false"><span class="tn">Oven heat</span><span class="ts">Off</span></button>
+            <button class="tog" id="tInj" type="button" aria-pressed="false"><span class="tn">Injector heater</span><span class="ts">Off</span></button>
+            <button class="tog" id="tDet" type="button" aria-pressed="false"><span class="tn">Detector heater</span><span class="ts">Off</span></button>
+            <button class="tog" id="tH2" type="button" aria-pressed="false"><span class="tn">Hydrogen</span><span class="ts">Off</span></button>
+            <button class="tog" id="tAir" type="button" aria-pressed="false"><span class="tn">Air</span><span class="ts">Off</span></button>
+          </div>
+          <div class="togs">
+            <button class="btn" id="bIgn" type="button">Light flame (igniter)</button>
+            <button class="btn primary" id="bInj" type="button">Draw and inject sample</button>
+            <button class="btn" id="bRead" type="button">I have read the results</button>
+            <button class="btn" id="gReset" type="button">Start over</button>
+          </div>
+          <div class="hintbox" id="hint"><b id="hintH">What to do now</b><p id="hintT" role="status" aria-live="polite"></p></div>
+          <h3>Steps</h3>
+          <ol class="proc" id="proc"></ol>
+          <p class="verdict" id="gDone" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card qcard" aria-label="Column and carrier gas">
       <h2>1. Column and carrier gas</h2>
       <div class="fgrid">
         <div class="fld"><label for="colL">Column length (m)</label>
@@ -209,7 +418,7 @@ canvas.plate{height:300px}
       </div>
     </section>
 
-    <section class="card" aria-label="Oven programme">
+    <section class="card qcard" aria-label="Oven programme">
       <h2>2. Oven temperature programme</h2>
       <div class="fld"><label for="T0">Starting temperature (°C)</label>
         <input type="range" id="T0" min="40" max="120" step="1" value="60"><output id="oT0">60 °C</output>
@@ -226,7 +435,7 @@ canvas.plate{height:300px}
       <p class="note">With a ramp of 0 the oven stays at the starting temperature for a 20 minute run. The final temperature is held for 3 minutes at the end.</p>
     </section>
 
-    <section class="card" aria-label="Injector and sample">
+    <section class="card qcard" aria-label="Injector and sample">
       <h2>3. Injector and sample</h2>
       <div class="fld"><label for="inj">Injector temperature (°C)</label>
         <input type="range" id="inj" min="150" max="280" step="5" value="250"><output id="oInj">250 °C</output>
@@ -249,7 +458,7 @@ canvas.plate{height:300px}
       </div>
     </section>
 
-    <section class="card" aria-label="Run and readouts">
+    <section class="card qcard" aria-label="Run and readouts">
       <h2>4. Run</h2>
       <div class="row">
         <label for="speed">Animation length</label>
@@ -272,14 +481,14 @@ canvas.plate{height:300px}
       </div>
     </section>
 
-    <section class="card" aria-label="Sample from the SFE lab">
+    <section class="card qcard" aria-label="Sample from the SFE lab">
       <h2>5. Caffeine from the SFE lab</h2>
       <p class="note">Caffeine is not a volatile oil. It is here only to link with the SFE run. The loader takes the saved caffeine mass as micrograms injected, which assumes a teaching dilution of 1 in 1000.</p>
       <div class="row"><button class="btn" id="scfload" type="button">Load SFE caffeine</button></div>
       <p id="scfinfo" class="msg" role="status"></p>
     </section>
 
-    <section class="card" aria-label="Own compounds">
+    <section class="card qcard" aria-label="Own compounds">
       <h2>6. Own compounds (up to 5)</h2>
       <p class="note">Give a name, a boiling point in °C, a polarity index from 0 (nonpolar) to 10 (very polar) and the amount injected in µg.</p>
       <div class="fgrid">
@@ -562,6 +771,7 @@ function renderAll(){
   lastR=R;
   renderTables(R,C,V);
   readouts(R,V);
+  syncG();
   dirty=true;
 }
 
@@ -664,6 +874,7 @@ function frame(ts){
       $('rdTime').textContent=f1(tc)+' min';
     }
   }
+  gFrame(ts);
   if(dirty){drawAll();dirty=false}
   requestAnimationFrame(frame);
 }
@@ -737,6 +948,249 @@ function buildQuiz(){
   });
 }
 
+/* ---------- instrument and guided steps ---------- */
+var PARTS={
+  cyl:{t:'Gas cylinder and regulator',x:'The carrier gas (helium here) pushes the sample through the column. Open the cylinder valve, then set the regulator pressure. The pressure drives the flow.'},
+  filter:{t:'Gas purifier',x:'It removes traces of water and oxygen from the carrier gas. These damage the column and make the baseline noisy.'},
+  flow:{t:'Flow controller',x:'It holds the flow at the set value in mL/min. If the pressure is low, the flow drops and the gauge shows less than the setting.'},
+  syr:{t:'Syringe',x:'You draw a small volume of sample (about 1 µL in a real lab) and push it into the injector in one quick, steady move.'},
+  inj:{t:'Split injector',x:'A hot septum and a glass liner turn the liquid sample into vapour. With a split ratio of 1 : 50 most of the vapour leaves through the split vent and only a small part reaches the column.'},
+  oven:{t:'Column oven',x:'It heats the capillary column. The programme (start, hold, ramp, final) decides when each compound comes off the column.'},
+  fid:{t:'Flame ionisation detector (FID)',x:'Compounds burn in a hydrogen and air flame and make a small electric current. A bigger current gives a bigger peak.'},
+  h2:{t:'Hydrogen supply',x:'Hydrogen feeds the flame. In this lab: turn hydrogen on first, and off first when shutting down. Check your instrument manual for the exact order.'},
+  air:{t:'Air supply',x:'Air feeds the flame. It goes on only after hydrogen. Check your instrument manual for the exact order.'},
+  amp:{t:'Amplifier and data system',x:'It turns the small detector current into the chromatogram. The small trace in this box is the same signal, live.'}
+};
+var STEPS=[
+  'Open the carrier gas and set pressure and flow',
+  'Purge the column with carrier gas before heating',
+  'Set the programme, then turn on the oven, injector and detector heaters',
+  'Turn on hydrogen, then air, and light the flame',
+  'Wait for a stable baseline and ready temperatures',
+  'Draw the sample and inject it',
+  'Watch the peaks come off the column',
+  'Read retention time, resolution, plates and tailing',
+  'Shut down in order, and close the carrier gas last'
+];
+var MIR=[['gT0','T0'],['gHold','hold'],['gRamp','ramp'],['gTf','Tf'],['gInj','inj'],['gFlowS','flow'],['gGas','gas'],['gSplit','split'],['gTarget','target']];
+function gFresh(){
+  return {cyl:false,press:0,flowNow:0,purgeT:0,purged:false,oven:false,inj:false,det:false,h2:false,air:false,flame:false,flameT:0,sparkT:0,plgT:0,ot:25,ti:25,td:25,d:1,injected:false,read:false,done:[false,false,false,false,false,false,false,false,false],msg:'',warn:false,trAcc:0,tr:[]};
+}
+var G=gFresh(),gLast=null,procKey='';
+function approach(v,t,rate,dt){return v<t?Math.min(t,v+rate*dt):Math.max(t,v-rate*dt)}
+function gInjSet(){return num($('gInj').value,250)}
+function gDetSet(){return num($('gDet').value,280)}
+function ovSet(P){return G.injected?tempAt(P,S.p*P.run):P.T0}
+function say(t,w){G.msg=t;G.warn=!!w}
+function injOK(){return !lastR||gInjSet()>=200||!lastR.cs.some(function(c){return c.Tb>200})}
+function readyNow(){
+  var P=progCfg();
+  return G.flame&&G.d<=0.1&&G.oven&&G.inj&&G.det&&Math.abs(G.ot-P.T0)<=2&&Math.abs(G.ti-gInjSet())<=3&&Math.abs(G.td-gDetSet())<=3;
+}
+function traceVal(){
+  var v=G.flame?0.02+0.08*Math.sin(G.flameT*7):0;
+  if(G.injected&&lastR&&S.p>0){
+    var tc=S.p*lastR.P.run,mx=0,s=0;
+    lastR.cs.forEach(function(c){mx=Math.max(mx,c.mcol)});
+    if(mx>0)lastR.cs.forEach(function(c){
+      if(!c.inCol)return;
+      var sg=Math.max(c.w/4,0.01);
+      s+=(c.mcol/mx)*Math.exp(-Math.pow(tc-c.tR,2)/(2*sg*sg));
+    });
+    v+=0.7*s;
+  }
+  return v;
+}
+function gCond(k){
+  var P=progCfg();
+  switch(k){
+    case 0:return G.cyl&&G.press>=1.5;
+    case 1:return G.purged;
+    case 2:return G.oven&&G.inj&&G.det&&gDetSet()>=P.Tf&&injOK();
+    case 3:return G.flame;
+    case 4:return readyNow();
+    case 5:return G.injected;
+    case 6:return G.injected&&!S.on&&S.p>=1;
+    case 7:return G.read;
+    case 8:return !G.cyl&&G.injected;
+  }
+  return false;
+}
+function gSteps(){
+  for(var k=0;k<9;k++){
+    if(G.done[k])continue;
+    if(gCond(k))G.done[k]=true;else break;
+  }
+}
+function hintFor(k){
+  var P=progCfg();
+  switch(k){
+    case 0:return 'Open the cylinder valve, then raise the regulator to at least 1.5 bar. The flow gauge shows the flow that reaches the column.';
+    case 1:return (G.cyl&&G.press>=1.5)?('Carrier gas is flowing. Purging the column: '+G.purgeT.toFixed(1)+' of 3 seconds.'):'Keep the cylinder valve open and the pressure at 1.5 bar or more until the purge is done.';
+    case 2:return 'Check the programme on the left. Then turn on the oven heat, the injector heater and the detector heater. The detector must be at or above the final oven temperature.';
+    case 3:return 'Turn on hydrogen, then air. Then press Light flame (igniter).';
+    case 4:return 'Wait. The oven must reach its start temperature, the injector and detector must reach their marks, and the baseline drift must settle below the marker.';
+    case 5:return 'Press Draw and inject sample. The oven then follows the programme you set.';
+    case 6:return 'Watch the peaks come off the column on the graph. The run takes about '+f1(S.dur)+' seconds to watch, for '+f1(P.run)+' minutes of oven time.';
+    case 7:return 'Read the target retention time, resolution, plates and tailing in the tables below. Then press I have read the results.';
+    case 8:return 'Shut down in this order: hydrogen off, air off, heaters off. Let the oven cool below 50 °C, then close the cylinder valve.';
+  }
+  return '';
+}
+function gCyl(){
+  if(!G.cyl){G.cyl=true;say('',false);return}
+  if(G.h2||G.air||G.flame){say('Turn hydrogen off first, then air. The flame must be out before the carrier gas is closed.',true);return}
+  if(G.oven||G.inj||G.det){say('Turn off the oven, injector and detector heaters first.',true);return}
+  if(G.ot>50||G.ti>50||G.td>50){say('Wait until the oven, injector and detector are below 50 °C. Then close the cylinder valve.',true);return}
+  G.cyl=false;G.purgeT=0;G.purged=false;say('',false);
+}
+function gHeat(k){
+  if(G[k]){G[k]=false;say('',false);return}
+  if(!G.cyl){say('Heating without carrier gas damages the column. Open the cylinder valve first.',true);return}
+  if(!G.purged){say('Purge the column with carrier gas for a few seconds before you heat it.',true);return}
+  G[k]=true;say('',false);
+}
+function gH2(){
+  if(G.h2){G.h2=false;G.flame=false;G.flameT=0;say('Hydrogen is off, so the flame has gone out.',false);return}
+  G.h2=true;say('',false);
+}
+function gAir(){
+  if(G.air){
+    if(G.h2){say('Turn hydrogen off first, then air.',true);return}
+    G.air=false;G.flame=false;G.flameT=0;say('',false);return;
+  }
+  if(!G.h2){say('Turn on hydrogen first, then air.',true);return}
+  G.air=true;say('',false);
+}
+function gIgn(){
+  if(G.flame){say('The flame is already lit.',false);return}
+  if(!G.h2||!G.air){say('Turn on hydrogen, then air, and then light the flame.',true);return}
+  G.flame=true;G.flameT=0;G.sparkT=0.6;say('',false);
+}
+function gInject(){
+  if(G.injected){say('The sample is already injected. Press Start over to run again.',true);return}
+  if(!G.cyl||!G.purged){say('Carrier gas must be flowing through a purged column before you inject.',true);return}
+  if(G.press<1.5){say('Raise the regulator to at least 1.5 bar, so the flow is the full setting.',true);return}
+  if(!G.flame){say('Light the flame first.',true);return}
+  if(!readyNow()){say('Wait for the oven, injector, detector and baseline to be ready.',true);return}
+  var R=compute();
+  if(!R.cs.length){say('No sample is loaded. Set the amounts in Quick settings.',true);return}
+  if(!R.tgt){say('Choose a target to judge in the list on the left.',true);return}
+  if(gDetSet()<R.P.Tf){say('The detector must be at or above the final oven temperature. Raise the detector setting.',true);return}
+  G.injected=true;G.plgT=1.2;say('',false);
+  startRun();
+}
+function gRead(){
+  if(!(G.injected&&!S.on&&S.p>=1)){say('Wait until the run has finished, then read the results.',true);return}
+  G.read=true;say('',false);
+}
+function gStartOver(){
+  S.on=false;S.p=document.body.getAttribute('data-sub')==='guided'?0:1;S.last=null;$('pause').textContent='Pause';
+  G=gFresh();procKey='';dirty=true;
+}
+function gTick(dt){
+  var P=progCfg();
+  G.press=approach(G.press,G.cyl?num($('gRegP').value,2):0,3,dt);
+  G.flowNow=G.cyl?num($('gFlowS').value,1)*Math.min(1,G.press/1.5):0;
+  if(G.cyl&&G.press>=1.5&&!G.purged){G.purgeT=Math.min(3,G.purgeT+dt);if(G.purgeT>=3)G.purged=true}
+  G.ot=approach(G.ot,G.oven?ovSet(P):25,G.oven?20:12,dt);
+  G.ti=approach(G.ti,G.inj?gInjSet():25,G.inj?25:8,dt);
+  G.td=approach(G.td,G.det?gDetSet():25,G.det?25:8,dt);
+  if(G.flame){G.flameT+=dt;G.d=Math.max(0,0.04+0.8*Math.exp(-G.flameT/3)+0.02*Math.sin(G.flameT*3)+(G.td<gDetSet()-5?0.3:0))}
+  else{G.flameT=0;G.d=1}
+  G.sparkT=Math.max(0,G.sparkT-dt);G.plgT=Math.max(0,G.plgT-dt);
+  G.trAcc+=dt;
+  if(G.trAcc>=0.1){G.trAcc=0;G.tr.push(traceVal());if(G.tr.length>60)G.tr.shift()}
+  gSteps();
+}
+function tog(id,on,a,b){
+  var e=$(id),v=on?'true':'false',s=e.querySelector('.ts'),t=on?a:b;
+  if(e.getAttribute('aria-pressed')!==v)e.setAttribute('aria-pressed',v);
+  if(s.textContent!==t)s.textContent=t;
+}
+function gSync(){
+  var P=progCfg(),fl=G.flowNow;
+  var pct=function(v,m){return clamp(v/m*100,0,100).toFixed(1)+'%'};
+  var set=function(id,t){var e=$(id);if(e.textContent!==t)e.textContent=t};
+  var sty=function(id,p,v){$(id).style[p]=v};
+  var cls=function(id,c){var e=$(id);if(e.getAttribute('class')!==c)e.setAttribute('class',c)};
+  set('gPress',f1(G.press)+' bar');sty('gPressBar','width',pct(G.press,5));
+  set('gFlow',f2(fl)+' mL/min');sty('gFlowBar','width',pct(fl,3));
+  set('gOvT',Math.round(G.ot)+' °C');sty('gOvBar','width',pct(G.ot,320));sty('gOvSet','left',pct(G.oven?ovSet(P):25,320));
+  set('gInT',Math.round(G.ti)+' °C');sty('gInBar','width',pct(G.ti,320));sty('gInSet','left',pct(G.inj?gInjSet():25,320));
+  set('gDtT',Math.round(G.td)+' °C');sty('gDtBar','width',pct(G.td,350));sty('gDtSet','left',pct(G.det?gDetSet():25,350));
+  set('gDrift',G.flame?(G.d.toFixed(2)+(G.d<=0.1?' (stable)':' (settling)')):'no flame');sty('gDriftBar','width',pct(G.d,1));
+  tog('tValve',G.cyl,'Open','Closed');tog('tOven',G.oven,'On','Off');tog('tInj',G.inj,'On','Off');
+  tog('tDet',G.det,'On','Off');tog('tH2',G.h2,'On','Off');tog('tAir',G.air,'On','Off');
+  cls('pA','pipe'+(G.cyl?' on':''));cls('pB','pipe'+(G.cyl?' on':''));cls('pC','pipe'+(G.cyl?' on':''));cls('pD','pipe'+(G.cyl?' on':''));
+  cls('pH2','pipe'+(G.h2?' on':''));cls('pAir','pipe'+(G.air?' on':''));
+  cls('vHe','valve'+(G.cyl?' open':''));cls('vH2','valve'+(G.h2?' open':''));cls('vAir','valve'+(G.air?' open':''));
+  cls('ovBox','oven'+(G.oven?' heat':''));cls('injBox','box'+(G.inj?' heat':''));cls('detBox','fid'+(G.det?' heat':''));
+  cls('col','col'+(G.oven&&G.ot>40?' warm':''));
+  cls('flame','flame'+(G.flame?' on':''));cls('spark','spark'+(G.sparkT>0?' on':''));cls('lamp','lamp'+(G.flame?' on':''));
+  $('needle').setAttribute('transform','rotate('+(-120+240*clamp(G.press,0,5)/5).toFixed(1)+' 32 120)');
+  set('rigPT',f1(G.press)+' bar');set('rigOvT',Math.round(G.ot)+' °C');
+  var bump=G.plgT>0?Math.sin(Math.PI*(1.2-G.plgT)/1.2):0;
+  $('plunger').setAttribute('y',(14+24*clamp(bump,0,1)).toFixed(1));
+  var pts='',n=G.tr.length;
+  G.tr.forEach(function(v,i){var x=339-(n-1-i)*(70/59),y=clamp(56-v*24,30,57);pts+=x.toFixed(1)+','+y.toFixed(1)+' '});
+  $('trace').setAttribute('points',pts.trim());
+  var cur=G.done.indexOf(false);
+  set('hintT',G.msg?G.msg:(cur<0?'All nine steps are done. Press Start over to run again.':hintFor(cur)));
+  set('hintH',G.msg?(G.warn?'Not allowed yet':'Note'):'What to do now');
+  cls('hint','hintbox'+(G.msg&&G.warn?' warn':''));
+  var key=G.done.map(Number).join('')+'|'+cur;
+  if(key!==procKey){
+    procKey=key;var ph='';
+    STEPS.forEach(function(s,k){
+      var c=G.done[k]?'done':(k===cur?'now':'');
+      ph+='<li class="'+c+'"><span class="tk">'+(G.done[k]?'✓':(k+1))+'</span><span>'+esc(s)+'</span></li>';
+    });
+    $('proc').innerHTML=ph;
+  }
+  var gd='';
+  if(G.injected&&!S.on&&S.p>=1&&lastR)gd='Result: '+lastR.V.t;
+  if(G.done[8])gd='Shutdown done. '+(lastR?lastR.V.t:'');
+  set('gDone',gd);
+}
+function gText(){
+  $('gRegPo').textContent=f1(num($('gRegP').value,2))+' bar';
+  $('gFlowSo').textContent=f1(num($('gFlowS').value,1))+' mL/min';
+  $('gT0o').textContent=num($('gT0').value,60)+' °C';
+  $('gHoldo').textContent=num($('gHold').value,1)+' min';
+  $('gRampo').textContent=num($('gRamp').value,10)+' °C/min';
+  $('gTfo').textContent=num($('gTf').value,250)+' °C';
+  $('gInjo').textContent=num($('gInj').value,250)+' °C';
+  $('gDetO').textContent=num($('gDet').value,280)+' °C';
+}
+function syncG(){
+  MIR.forEach(function(p){var g=$(p[0]),q=$(p[1]);if(g.value!==q.value)g.value=q.value});
+  var tg=$('gTarget'),tq=$('target');
+  if(tg.innerHTML!==tq.innerHTML)tg.innerHTML=tq.innerHTML;
+  tg.value=tq.value;
+  gText();
+}
+function showPart(k){
+  var p=PARTS[k];if(!p)return;
+  $('rigTitle').textContent=p.t;
+  $('rigText').textContent=p.x;
+  document.querySelectorAll('#rig .frame').forEach(function(f){f.classList.toggle('on',f.getAttribute('data-part')===k)});
+}
+function setSub(s){
+  document.body.setAttribute('data-sub',s);
+  $('sub-guided').setAttribute('aria-pressed',s==='guided'?'true':'false');
+  $('sub-quick').setAttribute('aria-pressed',s==='quick'?'true':'false');
+  if(s==='guided'){if(!G.injected&&!S.on){S.p=0;S.last=null}}
+  else if(!S.on){S.p=1}
+  dirty=true;
+}
+function gFrame(ts){
+  var dt=gLast===null?0:Math.min(0.1,(ts-gLast)/1000);
+  gLast=ts;
+  gTick(dt);
+  gSync();
+}
+
 /* ---------- modes and wiring ---------- */
 function setMode(m){
   document.body.setAttribute('data-mode',m);
@@ -758,6 +1212,31 @@ function wire(){
   $('cClear').onclick=function(){customs=[];renderList();setMsg('cmsg','List cleared.','');renderAll()};
   $('clist').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;customs.splice(+b.getAttribute('data-i'),1);renderList();renderAll()});
   window.addEventListener('resize',function(){dirty=true});
+  $('sub-guided').onclick=function(){setSub('guided')};
+  $('sub-quick').onclick=function(){setSub('quick')};
+  MIR.forEach(function(p){
+    var g=$(p[0]);
+    var push=function(){$(p[1]).value=g.value;renderAll()};
+    g.addEventListener('input',push);g.addEventListener('change',push);
+  });
+  ['gRegP','gDet'].forEach(function(id){$(id).addEventListener('input',gText)});
+  $('tValve').onclick=function(){gCyl();gSync()};
+  $('tOven').onclick=function(){gHeat('oven');gSync()};
+  $('tInj').onclick=function(){gHeat('inj');gSync()};
+  $('tDet').onclick=function(){gHeat('det');gSync()};
+  $('tH2').onclick=function(){gH2();gSync()};
+  $('tAir').onclick=function(){gAir();gSync()};
+  $('bIgn').onclick=function(){gIgn();gSync()};
+  $('bInj').onclick=function(){gInject();gSync()};
+  $('bRead').onclick=function(){gRead();gSync()};
+  $('gReset').onclick=function(){gStartOver();gSync()};
+  document.querySelectorAll('#rig .frame').forEach(function(f){
+    var k=f.getAttribute('data-part');
+    f.setAttribute('tabindex','0');f.setAttribute('role','button');
+    if(PARTS[k])f.setAttribute('aria-label',PARTS[k].t);
+    f.addEventListener('click',function(){showPart(k)});
+    f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();showPart(k)}});
+  });
 }
 function init(){
   renderList();
@@ -765,6 +1244,9 @@ function init(){
   buildQuiz();
   renderAll();
   setMode('explain');
+  setSub('guided');
+  showPart('cyl');
+  gSync();
   requestAnimationFrame(frame);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
