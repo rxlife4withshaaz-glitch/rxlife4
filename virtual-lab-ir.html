@@ -209,6 +209,81 @@ body[data-mode="explain"] .lab-only{display:none}
 .cb input{width:18px;height:18px;flex:0 0 auto;margin:0}
 .ir-note{font-size:.9rem;color:var(--mut);margin:6px 0 0}
 
+/* FTIR instrument (SVG rig, driven by script; no reduced-motion switch-off) */
+.ins{margin-top:6px}
+.insrig{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:8px;margin:8px 0;min-width:0}
+#ftir{width:100%;max-width:560px;height:auto;display:block;margin:0 auto;color:var(--ink)}
+#ftir text{font-size:11px;fill:var(--ink);text-anchor:middle;font-family:inherit}
+#ftir text.sub{font-size:9.5px;fill:var(--mut)}
+#ftir text.scrtx{fill:#CFE9F2;font-size:9.5px;text-anchor:start}
+#ftir .part{cursor:pointer}
+#ftir .part:focus{outline:none}
+#ftir .hit{fill:transparent}
+#ftir .pbox{fill:var(--bg);stroke:var(--mut);stroke-width:1.6}
+#ftir .part:hover .pbox{fill:var(--soft)}
+#ftir .part:focus-visible .pbox{stroke:var(--teal);stroke-width:3}
+#ftir .part.on .pbox{fill:var(--teal);stroke:var(--navy)}
+#ftir .part.on text{fill:var(--navy);font-weight:700}
+#ftir .part.on text.sub{fill:var(--navy)}
+#ftir .mir{fill:#C9D6E3;stroke:var(--ink);stroke-width:1}
+#ftir .bs{stroke:var(--ink);stroke-width:3.2;stroke-linecap:round}
+#ftir .beam{fill:none;stroke:var(--mut);stroke-width:2.4;stroke-linecap:round;opacity:.5}
+#ftir .beam.ir{stroke:#F59E0B;opacity:1}
+#ftir .beam.las{stroke:#E5484D;stroke-dasharray:5 4;opacity:.9}
+#ftir .beam.las.off{opacity:.22}
+#ftir .beam.flow{stroke-dasharray:7 6}
+#ftir .cable{fill:none;stroke:var(--mut);stroke-width:1.4;stroke-dasharray:3 3}
+#ftir .holder{fill:none;stroke:var(--mut);stroke-dasharray:3 2}
+#ftir .pel{fill:#F5EFE0;stroke:#8A6A30;stroke-width:.8}
+#ftir .crys{fill:#25E0C4;stroke:var(--navy);stroke-width:.6}
+#ftir .spl{fill:#7A4B1E}
+#ftir .anv{fill:#8A94A8}
+#ftir .led{fill:#8A94A8}
+#ftir .led.on{fill:#22C55E}
+#ftir .scr{fill:#0B1F4B}
+#ftir .trace{fill:none;stroke:#25E0C4;stroke-width:1.6}
+#ftir .trace.sp{stroke:#F5EFE0;stroke-width:1.8}
+.capkey{font-size:.85rem;color:var(--mut);margin:4px 0}
+.capkey b{color:var(--ink)}
+.partpanel{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);margin:8px 0;display:grid;gap:6px}
+.partpanel h3{margin:0}
+.partpanel p{margin:0;font-size:.93rem}
+.tasks{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+.tasks li{display:grid;grid-template-columns:1.8rem minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:.9rem;min-width:0}
+.tasks li.done{color:var(--mut)}
+.tasks li.now{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal);font-weight:700}
+.tasks .tk{width:1.8rem;height:1.8rem;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);font-size:.8rem;font-weight:700;font-variant-numeric:tabular-nums}
+.tasks li.done .tk{background:var(--ok);border-color:var(--ok);color:#fff}
+.tasks li.now .tk{border-color:var(--teal);color:var(--teal)}
+.tasks .tt{min-width:0;overflow-wrap:anywhere}
+.tasks .ts{display:block;font-size:.8rem;color:var(--mut);font-weight:400}
+.tasks li.now .ts{color:var(--accent)}
+.tasks .tb{font:inherit;font-weight:700;font-size:.85rem;min-height:40px;padding:6px 10px;border-radius:9px;border:2px solid var(--navy);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap}
+.tasks .tb[aria-pressed="true"]{background:var(--navy);color:var(--cream)}
+:root[data-hyv-theme="dark"] .tasks .tb[aria-pressed="true"]{background:var(--teal);color:var(--navy);border-color:var(--teal)}
+.hintbox{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);margin:8px 0}
+.hintbox.warn{border-color:var(--bad)}
+.hintbox b{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.hintbox.warn b{color:var(--bad)}
+.hintbox p{margin:2px 0 0;font-size:.93rem}
+#ftir text.al{text-anchor:start}
+#ftir .part.sel .pbox{stroke:var(--teal);stroke-width:3}
+#ftir .mirL{stroke:var(--ink);stroke-width:5;stroke-linecap:butt}
+#ftir .mirV{fill:#C9D6E3;stroke:var(--ink);stroke-width:1}
+#ftir .ram{fill:var(--mut)}
+#ftir .die{fill:var(--soft);stroke:var(--ink);stroke-width:1}
+#ftir .smp{fill:none}
+#ftir .smp.on{fill:#B07A3A;opacity:.9}
+#ftir .feed,#ftir .purgeT{fill:none;stroke:#60A5FA;stroke-width:2;stroke-dasharray:3 3;opacity:.25}
+#ftir .feed.on,#ftir .purgeT.on{opacity:1}
+#ftir .kbd{fill:var(--soft);stroke:var(--mut)}
+#ftir .armG .ram{fill:var(--ink)}
+.togs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.tog{font:inherit;font-weight:700;font-size:.9rem;min-height:44px;padding:8px 12px;border-radius:10px;border:2px solid var(--navy);background:var(--card);color:var(--ink);cursor:pointer}
+.tog[aria-pressed="true"]{background:var(--navy);color:var(--cream)}
+:root[data-hyv-theme="dark"] .tog[aria-pressed="true"]{background:var(--teal);color:var(--navy);border-color:var(--teal)}
+.vib{width:100%;border-collapse:collapse;font-size:.9rem}
+.vib th,.vib td{text-align:left;padding:6px 7px;border-bottom:1px solid var(--line);vertical-align:top}
 .vl-foot .vl-id{background:#0B1F4B;padding:8px 14px;border-radius:12px}.vl-foot .vl-id img{height:34px;width:auto}
 </style>
 </head>
@@ -264,6 +339,134 @@ body[data-mode="explain"] .lab-only{display:none}
   <p class="note">Change the sample, the sampling method or the instrument offset. The spectrum, the range chart and the checks redraw at once. Tick the groups you see in the spectrum, then read the checks.</p>
 
   <div class="lab-grid">
+    <div class="card wide" id="instcard">
+      <h3>The FTIR instrument</h3>
+      <p class="note">Switch the instrument on and run it in order: source, purge, background, sample, scan, peaks, clean up. Tap any labelled part to see what it does and what happens inside. If you jump ahead, a hint tells you which step comes first.</p>
+      <div class="togs" role="group" aria-label="Instrument switches">
+        <button class="tog" type="button" id="tgSrc" data-tog="src" aria-pressed="false">IR source: OFF</button>
+        <button class="tog" type="button" id="tgLas" data-tog="las" aria-pressed="false">He-Ne laser: OFF</button>
+        <button class="tog" type="button" id="tgPurge" data-tog="purge" aria-pressed="false">Purge: OFF</button>
+      </div>
+      <div class="insrig">
+        <svg id="ftir" viewBox="0 0 560 344" role="group" aria-label="FTIR instrument diagram. Tap a labelled part to read about it.">
+          <path id="bLas" class="beam las" d="M124 49 H200 V62"/>
+          <path id="bIn" class="beam ir" d="M94 150 H186"/>
+          <path id="bFix" class="beam ir" d="M200 150 V70"/>
+          <path id="bMov" class="beam ir" d="M200 150 H270"/>
+          <path id="bOut" class="beam ir" d="M200 150 V300"/>
+          <path class="purgeT" d="M118 211 H160"/>
+          <path class="feed" d="M120 274 H150"/>
+          <path class="cable" d="M250 318 H370"/>
+          <rect class="frame" x="160" y="44" width="150" height="182" rx="8"/>
+          <text class="sub" x="235" y="38">Michelson interferometer</text>
+
+          <g class="part" data-p="las">
+            <rect class="hit" x="6" y="20" width="126" height="58"/>
+            <rect class="pbox" x="14" y="26" width="110" height="46" rx="6"/>
+            <text x="69" y="45">He-Ne laser</text>
+            <text class="sub" x="69" y="60">reference</text>
+          </g>
+
+          <g class="part" data-p="purge">
+            <rect class="hit" x="6" y="190" width="116" height="42"/>
+            <rect class="pbox" x="14" y="194" width="104" height="34" rx="6"/>
+            <text x="66" y="208">Dry air or N₂</text>
+            <text class="sub" x="66" y="221">purge</text>
+          </g>
+
+          <g class="part" data-p="src">
+            <rect class="hit" x="6" y="114" width="92" height="72"/>
+            <rect class="pbox" x="14" y="120" width="80" height="60" rx="6"/>
+            <text x="54" y="147">IR source</text>
+            <text class="sub" x="54" y="163">Globar</text>
+          </g>
+
+          <g class="part" data-p="bs">
+            <rect class="hit" x="176" y="126" width="48" height="48"/>
+            <line class="bs" x1="186" y1="164" x2="214" y2="136"/>
+            <text class="ae" x="156" y="110">beam splitter</text>
+          </g>
+
+          <g class="part" data-p="fixed">
+            <rect class="hit" x="176" y="56" width="48" height="26"/>
+            <line class="mirL" x1="184" y1="70" x2="216" y2="70"/>
+            <text class="al" x="224" y="74">fixed mirror</text>
+          </g>
+
+          <g class="part" data-p="moving">
+            <rect class="hit" x="226" y="186" width="90" height="18"/>
+            <text class="al" x="236" y="200">moving mirror</text>
+          </g>
+          <g id="mmg" class="part" data-p="moving">
+            <rect class="hit" x="256" y="120" width="28" height="60"/>
+            <rect class="mirV" x="267" y="130" width="6" height="40"/>
+          </g>
+
+          <g id="slot">
+            <ellipse id="cPel" class="pel" cx="200" cy="264" rx="13" ry="5"/>
+          </g>
+          <g class="part" data-p="samp">
+            <rect class="hit" x="146" y="236" width="108" height="60"/>
+            <rect class="pbox open" x="150" y="240" width="100" height="52" rx="4"/>
+            <text class="al" x="256" y="258">sample</text>
+            <text class="al sub" x="256" y="271">compartment</text>
+          </g>
+          <g id="armG" class="armG">
+            <rect class="ram" x="176" y="250" width="48" height="6"/>
+            <rect class="ram" x="196" y="256" width="8" height="14"/>
+          </g>
+          <path id="atrSmp" class="smp" d="M170 278 H230 V284 H170 Z"/>
+          <g class="part" data-p="atr">
+            <rect class="hit" x="158" y="278" width="84" height="14"/>
+            <path class="crys" d="M162 284 H238 L230 290 H170 Z"/>
+          </g>
+
+          <g id="pressG" class="part" data-p="press">
+            <rect class="hit" x="6" y="236" width="118" height="70"/>
+            <rect class="pbox" x="14" y="244" width="106" height="58" rx="5"/>
+            <text x="67" y="239">KBr press</text>
+            <g id="ram">
+              <rect class="ram" x="44" y="252" width="44" height="6"/>
+              <rect class="ram" x="61" y="258" width="10" height="8"/>
+            </g>
+            <rect class="die" x="50" y="266" width="32" height="10" rx="2"/>
+            <ellipse id="diePel" class="pel" cx="66" cy="271" rx="12" ry="3.6"/>
+            <text class="sub" x="67" y="293">pellet die</text>
+          </g>
+
+          <g class="part" data-p="det">
+            <rect class="hit" x="146" y="296" width="108" height="44"/>
+            <rect class="pbox" x="150" y="300" width="100" height="36" rx="5"/>
+            <text x="200" y="322">DTGS detector</text>
+          </g>
+
+          <g class="part" data-p="comp">
+            <rect class="hit" x="366" y="150" width="184" height="186"/>
+            <rect class="pbox" x="370" y="154" width="176" height="150" rx="8"/>
+            <rect class="scr" x="384" y="166" width="148" height="92" rx="4"/>
+            <polyline id="igL" class="trace" points=""/>
+            <polyline id="spL" class="trace sp" points=""/>
+            <text id="scrTx" class="scrtx" x="390" y="178">ready</text>
+            <rect class="kbd" x="392" y="268" width="132" height="10" rx="3"/>
+            <text x="458" y="296">computer</text>
+            <text class="sub" x="458" y="318">Fourier transform</text>
+          </g>
+        </svg>
+      </div>
+      <p class="capkey">Amber is the IR beam. Red dashes are the laser reference. Tap a part to read about it.</p>
+      <div class="partpanel" aria-live="polite">
+        <h3 id="ppT">Tap a part</h3>
+        <p id="ppX">The labelled boxes are the parts of the instrument. Start with the IR source, then follow the checklist below.</p>
+        <p id="ppIn"></p>
+        <p class="note" id="ppNow"></p>
+      </div>
+      <p class="capkey" id="instSt"></p>
+      <ol class="tasks" id="tasks" aria-label="Checklist, in order"></ol>
+      <div class="hintbox warn" id="instHint" hidden><b>Hint</b><p id="instHintTx"></p></div>
+      <p class="msg" id="instMsg"></p>
+      <div class="inline"><button class="btn" type="button" id="instRestart">Start the run again</button></div>
+    </div>
+
     <div class="card" id="samplecard">
       <h3>1. Pick the sample</h3>
       <div class="seg" role="group" aria-label="Sample presets">
@@ -922,15 +1125,16 @@ for (var si = 0; si < sbtns.length; si++) {
     if (k !== STATE.samp) {
       STATE.samp = k;
       STATE.bg = false;
+      resetSample();
       setMsg('bgMsg', 'The sampling changed, so run the background again.', 'warn');
+      renderTasks();
+      drawInst();
     }
     paint();
   });
 }
 $('bgBtn').addEventListener('click', function () {
-  STATE.bg = true;
-  setMsg('bgMsg', 'Background recorded with this sampling set-up.', 'ok');
-  paint();
+  act('bg');
 });
 $('useCustom').addEventListener('click', function () {
   var keys = GROUPS.filter(function (g) { var el = $('cg_' + g.k); return !!(el && el.checked); })
@@ -960,6 +1164,333 @@ $('scfBtn').addEventListener('click', function () {
     f(s.extractMg, 0) + ' mg extract, ' + f(s.caffeineMg, 1) + ' mg caffeine. IR shows the groups in the mixture, not how much caffeine it holds, so the caffeine-type pattern is used here.';
   paint();
 });
+
+// ---------- FTIR instrument (card 0): switches, ordered run, scan animation ----------
+var WARM = 3;
+var SCAN_MS = 6000;
+var INST = {src: false, las: false, purge: false, warm: 0, prep: false, loaded: false, scan: false, read: false, clean: false, anim: null, igA: [], spA: []};
+var SEL = null;
+var TASKS = [
+  {id: 'src', t: 'Switch on the IR source', s: 'Tap the switch. The source gives the IR light.', sw: 'src',
+   why: 'Switch the IR source on first. It gives the light for everything else.',
+   done: function () { return INST.src; }},
+  {id: 'las', t: 'Switch on the He-Ne laser', s: 'Its red beam is the ruler for the moving mirror.', sw: 'las',
+   why: 'The laser is the ruler for the moving mirror, so it should be on before the scan.',
+   done: function () { return INST.las; }},
+  {id: 'warm', t: 'Let the source warm up',
+   s: function () { return INST.src ? 'Warming up: ' + Math.floor(INST.warm) + ' of ' + WARM + ' s' : 'Switch the source on to start the warm-up.'; },
+   why: 'The source needs a few seconds to warm up to a steady glow. Wait for the count to finish.',
+   done: function () { return INST.warm >= WARM; }},
+  {id: 'purge', t: 'Switch on the purge', s: 'Dry air or nitrogen keeps water vapour and CO₂ out of the beam.', sw: 'purge',
+   why: 'Purge first. Otherwise water vapour and CO₂ in the air show up as false peaks.',
+   done: function () { return INST.purge; }},
+  {id: 'bg', t: 'Record the background', s: 'Compartment empty, no sample.', btn: 'Record background',
+   why: 'Record the background with the compartment empty. The computer takes it away from the sample scan.',
+   done: function () { return STATE.bg; }},
+  {id: 'prep', t: 'Prepare the sample',
+   s: function () { return STATE.samp === 'kbr' ? 'Press a KBr pellet from the sample.' : 'Put the sample on the ATR crystal.'; },
+   btn: function () { return STATE.samp === 'kbr' ? 'Press pellet' : 'Place on crystal'; },
+   why: 'Get the sample ready first: press the KBr pellet, or put the sample on the crystal.',
+   done: function () { return INST.prep; }},
+  {id: 'load', t: 'Load the sample into the beam', s: 'Put it in the holder or on the crystal, in the beam.',
+   btn: function () { return INST.loaded ? 'Take out' : 'Load'; },
+   why: 'Put the sample in the beam only after it is ready.',
+   done: function () { return INST.loaded; }},
+  {id: 'scan', t: 'Scan the sample', s: 'The mirror moves, then the interferogram and the spectrum appear.', btn: 'Scan',
+   why: 'The scan reads the sample that is in the beam, so load it first.',
+   done: function () { return INST.scan; }},
+  {id: 'read', t: 'Read the peaks', s: 'Check the peaks in the chart and the group table.', btn: 'Read peaks',
+   why: 'Read the peaks once the scan is done.',
+   done: function () { return INST.read; }},
+  {id: 'clean', t: 'Clean up', s: 'Take the sample out, then switch off the source, laser and purge.', btn: 'Clean up',
+   why: 'Clean up last: take the sample out and switch the instrument off.',
+   done: function () { return INST.clean; }}
+];
+var PINFO = {
+  src: {t: 'IR source (Globar)',
+    x: 'A small rod of silicon carbide, heated to about 1000 °C or more, so it glows and gives infrared light across the mid-IR range, 4000 to 400 cm⁻¹. Some instruments use a Nernst glower instead.',
+    inside: 'Inside, the heat makes all infrared wavelengths at once. That mixed beam goes into the interferometer.'},
+  las: {t: 'He-Ne laser (reference)',
+    x: 'A red helium-neon laser (632.8 nm) sends a second beam through the same mirror system.',
+    inside: 'Its wavelength is known very exactly, so its fringes tell the computer how far the moving mirror has moved. That sets the accuracy of the wavenumber scale.'},
+  purge: {t: 'Purge (dry air or N₂)',
+    x: 'A steady flow of dry air or nitrogen keeps water vapour and carbon dioxide out of the beam path.',
+    inside: 'Water vapour and CO₂ absorb IR. Without purge they give extra sharp peaks, for example CO₂ near 2350 cm⁻¹.'},
+  bs: {t: 'Beam splitter',
+    x: 'Splits the IR beam in two: half goes to the fixed mirror, half to the moving mirror.',
+    inside: 'The two halves come back and recombine here. Their phase depends on the mirror positions, and that makes the interferogram.'},
+  fixed: {t: 'Fixed mirror',
+    x: 'Reflects one half of the beam straight back to the beam splitter. It does not move.',
+    inside: 'Its path length stays the same, so it gives a steady reference for the other half.'},
+  moving: {t: 'Moving mirror',
+    x: 'Moves during the scan. The two beams go in and out of step, and the detector sees the signal rise and fall.',
+    inside: 'Signal against mirror position is the interferogram. The laser fringes track where the mirror is.'},
+  samp: {t: 'Sample compartment',
+    x: 'The beam passes through the sample here, either through a KBr pellet or across an ATR crystal.',
+    inside: 'Bands the sample absorbs are missing from the beam that reaches the detector. The background is taken with this compartment empty.'},
+  press: {t: 'KBr press',
+    x: 'Grinds the sample with dry KBr powder and presses it into a clear disc called a pellet. KBr lets IR through, so it holds the sample without hiding its bands.',
+    inside: 'Heavy pressure (several tonnes) fuses the powder into a glassy disc. Damp KBr gives a broad water band near 3400 cm⁻¹.'},
+  atr: {t: 'ATR crystal (option)',
+    x: 'The sample is pressed onto a crystal. The IR beam bounces inside the crystal, and its weak wave reaches a few micrometres into the sample.',
+    inside: 'No pellet is needed, so it suits solids, pastes and liquids. Clean the crystal between samples.'},
+  det: {t: 'DTGS detector',
+    x: 'Deuterated triglycine sulfate. It turns the IR light reaching it into an electrical signal at each mirror position.',
+    inside: 'It works at room temperature. It is less sensitive than MCT, which needs cooling, but it is simple and robust.'},
+  comp: {t: 'Computer (Fourier transform)',
+    x: 'Records the interferogram, then does a Fourier transform to turn it into the spectrum: transmittance or absorbance against wavenumber.',
+    inside: 'Every wavenumber is measured at once, so a full scan takes seconds. This is why FTIR is fast and gives a good signal to noise.'}
+};
+
+function tx(v) { return typeof v === 'function' ? v() : v; }
+function pt(x, y) { return x.toFixed(1) + ',' + y.toFixed(1); }
+function idxOf(id) { for (var i = 0; i < TASKS.length; i++) if (TASKS[i].id === id) return i; return -1; }
+function nextIdx() {
+  if (INST.clean) return -1;
+  for (var i = 0; i < TASKS.length; i++) if (!TASKS[i].done()) return i;
+  return -1;
+}
+function showHint(text) { $('instHintTx').textContent = text; $('instHint').hidden = false; $('instMsg').textContent = ''; }
+function hideHint() { $('instHint').hidden = true; }
+function okMsg(text) { hideHint(); setMsg('instMsg', text, 'ok'); }
+function nowText(k) {
+  var kbr = STATE.samp === 'kbr';
+  if (k === 'src') return INST.src ? (INST.warm >= WARM ? 'Right now: the source is on and steady.' : 'Right now: the source is on and warming up.') : 'Right now: the source is off.';
+  if (k === 'las') return INST.las ? 'Right now: the laser is on. Its fringes mark the mirror position.' : 'Right now: the laser is off.';
+  if (k === 'purge') return INST.purge ? 'Right now: dry gas is flowing through the beam path.' : 'Right now: purge is off.';
+  if (k === 'moving') return INST.anim ? 'Right now: the mirror is moving during the scan.' : 'Right now: the mirror is still.';
+  if (k === 'samp') return INST.loaded ? 'Right now: the sample is in the beam.' : 'Right now: the compartment is empty.';
+  if (k === 'press') return INST.prep && kbr ? 'Right now: the pellet is pressed.' : 'Right now: no pellet yet.';
+  if (k === 'atr') return INST.prep && !kbr ? 'Right now: the sample is on the crystal.' : 'Right now: no sample on the crystal.';
+  if (k === 'comp') return INST.scan ? 'Right now: the spectrum is on the screen.' : '';
+  return '';
+}
+
+function renderTasks() {
+  var n = nextIdx();
+  $('tasks').innerHTML = TASKS.map(function (t, i) {
+    var isDone = INST.clean || t.done(), cls = isDone ? 'done' : (i === n ? 'now' : ''), b = '';
+    if (t.sw) b = '<button class="tb" type="button" data-act="' + t.id + '" aria-pressed="' + (!!INST[t.sw]) + '">' + (INST[t.sw] ? 'On' : 'Off') + '</button>';
+    else if (t.btn) b = '<button class="tb" type="button" data-act="' + t.id + '">' + esc(tx(t.btn)) + '</button>';
+    return '<li class="' + cls + '" data-id="' + t.id + '"><span class="tk">' + (isDone ? '&#10003;' : (i + 1)) + '</span>' +
+      '<span class="tt">' + esc(t.t) + '<span class="ts">' + esc(tx(t.s)) + '</span></span>' + b + '</li>';
+  }).join('');
+  $('instSt').textContent = n < 0 ? 'All steps are done. Tap Start the run again to go round once more.'
+    : 'Step ' + (n + 1) + ' of ' + TASKS.length + ': ' + TASKS[n].t + '.';
+}
+function syncSw() {
+  var m = {src: ['tgSrc', 'IR source'], las: ['tgLas', 'He-Ne laser'], purge: ['tgPurge', 'Purge']};
+  Object.keys(m).forEach(function (k) {
+    var b = $(m[k][0]);
+    b.textContent = m[k][1] + ': ' + (INST[k] ? 'ON' : 'OFF');
+    b.setAttribute('aria-pressed', String(!!INST[k]));
+  });
+}
+function toggleSw(k) {
+  if (INST.anim) { setMsg('instMsg', 'The scan is running. Wait for it to finish first.', 'warn'); return; }
+  // switching on after a finished run starts a fresh run
+  if (!INST[k] && INST.clean) { resetSample(); STATE.bg = false; setMsg('bgMsg', '', ''); }
+  INST[k] = !INST[k];
+  var msg;
+  if (k === 'src') {
+    if (!INST.src) INST.warm = 0;
+    msg = INST.src ? 'IR source on. It needs a few seconds to warm up.' : 'IR source off. It will need to warm up again next time.';
+  } else if (k === 'las') {
+    msg = INST.las ? 'Laser on. Its fringes now track the mirror.' : 'Laser off. The wavenumber ruler is gone.';
+  } else {
+    msg = INST.purge ? 'Purge on. Dry gas is flowing through the beam path.' : 'Purge off.';
+  }
+  if (INST[k]) INST.clean = false;
+  okMsg(msg);
+  syncSw(); renderTasks(); drawInst(); ensureLoop();
+}
+function hintNext(n) {
+  showHint('Not yet. The next step is: ' + TASKS[n].t + '. ' + TASKS[n].why);
+}
+function takeOut() {
+  INST.loaded = false; INST.scan = false; INST.read = false;
+  okMsg('Sample taken out. The compartment is empty again.');
+  renderTasks(); drawInst(); paint();
+}
+function cleanUp() {
+  resetSample();
+  INST.loaded = false; INST.prep = false;
+  INST.src = false; INST.las = false; INST.purge = false; INST.warm = 0;
+  INST.clean = true;
+  STATE.bg = false;
+  syncSw();
+  okMsg('Clean-up done. The sample is out and the instrument is off. Take the background again next time.');
+}
+// one action from the checklist or the Run background button; a step that is out of order gets a hint
+function act(id) {
+  var i = idxOf(id);
+  if (i < 0) return;
+  var t = TASKS[i], n = nextIdx();
+  if (INST.anim) { setMsg('instMsg', 'The scan is running. Wait for it to finish.', 'warn'); return; }
+  if (t.sw) {
+    // switching on is checked against the order; switching off is always allowed
+    if (!INST[t.sw] && n >= 0 && i > n) { hintNext(n); return; }
+    toggleSw(t.sw);
+    return;
+  }
+  if (id === 'load' && INST.loaded) { takeOut(); return; }
+  if (id === 'bg' && INST.loaded) { showHint('Take the sample out first. The background needs an empty compartment. Tap Take out on the load step.'); return; }
+  if (n < 0) { showHint('The run is finished. Tap Start the run again to do it once more.'); return; }
+  if (i > n) { hintNext(n); return; }
+  if (i < n && id !== 'bg') { showHint('That step is already done. The next step is: ' + TASKS[n].t + '.'); return; }
+  hideHint();
+  if (id === 'bg') startScan('bg');
+  else if (id === 'prep') { INST.prep = true; okMsg(STATE.samp === 'kbr' ? 'Pellet pressed. Load it into the holder next.' : 'Sample on the crystal. Load it into the beam next.'); }
+  else if (id === 'load') { INST.loaded = true; okMsg('Sample is in the beam. Next: scan it.'); }
+  else if (id === 'scan') startScan('sample');
+  else if (id === 'read') { INST.read = true; okMsg('Peaks read. Check them in the chart below, then clean up.'); }
+  else if (id === 'clean') cleanUp();
+  renderTasks(); drawInst(); paint(); ensureLoop();
+}
+// interferogram = sum of cosines over wavenumber (the inverse of the Fourier transform)
+function igram(kind) {
+  var gs = calc().gs, N = 120, dx = 1 / 8000, vs = [], ws = [], out = [], j, k, s, v, mxv = 0;
+  for (v = 400; v <= 4000; v += 8) {
+    vs.push(v);
+    ws.push(kind === 'bg' ? 1 : Math.pow(10, -absAt(v, gs)));
+  }
+  for (j = 0; j < N; j++) {
+    s = 0;
+    for (k = 0; k < vs.length; k++) s += ws[k] * Math.cos(2 * Math.PI * vs[k] * j * dx);
+    out.push(s);
+    if (Math.abs(s) > mxv) mxv = Math.abs(s);
+  }
+  return out.map(function (y) { return y / (mxv || 1); });
+}
+function startScan(kind) {
+  var ig = igram(kind), c = calc(), i, j;
+  INST.igA = []; INST.spA = [];
+  for (j = 0; j < ig.length; j++) INST.igA.push(pt(384 + j / (ig.length - 1) * 148, 212 - ig[j] * 38));
+  for (i = 0; i < c.spec.length; i++) {
+    var v = c.spec[i][0], T = kind === 'bg' ? 100 : 100 * Math.pow(10, -c.spec[i][1]);
+    INST.spA.push(pt(384 + (4000 - v) / 3600 * 148, 168 + (1 - T / 100) * 86));
+  }
+  INST.anim = {kind: kind, t: 0};
+  okMsg(kind === 'bg' ? 'Recording the background. Keep the compartment empty.' : 'Scanning. Watch the mirror, then the interferogram, then the spectrum.');
+}
+function finishScan() {
+  var k = INST.anim.kind;
+  INST.anim = null;
+  if (k === 'bg') {
+    STATE.bg = true;
+    setMsg('bgMsg', 'Background recorded with this sampling set-up.', 'ok');
+    okMsg('Background recorded. Next: prepare the sample.');
+  } else {
+    INST.scan = true;
+    okMsg('Scan done. The spectrum is in the chart below. Read the peaks next.');
+  }
+  renderTasks();
+  paint();
+}
+function resetSample() {
+  INST.prep = false; INST.loaded = false; INST.scan = false; INST.read = false; INST.anim = null;
+}
+function resetInst() {
+  INST = {src: false, las: false, purge: false, warm: 0, prep: false, loaded: false, scan: false, read: false, clean: false, anim: null, igA: [], spA: []};
+  STATE.bg = false;
+  setMsg('bgMsg', '', '');
+  hideHint();
+  setMsg('instMsg', 'Run started again. Begin with the IR source.', 'ok');
+  syncSw(); renderTasks(); drawInst(); paint();
+}
+function selPart(k) {
+  SEL = k;
+  var I = PINFO[k];
+  if (!I) return;
+  $('ppT').textContent = I.t;
+  $('ppX').textContent = I.x;
+  $('ppIn').textContent = I.inside;
+  drawInst();
+}
+function drawInst() {
+  var kbr = STATE.samp === 'kbr', a = INST.anim, t = a ? a.t : 0, p = a ? Math.min(1, a.t / SCAN_MS) : 0;
+  var ir = INST.src ? ' ir' : '', fl = a ? ' flow' : '';
+  ['bIn', 'bFix', 'bMov', 'bOut'].forEach(function (id) {
+    var el = $(id);
+    el.setAttribute('class', 'beam' + ir + fl);
+    el.style.strokeDashoffset = a ? String(-t / 40) : '0';
+  });
+  $('bLas').setAttribute('class', 'beam las' + (INST.las ? '' : ' off') + fl);
+  document.querySelector('#ftir .purgeT').setAttribute('class', 'purgeT' + (INST.purge ? ' on' : ''));
+  document.querySelector('#ftir .feed').setAttribute('class', 'feed' + (INST.purge ? ' on' : ''));
+  document.querySelectorAll('#ftir .part').forEach(function (g) {
+    var k = g.getAttribute('data-p');
+    var on = (k === 'src' && INST.src) || (k === 'las' && INST.las) || (k === 'purge' && INST.purge);
+    g.setAttribute('class', 'part' + (SEL === k ? ' sel' : '') + (on ? ' on' : ''));
+  });
+  $('mmg').setAttribute('transform', a ? 'translate(' + (7 * Math.abs(Math.sin(Math.PI * t / 1400))).toFixed(2) + ' 0)' : '');
+  $('cPel').style.display = INST.loaded && kbr ? '' : 'none';
+  $('diePel').style.display = INST.prep && kbr && !INST.loaded ? '' : 'none';
+  $('atrSmp').setAttribute('class', 'smp' + (INST.prep && !kbr ? ' on' : ''));
+  $('armG').style.display = kbr ? 'none' : '';
+  $('armG').setAttribute('transform', INST.loaded ? 'translate(0 6)' : '');
+  $('ram').setAttribute('transform', INST.prep && kbr ? 'translate(0 6)' : '');
+  var st, igL = $('igL'), spL = $('spL');
+  if (a) {
+    var q = Math.min(1, Math.max(0, (p - 0.12) / 0.48)), r = Math.min(1, Math.max(0, (p - 0.6) / 0.3));
+    igL.setAttribute('points', p < 0.6 ? INST.igA.slice(0, Math.floor(q * INST.igA.length)).join(' ') : '');
+    spL.setAttribute('points', p >= 0.6 ? INST.spA.slice(0, Math.floor(r * INST.spA.length)).join(' ') : '');
+    st = a.kind === 'bg' ? 'Background' : (p < 0.12 ? 'Starting' : (p < 0.6 ? 'Interferogram' : 'Spectrum'));
+  } else {
+    igL.setAttribute('points', '');
+    spL.setAttribute('points', INST.scan ? INST.spA.join(' ') : '');
+    st = INST.scan ? 'Spectrum ready' : (INST.src ? 'Ready' : 'Off');
+  }
+  $('scrTx').textContent = st;
+  $('ppNow').textContent = SEL ? nowText(SEL) : '';
+}
+// time-stepped loop: warm-up count and the scan animation; no reduced-motion switch-off
+var loopOn = false, lastTs = 0;
+function ensureLoop() { if (!loopOn) { loopOn = true; lastTs = 0; requestAnimationFrame(loopTick); } }
+function loopTick(ts) {
+  var dt = lastTs ? Math.min(100, ts - lastTs) : 0;
+  lastTs = ts;
+  if (INST.src && INST.warm < WARM) {
+    var before = Math.floor(INST.warm);
+    INST.warm = Math.min(WARM, INST.warm + dt / 1000);
+    if (INST.warm >= WARM) { okMsg('The source is warm and steady.'); renderTasks(); }
+    else if (Math.floor(INST.warm) !== before) renderTasks();
+  }
+  if (INST.anim) {
+    INST.anim.t += dt;
+    if (INST.anim.t >= SCAN_MS) finishScan();
+  }
+  drawInst();
+  if (INST.anim || (INST.src && INST.warm < WARM)) requestAnimationFrame(loopTick);
+  else loopOn = false;
+}
+
+$('tgSrc').addEventListener('click', function () { act('src'); });
+$('tgLas').addEventListener('click', function () { act('las'); });
+$('tgPurge').addEventListener('click', function () { act('purge'); });
+$('tasks').addEventListener('click', function (ev) {
+  var b = ev.target.closest ? ev.target.closest('[data-act]') : null;
+  if (b) act(b.getAttribute('data-act'));
+});
+$('ftir').addEventListener('click', function (ev) {
+  var g = ev.target.closest ? ev.target.closest('.part') : null;
+  if (g) selPart(g.getAttribute('data-p'));
+});
+$('ftir').addEventListener('keydown', function (ev) {
+  if (ev.key !== 'Enter' && ev.key !== ' ') return;
+  var g = ev.target.closest ? ev.target.closest('.part') : null;
+  if (g) { ev.preventDefault(); selPart(g.getAttribute('data-p')); }
+});
+document.querySelectorAll('#ftir .part').forEach(function (g) {
+  var I = PINFO[g.getAttribute('data-p')];
+  g.setAttribute('tabindex', '0');
+  g.setAttribute('role', 'button');
+  if (I) g.setAttribute('aria-label', I.t);
+});
+$('instRestart').addEventListener('click', resetInst);
+syncSw();
+renderTasks();
+drawInst();
 
 paint();
 
