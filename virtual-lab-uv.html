@@ -195,7 +195,45 @@ body[data-mode="explain"] .lab-only{display:none}
 .pl{stroke:var(--mut);stroke-width:2;fill:none}
 .pb.on rect{fill:var(--teal)}
 .pb.on text{fill:var(--navy);font-weight:700}
-#pathsvg{width:100%;min-width:520px;max-width:600px;display:block;margin:0 auto;color:var(--ink)}
+#pathsvg,#opsvg{width:100%;max-width:400px;height:auto;display:block;margin:0 auto;color:var(--ink)}
+.uvr .box{fill:var(--card);stroke:var(--navy);stroke-width:1.6}
+.uvr .box.lit{fill:var(--teal)}
+.uvr .ug{cursor:pointer}
+.uvr .ug:hover .box{fill:var(--soft)}
+.uvr .ug.on .box{fill:var(--teal)}
+.uvr .ug.on .lbl,.uvr .ug.on .rd,.uvr .ug.on .lt{fill:var(--navy)}
+.uvr .lbl{fill:var(--ink);font-size:11px;font-weight:700;text-anchor:middle;font-family:inherit;pointer-events:none}
+.uvr .lbl.side{text-anchor:start}
+.uvr .tiny{fill:var(--mut);font-size:9px;text-anchor:middle;pointer-events:none}
+.uvr .lt{fill:var(--navy);font-size:10px;font-weight:700;text-anchor:middle;pointer-events:none}
+.uvr .lamp{fill:var(--soft);stroke:var(--navy);stroke-width:1.2}
+.uvr .lamp.d2.lit{fill:#B48CFF}
+.uvr .lamp.w.lit{fill:#FFD166}
+.uvr .halo{fill:#FFD166;opacity:0}
+.uvr .halo.lit{opacity:.45}
+.uvr .halo.d2h{fill:#B48CFF}
+.uvr .slit{fill:var(--navy)}
+.uvr .gr{fill:none;stroke:var(--navy);stroke-width:1.4}
+.uvr .beam{fill:none;stroke:var(--line);stroke-width:3;stroke-linecap:round}
+.uvr .beam.on{stroke-dasharray:8 6;animation:uvflow .6s linear infinite}
+@keyframes uvflow{to{stroke-dashoffset:-14}}
+.uvr .cell{fill:var(--teal);stroke:var(--navy);stroke-width:1.4}
+.uvr .beam.on{stroke:var(--teal)}
+.uvr .sl{fill:var(--ink);font-size:11px;font-weight:700;text-anchor:start;pointer-events:none}
+.uvr .sub{fill:var(--mut);font-size:9.5px;text-anchor:start;pointer-events:none}
+.uvr .scale{fill:var(--soft);stroke:var(--navy);stroke-width:.8}
+.uvr .mcur{stroke:var(--accent);stroke-width:2.2}
+.uvr .gr,.uvr .wire{pointer-events:none}
+.uvr .slit,.uvr .wire,.uvr .beam{pointer-events:none}
+.uvr .wire{stroke:var(--mut);stroke-width:1.6}
+.uvr .rd{fill:var(--ink);font-size:14px;font-weight:700;text-anchor:middle;pointer-events:none}
+.uvr .mlam{fill:var(--accent);font-size:11px;font-weight:700;text-anchor:end;pointer-events:none}
+.uvr .cellname{fill:var(--ink);font-size:10px;font-weight:700;text-anchor:end;pointer-events:none}
+.optog{font:inherit;font-weight:700;font-size:.9rem;padding:9px 12px;border-radius:10px;border:2px solid var(--navy);background:var(--card);color:var(--ink);cursor:pointer;min-height:44px;text-align:left;flex:1 1 200px}
+.optog[aria-pressed="true"]{background:var(--navy);color:var(--cream)}
+:root[data-hyv-theme="dark"] .optog[aria-pressed="true"]{background:var(--teal);color:var(--navy);border-color:var(--teal)}
+.opsw{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.opwrap{max-width:400px;margin:0 auto}
 #spec,#cal{width:100%;height:240px;display:block;background:var(--bg);border-radius:10px;border:1px solid var(--line);margin:4px 0}
 .tbl td.ok{color:var(--ok);font-weight:700}
 .tbl td.no{color:var(--bad);font-weight:700}
@@ -248,22 +286,13 @@ body[data-mode="explain"] .lab-only{display:none}
   <h2>The parts, in light-path order</h2>
   <p class="note">Tap a part, or use Next. The light leaves the lamp, is cut to one wavelength, passes the sample, then reaches the detector.</p>
   <div class="hscroll">
-    <svg id="pathsvg" viewBox="0 0 560 110" role="img" aria-label="Light path: lamp, monochromator, cuvette, detector, readout">
-      <line class="pl" x1="98" y1="55" x2="118" y2="55"/>
-      <line class="pl" x1="198" y1="55" x2="218" y2="55"/>
-      <line class="pl" x1="298" y1="55" x2="318" y2="55"/>
-      <line class="pl" x1="398" y1="55" x2="418" y2="55"/>
-      <g class="pb" data-i="0"><rect x="6" y="30" width="92" height="50" rx="8"/><text x="52" y="52">Lamp</text><text class="s" x="52" y="68">D2 or W</text></g>
-      <g class="pb" data-i="1"><rect x="118" y="30" width="80" height="50" rx="8"/><text x="158" y="52">Monochromator</text></g>
-      <g class="pb" data-i="2"><rect x="218" y="30" width="80" height="50" rx="8"/><text x="258" y="52">Cuvette</text><text class="s" x="258" y="68">sample + blank</text></g>
-      <g class="pb" data-i="3"><rect x="318" y="30" width="80" height="50" rx="8"/><text x="358" y="52">Detector</text></g>
-      <g class="pb" data-i="4"><rect x="418" y="30" width="136" height="50" rx="8"/><text x="486" y="52">Readout</text><text class="s" x="486" y="68">A = log(I0/I)</text></g>
-    </svg>
+    <svg id="pathsvg" class="uvr" viewBox="0 0 360 470" role="img" aria-label="UV-Visible instrument, light path from the lamps down to the readout. Tap a part to read about it."></svg>
   </div>
   <div class="chips" id="chips" role="group" aria-label="Parts in order"></div>
   <div class="bar"><i id="bar"></i></div>
   <p class="stepline" id="num"></p>
   <div id="text"><h3 id="ttl"></h3><p id="txt"></p></div>
+  <p class="quant"><b>Single beam or double beam.</b> A single-beam instrument (like this one) reads the blank and the sample one after the other, so you zero on the blank first. A double-beam instrument splits the light into a sample path and a reference path at the same time, so lamp drift is cancelled. Both are in the syllabus.</p>
   <div class="row">
     <button class="btn" type="button" id="prev">Previous</button>
     <button class="btn primary" type="button" id="next">Next</button>
@@ -275,6 +304,34 @@ body[data-mode="explain"] .lab-only{display:none}
   <p class="note">Change the wavelength, cuvette, sample or standards. The spectrum and the calibration line redraw at once. Press Start scan for a live sweep from 200 to 800 nm.</p>
 
   <div class="lab-grid">
+    <div class="card wide" id="opcard" aria-labelledby="oph">
+      <h3 id="oph">0. Operate the instrument, in order</h3>
+      <p class="note">This is the same instrument as the explain view, now with switches. Switch on the lamp and let it warm up, put the blank in and zero, then move the sample in and scan. The steps below tick off as you go, and a hint shows if you skip one.</p>
+      <div class="opwrap"><svg id="opsvg" class="uvr" viewBox="0 0 360 470" role="img" aria-label="UV-Visible instrument, lab view: lamps, slits, grating, cuvette, detector, amplifier and readout."></svg></div>
+      <div class="opsw" role="group" aria-label="Lamps">
+        <button class="optog" id="tD2" type="button" aria-pressed="false">Deuterium lamp (UV), <span id="tD2s">OFF</span></button>
+        <button class="optog" id="tW" type="button" aria-pressed="false">Tungsten lamp (visible), <span id="tWs">OFF</span></button>
+      </div>
+      <div class="seg" role="group" aria-label="Slit width">
+        <button type="button" data-slit="narrow" aria-pressed="false">Narrow slit</button>
+        <button type="button" data-slit="medium" aria-pressed="false">Medium slit</button>
+        <button type="button" data-slit="wide" aria-pressed="false">Wide slit</button>
+      </div>
+      <div class="seg" role="group" aria-label="Cuvette in the beam">
+        <button type="button" data-slot="blank" aria-pressed="true">Blank in the beam</button>
+        <button type="button" data-slot="sample" aria-pressed="false">Sample in the beam</button>
+      </div>
+      <div class="inline"><button class="btn primary" type="button" id="opZero">Zero on blank</button></div>
+      <p class="note" id="opTip">Tap any part of the drawing to read what it does.</p>
+      <div class="msg" id="opHint" role="status" aria-live="polite"></div>
+      <div class="msg" id="opNext" aria-live="polite"></div>
+      <div class="readouts">
+        <div><b id="opL">–</b><span>wavelength</span></div>
+        <div><b id="opLight">–</b><span>light at detector</span></div>
+        <div><b id="opA">–</b><span>reading, A</span></div>
+      </div>
+      <ol class="steps" id="opSteps"></ol>
+    </div>
     <div class="card" id="samplecard">
       <h3>1. Pick the sample</h3>
       <div class="seg" role="group" aria-label="Sample presets">
@@ -597,14 +654,20 @@ var PRESETS = {
 };
 var SIG = 14, SCAN_MS = 4000, LMIN = 200, LMAX = 800;
 var PARTS = [
-  {t: 'Lamp', d: 'A deuterium lamp covers the UV range (about 200 to 350 nm) and a tungsten or halogen lamp covers the visible range. Together they give 200 to 800 nm.'},
-  {t: 'Monochromator', d: 'A grating and a slit pick one narrow band of wavelengths out of the white light. A narrow slit gives better resolution. A wide slit lets in more stray light.'},
-  {t: 'Cuvette', d: 'Holds the sample and the blank. Quartz is needed for UV because glass and most plastics absorb below about 300 nm. Use matched cells and the same path length for blank and sample.'},
-  {t: 'Detector', d: 'A photodiode or photomultiplier turns the light that gets through into a signal. It measures I, and the instrument compares it with I0 from the blank.'},
-  {t: 'Readout', d: 'The instrument works out A = log(I0/I), the same as minus log of T. This is the number you plot, and you keep it between 0.2 and 0.8.'}
+  {t: 'Lamp', d: 'A deuterium (D2) lamp covers the UV range, about 200 to 350 nm. A tungsten (W) lamp covers the visible range, about 320 to 800 nm. Switch on the one that covers your wavelength. Both need a few seconds to warm up before the light is steady.'},
+  {t: 'Slits', d: 'There are two slits, one before and one after the grating. They are narrow gaps that let a small beam through. A narrow slit gives sharper peaks. A wide slit lets in more stray light, so the reading is less true.'},
+  {t: 'Monochromator', d: 'A grating splits white light into its colours, and the wavelength you choose (λ) is the one that passes the exit slit. Turning the wavelength moves the grating. The small scale in the box shows where it is set.'},
+  {t: 'Cuvette', d: 'The holder has a blank cell and a sample cell. The holder slides so one of them sits in the beam. Quartz is needed for UV because glass and most plastics absorb below about 300 nm. Use matched cells and the same path length for blank and sample. The sample cell darkens as it absorbs more light.'},
+  {t: 'Detector', d: 'A photodiode or photomultiplier turns the light that gets through into a signal. It measures I. The instrument compares it with I0 from the blank. Light that does not reach the detector is the absorbed part.'},
+  {t: 'Amplifier', d: 'The detector signal is very small, so the amplifier makes it large enough to read. It does not change the ratio I0 to I, so it does not change the absorbance.'},
+  {t: 'Readout', d: 'The instrument works out A = log(I0/I), the same as minus log of T. This is the number you plot, and you keep it between 0.2 and 0.8. Single beam: you zero on the blank first, then read the sample. Double beam: sample and reference light run together, so drift is cancelled.'}
 ];
 var STATE = {key: 'caff', active: PRESETS.caff, lam: 273, path: 1, stray: 0.3, cuv: 'clean',
-             zeroed: false, src: 'conc', unk: 7, coShare: 10, scfLoaded: false};
+             zeroed: false, src: 'conc', unk: 7, coShare: 10, scfLoaded: false,
+             lamp: {d2: {on: false, t0: 0}, w: {on: false, t0: 0}}, slit: null, slot: 'blank'};
+var WARM_MS = 3000;
+var SLIT_GAP = {narrow: 4, medium: 10, wide: 20};
+var warmRaf = 0;
 var SCAN = {started: false, running: false, done: false, elapsed: 0, last: null, pos: null, detected: null, raf: 0};
 var PART = 0;
 
@@ -635,7 +698,9 @@ function baseB(l) {
   return b;
 }
 // reading with stray light: A_read = -log10(10^-(A+B) + s)
-function obsA(A, B) { return -Math.log10(Math.pow(10, -(A + B)) + STATE.stray / 100); }
+// a wide slit adds 0.5 % stray light on top of the stray setting
+function strayNow() { return STATE.stray + (STATE.slit === 'wide' ? 0.5 : 0); }
+function obsA(A, B) { return -Math.log10(Math.pow(10, -(A + B)) + strayNow() / 100); }
 function noise(l) { return (seeded(l * 7.31) - 0.5) * 0.003; }
 // what the instrument shows at wavelength l for a solution
 function readingAt(l, list) {
@@ -833,7 +898,7 @@ function checkItems(c) {
   items.push({k: 'blank zeroed', ok: STATE.zeroed, t: 'Blank zeroed with this cell and stray setting.'});
   items.push({k: 'cell', ok: STATE.cuv === 'clean' || (STATE.cuv === 'plastic' && lam >= 300),
     t: 'Cell suitable: clean quartz, or plastic only at 300 nm and above.'});
-  items.push({k: 'stray light', ok: STATE.stray <= 1, t: 'Stray light at most 1 %: now ' + f(STATE.stray, 1) + ' %.'});
+  items.push({k: 'stray light', ok: strayNow() <= 1, t: 'Stray light at most 1 %: now ' + f(strayNow(), 1) + ' %.'});
   var r2 = (sv.ok && c.reg) ? c.reg.r2 : NaN;
   items.push({k: 'linearity', ok: isFinite(r2) && r2 >= 0.999,
     t: sv.ok ? 'Linearity R² at least 0.999: now ' + f(r2, 4) + '.' : 'Five different standards between 0.5 and 30 µg/mL.'});
@@ -881,6 +946,247 @@ function writeTable(c) {
   rows.push(rowHtml('Unknown' + (STATE.active.co ? ' (with co-compound)' : ''), c.unkC,
                     trueA(STATE.lam, solComps(c.unkC, true)), c.unkRead));
   $('obsBody').innerHTML = rows.join('');
+}
+
+// ---------- instrument drawing ----------
+function rigMarkup(p) {
+  return [
+    '<g class="ug" data-i="0">',
+    '<rect class="box" x="50" y="8" width="200" height="64" rx="10"/>',
+    '<circle class="halo d2h" data-halo="d2" cx="99" cy="40" r="36"/>',
+    '<rect class="lamp d2" data-lamp="d2" x="60" y="20" width="78" height="40" rx="6"/>',
+    '<text class="lt" x="99" y="38">D2 lamp</text><text class="tiny" x="99" y="51">UV 200-350</text>',
+    '<circle class="halo" data-halo="w" cx="201" cy="40" r="36"/>',
+    '<rect class="lamp w" data-lamp="w" x="162" y="20" width="78" height="40" rx="6"/>',
+    '<text class="lt" x="201" y="38">W lamp</text><text class="tiny" x="201" y="51">visible 320-800</text>',
+    '<text class="tiny" data-st="d2" x="99" y="67">OFF</text><text class="tiny" data-st="w" x="201" y="67">OFF</text>',
+    '<text class="sl" x="262" y="30">Lamp housing</text><text class="sub" x="262" y="44">D2 and W lamps</text>',
+    '</g>',
+    '<path class="wire" d="M99 72 L180 88 M201 72 L180 88"/>',
+    '<g class="ug" data-i="1"><rect class="pb" x="146" y="86" width="200" height="20" fill="transparent"/><rect class="slit" data-jaw="l" x="150" y="92" width="26" height="8"/>',
+    '<rect class="slit" data-jaw="r" x="184" y="92" width="26" height="8"/>',
+    '<text class="sl" x="262" y="100">Entrance slit</text></g>',
+    '<g class="ug" data-i="2"><rect class="box" x="110" y="112" width="140" height="78" rx="6"/>',
+    '<path class="gr" d="M124 120 H236 M124 127 H236 M124 134 H236"/>',
+    '<text class="lt" data-mono x="180" y="150">λ 273 nm</text>',
+    '<rect class="scale" x="122" y="158" width="116" height="6"/>',
+    '<line class="mcur" data-mcur x1="122" y1="153" x2="122" y2="169"/>',
+    '<text class="tiny" x="122" y="181" style="text-anchor:start">200</text>',
+    '<text class="tiny" x="238" y="181" style="text-anchor:end">800</text>',
+    '<text class="sl" x="262" y="130">Monochromator</text><text class="sub" x="262" y="144">grating picks λ</text></g>',
+    '<g class="ug" data-i="1"><rect class="pb" x="146" y="86" width="200" height="20" fill="transparent"/><rect class="slit" data-jaw="l" x="150" y="198" width="26" height="8"/>',
+    '<rect class="slit" data-jaw="r" x="184" y="198" width="26" height="8"/>',
+    '<text class="sl" x="262" y="206">Exit slit</text></g>',
+    '<line class="beam" data-beam="1" x1="180" y1="88" x2="180" y2="262"/>',
+    '<clipPath id="uvc' + p + '"><rect x="60" y="258" width="240" height="48"/></clipPath>',
+    '<g class="ug" data-i="3"><rect class="box" x="60" y="258" width="240" height="48" rx="6"/>',
+    '<g clip-path="url(#uvc' + p + ')"><g data-holder transform="translate(70 0)">',
+    '<rect class="cell" data-cell="blank" fill-opacity="0" x="75" y="264" width="70" height="36" rx="3"/>',
+    '<text class="tiny" x="110" y="286">blank</text>',
+    '<rect class="cell" data-cell="sample" fill-opacity="0" x="215" y="264" width="70" height="36" rx="3"/>',
+    '<text class="tiny" x="250" y="286">sample</text>',
+    '</g></g><text class="sub" x="66" y="322">Cuvette holder</text></g>',
+    '<line class="beam" data-beam="2" x1="180" y1="306" x2="180" y2="346"/>',
+    '<g class="ug" data-i="4"><rect class="box" x="120" y="346" width="120" height="38" rx="6"/>',
+    '<text class="lt" x="180" y="361">Detector</text><text class="tiny" data-det x="180" y="376">light 0 %</text></g>',
+    '<line class="wire" x1="180" y1="384" x2="180" y2="392"/>',
+    '<g class="ug" data-i="5"><rect class="box" x="120" y="392" width="120" height="26" rx="6"/>',
+    '<text class="lt" x="180" y="409">Amplifier</text></g>',
+    '<line class="wire" x1="180" y1="418" x2="180" y2="430"/>',
+    '<g class="ug" data-i="6"><rect class="box" x="100" y="430" width="160" height="34" rx="6"/>',
+    '<text class="rd" data-ro x="180" y="451">A = –</text><text class="tiny" x="180" y="461">absorbance read out</text></g>'
+  ].join('');
+}
+function buildRigs() {
+  $('pathsvg').innerHTML = rigMarkup('e');
+  $('opsvg').innerHTML = rigMarkup('o');
+}
+function rigSet(sel, name, val) {
+  var n = document.querySelectorAll('.uvr ' + sel);
+  for (var i = 0; i < n.length; i++) n[i].setAttribute(name, val);
+}
+function rigText(sel, txt) {
+  var n = document.querySelectorAll('.uvr ' + sel);
+  for (var i = 0; i < n.length; i++) n[i].textContent = txt;
+}
+function lampReady(k) { var L = STATE.lamp[k]; return L.on && performance.now() - L.t0 >= WARM_MS; }
+function lampWarmFrac(k) { var L = STATE.lamp[k]; return L.on ? clamp((performance.now() - L.t0) / WARM_MS, 0, 1) : 0; }
+function lampFor(l) { return l <= 340 ? 'd2' : 'w'; }
+function covers(k, l) { return k === 'd2' ? l <= 350 : l >= 320; }
+function lampPower(l) {
+  return ((covers('d2', l) && lampReady('d2')) || (covers('w', l) && lampReady('w'))) ? 1 : 0;
+}
+function anyWarming() {
+  return (STATE.lamp.d2.on && !lampReady('d2')) || (STATE.lamp.w.on && !lampReady('w'));
+}
+var warmTick = function () {
+  warmRaf = 0;
+  paint();
+  if (anyWarming()) warmRaf = requestAnimationFrame(warmTick);
+};
+function setLamp(k, on) {
+  var L = STATE.lamp[k];
+  if (on === L.on) return;
+  L.on = on;
+  L.t0 = on ? performance.now() : 0;
+  if (on && !warmRaf) warmRaf = requestAnimationFrame(warmTick);
+}
+// wavelength shown on the instrument: the scan position while scanning, else the set wavelength
+function dispLam() { return (SCAN.running && SCAN.pos !== null) ? SCAN.pos : STATE.lam; }
+function detList() { return STATE.slot === 'sample' ? solComps(unkConc(), true) : []; }
+function lightPct(l) {
+  if (!lampPower(l)) return 0;
+  var A = trueA(l, detList());
+  var T = Math.pow(10, -(A + baseB(l))) + strayNow() / 100;
+  return clamp(100 * T, 0, 100);
+}
+// what the detector reads: blank (zeroed or raw) or the sample
+function instrumentRead(l) {
+  if (STATE.slot === 'sample') return readingAt(l, detList());
+  return STATE.zeroed ? 0 : obsA(0, baseB(l));
+}
+
+var OPSTEPS = [
+  'Switch on a lamp and let it warm up',
+  'Pick the lamp that covers your wavelength',
+  'Set the slit (narrow or medium)',
+  'Put the blank in the beam and zero',
+  'Move the sample into the beam',
+  'Scan the spectrum',
+  'Set λ to the peak and read the absorbance',
+  'Check the Beer-Lambert line with five standards'
+];
+function opConds(c) {
+  var l = STATE.lam;
+  return [
+    lampReady('d2') || lampReady('w'),
+    lampReady(lampFor(l)),
+    STATE.slit === 'narrow' || STATE.slit === 'medium',
+    STATE.zeroed,
+    STATE.slot === 'sample' && STATE.zeroed,
+    SCAN.done,
+    SCAN.done && SCAN.detected !== null && Math.abs(STATE.lam - SCAN.detected) <= 3,
+    !!(c && c.std.ok && c.reg && c.reg.r2 >= 0.99)
+  ];
+}
+// a step counts only when every step before it is done too
+function opState(c) {
+  var conds = opConds(c), done = [], ok = true, i;
+  for (i = 0; i < conds.length; i++) { ok = ok && conds[i]; done.push(ok); }
+  var cur = -1;
+  for (i = 0; i < done.length; i++) if (!done[i]) { cur = i; break; }
+  return {done: done, cur: cur};
+}
+function opHintText(cur) {
+  var l = Math.round(STATE.lam), L = STATE.lamp, need = lampFor(STATE.lam);
+  var name = need === 'd2' ? 'deuterium (D2, UV) lamp' : 'tungsten (W, visible) lamp';
+  switch (cur) {
+    case 0: return (L.d2.on || L.w.on)
+      ? 'The lamp is still warming up. Wait a few seconds; the light is steady when it is ready.'
+      : 'Switch on a lamp with the buttons above. It needs a few seconds to warm up.';
+    case 1: return (L[need].on && !lampReady(need))
+      ? 'Still warming up the ' + name + '.'
+      : 'At ' + l + ' nm you need the ' + name + '. Switch it on.';
+    case 2: return 'Set the slit. Pick narrow or medium. A wide slit lets in stray light.';
+    case 3: return STATE.slot === 'sample'
+      ? 'Order check: put the blank in the beam first and press Zero on blank, then move the sample in.'
+      : 'Zero on blank now, with the blank in the beam.';
+    case 4: return 'Now move the sample into the beam with Sample in the beam.';
+    case 5: return 'Press Start scan in the spectrum card below. The detector reading moves as the wavelength scans.';
+    case 6: return 'The scan found the peak at ' + SCAN.detected + ' nm. Set λ to that value in card 2, then read A.';
+    case 7: return 'Enter five standards in the calibration card and check the line has R² of at least 0.99.';
+  }
+  return '';
+}
+function rigPaint(c) {
+  var l = dispLam(), lit = lampPower(l) > 0, k, L;
+  var light = lightPct(l);
+  for (k in STATE.lamp) {
+    L = STATE.lamp[k];
+    var ready = lampReady(k);
+    rigSet('[data-lamp="' + k + '"]', 'class', 'lamp ' + k + (ready ? ' lit' : ''));
+    rigSet('[data-halo="' + k + '"]', 'class', 'halo' + (k === 'd2' ? ' d2h' : '') + (ready ? ' lit' : ''));
+    rigText('[data-st="' + k + '"]', !L.on ? 'OFF' : ready ? 'ready' : 'warming ' + Math.round(100 * lampWarmFrac(k)) + ' %');
+  }
+  rigSet('[data-beam="1"]', 'class', 'beam' + (lit ? ' on' : ''));
+  rigSet('[data-beam="2"]', 'class', 'beam' + (lit ? ' on' : ''));
+  rigSet('[data-beam="2"]', 'stroke-opacity', String(lit ? clamp(light / 100, 0.12, 1) : 0.3));
+  rigSet('[data-holder]', 'transform', 'translate(' + (STATE.slot === 'sample' ? -70 : 70) + ' 0)');
+  var As = trueA(l, solComps(unkConc(), true));
+  rigSet('[data-cell="sample"]', 'fill-opacity', String(clamp(As * 0.6, 0, 0.7)));
+  var gap = SLIT_GAP[STATE.slit] || 8;
+  rigSet('[data-jaw="l"]', 'x', String(150));
+  rigSet('[data-jaw="l"]', 'width', String(30 - gap / 2));
+  rigSet('[data-jaw="r"]', 'x', String(180 + gap / 2));
+  rigSet('[data-jaw="r"]', 'width', String(30 - gap / 2));
+  var mx = 122 + 116 * (l - LMIN) / (LMAX - LMIN);
+  rigSet('[data-mcur]', 'x1', mx.toFixed(1));
+  rigSet('[data-mcur]', 'x2', mx.toFixed(1));
+  rigText('[data-mono]', 'λ ' + Math.round(l) + ' nm');
+  rigText('[data-det]', 'light ' + Math.round(light) + ' %');
+  var rd = lit ? instrumentRead(l) : NaN;
+  rigText('[data-ro]', 'A = ' + (isFinite(rd) ? f(rd, 3) : '–'));
+  // order checklist and readouts under the instrument
+  var st = opState(c), li = '', i;
+  for (i = 0; i < OPSTEPS.length; i++) {
+    li += '<li class="' + (st.done[i] ? 'done' : (i === st.cur ? 'doing' : '')) + '">' + esc(OPSTEPS[i]) + '</li>';
+  }
+  $('opSteps').innerHTML = li;
+  if (st.cur === -1) setMsg('opNext', 'All 8 steps done, in order. Good, the run is complete.', 'ok');
+  else setMsg('opNext', 'Next: ' + OPSTEPS[st.cur] + '. ' + opHintText(st.cur), 'warn');
+  $('opL').textContent = Math.round(l) + ' nm';
+  $('opLight').textContent = Math.round(light) + ' %';
+  $('opA').textContent = isFinite(rd) ? f(rd, 3) : '–';
+  $('tD2').setAttribute('aria-pressed', String(STATE.lamp.d2.on));
+  $('tW').setAttribute('aria-pressed', String(STATE.lamp.w.on));
+  $('tD2s').textContent = stateText('d2');
+  $('tWs').textContent = stateText('w');
+  var sb = document.querySelectorAll('[data-slit]');
+  for (i = 0; i < sb.length; i++) sb[i].setAttribute('aria-pressed', String(sb[i].getAttribute('data-slit') === STATE.slit));
+  var bb = document.querySelectorAll('[data-slot]');
+  for (i = 0; i < bb.length; i++) bb[i].setAttribute('aria-pressed', String(bb[i].getAttribute('data-slot') === STATE.slot));
+}
+function stateText(k) {
+  var L = STATE.lamp[k];
+  return !L.on ? 'OFF' : lampReady(k) ? 'ON, ready' : 'ON, warming up';
+}
+function showOpTip(i) {
+  var p = PARTS[clamp(i, 0, PARTS.length - 1)];
+  $('opTip').textContent = p.t + '. ' + p.d;
+}
+function opLampBtn(k) {
+  var wasZeroed = STATE.zeroed;
+  setLamp(k, !STATE.lamp[k].on);
+  if (wasZeroed && !STATE.zeroed) setMsg('opHint', 'The lamp changed, so the zero is lost. Zero on the blank again once the lamp is warm.', 'warn');
+  else setMsg('opHint', STATE.lamp[k].on ? 'Lamp on. Wait a few seconds for it to warm up.' : 'Lamp off.', 'ok');
+  paint();
+}
+function opSlit(k) {
+  if (STATE.slit !== k) { STATE.slit = k; invalidate(); }
+  if (k === 'wide') setMsg('opHint', 'Wide slit: more light, but stray light goes up and the peaks get blunt. Narrow or medium is better.', 'warn');
+  else setMsg('opHint', 'Slit set to ' + k + '.', 'ok');
+  paint();
+}
+function opSlot(k) {
+  if (k === 'sample' && !STATE.zeroed) {
+    setMsg('opHint', 'Not yet. Put the blank in and press Zero on blank first, then move the sample in.', 'warn');
+    paint();
+    return;
+  }
+  STATE.slot = k;
+  setMsg('opHint', k === 'sample' ? 'Sample is in the beam.' : 'Blank is in the beam.', 'ok');
+  paint();
+}
+function opZero() {
+  if (STATE.slot !== 'blank') { setMsg('opHint', 'Zero needs the blank. Choose Blank in the beam, then zero.', 'warn'); return; }
+  if (!lampPower(STATE.lam)) {
+    setMsg('opHint', 'There is no light at this wavelength yet. Switch on the lamp that covers it, let it warm up, then zero.', 'warn');
+    return;
+  }
+  STATE.zeroed = true;
+  setMsg('zeroMsg', 'Zeroed. The blank now reads 0 at every wavelength, with this cell and stray setting.', 'ok');
+  setMsg('opHint', 'Zeroed on the blank. Now move the sample in.', 'ok');
+  paint();
 }
 
 // ---------- labels and controls ----------
@@ -940,6 +1246,7 @@ function paintRaw() {
   writeReadouts(c);
   writeChecks(c);
   writeTable(c);
+  rigPaint(c);
 }
 var paint = guard('uv paint', paintRaw);
 window.__paint = paint;
@@ -1032,7 +1339,7 @@ function showPart(i) {
   PART = clamp(i, 0, PARTS.length - 1);
   var chips = document.querySelectorAll('#chips [data-i]');
   for (var k = 0; k < chips.length; k++) chips[k].setAttribute('aria-pressed', String(k === PART));
-  var parts = document.querySelectorAll('#pathsvg .pb');
+  var parts = document.querySelectorAll('#pathsvg [data-i]');
   for (k = 0; k < parts.length; k++) parts[k].classList.toggle('on', +parts[k].getAttribute('data-i') === PART);
   $('bar').style.width = ((PART + 1) / PARTS.length * 100) + '%';
   $('num').textContent = 'Part ' + (PART + 1) + ' of ' + PARTS.length;
@@ -1048,6 +1355,7 @@ function buildChips() {
 }
 
 // ---------- start ----------
+buildRigs();
 buildChips();
 showPart(0);
 buildQuiz([
@@ -1131,6 +1439,26 @@ $('runBtn').addEventListener('click', function () {
   if (SCAN.running) pauseScan(); else startScan();
 });
 $('resetBtn').addEventListener('click', resetScan);
+
+// instrument controls (lab view)
+$('tD2').addEventListener('click', function () { opLampBtn('d2'); });
+$('tW').addEventListener('click', function () { opLampBtn('w'); });
+$('opsvg').addEventListener('click', function (ev) {
+  var t = ev.target;
+  var lb = t.closest ? t.closest('[data-lamp]') : null;
+  if (lb) { opLampBtn(lb.getAttribute('data-lamp')); return; }
+  var b = t.closest ? t.closest('[data-i]') : null;
+  if (b) showOpTip(+b.getAttribute('data-i'));
+});
+var slitBtns = document.querySelectorAll('[data-slit]');
+for (var si2 = 0; si2 < slitBtns.length; si2++) {
+  slitBtns[si2].addEventListener('click', function () { opSlit(this.getAttribute('data-slit')); });
+}
+var slotBtns = document.querySelectorAll('[data-slot]');
+for (var si3 = 0; si3 < slotBtns.length; si3++) {
+  slotBtns[si3].addEventListener('click', function () { opSlot(this.getAttribute('data-slot')); });
+}
+$('opZero').addEventListener('click', opZero);
 
 paint();
 
