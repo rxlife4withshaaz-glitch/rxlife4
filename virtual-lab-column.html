@@ -120,7 +120,40 @@ canvas.plate{height:300px}
 @media (min-width:700px){.exam-two{grid-template-columns:repeat(3,1fr)}}
 @media (min-width:900px){.lab-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:380px){main{padding:10px 10px 32px}.fgrid{grid-template-columns:1fr}.readouts{grid-template-columns:1fr 1fr}.vl-sw{font-size:.8rem}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.vl-foot .vl-id{background:#0B1F4B;padding:8px 14px;border-radius:12px}.vl-foot .vl-id img{height:34px;width:auto}
+.howto{border-left:4px solid var(--accent)}
+.howto p{margin:.4em 0}
+.rigwrap{display:grid;grid-template-columns:1fr;gap:10px;align-items:start}
+@media (min-width:700px){.rigwrap{grid-template-columns:minmax(0,340px) minmax(0,1fr)}}
+#rig{display:block;width:100%;max-width:340px;height:auto;margin:0 auto}
+#rack{display:block;width:100%;max-width:340px;height:auto;margin:4px 0}
+.part{cursor:pointer}
+.part:focus{outline:none}
+.part:focus-visible .shape,.part.sel .shape{stroke:var(--accent);stroke-width:3}
+.sh{fill:var(--mut);opacity:.6}
+.shape{stroke:var(--mut);stroke-width:1.5}
+.lbl{font-size:11px;fill:var(--ink)}
+.rigpanel{background:var(--soft);border-radius:12px;padding:10px 12px;min-width:0;font-size:.92rem;min-height:120px}
+.rigpanel h3{margin:0 0 4px;font-size:1rem}
+.rigpanel dt{font-weight:700;margin-top:6px}
+.rigpanel dd{margin:1px 0 0}
+.tglass{fill:none;stroke:var(--mut);stroke-width:1}
+.btn:disabled{opacity:.55;cursor:default}
+.rigpanel dl{margin:0}
+.tpool{stroke:var(--accent);stroke-width:2}
+.tcur{stroke:var(--ink);stroke-width:2}
+.tnum{font-size:9px;fill:var(--mut)}
+.steps{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+.steps li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-width:0}
+.steps li.doing{border-color:var(--accent);box-shadow:inset 4px 0 0 var(--accent)}
+.steps li.done{background:var(--soft)}
+.sbody{flex:1 1 200px;min-width:0}
+.sbody .st{font-weight:600;margin:0;overflow-wrap:anywhere}
+.sbody .sd{font-size:.86rem;color:var(--mut);margin:2px 0 0;overflow-wrap:anywhere}
+.sact{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.gbadge{font-size:.78rem;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--card);border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.steps li.doing .gbadge{border-color:var(--accent);color:var(--ink)}
+.steps li.done .gbadge{background:var(--ok);border-color:var(--ok);color:var(--card)}
 </style>
 </head>
 <body data-mode="explain">
@@ -150,11 +183,102 @@ canvas.plate{height:300px}
   </div>
 </header>
 
+<section class="box howto" aria-label="How to read this lab">
+  <h2>How to read this lab</h2>
+  <p><b>Principle.</b> In adsorption column chromatography, a mixture is put on a column of polar silica and washed with a solvent. Each compound sticks to the silica by its polarity. A polar compound sticks longer and comes off later. A less polar compound comes off first. Raising the polar share of the eluent (a gradient) pushes the compounds off in order.</p>
+  <p><b>What to watch.</b> The coloured bands move down the column and spread as they go. The tubes fill in order. Check each tube by TLC. Rs tells you how well two bands are separated. Rs of 1.5 or more means they do not overlap.</p>
+  <p><b>What a pass means.</b> The pooled fractions hold the target at purity 95 % or more, with recovery of 70 % or more, and the closest pair has Rs of 1.5 or more. These pass limits are lab choices for this teaching lab.</p>
+  <p class="note">Tap the parts of the apparatus first, then follow the guided run in order.</p>
+</section>
+
 <section class="box" aria-label="Aim and principle">
   <h2>Aim</h2>
   <p>To separate a mixture of drugs on a silica column by gradient elution, collect fractions, confirm them by TLC, and pool the fractions that hold the target drug in pure form.</p>
   <h2>Principle</h2>
   <p>The column is a tube packed with a polar adsorbent, silica. The sample sits at the top. The eluent is a mix of a weak solvent and a stronger polar solvent. As the polar share rises, everything moves faster. A polar compound sticks to silica longer and comes off later. A less polar compound comes off first. Fractions are collected in equal volumes, and only the pure ones are pooled.</p>
+</section>
+
+<section class="box" id="rigsec" aria-label="Apparatus">
+  <h2>The apparatus</h2>
+  <p class="note">Tap any labelled part to see what it is, why it matters and a typical mistake. The coloured bands move down the column as the eluent runs, and each band gets wider as it travels. The tubes fill in order.</p>
+  <div class="rigwrap">
+    <div>
+      <svg id="rig" viewBox="0 0 340 392" role="img" aria-label="Column chromatography apparatus. Tap a labelled part to see what it is.">
+        <g class="part" data-k="mixer" tabindex="0" role="button" aria-label="Solvent reservoir and gradient mixer">
+          <text class="lbl" x="186" y="22">Reservoir and gradient mixer</text>
+          <rect x="186" y="30" width="70" height="44" fill="#BFE9E0"/>
+          <rect x="256" y="30" width="70" height="44" fill="#F6D2B5"/>
+          <rect class="shape" x="186" y="30" width="140" height="44" rx="8" fill="none"/>
+          <line x1="256" y1="30" x2="256" y2="74" stroke="#5f6b6e" stroke-width="1"/>
+          <text class="lbl" x="221" y="57" text-anchor="middle">A weak</text>
+          <text class="lbl" x="291" y="57" text-anchor="middle">B strong</text>
+          <path d="M220 74 V84 H150 V88" fill="none" stroke="#5f6b6e" stroke-width="3"/>
+        </g>
+        <g class="part" data-k="stand" tabindex="0" role="button" aria-label="Stand and clamp">
+          <rect class="sh" x="26" y="20" width="8" height="352" rx="2"/>
+          <rect class="sh" x="12" y="372" width="120" height="10" rx="3"/>
+          <rect class="sh" x="36" y="118" width="84" height="6" rx="2"/>
+          <rect class="sh" x="118" y="108" width="10" height="28" rx="2"/>
+          <text class="lbl" x="40" y="150">Stand and clamp</text>
+        </g>
+        <g class="part" data-k="glass" tabindex="0" role="button" aria-label="Glass column">
+          <rect x="132" y="86" width="36" height="230" rx="3" fill="rgba(140,170,180,.12)"/>
+          <text class="lbl" x="124" y="250" text-anchor="end">Glass column</text>
+        </g>
+        <g class="part" data-k="head" tabindex="0" role="button" aria-label="Solvent head">
+          <rect x="134" y="88" width="32" height="14" fill="rgba(37,224,196,.28)"/>
+          <text class="lbl" x="124" y="98" text-anchor="end">Solvent head</text>
+        </g>
+        <g class="part" data-k="sand" tabindex="0" role="button" aria-label="Sand layers">
+          <rect x="134" y="102" width="32" height="8" fill="#e6d7a6"/>
+          <rect x="134" y="296" width="32" height="12" fill="#e6d7a6"/>
+          <text class="lbl" x="124" y="302" text-anchor="end">Sand layers</text>
+        </g>
+        <g class="part" data-k="bed" tabindex="0" role="button" aria-label="Adsorbent bed, silica gel">
+          <rect x="134" y="110" width="32" height="186" fill="#d6cdb0"/>
+          <text class="lbl" x="124" y="200" text-anchor="end">Adsorbent bed</text>
+          <text class="lbl" x="124" y="214" text-anchor="end">(silica gel)</text>
+        </g>
+        <g class="part" data-k="cotton" tabindex="0" role="button" aria-label="Cotton or glass wool plug">
+          <rect x="134" y="308" width="32" height="6" fill="#f5f5f2" stroke="#8a9a9e"/>
+          <text class="lbl" x="124" y="320" text-anchor="end">Cotton plug</text>
+        </g>
+        <g class="part" data-k="sample" tabindex="0" role="button" aria-label="Sample band">
+          <g id="rgBands"></g>
+        </g>
+        <rect x="132" y="86" width="36" height="230" rx="3" fill="none" stroke="#7d8c90" stroke-width="2" pointer-events="none"/>
+        <g class="part" data-k="stop" tabindex="0" role="button" aria-label="Stopcock and flow control">
+          <rect class="shape" x="140" y="316" width="20" height="8" rx="2" fill="#9aa6a9"/>
+          <rect class="shape" x="124" y="318" width="52" height="4" rx="2" fill="#5f6b6e"/>
+          <path d="M150 324 V338" stroke="#7d8c90" stroke-width="4"/>
+          <text class="lbl" x="176" y="334">Stopcock (flow control)</text>
+        </g>
+      </svg>
+      <svg id="rack" viewBox="0 0 340 84" role="img" aria-label="Fraction collector with numbered tubes, and waste">
+        <g class="part" data-k="coll" tabindex="0" role="button" aria-label="Fraction collector">
+          <text class="lbl" x="6" y="12">Fraction collector: tubes fill in order</text>
+          <g id="rgTubes"></g>
+        </g>
+        <g class="part" data-k="waste" tabindex="0" role="button" aria-label="Waste">
+          <rect class="shape" x="262" y="20" width="68" height="38" rx="6" fill="rgba(140,150,150,.15)"/>
+          <text class="lbl" x="296" y="43" text-anchor="middle">Waste</text>
+        </g>
+      </svg>
+    </div>
+    <div>
+      <div class="readouts" aria-label="Live run readouts">
+        <div><b>Flow rate</b><span id="rgFlow">-</span></div>
+        <div><b>Bed volumes eluted</b><span id="rgBV">-</span></div>
+        <div><b>Eluted so far</b><span id="rgVol">-</span></div>
+        <div><b>Polar share now</b><span id="rgPhi">-</span></div>
+      </div>
+      <div class="rigpanel" id="rigpanel" aria-live="polite"><p class="note">Tap a part of the rig to see what it is.</p></div>
+      <div class="row">
+        <button class="btn primary" id="rigStart" type="button">Start run</button>
+        <button class="btn" id="rigPause" type="button">Pause</button>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section id="explain" class="explain-only" aria-label="Steps of a column run">
@@ -173,6 +297,15 @@ canvas.plate{height:300px}
   <h2>Run it yourself</h2>
   <p class="note">Change any setting. The graphs, the fraction check and the pass or fail list update at once. Press Start to watch the run.</p>
   <div class="lab-grid">
+
+    <section class="card wide" id="guide" aria-label="Guided experiment">
+      <h2>Guided experiment: run it yourself, in order</h2>
+      <p class="note">Do the eight steps in order. Each step says what to do next. Change the settings in the cards below as you go, and press a step's button when you have done it. A step done out of order gives a message and is not ticked.</p>
+      <p id="ghint" class="msg" role="status"></p>
+      <ol class="steps" id="gsteps"></ol>
+      <p id="gmsg" class="msg" role="status" aria-live="polite"></p>
+      <div class="row"><button class="btn" id="gRestart" type="button">Start the guided run again</button></div>
+    </section>
 
     <section class="card" aria-label="Pack and load">
       <h2>1. Pack and load</h2>
@@ -713,8 +846,141 @@ function drawCol(R){
   g.textAlign='start';
 }
 function drawAll(){
+  setPauseLabel();
   if(!lastR)return;
-  drawChart(lastR);drawGrad(lastR);drawCol(lastR);
+  drawChart(lastR);drawGrad(lastR);drawCol(lastR);drawRig(lastR);
+}
+
+/* ---------- apparatus rig (time-stepped, driven by S.p) ---------- */
+var PARTS={
+  mixer:{n:'Solvent reservoir and gradient mixer',w:'Two solvent bottles feed one mixer. Bottle A is weak (less polar) and bottle B is strong (more polar). The mix is changed during the run.',y:'A gradient pushes the polar drugs off later and keeps the bands sharp. A steady mix is simpler, but the bands may overlap.',m:'Using only the strong solvent from the start. Everything then runs out together, in one band.'},
+  stand:{n:'Stand and clamp',w:'Holds the column upright and steady.',y:'A tilted column gives a slanted bed, and the bands run unevenly.',m:'Clamping the glass too tight, which can crack it.'},
+  glass:{n:'Glass column',w:'A glass tube that holds the bed. The stopcock sits at its bottom.',y:'The bed must stay one solid block. Glass lets you see the bands move down.',m:'Letting the solvent level drop. Air gets in and the bed cracks.'},
+  head:{n:'Solvent head',w:'The layer of eluent above the bed. It is kept topped up during the run.',y:'It keeps the bed wet and lets the sample go down evenly.',m:'Letting the head run empty, so the column runs dry.'},
+  sand:{n:'Sand layers',w:'A thin layer of sand above and below the bed.',y:'It keeps the silica from stirring up when you add solvent or sample, and gives a flat surface.',m:'Skipping the sand, so the top of the bed is disturbed each time you add solvent.'},
+  bed:{n:'Adsorbent bed (silica gel)',w:'Fine, polar silica packed in the column. It holds each drug by its polarity.',y:'The more polar the drug, the longer it sticks and the later it comes off. Separation happens in this bed.',m:'Packing it dry or with air bubbles. The bands then smear and channels form.'},
+  cotton:{n:'Cotton or glass-wool plug',w:'A small plug at the very bottom of the column.',y:'It holds the silica in while the eluent runs through.',m:'Packing too much plug, which slows the flow, or too little, so silica washes out.'},
+  sample:{n:'Sample band',w:'The mixture, dissolved in a little solvent or dry-loaded on silica, sits on top of the bed.',y:'A thin, tight band gives sharp separation. Too much solvent makes the band wide and the drugs mix.',m:'Overloading: too much sample for the silica. The bands smear and overlap.'},
+  stop:{n:'Stopcock and flow control',w:'A valve at the bottom that sets the drip rate.',y:'The flow sets how fast the bands move and how sharp they stay. Too fast and the bands spread.',m:'Opening it before the bed is packed, or leaving it open when the head is empty.'},
+  coll:{n:'Fraction collector',w:'A rack of numbered tubes. Each tube catches a set volume (the fraction size).',y:'Each tube is checked by TLC. Only the pure tubes are pooled.',m:'Cutting fractions too big, so a pure tube picks up a little of the next drug.'},
+  waste:{n:'Waste',w:'Where the eluent goes when it is not collected, such as the first and last parts of a run.',y:'It keeps the collected tubes clean.',m:'Collecting the solvent front as if it were a drug band.'}
+};
+function showPart(k){
+  var p=PARTS[k];if(!p)return;
+  document.querySelectorAll('#rigsec .part').forEach(function(x){x.classList.toggle('sel',x.getAttribute('data-k')===k)});
+  $('rigpanel').innerHTML='<h3>'+esc(p.n)+'</h3><dl><dt>What it is</dt><dd>'+esc(p.w)+'</dd><dt>Why it matters</dt><dd>'+esc(p.y)+'</dd><dt>Typical mistake</dt><dd>'+esc(p.m)+'</dd></dl>';
+}
+function buildRack(R){
+  var sig=R.n+'|'+R.fs;
+  if(sig===rackSig)return;
+  rackSig=sig;
+  var n=Math.max(1,R.n),sp=Math.min(8,240/n),w=Math.max(1,sp-1.5),h='';
+  for(var j=0;j<R.n;j++){
+    var x=10+j*sp;
+    h+='<rect id="tf'+j+'" x="'+x.toFixed(1)+'" y="58" width="'+w.toFixed(1)+'" height="0" fill="#dfe7e5"/>';
+    h+='<rect id="tg'+j+'" class="tglass" x="'+x.toFixed(1)+'" y="20" width="'+w.toFixed(1)+'" height="38" rx="1"/>';
+    if(j===0||(j+1)%5===0)h+='<text class="tnum" x="'+(x+w/2).toFixed(1)+'" y="72" text-anchor="middle">'+(j+1)+'</text>';
+  }
+  $('rgTubes').innerHTML=h;
+}
+var rackSig='';
+function drawRig(R){
+  var Vc=S.p*R.vt,P=poolStats(R),bands='';
+  R.cs.forEach(function(cp){
+    var col=colorOf(cp.id);
+    if(!cp.inCol){bands+='<ellipse cx="150" cy="292" rx="13" ry="3" fill="'+col+'" opacity="0.35"/>';return}
+    if(Vc<cp.ve){
+      var z=clamp(Vc/cp.ve,0,1),y=114+z*168;
+      bands+='<ellipse cx="150" cy="'+y.toFixed(1)+'" rx="13" ry="'+(3+5*z).toFixed(1)+'" fill="'+col+'" opacity="0.85"/>';
+      bands+='<text class="lbl" x="176" y="'+(y+3).toFixed(1)+'">'+esc(cp.name)+'</text>';
+    }else{bands+='<ellipse cx="150" cy="282" rx="13" ry="3" fill="'+col+'" opacity="0.35"/>'}
+  });
+  $('rgBands').innerHTML=bands;
+  buildRack(R);
+  var cur=(Vc>0&&Vc<R.vt)?Math.floor(Vc/R.fs)+1:0;
+  R.fr.forEach(function(f){
+    var tf=$('tf'+(f.j-1)),tg=$('tg'+(f.j-1));
+    if(!tf||!tg)return;
+    var len=f.b-f.a,fill=clamp((Vc-f.a)/len,0,1),col='#dfe7e5';
+    if(f.tot>=0.05){
+      var best=null,bm=-1;
+      R.cs.forEach(function(c){var m=f.m[c.id]||0;if(m>bm){bm=m;best=c}});
+      if(best)col=colorOf(best.id);
+    }
+    var hh=38*fill;
+    tf.setAttribute('y',(58-hh).toFixed(1));tf.setAttribute('height',hh.toFixed(1));tf.setAttribute('fill',col);
+    var inP=!!(P&&f.j>=P.from&&f.j<=P.to);
+    tg.setAttribute('class',f.j===cur?'tcur':(inP?'tpool':'tglass'));
+  });
+  $('rgFlow').textContent=f1(R.cfg.flow)+' mL/min';
+  $('rgBV').textContent=f2(Vc/V0);
+  $('rgVol').textContent=f1(Vc)+' mL';
+  $('rgPhi').textContent=Math.round(phiAt(R.cfg,Vc)*100)+' %';
+}
+function setPauseLabel(){var t=(S.on||S.p>=1)?'Pause':'Resume';$('pause').textContent=t;$('rigPause').textContent=t}
+function togglePause(){if(S.p>=1&&!S.on)return;S.on=!S.on;if(S.on)S.last=null;dirty=true;setPauseLabel()}
+
+/* ---------- guided run (order enforced, checks use the same model) ---------- */
+var GS=[
+  {t:'Choose the adsorbent and the solvents',d:'Silica is the usual choice. Pick the solvent system in card 3. Alumina holds polar drugs more strongly.',b:'Chosen'},
+  {t:'Plug the column and add sand',d:'Put a small cotton or glass-wool plug at the bottom, then a thin layer of sand.',b:'Plug and sand added'},
+  {t:'Pack the column as a tapped wet slurry',d:'Pour the silica slurry in the eluent and tap the column to remove bubbles. Card 1 must say "Wet slurry, tapped well".',b:'Bed packed'},
+  {t:'Load the sample in the least solvent',d:'Dissolve the mixture in a little eluent, or dry-load it on silica. Keep the sample small for the silica (cards 1 and 2).',b:'Sample loaded'},
+  {t:'Open the stopcock and start the gradient',d:'Start the run. The polar share rises from the start value to the end value (card 3).',b:'Open stopcock and start'},
+  {t:'Collect the fractions',d:'Let the run finish. The tubes fill in order, one after another.',b:'Fractions collected'},
+  {t:'Spot the fractions on TLC and find the target',d:'Spot each tube on one TLC plate. Tubes with only the target spot are pure.',b:'Spotted and checked'},
+  {t:'Pool the pure fractions, evaporate, read purity and recovery',d:'Pool only the pure tubes and evaporate the solvent. Purity and recovery show how good the isolation was.',b:'Pool and see result'}
+];
+var G={done:0};
+function guideCheck(k){
+  if(k===2){
+    if($('pack').value==='dry')return 'A dry-packed bed traps air and cracks once solvent runs through. Set card 1 to "Wet slurry, tapped well", then try again.';
+    if($('pack').value==='notap')return 'Air bubbles are still in the bed. Tap the column well: set card 1 to "Wet slurry, tapped well", then try again.';
+  }
+  if(k===3){
+    if(!lastR||!lastR.cs.length)return 'Add at least one drug in card 2 first.';
+    if($('load').value==='wide')return 'Too much solvent was used, so the band is wide and the drugs will overlap. Change card 1 to a dry load or a wet load, then try again.';
+    if(lastR.x<20)return 'The column is overloaded: 1 part sample to '+f1(lastR.x)+' parts silica (limit 1 to 20). The bands would smear. Raise the silica in card 1 or lower the masses in card 2.';
+  }
+  if(k===4&&num($('flow').value,4)>6)return 'The eluent is too fast for this bed. The bands spread and fewer plates come out. Set the flow in card 3 to 6 mL/min or less, then try again.';
+  if(k===5){
+    if(S.on)return 'The run is still going. Wait until the bar reaches the end.';
+    if(S.p<1)return 'The run is paused. Press Resume and let it finish first.';
+  }
+  if(k===6&&(!lastR||!pureFractions(lastR).length))return 'No tube is pure enough yet. Change the gradient or the eluent in card 3, run again, then check the tubes.';
+  return null;
+}
+function guideDo(k){
+  if(k<G.done){setMsg('gmsg','Step '+(k+1)+' is already done.','');return}
+  if(k>G.done){
+    var m=(k===4&&G.done<3)?'Do not open the stopcock yet. Without a packed bed and a solvent head the column runs dry and cracks. Finish step '+(G.done+1)+' first: '+GS[G.done].t+'.':'Not yet. Finish step '+(G.done+1)+' first: '+GS[G.done].t+'.';
+    setMsg('gmsg',m,'bad');renderGuide();return;
+  }
+  var err=guideCheck(k);
+  if(err){setMsg('gmsg',err,'bad');renderGuide();return}
+  var ok='Step '+(k+1)+' done.';
+  if(k===4){startRun();ok='The run has started. Watch the bands move down and the tubes fill.'}
+  if(k===6){var pf=pureFractions(lastR);ok='Pure target tubes: '+Math.min.apply(null,pf)+' to '+Math.max.apply(null,pf)+'. These tubes show only the target spot.'}
+  if(k===7){
+    var P=poolStats(lastR);
+    if(!P){suggest();P=poolStats(lastR)}
+    if(!P){setMsg('gmsg','Nothing to pool: no pure tube was found.','bad');return}
+    var V=verdictOf(lastR,checks(lastR,P),P);
+    ok='Pooled tubes '+P.from+' to '+P.to+': purity '+pct(P.purity)+', recovery '+pct(P.recovery)+'. '+V.t;
+  }
+  G.done=k+1;
+  setMsg('gmsg',ok,'ok');
+  renderGuide();
+}
+function renderGuide(){
+  var h='';
+  GS.forEach(function(s,i){
+    var st=i<G.done?'done':(i===G.done?'doing':''),badge=i<G.done?'Done':(i===G.done?'Now':'Later');
+    h+='<li class="'+st+'"><div class="sbody"><p class="st">'+(i+1)+'. '+esc(s.t)+'</p><p class="sd">'+esc(s.d)+'</p></div>'
+      +'<div class="sact"><span class="gbadge">'+badge+'</span><button class="'+(i===G.done?'btn primary':'btn')+'" type="button" data-s="'+i+'"'+(i<G.done?' disabled':'')+'>'+esc(s.b)+'</button></div></li>';
+  });
+  $('gsteps').innerHTML=h;
+  $('ghint').textContent=G.done<GS.length?'Next: step '+(G.done+1)+'. '+GS[G.done].t+'.':'All eight steps are done. Change a setting and run again, or start the guided run again.';
 }
 
 /* ---------- run ---------- */
@@ -818,8 +1084,18 @@ function wire(){
     $(id).addEventListener('input',renderAll);$(id).addEventListener('change',renderAll);
   });
   $('start').onclick=startRun;
-  $('pause').onclick=function(){if(S.p>=1&&!S.on)return;S.on=!S.on;if(S.on)S.last=null;$('pause').textContent=S.on?'Pause':'Resume'};
+  $('pause').onclick=togglePause;
+  $('rigPause').onclick=togglePause;
+  $('rigStart').onclick=startRun;
   $('reset').onclick=resetRun;
+  $('rigsec').addEventListener('click',function(e){var p=e.target.closest('.part');if(p)showPart(p.getAttribute('data-k'))});
+  $('rigsec').addEventListener('keydown',function(e){
+    if(e.key!=='Enter'&&e.key!==' ')return;
+    var p=e.target.closest?e.target.closest('.part'):null;if(!p)return;
+    e.preventDefault();showPart(p.getAttribute('data-k'));
+  });
+  $('gsteps').addEventListener('click',function(e){var b=e.target.closest('button[data-s]');if(b&&!b.disabled)guideDo(+b.getAttribute('data-s'))});
+  $('gRestart').onclick=function(){G.done=0;resetRun();setMsg('gmsg','Started again. Begin with step 1.','ok');renderGuide()};
   $('scfload').onclick=loadSFE;
   $('suggest').onclick=suggest;
   $('cAdd').onclick=addCustom;
@@ -832,6 +1108,8 @@ function init(){
   wire();
   buildQuiz();
   renderAll();
+  renderGuide();
+  showPart('bed');
   var R=lastR,pure=R?pureFractions(R):[];
   if(pure.length){
     $('pFrom').value=Math.min.apply(null,pure);
